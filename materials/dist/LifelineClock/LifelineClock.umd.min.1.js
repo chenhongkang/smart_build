@@ -1,1 +1,0 @@
-(("undefined"!==typeof self?self:this)["webpackJsonpLifelineClock"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineClock"]||[]).push([[1],{4235:function(e){e.exports=JSON.parse('{"data":[],"dataMapping":[]}')}}]);

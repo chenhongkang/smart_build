@@ -1,1 +1,0 @@
-(("undefined"!==typeof self?self:this)["webpackJsonpLifelineBackground"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineBackground"]||[]).push([[2],{ac50:function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

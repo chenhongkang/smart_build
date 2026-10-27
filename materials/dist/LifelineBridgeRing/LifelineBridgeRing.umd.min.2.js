@@ -1,1 +1,0 @@
-(("undefined"!==typeof self?self:this)["webpackJsonpLifelineBridgeRing"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineBridgeRing"]||[]).push([[2],{c85a:function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

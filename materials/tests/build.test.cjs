@@ -39,8 +39,11 @@ test('构建拒绝覆盖现有产物', () => {
     }
 });
 
-test('孤立构建工作区解析源文件只在 Demo 内', () => {
+test('隔离构建只依赖 materials 中的组件', () => {
     const source = fs.readFileSync(build, 'utf8');
+    const prepare = fs.readFileSync(path.join(root, 'scripts', 'prepare.cjs'), 'utf8');
     assert.ok(source.includes('materials') || source.includes('__dirname'));
-    assert.ok(fs.existsSync(path.join(project, 'city-lifeline-components-01', 'LifelineHeader', 'index.ts')));
+    assert.ok(source.includes("'components'"));
+    assert.ok(fs.existsSync(path.join(root, 'src', 'template', 'index.ts')));
+    assert.ok(!prepare.includes('city-lifeline-components-01'));
 });
