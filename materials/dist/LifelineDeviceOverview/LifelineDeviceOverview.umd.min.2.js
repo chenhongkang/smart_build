@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineDeviceOverview"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineDeviceOverview"]||[]).push([[2],{"65cd":function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

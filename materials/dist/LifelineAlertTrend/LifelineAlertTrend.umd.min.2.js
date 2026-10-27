@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineAlertTrend"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineAlertTrend"]||[]).push([[2],{c53f:function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

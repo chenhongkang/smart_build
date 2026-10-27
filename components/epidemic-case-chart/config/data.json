@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "name": "demo-a",
+      "label": "小院镇",
+      "value": 60,
+      "secondary": 22
+    },
+    {
+      "name": "demo-b",
+      "label": "双街镇",
+      "value": 3,
+      "secondary": 1
+    },
+    {
+      "name": "demo-c",
+      "label": "西堤头镇",
+      "value": 1,
+      "secondary": 1
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].name",
+      "value": "$[*].name",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].value",
+      "value": "$[*].value",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].secondary",
+      "value": "$[*].secondary",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

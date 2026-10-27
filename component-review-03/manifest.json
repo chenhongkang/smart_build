@@ -1,0 +1,280 @@
+{
+  "source": "input-image-20261027/design.jpg",
+  "image_type": "设计图区域裁切（非组件运行截图）",
+  "excluded": [
+    "地图",
+    "数字人"
+  ],
+  "background_source": "input-background-20261027/background.png",
+  "notice": "总览图及动态局部图遮挡事件正文；01 使用单独提供的背景素材或明确的纯色占位，不从含地图和数字人的设计图抽取。",
+  "components": [
+    {
+      "number": "01",
+      "code": "EpidemicPageBackground",
+      "name": "页面装饰背景",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "reference_image": "01-EpidemicPageBackground.png",
+      "interface_count": 0,
+      "parameter_sources": [],
+      "purpose": "仅深蓝底色和外围装饰；地图/数字人及其像素不得作为背景资产",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "02",
+      "code": "EpidemicHeader",
+      "name": "页眉标题与口号",
+      "bounds": [
+        191,
+        14,
+        1070,
+        68
+      ],
+      "reference_image": "02-EpidemicHeader.png",
+      "interface_count": 0,
+      "parameter_sources": [],
+      "purpose": "静态文案与装饰",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "03",
+      "code": "EpidemicTopMetrics",
+      "name": "顶部六项指标",
+      "bounds": [
+        668,
+        91,
+        583,
+        60
+      ],
+      "reference_image": "03-EpidemicTopMetrics.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "六项指标须由单次接口响应提供；否则按真实接口再拆",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "04",
+      "code": "EpidemicDateSelector",
+      "name": "左侧日期选择",
+      "bounds": [
+        164,
+        102,
+        169,
+        29
+      ],
+      "reference_image": "04-EpidemicDateSelector.png",
+      "interface_count": 0,
+      "parameter_sources": [],
+      "purpose": "独立交互组件；由页面事件向下游传递日期，不自行请求业务接口",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "05",
+      "code": "EpidemicFlowTab",
+      "name": "流调口径切换",
+      "bounds": [
+        340,
+        169,
+        118,
+        29
+      ],
+      "reference_image": "05-EpidemicFlowTab.png",
+      "interface_count": 0,
+      "parameter_sources": [],
+      "purpose": "流调/区域切换为独立交互组件；输出选中口径",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "06",
+      "code": "EpidemicFlowRing",
+      "name": "流调总量与分类环图",
+      "bounds": [
+        51,
+        216,
+        405,
+        147
+      ],
+      "reference_image": "06-EpidemicFlowRing.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "总量及分类比例须由同一接口响应提供；否则继续拆分",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "07",
+      "code": "EpidemicFlowMetrics",
+      "name": "流调去向与管控指标",
+      "bounds": [
+        64,
+        392,
+        362,
+        218
+      ],
+      "reference_image": "07-EpidemicFlowMetrics.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "六项流向/管控指标按单接口返回；实际接口分开时继续拆",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "08",
+      "code": "EpidemicIsolationStats",
+      "name": "集中隔离管控",
+      "bounds": [
+        1486,
+        144,
+        377,
+        201
+      ],
+      "reference_image": "08-EpidemicIsolationStats.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "三项隔离统计",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "09",
+      "code": "EpidemicRoadStats",
+      "name": "道路封控",
+      "bounds": [
+        1486,
+        355,
+        378,
+        244
+      ],
+      "reference_image": "09-EpidemicRoadStats.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "警力及封控指标；接口不同则继续拆",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "10",
+      "code": "EpidemicCaseChart",
+      "name": "左下病例柱图",
+      "bounds": [
+        50,
+        645,
+        382,
+        245
+      ],
+      "reference_image": "10-EpidemicCaseChart.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "双系列图表需由单接口提供相同维度的值",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "11",
+      "code": "EpidemicTestingChart",
+      "name": "右下筛查趋势",
+      "bounds": [
+        1480,
+        608,
+        384,
+        255
+      ],
+      "reference_image": "11-EpidemicTestingChart.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "单一趋势数据源",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "12",
+      "code": "EpidemicBottomMetrics",
+      "name": "中央下方横向指标",
+      "bounds": [
+        499,
+        764,
+        926,
+        60
+      ],
+      "reference_image": "12-EpidemicBottomMetrics.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "七项指标须由单接口响应提供；否则继续拆",
+      "redacted": false,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "13",
+      "code": "EpidemicCaseTimeline",
+      "name": "阳性确诊每日动态",
+      "bounds": [
+        466,
+        840,
+        481,
+        239
+      ],
+      "reference_image": "13-EpidemicCaseTimeline.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "左栏事件；默认文案须使用合成数据",
+      "redacted": true,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    },
+    {
+      "number": "14",
+      "code": "EpidemicCampusTimeline",
+      "name": "阳性校园处置动态",
+      "bounds": [
+        959,
+        840,
+        492,
+        239
+      ],
+      "reference_image": "14-EpidemicCampusTimeline.png",
+      "interface_count": 1,
+      "parameter_sources": [
+        "外部组件",
+        "window.globalPara"
+      ],
+      "purpose": "右栏事件；标题与接口语义待确认，默认文案须使用合成数据",
+      "redacted": true,
+      "status": "待确认拆分；背景为用户提供的独立素材或占位示意，其余为设计图裁图，均非组件运行截图"
+    }
+  ]
+}

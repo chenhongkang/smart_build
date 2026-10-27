@@ -1,0 +1,5 @@
+<article class="epidemic-testing-chart" :style="style"><h3>{{ panelTitle.text }}</h3>
+    <div class="plot"><svg viewBox="0 0 360 190" preserveAspectRatio="none" aria-label="演示筛查趋势">
+        <polyline :points="points" :stroke="chartStyle.color" fill="none" stroke-width="3"></polyline>
+    </svg><div class="labels"><span v-for="(item, index) in cardData" :key="item.name || index">{{ item.label }}</span></div></div>
+</article>

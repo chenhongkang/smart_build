@@ -1,0 +1,29 @@
+
+ DONE  Compiled successfully in 5674ms21:51:11
+
+ DONE  Compiled successfully in 5765ms21:51:12
+
+  File                                      Size             Gzipped
+
+  dist\LifelineClock\LifelineClock.umd.m    101.48 KiB       31.36 KiB
+  in.js
+  dist\LifelineClock\LifelineClock.umd.j    250.05 KiB       58.83 KiB
+  s
+  dist\LifelineClock\LifelineClock.umd.3    1.83 KiB         0.72 KiB
+  .js
+  dist\LifelineClock\LifelineClock.umd.m    1.54 KiB         0.68 KiB
+  in.3.js
+  dist\LifelineClock\LifelineClock.umd.2    0.34 KiB         0.25 KiB
+  .js
+  dist\LifelineClock\LifelineClock.umd.1    0.28 KiB         0.20 KiB
+  .js
+  dist\LifelineClock\LifelineClock.umd.m    0.27 KiB         0.21 KiB
+  in.2.js
+  dist\LifelineClock\LifelineClock.umd.m    0.22 KiB         0.16 KiB
+  in.1.js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineClock
+
+-  Building for production as library (umd-min,umd)...

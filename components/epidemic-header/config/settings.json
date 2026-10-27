@@ -1,0 +1,53 @@
+{
+  "base": {
+    "moduleName": "EpidemicHeader",
+    "version": "v0.0.1",
+    "developer": "mcp-demo",
+    "moduleText": "疫情防控大屏页眉与顶部指标",
+    "updateContent": "演示版本",
+    "systemVersion": "v1.8.0",
+    "plugins": []
+  },
+  "configuration": [
+    {
+      "name": "screen",
+      "displayName": "位置和尺寸",
+      "warp": "w-item",
+      "value": [
+        { "name": "x", "displayName": "X", "type": "w-input-number", "value": 190 },
+        { "name": "y", "displayName": "Y", "type": "w-input-number", "value": 14 },
+        { "name": "width", "displayName": "宽度", "type": "w-input-number", "value": 1540 },
+        { "name": "height", "displayName": "高度", "type": "w-input-number", "value": 146 }
+      ]
+    },
+    {
+      "name": "pageHeader",
+      "displayName": "页眉",
+      "warp": "w-item",
+      "value": [
+        { "name": "titleText", "displayName": "标题文案", "type": "w-input", "value": "北辰区疫情防控指挥平台" },
+        { "name": "mottoText", "displayName": "左侧口号", "type": "w-input", "value": "科学防控，动态清零" },
+        { "name": "titleFontFamily", "displayName": "标题字体", "type": "w-select", "value": "auto", "$interface": true, "options": [] },
+        { "name": "titleFontSize", "displayName": "标题字号", "type": "w-input-number", "value": 40 },
+        { "name": "titleFontWeight", "displayName": "标题字重", "type": "w-select", "value": "bolder", "options": [{ "name": "常规", "value": "normal" }, { "name": "粗体", "value": "bolder" }] },
+        { "name": "titleLetterSpacing", "displayName": "标题字间距", "type": "w-input-number", "value": 3 },
+        { "name": "titleSingleColorType", "displayName": "标题颜色类型", "type": "w-slider-buttons", "needRelation": true, "value": "titleNormal", "options": [{ "name": "纯色", "value": "titleNormal" }, { "name": "渐变", "value": "titleGradient" }] },
+        { "name": "titleColor", "displayName": "标题纯色", "type": "w-color-picker", "value": "#F2FCFF", "relation": { "$&&": ["titleNormal"] } },
+        { "name": "titleGradientStart", "displayName": "起始色", "type": "w-color-picker", "value": "#FFFFFF", "relation": { "$&&": ["titleGradient"] } },
+        { "name": "titleGradientEnd", "displayName": "结束色", "type": "w-color-picker", "value": "#69DEFB", "relation": { "$&&": ["titleGradient"] } }
+      ]
+    },
+    {
+      "name": "topMetrics",
+      "displayName": "顶部指标",
+      "warp": "w-item",
+      "value": [
+        { "name": "metricFontFamily", "displayName": "指标字体", "type": "w-select", "value": "auto", "$interface": true, "options": [] },
+        { "name": "metricFontSize", "displayName": "指标数值字号", "type": "w-input-number", "value": 17 },
+        { "name": "metricFontWeight", "displayName": "指标数值字重", "type": "w-select", "value": "bolder", "options": [{ "name": "常规", "value": "normal" }, { "name": "粗体", "value": "bolder" }] },
+        { "name": "metricLetterSpacing", "displayName": "指标字间距", "type": "w-input-number", "value": 0 },
+        { "name": "metricColor", "displayName": "指标数值颜色", "type": "w-color-picker", "value": "#5DDEC6" }
+      ]
+    }
+  ]
+}

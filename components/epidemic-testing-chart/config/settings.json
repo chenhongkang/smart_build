@@ -1,0 +1,69 @@
+{
+  "base": {
+    "moduleName": "EpidemicTestingChart",
+    "version": "v0.0.1",
+    "developer": "mcp-demo",
+    "moduleText": "核酸筛查情况",
+    "updateContent": "合成数据演示版本",
+    "systemVersion": "v1.8.0",
+    "plugins": []
+  },
+  "configuration": [
+    {
+      "name": "screen",
+      "displayName": "位置和尺寸",
+      "warp": "w-item",
+      "value": [
+        {
+          "name": "x",
+          "displayName": "X",
+          "type": "w-input-number",
+          "value": 1476
+        },
+        {
+          "name": "y",
+          "displayName": "Y",
+          "type": "w-input-number",
+          "value": 602
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "type": "w-input-number",
+          "value": 409
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "type": "w-input-number",
+          "value": 257
+        }
+      ]
+    },
+    {
+      "name": "chartTheme",
+      "displayName": "图表样式",
+      "warp": "w-item",
+      "value": [
+        {
+          "name": "chartTitleText",
+          "displayName": "标题",
+          "type": "w-input",
+          "value": "核酸筛查情况"
+        },
+        {
+          "name": "chartAccentColor",
+          "displayName": "图形颜色",
+          "type": "w-color-picker",
+          "value": "#1CE5ED"
+        },
+        {
+          "name": "chartLabelColor",
+          "displayName": "坐标文字颜色",
+          "type": "w-color-picker",
+          "value": "#E5F7FF"
+        }
+      ]
+    }
+  ]
+}

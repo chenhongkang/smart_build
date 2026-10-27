@@ -1,0 +1,29 @@
+
+ DONE  Compiled successfully in 4775ms21:50:52
+
+ DONE  Compiled successfully in 4861ms21:50:52
+
+  File                                      Size             Gzipped
+
+  dist\LifelineBridgeFacilities\Lifeline    101.61 KiB       31.37 KiB
+  BridgeFacilities.umd.min.js
+  dist\LifelineBridgeFacilities\Lifeline    250.55 KiB       58.73 KiB
+  BridgeFacilities.umd.js
+  dist\LifelineBridgeFacilities\Lifeline    1.87 KiB         0.73 KiB
+  BridgeFacilities.umd.3.js
+  dist\LifelineBridgeFacilities\Lifeline    1.58 KiB         0.68 KiB
+  BridgeFacilities.umd.min.3.js
+  dist\LifelineBridgeFacilities\Lifeline    0.81 KiB         0.35 KiB
+  BridgeFacilities.umd.1.js
+  dist\LifelineBridgeFacilities\Lifeline    0.66 KiB         0.31 KiB
+  BridgeFacilities.umd.min.1.js
+  dist\LifelineBridgeFacilities\Lifeline    0.36 KiB         0.26 KiB
+  BridgeFacilities.umd.2.js
+  dist\LifelineBridgeFacilities\Lifeline    0.29 KiB         0.22 KiB
+  BridgeFacilities.umd.min.2.js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineBridgeFacilities
+
+-  Building for production as library (umd-min,umd)...

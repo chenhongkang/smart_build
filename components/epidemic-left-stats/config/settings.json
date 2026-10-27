@@ -1,0 +1,88 @@
+{
+  "base": {
+    "moduleName": "EpidemicLeftStats",
+    "version": "v0.0.1",
+    "developer": "mcp-demo",
+    "moduleText": "流调管控情况",
+    "updateContent": "演示版本",
+    "systemVersion": "v1.8.0",
+    "plugins": []
+  },
+  "configuration": [
+    {
+      "name": "screen",
+      "displayName": "位置和尺寸",
+      "warp": "w-item",
+      "value": [
+        {
+          "name": "x",
+          "displayName": "X",
+          "type": "w-input-number",
+          "value": 46
+        },
+        {
+          "name": "y",
+          "displayName": "Y",
+          "type": "w-input-number",
+          "value": 91
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "type": "w-input-number",
+          "value": 423
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "type": "w-input-number",
+          "value": 526
+        }
+      ]
+    },
+    {
+      "name": "panelTitle",
+      "displayName": "区域标题",
+      "warp": "w-item",
+      "value": [
+        {
+          "name": "panelTitleText",
+          "displayName": "标题文案",
+          "type": "w-input",
+          "value": "流调管控情况"
+        },
+        {
+          "name": "panelTitleFontSize",
+          "displayName": "标题字号",
+          "type": "w-input-number",
+          "value": 20
+        },
+        {
+          "name": "panelTitleColor",
+          "displayName": "标题颜色",
+          "type": "w-color-picker",
+          "value": "#F2FCFF"
+        }
+      ]
+    },
+    {
+      "name": "panelValue",
+      "displayName": "数值样式",
+      "warp": "w-item",
+      "value": [
+        {
+          "name": "panelValueFontSize",
+          "displayName": "数值字号",
+          "type": "w-input-number",
+          "value": 19
+        },
+        {
+          "name": "panelValueColor",
+          "displayName": "数值颜色",
+          "type": "w-color-picker",
+          "value": "#1DE3EB"
+        }
+      ]
+    }
+  ]
+}

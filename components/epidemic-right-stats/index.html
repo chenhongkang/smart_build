@@ -1,0 +1,6 @@
+<article class="epidemic-right-stats" :style="style">
+    <section v-for="group in ['isolation', 'road']" :key="group">
+        <h3 :style="panelTitle.style">{{ group === 'road' ? '道路封控情况' : panelTitle.text }}</h3>
+        <div class="row" v-for="(item, index) in cardData.filter(row => row.group === group)" :key="item.name || index"><span>{{ item.label }}</span><strong :style="valueStyle">{{ item.value }}<small>{{ item.unit }}</small></strong></div>
+    </section>
+</article>

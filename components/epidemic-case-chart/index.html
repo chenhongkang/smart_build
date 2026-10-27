@@ -1,0 +1,7 @@
+<article class="epidemic-case-chart" :style="style"><h3>{{ panelTitle.text }}</h3>
+    <div class="plot"><div class="column" v-for="(item, index) in cardData" :key="item.name || index">
+        <div class="bars"><span class="bar" :style="{height: barHeight(item.value), background: chartStyle.color}"></span>
+        <span class="bar secondary" :style="{height: barHeight(item.secondary)}"></span></div>
+        <span class="caption">{{ item.label }}</span>
+    </div></div>
+</article>

@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineHeader"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineHeader"]||[]).push([[1],{c99c:function(e){e.exports=JSON.parse('{"data":[],"dataMapping":[]}')}}]);

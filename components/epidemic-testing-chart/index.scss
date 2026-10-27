@@ -1,0 +1,8 @@
+.epidemic-testing-chart {
+    position: absolute; box-sizing: border-box; overflow: hidden; padding: 12px;
+    color: #ecf9ff; border: 1px solid rgba(36, 206, 231, .6); background: rgba(0, 29, 50, .88);
+    font-family: "Microsoft YaHei", sans-serif;
+    h3 { font-size: 19px; margin: 0 0 10px; padding-bottom: 7px; border-bottom: 2px solid #12cbe6; }
+    .plot { height: 170px; } svg { display: block; width: 100%; height: 150px; }
+    .labels { display: flex; justify-content: space-between; font-size: 12px; }
+}

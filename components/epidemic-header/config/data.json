@@ -1,0 +1,16 @@
+{
+  "data": [
+    { "name": "street", "label": "筛查街镇", "value": 17, "unit": "个" },
+    { "name": "sampling", "label": "核酸采样点", "value": 333, "unit": "个" },
+    { "name": "stations", "label": "核酸采样台数", "value": 1283, "unit": "台" },
+    { "name": "people", "label": "筛查总人数", "value": 928226, "unit": "人" },
+    { "name": "medical", "label": "医护人员", "value": 2292, "unit": "人" },
+    { "name": "vaccine", "label": "疫苗接种点", "value": 15, "unit": "个" }
+  ],
+  "dataMapping": [
+    { "name": "$[*].name", "value": "$[*].name", "type": "string", "state": "success" },
+    { "name": "$[*].label", "value": "$[*].label", "type": "string", "state": "success" },
+    { "name": "$[*].value", "value": "$[*].value", "type": "number", "state": "success" },
+    { "name": "$[*].unit", "value": "$[*].unit", "type": "string", "state": "success" }
+  ]
+}

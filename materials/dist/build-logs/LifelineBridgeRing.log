@@ -1,0 +1,29 @@
+
+ DONE  Compiled successfully in 5203ms21:51:02
+
+ DONE  Compiled successfully in 5294ms21:51:02
+
+  File                                      Size             Gzipped
+
+  dist\LifelineBridgeRing\LifelineBridge    101.58 KiB       31.34 KiB
+  Ring.umd.min.js
+  dist\LifelineBridgeRing\LifelineBridge    250.34 KiB       58.71 KiB
+  Ring.umd.js
+  dist\LifelineBridgeRing\LifelineBridge    1.85 KiB         0.73 KiB
+  Ring.umd.3.js
+  dist\LifelineBridgeRing\LifelineBridge    1.55 KiB         0.68 KiB
+  Ring.umd.min.3.js
+  dist\LifelineBridgeRing\LifelineBridge    0.73 KiB         0.33 KiB
+  Ring.umd.1.js
+  dist\LifelineBridgeRing\LifelineBridge    0.59 KiB         0.29 KiB
+  Ring.umd.min.1.js
+  dist\LifelineBridgeRing\LifelineBridge    0.35 KiB         0.26 KiB
+  Ring.umd.2.js
+  dist\LifelineBridgeRing\LifelineBridge    0.28 KiB         0.22 KiB
+  Ring.umd.min.2.js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineBridgeRing
+
+-  Building for production as library (umd-min,umd)...

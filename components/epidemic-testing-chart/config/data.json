@@ -1,0 +1,44 @@
+{
+  "data": [
+    {
+      "name": "demo-a",
+      "label": "5.16",
+      "value": 96
+    },
+    {
+      "name": "demo-b",
+      "label": "5.17",
+      "value": 96
+    },
+    {
+      "name": "demo-c",
+      "label": "5.18",
+      "value": 95
+    },
+    {
+      "name": "demo-d",
+      "label": "5.19",
+      "value": 58
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].name",
+      "value": "$[*].name",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].value",
+      "value": "$[*].value",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

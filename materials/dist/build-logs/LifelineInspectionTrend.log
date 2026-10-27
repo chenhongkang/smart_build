@@ -1,0 +1,29 @@
+
+ DONE  Compiled successfully in 4946ms21:52:08
+
+ DONE  Compiled successfully in 5044ms21:52:08
+
+  File                                      Size             Gzipped
+
+  dist\LifelineInspectionTrend\LifelineI    101.61 KiB       31.31 KiB
+  nspectionTrend.umd.min.js
+  dist\LifelineInspectionTrend\LifelineI    250.54 KiB       58.79 KiB
+  nspectionTrend.umd.js
+  dist\LifelineInspectionTrend\LifelineI    1.86 KiB         0.72 KiB
+  nspectionTrend.umd.3.js
+  dist\LifelineInspectionTrend\LifelineI    1.56 KiB         0.67 KiB
+  nspectionTrend.umd.min.3.js
+  dist\LifelineInspectionTrend\LifelineI    1.27 KiB         0.37 KiB
+  nspectionTrend.umd.1.js
+  dist\LifelineInspectionTrend\LifelineI    1.02 KiB         0.34 KiB
+  nspectionTrend.umd.min.1.js
+  dist\LifelineInspectionTrend\LifelineI    0.36 KiB         0.26 KiB
+  nspectionTrend.umd.2.js
+  dist\LifelineInspectionTrend\LifelineI    0.29 KiB         0.22 KiB
+  nspectionTrend.umd.min.2.js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineInspectionTrend
+
+-  Building for production as library (umd-min,umd)...

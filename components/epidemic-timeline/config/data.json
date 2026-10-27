@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "name": "demo-0",
+      "label": "阳性确诊每日动态",
+      "value": "演示事件 A（合成数据）",
+      "date": "2022-05-15",
+      "group": "case"
+    },
+    {
+      "name": "demo-1",
+      "label": "阳性确诊每日动态",
+      "value": "演示事件 B（合成数据）",
+      "date": "2022-05-16",
+      "group": "case"
+    },
+    {
+      "name": "demo-2",
+      "label": "阳性核酸复查情况",
+      "value": "演示事件 C（合成数据）",
+      "date": "2022-05-15",
+      "group": "recheck"
+    },
+    {
+      "name": "demo-3",
+      "label": "阳性核酸复查情况",
+      "value": "演示事件 D（合成数据）",
+      "date": "2022-05-16",
+      "group": "recheck"
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].name",
+      "value": "$[*].name",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].value",
+      "value": "$[*].value",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].date",
+      "value": "$[*].date",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].group",
+      "value": "$[*].group",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

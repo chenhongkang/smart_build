@@ -1,0 +1,11 @@
+.epidemic-left-stats {
+    position: absolute; box-sizing: border-box; padding: 14px 16px; overflow: hidden;
+    color: #eaf9ff; background: rgba(2, 24, 42, .82); border: 1px solid rgba(64, 209, 237, .43);
+    font-family: "Microsoft YaHei", sans-serif;
+    h3 { margin: 0 0 10px; font-size: 19px; border-bottom: 1px solid #12bfe1; }
+    small { margin-left: 2px; font-size: 12px; }
+    .summary { display: flex; flex-direction: column; align-items: center; padding: 20px; border: 6px solid #16ddec; border-radius: 70px; width: 140px; margin-bottom: 10px; }
+    .summary strong { font-size: 27px; } .category, .metric { display: flex; justify-content: space-between; margin: 7px 0; }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+    .metric { flex-direction: column; align-items: center; border-bottom: 1px solid #24748d; }
+}

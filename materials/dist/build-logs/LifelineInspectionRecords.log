@@ -1,0 +1,29 @@
+
+ DONE  Compiled successfully in 6328ms21:51:59
+
+ DONE  Compiled successfully in 6402ms21:51:59
+
+  File                                      Size             Gzipped
+
+  dist\LifelineInspectionRecords\Lifelin    101.48 KiB       31.42 KiB
+  eInspectionRecords.umd.min.js
+  dist\LifelineInspectionRecords\Lifelin    250.41 KiB       59.09 KiB
+  eInspectionRecords.umd.js
+  dist\LifelineInspectionRecords\Lifelin    1.86 KiB         0.72 KiB
+  eInspectionRecords.umd.3.js
+  dist\LifelineInspectionRecords\Lifelin    1.57 KiB         0.67 KiB
+  eInspectionRecords.umd.min.3.js
+  dist\LifelineInspectionRecords\Lifelin    0.87 KiB         0.36 KiB
+  eInspectionRecords.umd.1.js
+  dist\LifelineInspectionRecords\Lifelin    0.71 KiB         0.32 KiB
+  eInspectionRecords.umd.min.1.js
+  dist\LifelineInspectionRecords\Lifelin    0.37 KiB         0.26 KiB
+  eInspectionRecords.umd.2.js
+  dist\LifelineInspectionRecords\Lifelin    0.29 KiB         0.22 KiB
+  eInspectionRecords.umd.min.2.js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineInspectionRecords
+
+-  Building for production as library (umd-min,umd)...

@@ -1,0 +1,9 @@
+.treasure-data-loading {
+    @include size;
+    @include flex(row, center, center);
+
+    >img {
+        @include size;
+        object-fit: contain;
+    }
+}

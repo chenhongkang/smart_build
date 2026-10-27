@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineBridgeFacilities"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineBridgeFacilities"]||[]).push([[2],{ee6e:function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

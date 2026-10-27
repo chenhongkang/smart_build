@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineBackground"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineBackground"]||[]).push([[1],{"7d43":function(e){e.exports=JSON.parse('{"data":[],"dataMapping":[]}')}}]);

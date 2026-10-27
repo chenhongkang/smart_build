@@ -1,0 +1,10 @@
+.epidemic-timeline {
+    position: absolute; box-sizing: border-box; padding: 14px 16px; overflow: hidden;
+    color: #eaf9ff; background: rgba(2, 24, 42, .82); border: 1px solid rgba(64, 209, 237, .43);
+    font-family: "Microsoft YaHei", sans-serif;
+    h3 { margin: 0 0 10px; font-size: 19px; border-bottom: 1px solid #12bfe1; }
+    small { margin-left: 2px; font-size: 12px; }
+    display: flex; gap: 30px; background: rgba(1, 16, 29, .94);
+    section { flex: 1; min-width: 0; } h3 { text-align: center; }
+    .event { display: flex; flex-direction: column; margin: 13px 0; padding-left: 9px; border-left: 3px solid #1cb8d6; font-size: 14px; }
+}

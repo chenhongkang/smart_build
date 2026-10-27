@@ -1,0 +1,116 @@
+{
+  "source": "input-image-20261027/design.jpg",
+  "image_type": "设计图区域裁切（非组件运行截图）",
+  "excluded": [
+    "地图",
+    "数字人"
+  ],
+  "notice": "底部动态事件正文已遮挡；默认事件使用合成演示数据。",
+  "components": [
+    {
+      "number": "01",
+      "code": "EpidemicHeader",
+      "name": "页眉与顶部指标",
+      "bounds": [
+        190,
+        14,
+        1540,
+        146
+      ],
+      "source_directory": "components/epidemic-header/",
+      "reference_image": "01-epidemic-header.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    },
+    {
+      "number": "02",
+      "code": "EpidemicLeftStats",
+      "name": "左侧流调统计",
+      "bounds": [
+        46,
+        91,
+        423,
+        526
+      ],
+      "source_directory": "components/epidemic-left-stats/",
+      "reference_image": "02-epidemic-left-stats.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    },
+    {
+      "number": "03",
+      "code": "EpidemicRightStats",
+      "name": "右侧隔离与道路统计",
+      "bounds": [
+        1455,
+        92,
+        431,
+        510
+      ],
+      "source_directory": "components/epidemic-right-stats/",
+      "reference_image": "03-epidemic-right-stats.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    },
+    {
+      "number": "04",
+      "code": "EpidemicTimeline",
+      "name": "底部动态列表",
+      "bounds": [
+        451,
+        839,
+        1018,
+        240
+      ],
+      "source_directory": "components/epidemic-timeline/",
+      "reference_image": "04-epidemic-timeline.png",
+      "status": "候选源码，未运行验证",
+      "redacted": true
+    },
+    {
+      "number": "05",
+      "code": "EpidemicBottomMetrics",
+      "name": "底部横向指标",
+      "bounds": [
+        500,
+        763,
+        925,
+        62
+      ],
+      "source_directory": "components/epidemic-bottom-metrics/",
+      "reference_image": "05-epidemic-bottom-metrics.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    },
+    {
+      "number": "06",
+      "code": "EpidemicCaseChart",
+      "name": "左下病例柱图",
+      "bounds": [
+        49,
+        645,
+        385,
+        243
+      ],
+      "source_directory": "components/epidemic-case-chart/",
+      "reference_image": "06-epidemic-case-chart.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    },
+    {
+      "number": "07",
+      "code": "EpidemicTestingChart",
+      "name": "右下筛查趋势",
+      "bounds": [
+        1476,
+        602,
+        409,
+        257
+      ],
+      "source_directory": "components/epidemic-testing-chart/",
+      "reference_image": "07-epidemic-testing-chart.png",
+      "status": "候选源码，未运行验证",
+      "redacted": false
+    }
+  ]
+}

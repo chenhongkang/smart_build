@@ -1,0 +1,6 @@
+<article class="epidemic-left-stats" :style="style">
+    <h3 :style="panelTitle.style">{{ panelTitle.text }}</h3>
+    <div class="summary" v-for="(item, index) in cardData.filter(row => row.group === 'summary')" :key="item.name || index"><span>{{ item.label }}</span><strong :style="valueStyle">{{ item.value }}</strong></div>
+    <div class="category" v-for="(item, index) in cardData.filter(row => row.group === 'category')" :key="item.name || index"><span>{{ item.label }}</span><strong :style="valueStyle">{{ item.value }}</strong></div>
+    <div class="metric-grid"><div class="metric" v-for="(item, index) in cardData.filter(row => row.group === 'metric')" :key="item.name || index"><strong :style="valueStyle">{{ item.value }}</strong><span>{{ item.label }}</span></div></div>
+</article>

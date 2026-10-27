@@ -1,0 +1,85 @@
+{
+  "data": [
+    {
+      "name": "demo-0",
+      "label": "区内隔离点接收",
+      "value": 980,
+      "unit": "人",
+      "group": "isolation"
+    },
+    {
+      "name": "demo-1",
+      "label": "转运至市其他区隔离点",
+      "value": 13283,
+      "unit": "人",
+      "group": "isolation"
+    },
+    {
+      "name": "demo-2",
+      "label": "区内隔离点转出阳性",
+      "value": 29,
+      "unit": "人",
+      "group": "isolation"
+    },
+    {
+      "name": "demo-3",
+      "label": "分隔警力",
+      "value": 2683,
+      "unit": "人",
+      "group": "road"
+    },
+    {
+      "name": "demo-4",
+      "label": "市局警力",
+      "value": 527,
+      "unit": "人",
+      "group": "road"
+    },
+    {
+      "name": "demo-5",
+      "label": "封堵主路",
+      "value": 61,
+      "unit": "处",
+      "group": "road"
+    },
+    {
+      "name": "demo-6",
+      "label": "封堵小路",
+      "value": 283,
+      "unit": "处",
+      "group": "road"
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].name",
+      "value": "$[*].name",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].value",
+      "value": "$[*].value",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].unit",
+      "value": "$[*].unit",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].group",
+      "value": "$[*].group",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+(("undefined"!==typeof self?self:this)["webpackJsonpLifelineRoadTypes"]=("undefined"!==typeof self?self:this)["webpackJsonpLifelineRoadTypes"]||[]).push([[2],{f06b:function(e){e.exports=JSON.parse('{"name":"events","displayName":"交互事件列表","type":"array","value":[]}')}}]);

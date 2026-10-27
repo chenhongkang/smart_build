@@ -1,0 +1,6 @@
+<article class="epidemic-timeline" :style="style">
+    <section v-for="group in ['case', 'recheck']" :key="group">
+        <h3 :style="panelTitle.style">{{ group === 'recheck' ? '阳性核酸复查情况' : panelTitle.text }}</h3>
+        <div class="event" v-for="(item, index) in cardData.filter(row => row.group === group)" :key="item.name || index"><strong :style="valueStyle">{{ item.date }}</strong><span>{{ item.value }}</span></div>
+    </section>
+</article>

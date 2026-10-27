@@ -1,0 +1,99 @@
+{
+  "data": [
+    {
+      "name": "demo-0",
+      "label": "累计流调人数",
+      "value": 1643,
+      "unit": "人",
+      "group": "summary"
+    },
+    {
+      "name": "demo-1",
+      "label": "确诊人员",
+      "value": 408,
+      "unit": "人",
+      "group": "category"
+    },
+    {
+      "name": "demo-2",
+      "label": "次密接人员",
+      "value": 802,
+      "unit": "人",
+      "group": "category"
+    },
+    {
+      "name": "demo-3",
+      "label": "其他人群",
+      "value": 433,
+      "unit": "人",
+      "group": "category"
+    },
+    {
+      "name": "demo-4",
+      "label": "转入小区",
+      "value": 222,
+      "unit": "个",
+      "group": "metric"
+    },
+    {
+      "name": "demo-5",
+      "label": "转入外省",
+      "value": 7,
+      "unit": "个",
+      "group": "metric"
+    },
+    {
+      "name": "demo-6",
+      "label": "我区管控",
+      "value": 1414,
+      "unit": "人",
+      "group": "metric"
+    },
+    {
+      "name": "demo-7",
+      "label": "集中隔离",
+      "value": 839,
+      "unit": "人",
+      "group": "metric"
+    },
+    {
+      "name": "demo-8",
+      "label": "居家隔离",
+      "value": 575,
+      "unit": "人",
+      "group": "metric"
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].name",
+      "value": "$[*].name",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].value",
+      "value": "$[*].value",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].unit",
+      "value": "$[*].unit",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].group",
+      "value": "$[*].group",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

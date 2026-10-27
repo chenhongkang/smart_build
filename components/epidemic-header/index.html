@@ -1,0 +1,10 @@
+<article class="epidemic-header" :style="style">
+    <div class="epidemic-header__motto">{{ motto.text }}</div>
+    <h1 class="epidemic-header__title" :style="title.style">{{ title.text }}</h1>
+    <div class="epidemic-header__metrics">
+        <div class="epidemic-header__metric" v-for="(item, index) in cardData" :key="item.name || index">
+            <span class="epidemic-header__label">{{ item.label }}</span>
+            <span class="epidemic-header__value" :style="metrics.valueStyle">{{ item.value }}<small>{{ item.unit }}</small></span>
+        </div>
+    </div>
+</article>

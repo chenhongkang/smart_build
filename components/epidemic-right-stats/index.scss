@@ -1,0 +1,9 @@
+.epidemic-right-stats {
+    position: absolute; box-sizing: border-box; padding: 14px 16px; overflow: hidden;
+    color: #eaf9ff; background: rgba(2, 24, 42, .82); border: 1px solid rgba(64, 209, 237, .43);
+    font-family: "Microsoft YaHei", sans-serif;
+    h3 { margin: 0 0 10px; font-size: 19px; border-bottom: 1px solid #12bfe1; }
+    small { margin-left: 2px; font-size: 12px; }
+    section + section { margin-top: 16px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 8px; border-bottom: 1px solid #175b77; }
+}

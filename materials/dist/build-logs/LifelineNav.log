@@ -1,0 +1,25 @@
+
+ DONE  Compiled successfully in 5894ms21:52:18
+
+ DONE  Compiled successfully in 5965ms21:52:18
+
+  File                                      Size             Gzipped
+
+  dist\LifelineNav\LifelineNav.umd.min.j    101.82 KiB       31.56 KiB
+  s
+  dist\LifelineNav\LifelineNav.umd.js       250.63 KiB       59.12 KiB
+  dist\LifelineNav\LifelineNav.umd.2.js     5.09 KiB         1.26 KiB
+  dist\LifelineNav\LifelineNav.umd.min.2    4.24 KiB         1.20 KiB
+  .js
+  dist\LifelineNav\LifelineNav.umd.3.js     1.83 KiB         0.72 KiB
+  dist\LifelineNav\LifelineNav.umd.min.3    1.53 KiB         0.67 KiB
+  .js
+  dist\LifelineNav\LifelineNav.umd.1.js     0.95 KiB         0.40 KiB
+  dist\LifelineNav\LifelineNav.umd.min.1    0.78 KiB         0.36 KiB
+  .js
+
+  Images and other types of assets omitted.
+
+已构建：D:\workspace\mcp-demo\materials\dist\LifelineNav
+
+-  Building for production as library (umd-min,umd)...
