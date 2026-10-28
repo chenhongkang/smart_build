@@ -1,0 +1,109 @@
+{
+  "title": "城市运行管理综合评价",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "components": [
+    {
+      "code": "EvalMap",
+      "name": "在线地图",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    },
+    {
+      "code": "EvalBackground",
+      "name": "风格1背景",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    },
+    {
+      "code": "EvalHeader",
+      "name": "页面标题及摘要",
+      "bounds": [
+        0,
+        0,
+        1920,
+        80
+      ]
+    },
+    {
+      "code": "EvalCaption",
+      "name": "中央说明",
+      "bounds": [
+        480,
+        80,
+        960,
+        72
+      ]
+    },
+    {
+      "code": "EvalOverview",
+      "name": "评价指标总览",
+      "bounds": [
+        30,
+        80,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "EvalWaterLevel",
+      "name": "街镇评价趋势",
+      "bounds": [
+        30,
+        409,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "EvalRanking",
+      "name": "区县综合排名",
+      "bounds": [
+        30,
+        738,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "EvalDimension",
+      "name": "评价维度分析",
+      "bounds": [
+        1430,
+        80,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "EvalRegionScore",
+      "name": "评价得分走势",
+      "bounds": [
+        1430,
+        409,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "EvalDistrictCompare",
+      "name": "重点指标对比",
+      "bounds": [
+        1430,
+        738,
+        460,
+        314
+      ]
+    }
+  ]
+}

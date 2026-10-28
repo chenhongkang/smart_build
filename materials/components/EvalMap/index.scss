@@ -1,0 +1,8 @@
+@charset "UTF-8";
+.EvalMap {
+  @include size;
+  overflow: hidden;
+  font-family: "DIN Alternate", "Microsoft YaHei", sans-serif;
+  .container { width: 100%; height: 100%; position: relative; overflow: hidden; }
+ .map {position:absolute;top:50%;left:50%;width:133.333333%;height:100%;transform:translate(-50%,-50%);border:0;background:#020b19;} 
+}

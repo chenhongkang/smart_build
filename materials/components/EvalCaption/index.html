@@ -1,0 +1,5 @@
+<article class="EvalCaption" :style="style">
+    <TreasureDataLoading v-if="getShowLoading()" :config="loadingDataConfig"></TreasureDataLoading>
+    <TreasureNoData v-else-if="isShowNoData" :config="noDataConfig"></TreasureNoData>
+    <div v-else class="container"><p :style="parsedConfig.captionStyle">{{parsedConfig.captionText}}</p></div>
+</article>

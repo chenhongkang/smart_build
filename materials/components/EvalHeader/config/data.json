@@ -1,0 +1,57 @@
+{
+  "data": [
+    {
+      "label": "参评对象",
+      "participants": "32",
+      "unit": "家",
+      "scoreLabel": "综合得分",
+      "score": "87.4",
+      "scoreUnit": "分",
+      "period": "评价周期：2026年10月"
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].label",
+      "value": "$[*].label",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].participants",
+      "value": "$[*].participants",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].unit",
+      "value": "$[*].unit",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].scoreLabel",
+      "value": "$[*].scoreLabel",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].score",
+      "value": "$[*].score",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].scoreUnit",
+      "value": "$[*].scoreUnit",
+      "type": "string",
+      "state": "success"
+    },
+    {
+      "name": "$[*].period",
+      "value": "$[*].period",
+      "type": "string",
+      "state": "success"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<article class="EvalMap" :style="style">
+    <TreasureDataLoading v-if="getShowLoading()" :config="loadingDataConfig"></TreasureDataLoading>
+    <TreasureNoData v-else-if="isShowNoData" :config="noDataConfig"></TreasureNoData>
+    <div v-else class="container"><iframe class="map" :src="parsedConfig.mapOnlineUrl" title="中国地图" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</article>

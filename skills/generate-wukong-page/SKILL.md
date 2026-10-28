@@ -1,32 +1,56 @@
 ---
 name: generate-wukong-page
-description: Use when turning an authorized page screenshot or design into editable Wukong screen components and a reviewable page draft in the mcp-demo pilot.
+description: Use when generating an editable Wukong page or component from an approved HTML preview or design, including component builds, local ZIP packages, and page packaging.
 ---
 
-# 从设计图生成可编辑悟空页面（Demo）
+# 生成悟空页面与组件（可移植隔离工作区）
 
-## 范围锁定
+本技能目录自带 `workspace/`（组件模板、悟空宿主必要源码、依赖锁文件、脚手架、构建和单组件封包工具）与 `references/`（配置规范）。**以本文件所在目录为技能根目录**；下文路径均相对于技能根目录或 `workspace/`，不依赖作者电脑上的仓库或下载目录。规范引用的配置示例已固化在 `references/examples/basic-info-25/`（`config/settings.json`、`utils/get-config.ts`、`index.ts`）；这些文件仅供阅读，不参与脚手架或构建。Node.js 版本需支持 `fs.cpSync`，Python 需为 3.9+；从干净环境运行构建前，需有 `pnpm` 并在 `workspace/` 中安装锁文件声明的依赖。不要将 `node_modules/` 或 `dist/` 视为技能的固化内容。
 
-- **本试点不实现地图和数字人**：不生成其组件、地图服务/数字人服务调用，不将设计图截图裁切当作其可运行替身。地图/数字人所在区域留出明确的外部接入占位；它们不计入组件完成率和本试点验收。若未来任务改变范围，先重新取得用户明确确认，再单独设计对应能力。
-- 页眉、统计指标、左右面板、图表与动态列表等其余可见内容按数据契约拆为独立可编辑组件；**大型装饰背景单独作为独立背景组件**，不散落到业务组件，也不把整张包含地图/数字人的设计图当背景。
-- 设计图里的人名、病例等个人健康信息不得写入组件默认数据；使用合成演示文案，注明数据非实时。
+## 创建入口与边界
 
-## 组件边界与接口契约（拆分前必须检查）
+1. 从 `workspace/src/template/` 中固化的八个文件生成新组件；参考脚手架 `workspace/scripts/addto.cjs` 的命名替换规则。在 `workspace/` 目录执行 `node scripts/addto.cjs <PascalCase组件基础名称>`；脚手架为每次创建追加 `U` 和 12 位随机十六进制标识，输出实际编码与 `workspace/components/<实际编码>/`。该编码、类名、组件展示名 `settings.base.moduleText`、`settings.base.moduleName`、组件 ZIP 文件名和页面清单中的 `code` 应保持一致；在创建后记录实际编码，后续构建、封包和复用都使用同一编码，不重复生成标识或覆盖已有组件。脚本拒绝非法名称、目录逃逸及通过符号链接写往外部；不要在别的仓库运行写入其组件目录的命令。
+2. 模板包含 `index.ts`、`index.html`、`index.scss`、`utils/get-config.ts`、三个 `config/*.json` 和 `assets/resource/cover.png`。保留 `BaseComponent`、`loadStaticMeta`、异步配置加载、加载态和空态。脚手架只创建骨架；视觉、数据、交互和合法素材仍需实现。
+3. `workspace/src/common/`、`workspace/src/components/`、`workspace/src/assets/` 是模板构建需要的宿主依赖副本；`workspace/package.json`、`pnpm-lock.yaml`、`babel.config.js`、`tsconfig.json` 和 `vue.config.js` 固化了构建配置。不要重新从作者机器的原组件库复制依赖。开发新组件时按需更新技能副本，并核对与目标悟空宿主版本是否兼容。
 
-1. **一个组件最多绑定一个接口**：无业务数据的纯展示/交互组件可为 0 个接口；有业务数据的组件只消费其唯一接口的响应。先列出每块视觉区域的业务口径、数据字段、刷新周期、接口及请求参数，再决定能否合并。多个区域只有在同一个接口能够稳定、完整提供数据且共用刷新周期时才能组成一个组件；来源未确认时标为“待确认”，不可假设一个接口能返回所有数据。
-2. **接口传参仅来自外部组件或全局变量 `window.globalPara`**：时间选择、Tab 选择等查询条件由独立的外部交互组件输出，经页面事件/宿主提供的组件间传参传给消费者，或由既有全局变量提供。业务组件不得内置时间选择和 Tab 后用内部状态作为接口参数；不允许把 `settings.json` 默认值、组件自身隐式状态或硬编码常量伪装为真实接口参数。页面接线方式与真实接口参数格式应经宿主机制核验，不能仅凭截图推断。
-3. **按数据来源拆分，按交互职责拆分**：日期选择是独立组件，Tab 是独立组件；左侧环图/分类与下方指标、右侧隔离与道路、底部两列动态等分别核对接口。若环图总量与分类、同一指标条内的指标来自不同接口，继续拆成更小组件，不能以页面布局上的同一面板为合并理由。每个接口组件单独提供配置、数据映射、加载/空态、调用参数和接口测试用例。
-4. **大型背景独立组件**：背景组件只负责深蓝底色、装饰框和明确获授权的非业务装饰图片；业务内容组件保持透明或仅带自身必要的小面积装饰，不复制整页背景。设计图若已合成地图或数字人，先取得可使用的独立背景素材，或只重绘不含地图/数字人的装饰；不能把包含被排除能力的整图/裁图当背景资源。收到整页背景图片后校验其尺寸、内容和适配方式；本试点用户提供的背景图为 3840×2160 PNG，独立于设计图。
-5. **可交互控件默认可操作**：设计图中出现日期选择、时间选择、Tab、筛选、切换等类似功能组件时，**默认视为可选择、可切换**，需要独立可编辑组件、状态输出、对下游接口参数的传递与可测试的交互；只有用户特别说明“仅展示/不可切换”时才降为纯展示。截图只能确定可见位置，不能确定选项集、默认值和页面接线细节，尚不清楚时标注待确认但不得把交互省略。
+## 从输入到运行时
 
-## 执行顺序
+- 输入 HTML 或设计图由使用者提供；只读取其直接依赖的素材，核对画布、边界、字体、颜色、图形、文字和数据口径。不要把上一项目的地图、数字人、卡片数或布局限制套到新输入上。演示数据不是业务接口；素材许可与在线资源可用性需要分别核实。
+- 生成前按组件盘点每处可见的业务文案、数字（含标题、单位、百分比、按钮文字和列表每项）；HTML 可结合文本节点、列表结构与现有事件，设计图可结合视觉识别提取候选，最后对照用户的需求和交互标注。把字段名、数据类型、初始值、展示位置列成对照清单；不明确的数据含义或来源先请用户确认，不能仅凭视觉猜业务口径。
+- 每处可见的业务文案和数字都要能通过该组件实例的 `cardData` 修改；这里的“标题”指页面内展示的业务标题，不是编辑器中的组件名称 `settings.base.moduleText`：将带语义字段名、原始类型和可编辑初始值的条目写入 `workspace/components/<实际编码>/config/data.json` 的 `data`；列表保留逐项可编辑字段，按实际数据结构配置 `dataMapping`。在 `index.html`/`index.ts` 中只从 `this.cardData` 读取业务展示内容，保留数字 `0`、空字符串等合法值，不用 `||` 等真值回退覆盖用户修改；不能把业务字面量藏在模板、脚本、伪元素或 `settings.json` 里。样式字段仍按配置规范留在 `settings.json`。宿主 `BaseComponent` 对静态数据使用 `data.cardData` 更新 `this.cardData`；页面封包会把组件 `data.json` 的 `data` 写入各实例 `cardDataList[].cardData`，所以组件源码应消费实例数据而非静态元数据常量。
+- 只为设计稿、HTML 或需求**明确标注可点击**的区域生成热点，逐一记录“目标 DOM → 对应数据项 → 点击事件 → 配置动作”。按钮外观、指针样式或装饰图标只是候选线索，不能据此擅自推断交互；不明确时请用户确认，纯展示区域不加监听，也不默认整卡可点。在明确热点对应的 `index.html` DOM 上绑定 `@click`，列表项传当前 `cardData` 项，整块热点按约定传相关数据；组件方法调用宿主 `emitEvent(para)`，确需选中态时使用 `emitSelectEvent(para)`。复用 `config/interaction.json` 的 click 事件与组件、弹窗、地图、跳转动作配置，不在组件内写死目标和行为；嵌套热点避免事件冒泡造成重复触发，无交互配置时不误触发。
+- 每个业务组件最多对应一个接口（纯展示可为零个）；接口参数只能来自外部组件或 `window.globalPara`，不得用硬编码默认值冒充实际接口参数。没有宿主接线证据就标为未验证。
+- 先读 `references/component-config-processing-standard.md`，再按实际字段读取 `references/component-config-text-standard.md`、`references/component-config-color-standard.md`、`references/component-config-image-standard.md`。`settings.json` 定义原始字段、默认值、联动和说明；`utils/get-config.ts` 负责归并、派生 CSS 与映射策略；`index.ts` 仅消费解析结果与运行时数据。补齐数据映射、配置态和展示态。
 
-1. **收集证据与背景前置门槛**：请用户在生成开始前**提前提供该页面专属的独立整页背景图片**及设计图（由用户主动提交文件或完整 URL）。若只收到设计图，**未提供背景图片时先向用户索取，并暂停组件拆分和评审材料生成**：不能先列出待确认组件、制作区域裁图或标注背景占位来绕过此门槛。收到并核验该页面的独立背景图后才能继续；分别记录设计图与背景图的尺寸、来源和指纹，目视检查背景是否包含应排除的地图/数字人，不复用其他页面素材，也不拿合成设计图替代。图片不能证明真实数据接口或隐藏交互，但日期选择/Tab 等功能控件仍按默认可交互规则纳入后续拆分。Figma 输入可参考现有 `egova-figma-to-page`，但该 Skill 不是悟空组件包生成器。
-2. **草案确认**：形成画布、区域、组件边界、默认位置、每个组件的 0/1 个接口、数据映射、唯一允许的参数来源与视觉对照说明；区分已验证接口与基于截图的暂定拆分。明确标记地图/数字人排除、背景单独成组件；在用户确认草案前不做平台发布。
-3. **生成组件**：按组件库约定生成 `config/settings.json`、`utils/get-config.ts`、`index.ts`、`index.html`、`index.scss`、`config/data.json` 与 `config/interaction.json`。`settings` 定义原始字段和联动；`get-config` 派生样式与显示选项；`index` 只消费解析结果及运行时数据。文字、颜色和图片字段按组件库对应规范命名，遇到不确定的数据与行为请保留为演示值/待确认。
-4. **构建与预览**：先检查 JSON、配置与运行时消费，编译组件并在隔离空间用悟空相同渲染机制预览整页；对照设计图记录差异。**单独 HTML 模拟图不等于悟空真实预览**。现有仓库 `pnpm addto` 与 `pnpm lib` 会写回原组件库；本试点产物限定在 `D:/workspace/mcp-demo`，必须搭建隔离构建链或经授权变更产物目录。仅有 TS/SCSS 语法检查时要标为“候选源码”，不能宣称 ZIP 可安装。
-5. **审核与导入**：研发审核新组件的源码、配置和构建产物，用户审核视觉效果；得到对目标环境和分组的明确写入授权后，再上传组件并导入包含 `pageJson/` 和 `cardListJson/cardList.json` 的页面 ZIP。上传、导入与安装缺失组件是外部写入，不从此前的审批自动推定下一次授权。编辑器内逐项修改、保存、重开，对比预览与导入效果并记录结果。
+## 构建、封包与验证
 
-## 验收边界
+以下命令均在 `workspace/` 执行；每次向使用者报告命令作用及实际结果：
 
-必须能指出每个目标区域对应的源码、默认数据、可编辑字段、接口数（0 或 1）、数据字段映射及参数链路；分别验证外部组件传参与 `window.globalPara` 场景（适用时），证明不同业务接口能够单独配置和测试。背景组件须单独校验素材未包含地图/数字人。不能用“图片看起来相似”代替组件构建、整页悟空预览与编辑回验。记录未实现项和实测证据：地图和数字人始终标为排除；未跑通的构建、预览、安装和回验不得标为通过。
+```sh
+pnpm install --frozen-lockfile
+node tests/scaffold.test.cjs
+node tests/build.test.cjs
+node scripts/addto.cjs LifelineExampleCard
+node scripts/build.cjs <上一步输出的实际编码>
+python -I scripts/package-component.py <实际编码> 'dist/welcon#<实际编码>#v0.0.1.zip'
+```
+
+第一条依锁文件安装依赖；两项测试检查模板与路径安全；随后创建、构建组件，最后将构建结果、配置和本地资源封入组件 ZIP。脚手架输出的实际编码须替换后两条命令中的占位符，版本需替换为实际值。构建产物位于 `workspace/dist/<组件编码>/`，ZIP 仅可写入 `workspace/dist/`；已有目录或包会被拒绝，不自动覆盖。封包工具要求完整的 UMD 主文件及 settings/data/interaction 异步块，不负责平台上传或安装。运行技能根目录下的 `node portable.test.cjs` 与 `python -I package-component.test.py` 可检查分发包本身。
+
+构建成功不代表数据与交互合格。对照生成前的字段清单逐项检查 `data.json`、模板绑定与 `this.cardData` 读取路径，替换文字、数字（包括 `0` 与空字符串）验证每处可见内容确实更新；对照热点清单检查目标 DOM 上的点击绑定和参数，预览时配置交互动作，确认只在明确热点触发一次、列表项传当前项、无配置不误触发。若缺少真实宿主，静态检查和编译结果只能证明结构，编辑器数据修改、动作触发应列为未验证，不得宣称已通过。
+
+## 本地页面 ZIP 组装
+
+预览样式经用户确认、各组件已经单独封包后，记录页面清单（见 `references/page-manifest.json`），在 `workspace/` 执行：
+
+```sh
+python -I scripts/package-page.py <页面清单.json> <组件ZIP目录> <page_页面名称.zip>
+```
+
+最外层页面 ZIP 的文件名必须以 `page_` 开头，且以 `.zip` 结尾；页面内部的 `page.name`、`pageJson/` 文件名及清单 `title` 不添加此前缀。此命令读取清单中的页面标题、正整数画布和有序组件列表（每项为 `code`、`name`、`bounds: [x,y,width,height]`）；从组件 ZIP 内读取 settings/data/interaction 与 UMD/静态文件，不依赖作者的组件源码、下载目录或导出样本。同一组件编码可以对应多个页面实例，组件包在页面 ZIP 中只收录一次；每个编码在组件 ZIP 目录中须恰好有一个版本；在新空目录输出 ZIP，已有文件拒绝覆盖。页面样式结构固化于 `workspace/scripts/page-style.json`（仅保留从导出格式提取并脱敏的通用编辑器设置），打包时改写页面 ID、画布与无背景模式。输出 ZIP 根层包含 `pageJson/`、`cardListJson/cardList.json` 和 `card/<编码>/<版本>/`。运行 `python -I page-package.test.py` 检查封装器。
+
+此结构已参照悟空后台普通页面批量导入的 `PageExportModel`、ZIP 预处理和组件路径逻辑；它只保证本地格式与结构校验，不等同于目标宿主版本的平台导入成功。上传限制、导入行为及资源兼容仍须在真实环境核对。编译或 ZIP CRC 通过只证明局部结构；真实宿主预览、与输入对照、极端数据/交互、编辑器回填和平台导入需分别验收。浏览器或宿主连接失败时，记录原因及未验证项。
+
+## 交付记录
+
+列明源文件、可编辑字段（含文案、数字及列表项）、明确的交互热点及传参、接口数量和参数来源；分别记录源码、构建、组件封包、数据修改、交互触发、视觉、编辑器回填与平台导入状态。没有实测的一律标“未验证”。不自动上传、安装、导入或提交 Git。

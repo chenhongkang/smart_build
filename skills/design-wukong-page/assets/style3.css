@@ -1,0 +1,43 @@
+/* 单屏风格3：蓝色科技感主题。尺寸沿用单屏1920×1080规范。 */
+.style-3 {
+  --card-small: url("./单屏-深蓝-风格3/单屏卡片-深蓝3-1.svg");
+  --card-double: url("./单屏-深蓝-风格3/单屏卡片-深蓝3-2.svg");
+  --card-full: url("./单屏-深蓝-风格3/单屏卡片-深蓝3-3.svg");
+  --ratio-small: 460 / 310;
+  --ratio-double: 460 / 635;
+  --ratio-full: 460 / 960;
+}
+
+.style-3 .dashboard {
+  background:
+    radial-gradient(ellipse 52% 58% at 50% 52%, rgba(18,95,174,.22), transparent 72%),
+    #02132f;
+}
+
+.style-3 .dashboard__theme--style-3 { display:block; }
+
+.style-3 .dashboard__header h1 {
+  background:linear-gradient(180deg,#fff 0%,#fff 30%,#8edaff 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .208333cqw .833333cqw rgba(0,15,56,.6)) drop-shadow(0 0 .55cqw rgba(66,192,255,.3));
+}
+
+.style-3 .data-card {
+  box-shadow:0 .16cqw .9cqw rgba(0,10,31,.35);
+}
+
+.style-3 .data-card h2 {
+  top:.625cqw;
+  left:2.8125cqw;
+  background:linear-gradient(180deg,#fff 0%,#8cddff 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.style-3 .data-card .card-content {
+  top:3.125cqw;
+  scrollbar-color:rgba(75,194,255,.8) rgba(1,28,60,.35);
+}

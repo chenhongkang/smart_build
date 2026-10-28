@@ -22,7 +22,7 @@ node scripts/addto.cjs LifelineNewMetric
 node tests/scaffold.test.cjs
 ```
 
-第一条命令从隔离模板创建 `components/LifelineNewMetric/`，并同步其类名、HTML/SCSS 根类与 `config/settings.json` 的 `base.moduleName`；第二条命令校验模板内容及创建行为。已有目标会被拒绝，不自动覆盖；可选的第二参数仅允许指向 `materials/components/` 内已存在的目录。脚手架也支持原 `addto` 风格的短横线名称，但现有 `build.cjs` 和 `package.py` 只接受 `LifelineXxx` 编码，想沿用它们构建/封包请用此命名并确保目录和 `base.moduleName` 一致。生成的是空骨架，不含新业务视觉、数据接口或实际预览。新增组件的字段处理及视觉验收步骤见 `../skills/generate-wukong-comp/SKILL.md`。目前封包脚本的 `all`/`page` 仅面向现有 18 个组件，单组件封包仍要求先构建完整 UMD/chunk。
+第一条命令从隔离模板创建 `components/LifelineNewMetric/`，并同步其类名、HTML/SCSS 根类与 `config/settings.json` 的 `base.moduleName`；第二条命令校验模板内容及创建行为。已有目标会被拒绝，不自动覆盖；可选的第二参数仅允许指向 `materials/components/` 内已存在的目录。脚手架也支持原 `addto` 风格的短横线名称，但现有 `build.cjs` 和 `package.py` 只接受 `LifelineXxx` 编码，想沿用它们构建/封包请用此命名并确保目录和 `base.moduleName` 一致。生成的是空骨架，不含新业务视觉、数据接口或实际预览。新增组件的字段处理及视觉验收步骤见 `../skills/generate-wukong-page/SKILL.md`。目前封包脚本的 `all`/`page` 仅面向现有 18 个组件，单组件封包仍要求先构建完整 UMD/chunk。
 
 ## 重新生成（不覆盖既有产物）
 

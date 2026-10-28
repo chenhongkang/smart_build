@@ -1,0 +1,109 @@
+{
+  "title": "福州市城市生命线安全工程",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "components": [
+    {
+      "code": "LifelineOnlineMap",
+      "name": "在线中国地图（需联网）",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    },
+    {
+      "code": "LifelineTheme",
+      "name": "深蓝主题背景",
+      "bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ]
+    },
+    {
+      "code": "LifelineFacilityCard",
+      "name": "基础设施总览",
+      "bounds": [
+        30,
+        80,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineDeviceCard",
+      "name": "监测设备运行趋势",
+      "bounds": [
+        30,
+        409,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineRiskCard",
+      "name": "风险分类统计",
+      "bounds": [
+        30,
+        738,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineSituationCard",
+      "name": "城市运行态势",
+      "bounds": [
+        1430,
+        80,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineDisposalCard",
+      "name": "隐患处置进度",
+      "bounds": [
+        1430,
+        409,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineAlertCard",
+      "name": "实时预警事件",
+      "bounds": [
+        1430,
+        738,
+        460,
+        314
+      ]
+    },
+    {
+      "code": "LifelineHeader",
+      "name": "大屏标题",
+      "bounds": [
+        500,
+        20,
+        920,
+        60
+      ]
+    },
+    {
+      "code": "LifelineBottomMenu",
+      "name": "底部七项业务菜单",
+      "bounds": [
+        540,
+        890,
+        840,
+        160
+      ]
+    }
+  ]
+}

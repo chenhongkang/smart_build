@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "text": [
+        "85",
+        "%",
+        "综合达标率"
+      ]
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].text",
+      "value": "$[*].text",
+      "type": "object",
+      "state": "success"
+    }
+  ]
+}

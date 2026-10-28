@@ -1,0 +1,14 @@
+<article class="EvalDimension" :style="style">
+    <TreasureDataLoading v-if="getShowLoading()" :config="loadingDataConfig"></TreasureDataLoading>
+    <TreasureNoData v-else-if="isShowNoData" :config="noDataConfig"></TreasureNoData>
+    <div v-else class="container" :style="parsedConfig.backgroundImgStyle"><h2 :style="parsedConfig.titleStyle">{{parsedConfig.title}}</h2><div class="card-content"><div class="eval-visual"><div data-component="B2024058-2" style="--design-width:393px;--design-ratio:393/405" role="group" aria-label="评价维度分析">
+  <div class="ground-glow" aria-hidden="true"></div>
+  <div class="base-side" aria-hidden="true"></div><div class="base-rim" aria-hidden="true"></div>
+  <div class="base-recess" aria-hidden="true"></div><div class="disc-side" aria-hidden="true"></div><div class="disc-top" aria-hidden="true"></div>
+  <div class="cone" aria-hidden="true"></div><div class="landing" aria-hidden="true"></div>
+  <div class="orb"><div class="water-back" aria-hidden="true"></div><div class="water" aria-hidden="true"></div>
+    <div class="orb-copy"><div class="orb-reading"><span class="orb-value">{{displayData.text[0]}}</span><span class="orb-unit">{{displayData.text[1]}}</span></div><p class="orb-label">{{displayData.text[2]}}</p></div>
+  </div>
+  <i class="spark a" aria-hidden="true"></i><i class="spark b" aria-hidden="true"></i><i class="spark c" aria-hidden="true"></i><i class="spark d" aria-hidden="true"></i><i class="spark e" aria-hidden="true"></i><i class="spark f" aria-hidden="true"></i>
+</div></div></div></div>
+</article>

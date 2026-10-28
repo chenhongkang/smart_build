@@ -1,0 +1,126 @@
+/* Double-screen overrides. The single-screen template remains unchanged. */
+.screen-double .dashboard {
+  width:min(100vw,calc(100vh * 32 / 9));
+  aspect-ratio:32 / 9;
+}
+.screen-double .dashboard > * { --unit:calc(100cqw / 3840); }
+.screen-double .dashboard__header {top:calc(24 / 1080 * 100%);max-width:46%;}
+.screen-double .dashboard__header h1 {
+  font-size:calc(60 * var(--unit));
+  line-height:calc(60 * var(--unit));
+  letter-spacing:calc(16 * var(--unit));
+  filter:drop-shadow(0 calc(4 * var(--unit)) calc(16 * var(--unit)) rgba(0,15,56,.6));
+}
+.screen-double .card-column {
+  top:calc(80 / 1080 * 100%);
+  width:calc(940 / 3840 * 100%);
+  height:calc(960 / 1080 * 100%);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:calc(var(--narrow-short) * var(--unit)) minmax(0,1fr);
+  column-gap:calc(20 * var(--unit));
+  row-gap:calc(15 * var(--unit));
+}
+.screen-double .card-column--left {left:calc(40 * var(--unit))}
+.screen-double .card-column--right {right:calc(40 * var(--unit))}
+.screen-double.style-1 {
+  --narrow-short:314;
+  --wide-short:314;
+  --double-small:url("./双屏-深蓝-风格1/双屏卡片-深蓝1-1_1.png");
+  --double-long:url("./双屏-深蓝-风格1/双屏卡片-深蓝1-1_2.png");
+  --double-full:url("./双屏-深蓝-风格1/双屏卡片-深蓝1-1_3.png");
+  --wide-small:url("./双屏-深蓝-风格1/双屏卡片-深蓝1-2_1.png");
+  --wide-long:url("./双屏-深蓝-风格1/双屏卡片-深蓝1-2_2.png");
+}
+.screen-double.style-2 {
+  --narrow-short:310;
+  --wide-short:300;
+  --double-small:url("./双屏-深蓝-风格2/双屏卡片-深蓝2-1_1.png");
+  --double-long:url("./双屏-深蓝-风格2/双屏卡片-深蓝2-1_2.png");
+  --double-full:url("./双屏-深蓝-风格2/双屏卡片-深蓝2-1_3.png");
+  --wide-small:url("./双屏-深蓝-风格2/双屏卡片-深蓝2-2_1.png");
+  --wide-long:url("./双屏-深蓝-风格2/双屏卡片-深蓝2-2_2.png");
+}
+.screen-double .card-column .data-card {
+  width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;display:none;
+}
+.screen-double .data-card .card-content {
+  right:calc(20 * var(--unit));
+  bottom:calc(20 * var(--unit));
+  left:calc(20 * var(--unit));
+}
+.screen-double.style-1 .data-card .card-content {top:calc(60 * var(--unit))}
+.screen-double.style-2 .data-card .card-content {top:calc(84 * var(--unit))}
+.screen-double .data-card .card-content::-webkit-scrollbar {width:calc(6 * var(--unit))}
+
+/* 2 cards per side; DOM order is column-first. */
+.screen-double:is(.layout-2x2,.layout-2x3,.layout-2x4,.layout-2x5,.layout-2x6) .card-column--left,
+.screen-double:is(.layout-2x2,.layout-3x2,.layout-4x2,.layout-5x2,.layout-6x2) .card-column--right{grid-template-rows:calc(var(--wide-short) * var(--unit)) minmax(0,1fr)}
+.screen-double:is(.layout-2x2,.layout-2x3,.layout-2x4,.layout-2x5,.layout-2x6) .card-column--left .data-card:nth-child(1),
+.screen-double:is(.layout-2x2,.layout-3x2,.layout-4x2,.layout-5x2,.layout-6x2) .card-column--right .data-card:nth-child(1) {display:block;grid-column:1 / 3;grid-row:1;background-image:var(--wide-small);aspect-ratio:auto}
+.screen-double:is(.layout-2x2,.layout-2x3,.layout-2x4,.layout-2x5,.layout-2x6) .card-column--left .data-card:nth-child(2),
+.screen-double:is(.layout-2x2,.layout-3x2,.layout-4x2,.layout-5x2,.layout-6x2) .card-column--right .data-card:nth-child(2) {display:block;grid-column:1 / 3;grid-row:2;background-image:var(--wide-long);aspect-ratio:auto}
+
+/* 3 cards per side; DOM order is column-first. */
+.screen-double:is(.layout-3x2,.layout-3x3,.layout-3x4,.layout-3x5,.layout-3x6) .card-column--left,
+.screen-double:is(.layout-2x3,.layout-3x3,.layout-4x3,.layout-5x3,.layout-6x3) .card-column--right{grid-template-rows:calc(var(--narrow-short) * var(--unit)) minmax(0,1fr)}
+.screen-double:is(.layout-3x2,.layout-3x3,.layout-3x4,.layout-3x5,.layout-3x6) .card-column--left .data-card:nth-child(1),
+.screen-double:is(.layout-2x3,.layout-3x3,.layout-4x3,.layout-5x3,.layout-6x3) .card-column--right .data-card:nth-child(1) {display:block;grid-column:1;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-3x2,.layout-3x3,.layout-3x4,.layout-3x5,.layout-3x6) .card-column--left .data-card:nth-child(2),
+.screen-double:is(.layout-2x3,.layout-3x3,.layout-4x3,.layout-5x3,.layout-6x3) .card-column--right .data-card:nth-child(2) {display:block;grid-column:1;grid-row:2;background-image:var(--double-long);aspect-ratio:auto}
+.screen-double:is(.layout-3x2,.layout-3x3,.layout-3x4,.layout-3x5,.layout-3x6) .card-column--left .data-card:nth-child(3),
+.screen-double:is(.layout-2x3,.layout-3x3,.layout-4x3,.layout-5x3,.layout-6x3) .card-column--right .data-card:nth-child(3) {display:block;grid-column:2;grid-row:1 / 3;background-image:var(--double-full);aspect-ratio:auto}
+
+/* 4 cards per side; DOM order is column-first. */
+.screen-double:is(.layout-4x2,.layout-4x3,.layout-4x4,.layout-4x5,.layout-4x6) .card-column--left,
+.screen-double:is(.layout-2x4,.layout-3x4,.layout-4x4,.layout-5x4,.layout-6x4) .card-column--right{grid-template-rows:calc(var(--narrow-short) * var(--unit)) minmax(0,1fr)}
+.screen-double:is(.layout-4x2,.layout-4x3,.layout-4x4,.layout-4x5,.layout-4x6) .card-column--left .data-card:nth-child(1),
+.screen-double:is(.layout-2x4,.layout-3x4,.layout-4x4,.layout-5x4,.layout-6x4) .card-column--right .data-card:nth-child(1) {display:block;grid-column:1;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-4x2,.layout-4x3,.layout-4x4,.layout-4x5,.layout-4x6) .card-column--left .data-card:nth-child(2),
+.screen-double:is(.layout-2x4,.layout-3x4,.layout-4x4,.layout-5x4,.layout-6x4) .card-column--right .data-card:nth-child(2) {display:block;grid-column:1;grid-row:2;background-image:var(--double-long);aspect-ratio:auto}
+.screen-double:is(.layout-4x2,.layout-4x3,.layout-4x4,.layout-4x5,.layout-4x6) .card-column--left .data-card:nth-child(3),
+.screen-double:is(.layout-2x4,.layout-3x4,.layout-4x4,.layout-5x4,.layout-6x4) .card-column--right .data-card:nth-child(3) {display:block;grid-column:2;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-4x2,.layout-4x3,.layout-4x4,.layout-4x5,.layout-4x6) .card-column--left .data-card:nth-child(4),
+.screen-double:is(.layout-2x4,.layout-3x4,.layout-4x4,.layout-5x4,.layout-6x4) .card-column--right .data-card:nth-child(4) {display:block;grid-column:2;grid-row:2;background-image:var(--double-long);aspect-ratio:auto}
+
+/* 5 cards per side; DOM order is column-first. */
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left,
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right{grid-template-rows:repeat(3,minmax(0,1fr))}
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left .data-card:nth-child(1),
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right .data-card:nth-child(1) {display:block;grid-column:1;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left .data-card:nth-child(2),
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right .data-card:nth-child(2) {display:block;grid-column:1;grid-row:2;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left .data-card:nth-child(3),
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right .data-card:nth-child(3) {display:block;grid-column:1;grid-row:3;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left .data-card:nth-child(4),
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right .data-card:nth-child(4) {display:block;grid-column:2;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-5x2,.layout-5x3,.layout-5x4,.layout-5x5,.layout-5x6) .card-column--left .data-card:nth-child(5),
+.screen-double:is(.layout-2x5,.layout-3x5,.layout-4x5,.layout-5x5,.layout-6x5) .card-column--right .data-card:nth-child(5) {display:block;grid-column:2;grid-row:2 / 4;background-image:var(--double-long);aspect-ratio:auto}
+
+/* 6 cards per side; DOM order is column-first. */
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left,
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right{grid-template-rows:repeat(3,minmax(0,1fr))}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(1),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(1) {display:block;grid-column:1;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(2),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(2) {display:block;grid-column:1;grid-row:2;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(3),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(3) {display:block;grid-column:1;grid-row:3;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(4),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(4) {display:block;grid-column:2;grid-row:1;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(5),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(5) {display:block;grid-column:2;grid-row:2;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double:is(.layout-6x2,.layout-6x3,.layout-6x4,.layout-6x5,.layout-6x6) .card-column--left .data-card:nth-child(6),
+.screen-double:is(.layout-2x6,.layout-3x6,.layout-4x6,.layout-5x6,.layout-6x6) .card-column--right .data-card:nth-child(6) {display:block;grid-column:2;grid-row:3;background-image:var(--double-small);aspect-ratio:auto}
+.screen-double .data-card h2 {
+  top:calc(4 * var(--unit));left:calc(44 * var(--unit));
+  font-size:calc(22 * var(--unit));line-height:calc(28 * var(--unit));
+  filter:drop-shadow(0 calc(2 * var(--unit)) calc(4 * var(--unit)) rgba(0,0,0,.8));
+}
+.screen-double.style-2 .data-card h2 {top:calc(10 * var(--unit));left:calc(70 * var(--unit))}
+.screen-double .bottom-menu {bottom:calc(30 * var(--unit));gap:calc(60 * var(--unit))}
+.screen-double .bottom-menu__item {width:calc(80 * var(--unit));height:calc(118 * var(--unit))}
+.screen-double .bottom-menu__item.menu-level-1 {margin-bottom:calc(10 * var(--unit))}
+.screen-double .bottom-menu__item.menu-level-2 {margin-bottom:calc(20 * var(--unit))}
+.screen-double .bottom-menu__item.menu-level-3 {margin-bottom:calc(30 * var(--unit))}
+.screen-double .bottom-menu__item:focus-visible {outline-width:calc(2 * var(--unit));outline-offset:calc(4 * var(--unit))}

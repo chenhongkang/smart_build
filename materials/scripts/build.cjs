@@ -7,7 +7,7 @@ const dist = path.resolve(process.env.MATERIALS_DIST || path.join(materials, 'di
 
 function main() {
     const code = process.argv[2];
-    if (!/^Lifeline[A-Za-z]+$/.test(code || '')) throw new Error('组件编码无效');
+    if (!/^(?:Lifeline|Eval)[A-Za-z]+$/.test(code || '')) throw new Error('组件编码无效');
     const source = path.join(materials, 'components', code);
     if (!fs.existsSync(path.join(source, 'index.ts'))) throw new Error('组件源码不存在');
     const config = JSON.parse(fs.readFileSync(path.join(source, 'config/settings.json'), 'utf8'));

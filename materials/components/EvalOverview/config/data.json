@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "text": [
+        "综合评价",
+        "32",
+        "家",
+        "参评单位"
+      ]
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].text",
+      "value": "$[*].text",
+      "type": "object",
+      "state": "success"
+    }
+  ]
+}

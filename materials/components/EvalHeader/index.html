@@ -1,0 +1,5 @@
+<article class="EvalHeader" :style="style">
+    <TreasureDataLoading v-if="getShowLoading()" :config="loadingDataConfig"></TreasureDataLoading>
+    <TreasureNoData v-else-if="isShowNoData" :config="noDataConfig"></TreasureNoData>
+    <div v-else class="container"><div class="left"><span>{{displayData.label}}</span><strong>{{displayData.participants}}</strong><span>{{displayData.unit}}</span><span>{{displayData.scoreLabel}}</span><strong>{{displayData.score}}</strong><span>{{displayData.scoreUnit}}</span></div><h1 :style="parsedConfig.titleStyle">{{parsedConfig.title}}</h1><div class="right">{{displayData.period}}</div></div>
+</article>

@@ -1,0 +1,15 @@
+{
+  "data": [
+    {
+      "enabled": true
+    }
+  ],
+  "dataMapping": [
+    {
+      "name": "$[*].enabled",
+      "value": "$[*].enabled",
+      "type": "object",
+      "state": "success"
+    }
+  ]
+}

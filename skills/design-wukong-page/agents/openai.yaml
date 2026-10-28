@@ -1,0 +1,4 @@
+interface:
+  display_name: "可视化主题 · 深蓝单双屏"
+  short_description: "生成只引用共享素材的单HTML深蓝单双屏大屏"
+  default_prompt: "使用 $build-deep-blue-single-screen，选择双屏-深蓝-风格1、3x2布局，在已生成页面中生成一个只引用assets/site共享资源的HTML大屏。"

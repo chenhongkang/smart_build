@@ -26,7 +26,7 @@
 - `components/epidemic-header/`、`epidemic-left-stats/`、`epidemic-right-stats/`、`epidemic-timeline/`、`epidemic-bottom-metrics/`、`epidemic-case-chart/`、`epidemic-testing-chart/`：**旧版** 7 个候选组件的源码与配置，未实现新版 14 项拆分或日期选择/Tab 交互，也未绑定接口/背景图片；它们是示例而非新版交付物。已做 TS 转译、SCSS 编译及配置/演示数据检查；**没有做 Vue/悟空组件构建与运行验证，不是可安装 ZIP**。动态列表使用合成演示事件，不含截图中的个人健康信息。地图和数字人不实现。
 - `generate-panels.py`、`generate-charts.py`：仅首次生成组件源码，已有文件不会覆盖。
 - `test_epidemic_header.cjs`、`test_component_suite.cjs`、`test_chart_suite.cjs`：候选组件配置、演示数据及范围检查。
-- `skills/generate-wukong-page/SKILL.md`：生成 Skill 试点版，写明一个组件最多一个接口、参数仅来自外部组件或 `window.globalPara`、日期/Tab 等默认可交互、**每张页面缺独立背景时必须先索取并暂停拆分/评审材料生成**、独立背景组件及地图/数字人排除。当前只是 Skill 文档，尚未验证完整生产流程。
+- `skills/split-wukong-page/SKILL.md`：拆分悟空页面的技能说明。依据已确认的预览及其直接依赖素材，记录组件边界、0/1 个接口及外部组件或 `window.globalPara` 参数来源，输出供组件生成与页面封包使用的页面清单；地图、背景和交互以当前页面输入为准，不沿用旧试点的排除条件。
 
 城市生命线候选源码尚未配置 05–16、18 的真实业务接口与响应映射；这些组件仅消费宿主注入的演示数据，不主动请求。原库 `config/lib.js` 会在构建时改写原库依赖和生成目录、缓存，因此不能直接在原库运行 `pnpm lib`。若要求产物只在本目录，须另建隔离 Vue/悟空兼容工作区进行构建，核对 CSS、JSON 异步 chunk、背景资源在宿主的 URL 及交互连线。现在的 TypeScript 转译、SCSS 编译和 JSON 解析均**不是**悟空构建或真实运行验证。
 

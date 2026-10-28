@@ -1,0 +1,5 @@
+<article class="EvalBackground" :style="style">
+    <TreasureDataLoading v-if="getShowLoading()" :config="loadingDataConfig"></TreasureDataLoading>
+    <TreasureNoData v-else-if="isShowNoData" :config="noDataConfig"></TreasureNoData>
+    <div v-else class="container"><div class="backdrop" :style="parsedConfig.backgroundImgStyle"></div></div>
+</article>
