@@ -5,7 +5,7 @@ description: Use when generating an editable Wukong page or component from an ap
 
 # 生成悟空页面与组件（可移植隔离工作区）
 
-本技能目录自带 `workspace/`（组件模板、悟空宿主必要源码、依赖锁文件、脚手架、构建和单组件封包工具）与 `references/`（配置规范）。**以本文件所在目录为技能根目录**；下文路径均相对于技能根目录或 `workspace/`，不依赖作者电脑上的仓库或下载目录。规范引用的配置示例已固化在 `references/examples/basic-info-25/`（`config/settings.json`、`utils/get-config.ts`、`index.ts`）；这些文件仅供阅读，不参与脚手架或构建。Node.js 版本需支持 `fs.cpSync`，Python 需为 3.9+；从干净环境运行构建前，需有 `pnpm` 并在 `workspace/` 中安装锁文件声明的依赖。不要将 `node_modules/` 或 `dist/` 视为技能的固化内容。
+本技能目录自带 `workspace/`（组件模板、悟空宿主必要源码、依赖锁文件、脚手架、构建和单组件封包工具）与 `references/`（配置规范）。**以本文件所在目录为技能根目录**；下文路径均相对于技能根目录或 `workspace/`，不依赖作者电脑上的仓库或下载目录。规范引用的配置示例已固化在 `references/examples/basic-info-25/`（`config/settings.json`、`utils/get-config.ts`、`index.ts`）；这些文件仅供阅读，不参与脚手架或构建。Node.js 版本需支持 `fs.cpSync`，Python 需为 3.9+；从干净环境运行构建前，需有 `pnpm` 并在 `workspace/` 中安装锁文件声明的依赖。不要将 `node_modules/` 或 `dist/` 视为技能的固化内容。执行脚手架、安装依赖或构建前，将本技能目录复制到任务隔离工作区，仅在副本的 `workspace/` 中操作；分发包内不存放任务组件、依赖或产物。
 
 ## 创建入口与边界
 

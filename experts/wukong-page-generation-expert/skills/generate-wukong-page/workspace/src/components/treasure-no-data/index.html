@@ -1,0 +1,5 @@
+<article class="treasure-no-data" :style="style">
+    <p v-if="config.type === 'text'" class="text" :text="config.text" :style="config.textStyle">{{config.text}}</p>
+    <img v-if="config.type === 'image'" class="image" :style="config.imageStyle"
+        v-concat="{localImg: localImage, value: config.imageUrl}" alt="no-data placeholder">
+</article>

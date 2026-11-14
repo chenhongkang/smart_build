@@ -1,0 +1,23 @@
+.treasure-no-data {
+    @include size;
+    @include flex(row, center, center);
+
+    >.text {
+        @include ellipsis;
+        position: relative;
+        text-align: center;
+        padding: 0 8px;
+
+        &::before {
+            content: attr(text);
+            position: absolute;
+            z-index: -1;
+            text-shadow: var(--offset-x) var(--offset-y) var(--blur-radius) var(--shadow-color);
+        }
+    }
+
+    >.image {
+        @include size;
+        object-fit: contain;
+    }
+}

@@ -19,7 +19,13 @@ for (const file of [
     'src/common/utils/function.ts', 'src/common/utils/form-data.ts',
     'src/assets/styles/common/_mixin.scss',
     'src/components/treasure-no-data/index.ts',
+    'src/components/treasure-no-data/index.html',
+    'src/components/treasure-no-data/index.scss',
+    'src/components/treasure-no-data/assets/images/notData.png',
     'src/components/treasure-data-loading/index.ts',
+    'src/components/treasure-data-loading/index.html',
+    'src/components/treasure-data-loading/index.scss',
+    'src/components/treasure-data-loading/assets/images/treasure-loading.gif',
     'tests/scaffold.test.cjs', 'tests/build.test.cjs',
 ]) assert(fs.statSync(path.join(workspace, file)).isFile(), `缺少固化文件：${file}`);
 for (const file of ['config/settings.json', 'utils/get-config.ts', 'index.ts']) {

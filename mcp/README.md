@@ -1,0 +1,39 @@
+# 悟空 MCP 服务
+
+本目录通过 FastMCP 的 Streamable HTTP 提供两个工具：查询页面分组和上传页面 ZIP。**测试只连接本地假服务，不会调用真实悟空或上传真实页面。**
+
+## 安装与启动
+
+需要 Python 3.11+。在项目根目录执行：
+
+```bash
+python -m venv mcp/.venv
+mcp/.venv/Scripts/python.exe -m pip install -r mcp/requirements.txt
+mcp/.venv/Scripts/python.exe mcp/server.py
+```
+
+第一条命令创建隔离环境；第二条安装依赖；第三条启动服务。Linux/macOS 请用 `mcp/.venv/bin/python` 代替示例中的 Windows 路径。
+
+默认监听 `127.0.0.1:8800`，MCP 地址为 `http://127.0.0.1:8800/mcp`。可通过 `MCP_HOST`、`MCP_PORT` 修改监听地址和端口；`WUKONG_BASE_URL` 指定悟空后端基址，默认 `http://10.250.1.250:8042/wukong-backend/`。这些地址由服务端配置，工具调用方不能指定上游地址。
+
+## 工具及使用顺序
+
+1. `list_page_groups()`：请求悟空 `POST /unity/page-group/list`，JSON `{"type":1}`，返回当前用户可见且未禁用的分组 `id`、`name`。
+2. harness 向用户展示**待上传 ZIP 的绝对路径、所选分组名称和 ID**，取得该次导入的明确确认。
+3. `upload_page(file_path, group_id)`：从 MCP 进程可读取的绝对路径加载 ZIP，向悟空 `POST /unity/page/batch-import` 发送 `multipart/form-data`；字段为 `file`（ZIP 二进制）、`groupId`（选定分组 ID）、`setStaticData`（固定文本 `false`）。返回悟空成功响应；上传并不自动查询分组或替用户选组。
+
+`file_path` 是 **MCP 服务所在机器**可访问的路径；如果 harness 在另一台机器上，须先通过其生成流程将包保存到 MCP 可访问的共享目录。没有固定允许读取的根目录：运行服务的账户应只具备必要的文件读取权限，不得向不可信客户端直接开放上传工具。
+
+## 鉴权与上传确认边界
+
+harness 在连接器配置中按用户安全保存悟空 Token，每次 MCP HTTP 请求带上 `Authorization: Bearer <token>`；服务仅从当前请求读取、转发，不通过工具参数接收 Token，也不记录 Token。缺少 Bearer 时工具拒绝调用悟空。harness 负责在调用上传工具**之前**取得用户对指定页面包和分组的确认；MCP 服务目前信任 harness 的调用，不能自行核验确认记录。悟空接口最终判定实际分组权限。默认只监听本机；如部署到共享网络，需由可信网关/平台完成 TLS、访问控制和调用方隔离，不能把任意传入的 Bearer 请求视为已认证的 harness 请求。
+
+本地只检查 ZIP 容器能否读取，无法替代悟空的页面包/组件兼容性检查。上传发生超时或网络中断时，**结果未知，不自动重试**：先到悟空核查页面是否已创建，再决定是否重新调用。
+
+## 验证
+
+```bash
+mcp/.venv/Scripts/python.exe -m unittest discover -s mcp -p "test_*.py" -v
+```
+
+该命令运行本地启动、MCP 握手、工具调用及模拟悟空接口测试，不使用真实凭据。

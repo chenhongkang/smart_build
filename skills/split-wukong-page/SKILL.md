@@ -5,7 +5,7 @@ description: Use when splitting an approved Wukong screen preview or supplied pa
 
 # 拆分悟空页面
 
-本技能只负责**拆分方案与页面清单**：输入是用户已确认样式的 HTML 预览（包括其直接依赖的素材），或用户明确指定的设计输入；输出是组件边界、数据与交互契约以及与 `generate-wukong-page/references/page-manifest.json` 格式一致的页面清单。组件源码、构建、组件 ZIP 与页面 ZIP 由 `generate-wukong-page/` 处理，不能把清单当作已生成的组件或已导入的页面。
+本技能只负责**拆分方案与页面清单**：输入是用户已确认样式的 HTML 预览（包括其直接依赖的素材），或用户明确指定的设计输入；输出是组件边界、数据与交互契约以及与悟空页面生成专家包内 `skills/generate-wukong-page/references/page-manifest.json` 格式一致的页面清单。组件源码、构建、组件 ZIP 与页面 ZIP 由该专家包内的 `skills/generate-wukong-page/` 处理，不能把清单当作已生成的组件或已导入的页面。
 
 ## 输入与拆分依据
 
@@ -21,5 +21,5 @@ description: Use when splitting an approved Wukong screen preview or supplied pa
 ## 交付与交接
 
 1. 交付组件清单：页面标题、画布宽高、各区域编码（PascalCase）、名称、`[x,y,width,height]`、层级、职责、0/1 个接口及数据/交互来源；说明暂定项和在线依赖。
-2. 按 `generate-wukong-page/references/page-manifest.json` 编写 `page-manifest.json`：`title`、`canvas: [width,height]` 和按叠放顺序排列的 `components`（每项 `code`、`name`、`bounds`）。清单位置放在本次用户指定的隔离工作区，不覆盖既有文件。
-3. 对照输入逐区核对文字、图形、位置、尺寸与演示数据；用户对拆分方案有异议时先修订。确认后将清单交给 `generate-wukong-page/` 创建、构建和打包；如果尚未确认，标为待确认，不宣称组件或页面已完成。
+2. 按 `experts/wukong-page-generation-expert/skills/generate-wukong-page/references/page-manifest.json` 编写 `page-manifest.json`：`title`、`canvas: [width,height]` 和按叠放顺序排列的 `components`（每项 `code`、`name`、`bounds`）。清单位置放在本次用户指定的隔离工作区，不覆盖既有文件。
+3. 对照输入逐区核对文字、图形、位置、尺寸与演示数据；用户对拆分方案有异议时先修订。确认后将清单交给悟空页面生成专家包内的 `skills/generate-wukong-page/` 创建、构建和打包；如果尚未确认，标为待确认，不宣称组件或页面已完成。
