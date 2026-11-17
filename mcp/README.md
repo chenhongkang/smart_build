@@ -1,6 +1,6 @@
 # 悟空 MCP 服务
 
-本目录通过 FastMCP 的 Streamable HTTP 提供三个工具：查询页面分组、上传页面 ZIP、下载固定组件的编译后 JS。**测试只连接本地假服务，不会调用真实悟空或上传真实页面。**
+本目录通过 FastMCP 的 Streamable HTTP 提供四个工具：查询页面分组、上传页面 ZIP、下载固定组件的编译后 JS、分页查询组件样式模板。**测试只连接本地假服务，不会调用真实悟空或上传真实页面。**
 
 ## 安装与启动
 
@@ -31,6 +31,7 @@ mcp/.venv/Scripts/python.exe mcp/server.py
 3. `upload_page(file_path, group_id)`：从 MCP 进程可读取的绝对路径加载 ZIP，向悟空 `POST /unity/page/batch-import` 发送 `multipart/form-data`；字段为 `file`（ZIP 二进制）、`groupId`（选定分组 ID）、`setStaticData`（固定文本 `false`）。返回悟空成功响应；上传并不自动查询分组或替用户选组。
 
 4. `download_component_js()`：使用固定的 `beGroup=false`、`beTemplate=true`、`templateId=715f72d9-de2c-4ea9-9dd7-4b0eca6f825d`、`pageId=e2265940-076a-4159-a7ea-036229f2a9ea`、`cardId=1b703d8e-da7a-436f-bbd1-22565ad3692b`，调用悟空 `POST /unity/page-card`；校验响应 `result.base` 中编码、版本和 `/files/card/<编码>/<版本>`，从同一后端下载 `<编码>.umd.min.js`。返回 MCP 服务本机的 `file_path`、`code`、`version`、`size` 和 `sha256`。不使用浏览器 debug 地址，不下载 CSS 或 ZIP；无对应文件、登录页或下载过大时拒绝保存，已有目标文件不覆盖。下载目录由 `WUKONG_COMPONENT_DOWNLOAD_DIR` 配置；默认在启动目录的 `mcp/downloads` 下。
+5. `list_component_style_templates(page_size=20000, page_index=1)`：查询悟空 `POST /unity/card-template/page`。`condition` 固定为 `keyword/mainModelType/subModelType/templateStyle` 均为空字符串及 `noParentId=true`；分页参数由调用方提供，`page_size` 限 1–20000，`page_index` 为正整数。仅返回当前页 `templates` 中的 `name`、`cardId`、`styleConfigId`、`beGroup`（保留后端的 `null`）以及 `totalCount`、`pageSize`、`pageIndex`。工具不自动翻页，调用方可依据总数继续查询下一页；单页结果不代表全部模板。
 
 `file_path` 是 **MCP 服务所在机器**可访问的路径；如果 harness 在另一台机器上，须先通过其生成流程将包保存到 MCP 可访问的共享目录。没有固定允许读取的根目录：运行服务的账户应只具备必要的文件读取权限，不得向不可信客户端直接开放上传工具。
 

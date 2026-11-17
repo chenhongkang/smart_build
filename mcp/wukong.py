@@ -68,6 +68,53 @@ async def list_page_groups(token: str) -> list[dict[str, str]]:
     return groups
 
 
+async def list_component_style_templates(
+    token: str, page_size: int = 20000, page_index: int = 1,
+) -> dict[str, object]:
+    """按传入页码查询组件样式模板，并只返回选择所需字段。"""
+    if type(page_size) is not int or not 1 <= page_size <= 20000:
+        raise ValueError("分页大小必须为 1 到 20000 的整数")
+    if type(page_index) is not int or page_index < 1:
+        raise ValueError("页码必须为正整数")
+    body = {
+        "condition": {"keyword": "", "mainModelType": "", "subModelType": "",
+                      "templateStyle": "", "noParentId": True},
+        "paging": {"pageSize": page_size, "pageIndex": page_index},
+    }
+    try:
+        async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
+            response = await client.post(
+                endpoint("unity/card-template/page"),
+                json=body,
+                headers={"Authorization": f"Bearer {token}"},
+            )
+    except httpx.RequestError:
+        raise ValueError("悟空组件样式模板查询网络不可用") from None
+    check_response(response)
+    data = parse_json(response)
+    if not isinstance(data, dict) or type(data.get("hasError")) is not bool:
+        raise ValueError("悟空组件样式模板响应格式无效")
+    if data["hasError"]:
+        raise ValueError("悟空组件样式模板接口返回业务错误")
+    items, total_count = data.get("result"), data.get("totalCount")
+    if (not isinstance(items, list) or type(total_count) is not int or total_count < 0
+            or any(not isinstance(item, dict)
+                   or not {"name", "cardId", "styleConfigId", "beGroup"} <= item.keys()
+                   or not isinstance(item["name"], str)
+                   or any(item[key] is not None and not isinstance(item[key], str)
+                          for key in ("cardId", "styleConfigId"))
+                   or item["beGroup"] is not None and type(item["beGroup"]) is not bool
+                   for item in items)):
+        raise ValueError("悟空组件样式模板响应格式无效")
+    templates = [
+        {key: item[key] for key in ("name", "cardId", "styleConfigId", "beGroup")}
+        for item in items
+    ]
+    reject_credentials(templates, token)
+    return {"templates": templates, "totalCount": total_count,
+            "pageSize": page_size, "pageIndex": page_index}
+
+
 async def download_component_js(token: str) -> dict[str, object]:
     """按固定页面组件参数下载编译后的 JS，不创建组件 ZIP。"""
     if not token or token.strip() != token or any(char.isspace() for char in token):

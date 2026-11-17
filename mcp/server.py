@@ -39,6 +39,14 @@ async def upload_page(file_path: str, group_id: str) -> object:
 
 
 @mcp.tool()
+async def list_component_style_templates(
+    page_size: int = 20000, page_index: int = 1,
+) -> dict[str, object]:
+    """按页查询悟空组件样式模板的名称、组件包及样式配置 ID。"""
+    return await wukong.list_component_style_templates(bearer_token(), page_size, page_index)
+
+
+@mcp.tool()
 async def download_component_js() -> dict[str, object]:
     """查询固定悟空组件并下载编译后的 UMD JavaScript 文件。"""
     return await wukong.download_component_js(bearer_token())
