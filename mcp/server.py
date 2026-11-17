@@ -38,6 +38,12 @@ async def upload_page(file_path: str, group_id: str) -> object:
     return await wukong.upload_page(file_path, group_id, bearer_token())
 
 
+@mcp.tool()
+async def download_component_js() -> dict[str, object]:
+    """查询固定悟空组件并下载编译后的 UMD JavaScript 文件。"""
+    return await wukong.download_component_js(bearer_token())
+
+
 if __name__ == "__main__":
     mcp.run(
         transport="http",

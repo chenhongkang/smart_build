@@ -1,13 +1,23 @@
 """悟空后端接口适配层。"""
 
+import hashlib
 import os
 from pathlib import Path
+import re
 import zipfile
 
 import httpx
 
 
-BASE_URL = "http://10.250.1.250:8042/wukong-backend/"
+BASE_URL = "http://wk.egova.com.cn:8042/wukong-backend/"
+MAX_COMPONENT_JS_BYTES = 32 * 1024 * 1024
+COMPONENT_REQUEST = {
+    "beGroup": False,
+    "beTemplate": True,
+    "templateId": "715f72d9-de2c-4ea9-9dd7-4b0eca6f825d",
+    "pageId": "e2265940-076a-4159-a7ea-036229f2a9ea",
+    "cardId": "1b703d8e-da7a-436f-bbd1-22565ad3692b",
+}
 
 
 def endpoint(path: str) -> str:
@@ -56,6 +66,77 @@ async def list_page_groups(token: str) -> list[dict[str, str]]:
     groups = [{"id": item["id"], "name": item["name"]} for item in result if item["disabled"] is False]
     reject_credentials(groups, token)
     return groups
+
+
+async def download_component_js(token: str) -> dict[str, object]:
+    """按固定页面组件参数下载编译后的 JS，不创建组件 ZIP。"""
+    if not token or token.strip() != token or any(char.isspace() for char in token):
+        raise ValueError("缺少有效的 Bearer Token")
+    try:
+        async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
+            response = await client.post(
+                endpoint("unity/page-card"),
+                json=COMPONENT_REQUEST,
+                headers={"Authorization": f"Bearer {token}"},
+            )
+    except httpx.RequestError:
+        raise ValueError("悟空组件查询网络不可用") from None
+    check_response(response)
+    data = parse_json(response)
+    if not isinstance(data, dict) or type(data.get("hasError")) is not bool:
+        raise ValueError("悟空组件响应格式无效")
+    if data["hasError"]:
+        raise ValueError("悟空组件接口返回业务错误")
+    result = data.get("result")
+    base = result.get("base") if isinstance(result, dict) else None
+    if not isinstance(base, dict):
+        raise ValueError("悟空组件响应格式无效")
+    code, version, package_url = (base.get(key) for key in ("code", "version", "packageUrl"))
+    if (not isinstance(code, str) or not re.fullmatch(r"[A-Z][A-Za-z0-9]*", code)
+            or not isinstance(version, str) or not re.fullmatch(r"v\d+\.\d+\.\d+", version)
+            or package_url != f"/files/card/{code}/{version}"):
+        raise ValueError("悟空组件下载路径无效")
+    reject_credentials({"code": code, "version": version, "packageUrl": package_url}, token)
+    folder = Path(os.getenv("WUKONG_COMPONENT_DOWNLOAD_DIR", "mcp/downloads")).resolve()
+    path = folder / f"{code}-{version}.umd.min.js"
+    if path.exists():
+        raise FileExistsError("组件 JS 文件已存在，拒绝覆盖")
+    url = endpoint(f"{package_url.lstrip('/')}/{code}.umd.min.js")
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(5, read=60), follow_redirects=False) as client:
+            async with client.stream("GET", url, headers={"Authorization": f"Bearer {token}"}) as response:
+                check_response(response)
+                if response.headers.get("content-type", "").lower().startswith(("text/html", "application/json")):
+                    raise ValueError("悟空组件下载返回非 JS 内容，未保存")
+                digest = hashlib.sha256()
+                size = 0
+                prefix = b""
+                folder.mkdir(parents=True, exist_ok=True)
+                created = False
+                try:
+                    with path.open("xb") as stream:
+                        created = True
+                        async for chunk in response.aiter_bytes():
+                            size += len(chunk)
+                            if size > MAX_COMPONENT_JS_BYTES:
+                                raise ValueError("悟空组件 JS 超出下载大小限制")
+                            prefix = (prefix + chunk)[:256]
+                            stream.write(chunk)
+                            digest.update(chunk)
+                        if size == 0:
+                            raise ValueError("悟空组件 JS 内容为空")
+                        if prefix.lstrip().lower().startswith((b"<!doctype html", b"<html", b"{\"haserror\"")):
+                            raise ValueError("悟空组件下载返回非 JS 内容，未保存")
+                except BaseException:
+                    if created:
+                        path.unlink(missing_ok=True)
+                    raise
+    except httpx.RequestError:
+        raise ValueError("悟空组件 JS 下载网络不可用") from None
+    except OSError:
+        raise ValueError("悟空组件 JS 无法保存") from None
+    return {"file_path": str(path), "size": size, "sha256": digest.hexdigest(),
+            "code": code, "version": version}
 
 
 def reject_credentials(data: object, token: str) -> None:

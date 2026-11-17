@@ -1,6 +1,6 @@
 # 悟空 MCP 服务
 
-本目录通过 FastMCP 的 Streamable HTTP 提供两个工具：查询页面分组和上传页面 ZIP。**测试只连接本地假服务，不会调用真实悟空或上传真实页面。**
+本目录通过 FastMCP 的 Streamable HTTP 提供三个工具：查询页面分组、上传页面 ZIP、下载固定组件的编译后 JS。**测试只连接本地假服务，不会调用真实悟空或上传真实页面。**
 
 ## 安装与启动
 
@@ -14,6 +14,14 @@ mcp/.venv/Scripts/python.exe mcp/server.py
 
 第一条命令创建隔离环境；第二条安装依赖；第三条启动服务。Linux/macOS 请用 `mcp/.venv/bin/python` 代替示例中的 Windows 路径。
 
+如果已经完成依赖安装，在项目根目录直接启动即可：
+
+```bash
+mcp/.venv/Scripts/python.exe mcp/server.py
+```
+
+此命令使用 MCP 专属虚拟环境中的 Python 运行服务；保持终端打开即可持续提供 MCP 接口，按 Ctrl+C 停止。
+
 默认监听 `127.0.0.1:8800`，MCP 地址为 `http://127.0.0.1:8800/mcp`。可通过 `MCP_HOST`、`MCP_PORT` 修改监听地址和端口；`WUKONG_BASE_URL` 指定悟空后端基址，默认 `http://10.250.1.250:8042/wukong-backend/`。这些地址由服务端配置，工具调用方不能指定上游地址。
 
 ## 工具及使用顺序
@@ -21,6 +29,8 @@ mcp/.venv/Scripts/python.exe mcp/server.py
 1. `list_page_groups()`：请求悟空 `POST /unity/page-group/list`，JSON `{"type":1}`，返回当前用户可见且未禁用的分组 `id`、`name`。
 2. harness 向用户展示**待上传 ZIP 的绝对路径、所选分组名称和 ID**，取得该次导入的明确确认。
 3. `upload_page(file_path, group_id)`：从 MCP 进程可读取的绝对路径加载 ZIP，向悟空 `POST /unity/page/batch-import` 发送 `multipart/form-data`；字段为 `file`（ZIP 二进制）、`groupId`（选定分组 ID）、`setStaticData`（固定文本 `false`）。返回悟空成功响应；上传并不自动查询分组或替用户选组。
+
+4. `download_component_js()`：使用固定的 `beGroup=false`、`beTemplate=true`、`templateId=715f72d9-de2c-4ea9-9dd7-4b0eca6f825d`、`pageId=e2265940-076a-4159-a7ea-036229f2a9ea`、`cardId=1b703d8e-da7a-436f-bbd1-22565ad3692b`，调用悟空 `POST /unity/page-card`；校验响应 `result.base` 中编码、版本和 `/files/card/<编码>/<版本>`，从同一后端下载 `<编码>.umd.min.js`。返回 MCP 服务本机的 `file_path`、`code`、`version`、`size` 和 `sha256`。不使用浏览器 debug 地址，不下载 CSS 或 ZIP；无对应文件、登录页或下载过大时拒绝保存，已有目标文件不覆盖。下载目录由 `WUKONG_COMPONENT_DOWNLOAD_DIR` 配置；默认在启动目录的 `mcp/downloads` 下。
 
 `file_path` 是 **MCP 服务所在机器**可访问的路径；如果 harness 在另一台机器上，须先通过其生成流程将包保存到 MCP 可访问的共享目录。没有固定允许读取的根目录：运行服务的账户应只具备必要的文件读取权限，不得向不可信客户端直接开放上传工具。
 
