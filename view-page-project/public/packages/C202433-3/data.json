@@ -1,0 +1,100 @@
+[
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/guanggao.jpg"
+    },
+    "status": {
+      "text": "已上报",
+      "value": "warning"
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "上报内容",
+        "value": "垃圾满溢"
+      },
+      {
+        "name": "2",
+        "text": "上报时间",
+        "value": "2021-05-18 16:12:03"
+      },
+      {
+        "name": "3",
+        "text": "案件地址",
+        "value": "天津市河西区"
+      },
+      {
+        "name": "4",
+        "text": "案件地址",
+        "value": "天津市河西区"
+      },
+      {
+        "name": "5",
+        "text": "案件地址",
+        "value": "天津市河西区"
+      }
+    ],
+    "top": "202205182801",
+    "bottom": "2021-05-19 15:11:03",
+    "id": 1
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish1.png"
+    },
+    "status": {
+      "text": "已处置",
+      "value": "reported"
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "上报内容",
+        "value": "垃圾满溢"
+      },
+      {
+        "name": "2",
+        "text": "上报时间",
+        "value": "2021-05-18 16:12:03"
+      },
+      {
+        "name": "3",
+        "text": "案件地址",
+        "value": "天津市河西区"
+      }
+    ],
+    "top": "202205182801",
+    "bottom": "2021-05-19 15:11:03"
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/luantingluanfang.jpeg"
+    },
+    "status": {
+      "text": "已处置",
+      "value": "reported"
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "上报内容",
+        "value": "垃圾满溢"
+      },
+      {
+        "name": "2",
+        "text": "上报时间",
+        "value": "2021-05-18 16:12:03"
+      },
+      {
+        "name": "3",
+        "text": "案件地址",
+        "value": "天津市河西区"
+      }
+    ],
+    "top": "202205182801",
+    "bottom": "2021-05-19 15:11:03"
+  }
+]

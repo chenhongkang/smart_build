@@ -1,0 +1,202 @@
+[
+  {
+    "name": "1",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "1-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "1-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "2",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "2-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "2-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "3",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "3-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "3-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "4",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "4-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "4-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "5",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "5-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "5-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "6",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "6-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "6-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "7",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "7-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "7-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "8",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "8-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "8-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "9",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "9-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "9-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "name": "10",
+    "text": "塘沽街",
+    "type": "level1",
+    "value": [
+      {
+        "name": "10-1",
+        "text": "社区",
+        "type": "level2",
+        "value": 12,
+        "unit": "个"
+      },
+      {
+        "name": "10-2",
+        "text": "划分网格",
+        "type": "level3",
+        "value": 80
+      }
+    ]
+  }
+]

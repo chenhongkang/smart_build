@@ -1,0 +1,36 @@
+[
+  {
+    "list": [
+      {
+        "name": "1",
+        "text": "停车位",
+        "value": 125,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "充电车位",
+        "value": 202,
+        "unit": "个",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "路侧车位",
+        "value": 73,
+        "unit": "个",
+        "total": 50,
+        "percent": "20%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

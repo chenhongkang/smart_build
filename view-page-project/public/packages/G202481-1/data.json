@@ -1,0 +1,17 @@
+[
+  {
+    "name": "0",
+    "text": "选项卡1",
+    "value": "tab1"
+  },
+  {
+    "name": "1",
+    "text": "选项卡2",
+    "value": "tab2"
+  },
+  {
+    "name": "2",
+    "text": "选项卡3",
+    "value": "tab3"
+  }
+]

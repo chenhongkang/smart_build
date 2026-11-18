@@ -1,0 +1,98 @@
+[
+  {
+    "name": "dipose",
+    "text": "按期处置",
+    "value": [
+      {
+        "name": 1,
+        "text": "白牛居委",
+        "valueX": 861,
+        "valueY": 93.6
+      },
+      {
+        "name": 2,
+        "text": "俞汇村",
+        "valueX": 198,
+        "valueY": 90.6
+      },
+      {
+        "name": 3,
+        "text": "农兴村",
+        "valueX": 484,
+        "valueY": 92.6
+      },
+      {
+        "name": 4,
+        "text": "五一村",
+        "valueX": 469,
+        "valueY": 83.6
+      },
+      {
+        "name": 5,
+        "text": "枫泾镇",
+        "valueX": 557,
+        "valueY": 94.6
+      },
+      {
+        "name": 6,
+        "text": "枫阳居委",
+        "valueX": 251,
+        "valueY": 81.6
+      },
+      {
+        "name": 7,
+        "text": "新华村",
+        "valueX": 147,
+        "valueY": 73.6
+      }
+    ]
+  },
+  {
+    "name": "overTime",
+    "text": "超期处置",
+    "value": [
+      {
+        "name": 1,
+        "text": "白牛居委",
+        "valueX": 578,
+        "valueY": 73.6
+      },
+      {
+        "name": 2,
+        "text": "俞汇村",
+        "valueX": 527,
+        "valueY": 68.5
+      },
+      {
+        "name": 3,
+        "text": "农兴村",
+        "valueX": 354,
+        "valueY": 72.6
+      },
+      {
+        "name": 4,
+        "text": "五一村",
+        "valueX": 480,
+        "valueY": 63.6
+      },
+      {
+        "name": 5,
+        "text": "枫泾镇",
+        "valueX": 167,
+        "valueY": 84.6
+      },
+      {
+        "name": 6,
+        "text": "枫阳居委",
+        "valueX": 279,
+        "valueY": 67.6
+      },
+      {
+        "name": 7,
+        "text": "新华村",
+        "valueX": 175,
+        "valueY": 77.6
+      }
+    ]
+  }
+]

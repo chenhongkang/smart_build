@@ -1,0 +1,37 @@
+[
+  {
+    "name": "citySecondLevel",
+    "text": "市二级部门",
+    "value": 212
+  },
+  {
+    "name": "cityThridLevel",
+    "text": "市三级部门",
+    "value": 66
+  },
+  {
+    "name": "districtSecondLevel",
+    "text": "区二级部门",
+    "value": 1002
+  },
+  {
+    "name": "districtThridLevel",
+    "text": "区三级部门",
+    "value": 338
+  },
+  {
+    "name": "cityFristLevel",
+    "text": "市级部门",
+    "value": 72
+  },
+  {
+    "name": "districtFristLevel",
+    "text": "区级部门",
+    "value": 146
+  },
+  {
+    "name": "seatMember",
+    "text": "大厅坐席在线",
+    "value": 48
+  }
+]

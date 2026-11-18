@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="624px" height="204px" preserveAspectRatio="none" viewBox="0 0 624 204" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55.1 (78136) - https://sketchapp.com -->
+    <title>编组 16</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#4CFCFF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#09B6FF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#4CFCFF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#09B6FF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-3">
+            <stop stop-color="#4CFCFF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#09B6FF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="便民服务-工单管理" transform="translate(-2290.000000, -768.000000)">
+            <g id="编组-33" transform="translate(2275.000000, 730.000000)">
+                <g id="编组-18">
+                    <g id="编组-17">
+                        <g id="编组-22">
+                            <g id="编组-16" transform="translate(0.560000, 0.504000)">
+                                <ellipse id="星轨-中" stroke="url(#linearGradient-1)" stroke-width="1.408" transform="translate(323.885909, 125.323255) rotate(-10.000000) translate(-323.885909, -125.323255) " cx="323.885909" cy="125.323255" rx="238.656" ry="53.856"></ellipse>
+                                <ellipse id="星轨-外" stroke="url(#linearGradient-2)" stroke-width="1.408" transform="translate(326.392000, 139.536000) rotate(-10.000000) translate(-326.392000, -139.536000) " cx="326.392" cy="139.536" rx="315.392" ry="85.536"></ellipse>
+                                <ellipse id="星轨-内" stroke="url(#linearGradient-3)" stroke-width="0.704" transform="translate(322.052185, 114.923685) rotate(-10.000000) translate(-322.052185, -114.923685) " cx="322.052185" cy="114.923685" rx="163.328" ry="29.568"></ellipse>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

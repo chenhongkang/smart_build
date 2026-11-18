@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1",
+    "text": "今日",
+    "value": 21703,
+    "unit": "个",
+    "total": 50,
+    "percent": "16次",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "今日",
+    "value": 21703,
+    "unit": "个",
+    "total": 50,
+    "percent": "16次",
+    "tendency": "down",
+    "default": false
+  }
+]

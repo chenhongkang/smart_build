@@ -1,0 +1,56 @@
+[
+  {
+    "name": "area",
+    "text": "城管",
+    "value": "16",
+    "unit": "km²"
+  },
+  {
+    "name": "cell",
+    "text": "环卫",
+    "value": "12",
+    "unit": "个"
+  },
+  {
+    "name": "records",
+    "text": "市政",
+    "value": "21",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "部件",
+    "value": "18",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "渣土",
+    "value": "10",
+    "unit": "万"
+  },
+  {
+    "name": "cell",
+    "text": "环卫",
+    "value": "16",
+    "unit": "个"
+  },
+  {
+    "name": "records",
+    "text": "市政",
+    "value": "51",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "部件",
+    "value": "12",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "渣土",
+    "value": "11",
+    "unit": "万"
+  }
+]

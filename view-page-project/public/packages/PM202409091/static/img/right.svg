@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="139px" height="111px" viewBox="0 0 139 111" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>形状结合备份</title>
+    <defs>
+        <path d="M2318.39498,537.998489 C2322.6169,537.998489 2326.68777,539.569482 2329.81517,542.40567 L2338.4202,550.20941 C2341.97347,553.431808 2344,558.005395 2344,562.802229 L2344,617.916792 C2344,622.520141 2342.13316,626.926698 2338.82625,630.129072 L2330.48075,638.210769 C2327.30975,641.281534 2323.06867,642.998489 2318.6545,642.998489 L2224,642.998489 C2218.45528,642.998489 2213.53055,640.343966 2210.42734,636.236441 C2220.98778,623.602536 2227.34224,607.340181 2227.34224,589.59547 C2227.34224,572.26755 2221.28278,556.353168 2211.16479,543.850805 C2214.28201,540.265193 2218.8763,537.998489 2224,537.998489 L2318.39498,537.998489 Z" id="path-1"></path>
+        <filter x="-0.8%" y="-4.3%" width="104.1%" height="108.6%" filterUnits="objectBoundingBox" id="filter-2">
+            <feOffset dx="0" dy="0" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.0941176471   0 0 0 0 0.564705882   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <filter x="-2.2%" y="-6.2%" width="107.0%" height="112.4%" filterUnits="objectBoundingBox" id="filter-3">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="2.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.65550686   0 0 0 0 0.958988912   0 0 0 0 1  0 0 0 0.189439467 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="选中框" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="形状结合备份" transform="translate(-2208.000000, -535.000000)">
+            <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+            <use fill="#051626" fill-rule="evenodd" xlink:href="#path-1"></use>
+            <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-1"></use>
+            <path stroke="#38B3FF" stroke-width="0.81" d="M2318.39498,538.403489 C2322.51632,538.403489 2326.4902,539.937055 2329.5431,542.705675 L2329.5431,542.705675 L2338.14813,550.509415 C2341.61675,553.655045 2343.595,558.119673 2343.595,562.802229 L2343.595,562.802229 L2343.595,617.916792 C2343.595,622.410473 2341.77263,626.712051 2338.54451,629.838133 L2338.54451,629.838133 L2330.19901,637.919829 C2327.10355,640.917438 2322.9635,642.593489 2318.6545,642.593489 L2318.6545,642.593489 L2224,642.593489 C2218.70255,642.593489 2213.9849,640.111264 2210.94753,636.244476 C2221.4413,623.576265 2227.74724,607.321394 2227.74724,589.59547 C2227.74724,572.294388 2221.73994,556.394698 2211.69531,543.863103 C2214.73217,540.509831 2219.12009,538.403489 2224,538.403489 L2224,538.403489 Z" stroke-linejoin="square"></path>
+        </g>
+    </g>
+</svg>

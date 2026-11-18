@@ -1,0 +1,152 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "永威东京华府换热站",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "一次供温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "一次回温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "二次供温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "4",
+        "text": "二次回温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "5",
+        "text": "二次供压：",
+        "value": 0.7279,
+        "unit": "MPa",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "6",
+        "text": "二次回压：",
+        "value": 0.6099,
+        "unit": "MPa",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "碧丽国都高区",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "一次供温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "一次回温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "二次供温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "4",
+        "text": "二次回温：",
+        "value": 78.457,
+        "unit": "℃",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "5",
+        "text": "二次供压：",
+        "value": 0.7279,
+        "unit": "MPa",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "6",
+        "text": "二次回压：",
+        "value": 0.6099,
+        "unit": "MPa",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

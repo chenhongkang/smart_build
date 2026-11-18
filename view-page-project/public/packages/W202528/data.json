@@ -1,0 +1,64 @@
+[
+  {
+    "name": "closed",
+    "text": "结案数",
+    "value": [
+      {
+        "name": "1",
+        "text": "5/24",
+        "value": 310
+      },
+      {
+        "name": "2",
+        "text": "5/24",
+        "value": 250
+      },
+      {
+        "name": "3",
+        "text": "5/24",
+        "value": 360
+      },
+      {
+        "name": "4",
+        "text": "5/24",
+        "value": 340
+      },
+      {
+        "name": "5",
+        "text": "5/24",
+        "value": 240
+      }
+    ]
+  },
+  {
+    "name": "register",
+    "text": "立案数",
+    "value": [
+      {
+        "name": "1",
+        "text": "5/24",
+        "value": 240
+      },
+      {
+        "name": "2",
+        "text": "5/24",
+        "value": 340
+      },
+      {
+        "name": "3",
+        "text": "5/24",
+        "value": 320
+      },
+      {
+        "name": "4",
+        "text": "5/24",
+        "value": 220
+      },
+      {
+        "name": "5",
+        "text": "5/24",
+        "value": 150
+      }
+    ]
+  }
+]

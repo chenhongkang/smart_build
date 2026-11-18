@@ -1,0 +1,146 @@
+[
+  {
+    "name": "accept",
+    "text": "受理",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 1560
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 1560
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 1560
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1560
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1560
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560
+      }
+    ]
+  },
+  {
+    "name": "register",
+    "text": "立案",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 1020
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 1020
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 1020
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1560
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1560
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560
+      }
+    ]
+  },
+  {
+    "name": "dispose",
+    "text": "处置",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 820
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 820
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 820
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1560
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1560
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560
+      }
+    ]
+  },
+  {
+    "name": "close",
+    "text": "结案",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 520
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 520
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 520
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1560
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1560
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560
+      }
+    ]
+  }
+]

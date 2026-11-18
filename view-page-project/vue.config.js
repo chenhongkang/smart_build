@@ -3,6 +3,7 @@ const webpack = require("webpack");
 const devMode = process.env.NODE_ENV === "development";
 const resolve = dir => path.join(__dirname, dir);
 const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
+const { PackageManifestPlugin } = require("./scripts/package-manifest");
 
 const projectNameIndex = process.argv.indexOf("--projectName");
 const projectName = ~projectNameIndex ? process.argv[projectNameIndex + 1] : "";
@@ -80,6 +81,7 @@ module.exports = {
     configureWebpack: config => {
         config.plugins = [
             ...config.plugins,
+            new PackageManifestPlugin(resolve("public/packages")),
             // Keep only zh-cn locale in moment context to avoid bundling all locales.
             new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /zh-cn/)
         ];

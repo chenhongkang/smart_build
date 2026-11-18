@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1",
+    "text": "LNG总容积",
+    "value": 54.1,
+    "unit": "万m³",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "CNG总容积",
+    "value": 30.5,
+    "unit": "万m³",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "LPG总容积",
+    "value": 397.1,
+    "unit": "吨",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  }
+]

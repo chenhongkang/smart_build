@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="457px" height="457px" preserveAspectRatio="none" viewBox="0 0 457 457" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>椭圆形</title>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.600562686" stroke-dasharray="3,8">
+        <g id="高级组件3" transform="translate(-18812.000000, -194.000000)" stroke="#00C9FF" stroke-width="20">
+            <path d="M19040.3284,640.445809 C19160.7264,640.445809 19258.3284,542.843885 19258.3284,422.445809 C19258.3284,302.047734 19160.7264,204.445809 19040.3284,204.445809 C18919.9303,204.445809 18822.3284,302.047734 18822.3284,422.445809 C18822.3284,542.843885 18919.9303,640.445809 19040.3284,640.445809 Z" id="椭圆形" transform="translate(19040.328354, 422.445809) scale(1, -1) translate(-19040.328354, -422.445809) "></path>
+        </g>
+    </g>
+</svg>

@@ -1,7 +1,29 @@
-<div id="view" class="view">
-    <div v-for="(item, index) in loadedCards" :key="index" class="preview-card" :style="item.position">
-        <div v-if="item.error" class="preview-card-error">{{ item.name }}：{{ item.error }}</div>
-        <component v-else :is="item.componentName" :config="item.config" :data="item.data"
-            :style="{ ...item.moduleConfig.style, left: '0px', top: '0px' }" :packagesPath="item.packagePath" />
+<div id="view" class="view package-gallery">
+    <header class="package-gallery-header">
+        <h1>组件预览</h1>
+        <span v-if="!error">共 {{ pagination.total }} 个组件包</span>
+    </header>
+    <p v-if="error" class="preview-card-error" role="alert">{{ error }}</p>
+    <p v-else-if="loading" role="status">正在加载预览…</p>
+    <p v-else-if="!pagination.total" role="status">没有可预览的组件包。</p>
+    <div ref="grid" class="package-gallery-grid"
+        :style="{ gridTemplateColumns: 'repeat(' + layout.columns + ', minmax(0, 1fr))', gap: layout.gap + 'px' }"
+        :aria-busy="loading">
+        <article v-for="item in previewCards" :key="item.name" class="preview-card">
+            <h2 class="preview-card-title">{{ item.name }}</h2>
+            <p v-if="item.error" class="preview-card-error" role="alert">{{ item.error }}</p>
+            <div v-else-if="item.frame" class="preview-card-frame"
+                :style="{ width: item.frame.displayWidth + 'px', height: item.frame.displayHeight + 'px' }">
+                <div class="preview-card-canvas" :style="{ width: item.frame.width + 'px', height: item.frame.height + 'px', transform: 'scale(' + item.frame.scale + ')' }">
+                    <component :is="item.componentName" :config="item.config" :data="item.data" :id="item.name"
+                        :packagesPath="item.packagePath"
+                        :style="{ ...item.moduleConfig.style, left: '0px', top: '0px', width: item.frame.width + 'px', height: item.frame.height + 'px' }" />
+                </div>
+            </div>
+        </article>
     </div>
+    <nav v-if="pagination.totalPages > 1" class="package-gallery-pagination" aria-label="组件预览分页">
+        <a-pagination :current="pagination.page" :total="pagination.total" :page-size="pagination.pageSize"
+            :disabled="loading" :show-size-changer="false" :show-less-items="true" @change="changePage" />
+    </nav>
 </div>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="79px" height="80px" preserveAspectRatio="none" viewBox="0 0 79 80" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>轮播球</title>
+    <defs>
+        <radialGradient cx="50%" cy="50%" fx="50%" fy="50%" r="50%" gradientTransform="translate(0.500000,0.500000),scale(0.985372,1.000000),rotate(90.000000),scale(1.000000,1.025777),translate(-0.500000,-0.500000)" id="radialGradient-1">
+            <stop stop-color="#001947" offset="0%"></stop>
+            <stop stop-color="#042963" offset="77.332313%"></stop>
+            <stop stop-color="#00CAFF" offset="100%"></stop>
+        </radialGradient>
+        <radialGradient cx="50%" cy="50%" fx="50%" fy="50%" r="50.5319149%" gradientTransform="translate(0.500000,0.500000),scale(1.000000,0.989474),rotate(90.000000),translate(-0.500000,-0.500000)" id="radialGradient-2">
+            <stop stop-color="#0064FF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#00C0FF" stop-opacity="0" offset="78.5129856%"></stop>
+            <stop stop-color="#00CAFF" offset="100%"></stop>
+        </radialGradient>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" fill-opacity="0.7">
+        <g id="组件" transform="translate(-4050.000000, -249.000000)">
+            <g id="轮播球" transform="translate(4050.915088, 249.011817)">
+                <ellipse id="椭圆形备份-37" fill="url(#radialGradient-1)" cx="38.2464559" cy="39.5122961" rx="33.9968497" ry="33.4995554"></ellipse>
+                <ellipse id="椭圆形备份-30" fill="url(#radialGradient-2)" cx="38.6714165" cy="39.0828146" rx="38.6714165" ry="39.0828146"></ellipse>
+            </g>
+        </g>
+    </g>
+</svg>

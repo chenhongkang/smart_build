@@ -1,0 +1,52 @@
+[
+  {
+    "name": "1",
+    "text": "待接警",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "待响应",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "待到场",
+    "value": 73,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "待处置",
+    "value": 104,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  },
+  {
+    "name": "5",
+    "text": "已处置",
+    "value": 5,
+    "unit": "个",
+    "total": 50,
+    "percent": "-100%",
+    "tendency": "up",
+    "default": false
+  }
+]

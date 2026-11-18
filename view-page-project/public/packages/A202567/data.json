@@ -1,0 +1,23 @@
+[
+  {
+    "name": "1",
+    "text": "敏感",
+    "value": 436,
+    "unit": "个",
+    "trend": "up"
+  },
+  {
+    "name": "2",
+    "text": "非敏感",
+    "value": 176,
+    "unit": "个",
+    "trend": "equal"
+  },
+  {
+    "name": "3",
+    "text": "中性",
+    "value": 63,
+    "unit": "个",
+    "trend": "equal"
+  }
+]

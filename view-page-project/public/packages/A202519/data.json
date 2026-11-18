@@ -1,0 +1,45 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "设备总数",
+      "value": 59,
+      "unit": "个",
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "发现问题",
+        "value": 23898,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "立管隐患",
+        "value": 2510,
+        "unit": "",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "整改率",
+        "value": 100,
+        "unit": "%",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      }
+    ]
+  }
+]

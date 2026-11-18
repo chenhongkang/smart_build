@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1",
+    "text": "在线设备",
+    "value": 161,
+    "unit": "台",
+    "total": 50,
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "离线设备",
+    "value": 254,
+    "unit": "台",
+    "total": 50,
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "报警设备",
+    "value": 415,
+    "unit": "台",
+    "total": 50,
+    "default": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "0",
+    "text": "当天",
+    "value": "tab1"
+  },
+  {
+    "name": "1",
+    "text": "近一周",
+    "value": "tab2"
+  },
+  {
+    "name": "2",
+    "text": "当月",
+    "value": "tab3"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "北京市",
+      "value": 340,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "url": ""
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "供电",
+        "value": 98.3,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "供气",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "供热",
+        "value": 234,
+        "unit": "",
+        "total": 50,
+        "percent": "20%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "4",
+        "text": "广告",
+        "value": 994,
+        "unit": "",
+        "total": 50,
+        "percent": "40%",
+        "tendency": "equal",
+        "default": false
+      },
+      {
+        "name": "5",
+        "text": "环卫",
+        "value": 942,
+        "unit": "",
+        "total": 50,
+        "percent": "40%",
+        "tendency": "equal",
+        "default": false
+      },
+      {
+        "name": "5",
+        "text": "井盖",
+        "value": 3383,
+        "unit": "",
+        "total": 50,
+        "percent": "-100%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "6",
+        "text": "路灯照明",
+        "value": 224,
+        "unit": "",
+        "total": 50,
+        "percent": "-100%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "6",
+        "text": "线杆",
+        "value": 224,
+        "unit": "",
+        "total": 50,
+        "percent": "-100%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "7",
+        "text": "充电设施",
+        "value": 224,
+        "unit": "",
+        "total": 50,
+        "percent": "-100%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "8",
+        "text": "路灯照明",
+        "value": 224,
+        "unit": "",
+        "total": 50,
+        "percent": "-100%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

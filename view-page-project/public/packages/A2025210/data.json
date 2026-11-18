@@ -1,0 +1,102 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "平均等待时长",
+      "value": "1min13s",
+      "unit": "件",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "环比上升：",
+        "value": 5.2,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "平均等待时长",
+      "value": 5.68,
+      "unit": "件",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "down",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "2",
+        "text": "本月同比",
+        "value": 5.2,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "平均等待时长",
+      "value": "1min13s",
+      "unit": "件",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "环比上升：",
+        "value": 5.2,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "平均等待时长",
+      "value": 5.68,
+      "unit": "件",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "down",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "2",
+        "text": "本月同比",
+        "value": 5.2,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

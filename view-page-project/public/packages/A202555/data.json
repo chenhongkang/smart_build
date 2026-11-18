@@ -1,0 +1,212 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "赋码",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "申请数",
+        "value": 1.71,
+        "unit": "万个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "申请率",
+        "value": 31,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "审核",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "2",
+        "text": "通过数",
+        "value": 48,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "申请率",
+        "value": 42,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "3",
+    "title": {
+      "text": "检验",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "3",
+        "text": "临检数",
+        "value": 1,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "申请率",
+        "value": 42,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "1",
+    "title": {
+      "text": "建档",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "绑瓶数",
+        "value": 73,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "申请率",
+        "value": 42,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "备案",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "2",
+        "text": "申请数",
+        "value": 48,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "申请率",
+        "value": 42,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "3",
+    "title": {
+      "text": "报废",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "3",
+        "text": "报废数",
+        "value": 0,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "报废率",
+        "value": 0,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

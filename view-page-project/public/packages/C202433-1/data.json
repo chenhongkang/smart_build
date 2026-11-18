@@ -1,0 +1,92 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "国家级",
+      "value": 941,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "名城",
+        "value": 142,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "名镇",
+        "value": 312,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "名村",
+        "value": 487,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 10,
+    "name": "2",
+    "title": {
+      "text": "省级",
+      "value": 2428,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "名城",
+        "value": 196,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "名镇",
+        "value": 610,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "名村",
+        "value": 1620,
+        "unit": "起",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

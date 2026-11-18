@@ -1,0 +1,36 @@
+[
+  {
+    "name": "0",
+    "text": "桥梁告警",
+    "value": 267,
+    "unit": "个",
+    "beraising": true
+  },
+  {
+    "name": "1",
+    "text": "井盖告警",
+    "value": 237,
+    "unit": "个",
+    "beraising": null
+  },
+  {
+    "name": "2",
+    "text": "路灯告警",
+    "value": 123,
+    "unit": "个",
+    "beraising": false
+  },
+  {
+    "name": "3",
+    "text": "道路告警",
+    "value": 55,
+    "unit": "个"
+  },
+  {
+    "name": "4",
+    "text": "西峡",
+    "value": 198,
+    "unit": "个",
+    "beraising": false
+  }
+]

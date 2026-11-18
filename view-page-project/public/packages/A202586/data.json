@@ -1,0 +1,31 @@
+[
+  {
+    "name": "1",
+    "text": "卡口数量",
+    "value": 5143,
+    "unit": "个",
+    "total": ""
+  },
+  {
+    "name": "2",
+    "text": "工地视频",
+    "value": "0",
+    "unit": "个",
+    "total": "",
+    "beraising": true
+  },
+  {
+    "name": "3",
+    "text": "处置场所视频",
+    "value": "0",
+    "unit": "个",
+    "beraising": false
+  },
+  {
+    "name": "4",
+    "text": "卫星云图",
+    "value": "1",
+    "unit": "个",
+    "beraising": true
+  }
+]

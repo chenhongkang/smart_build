@@ -1,0 +1,39 @@
+[
+  {
+    "total": 400,
+    "field1": 221,
+    "field2": 111,
+    "value": [
+      {
+        "name": "0",
+        "text": "李沧区",
+        "value": 400,
+        "unit": "个"
+      },
+      {
+        "name": "1",
+        "text": "李沧区",
+        "value": 300,
+        "unit": "个"
+      },
+      {
+        "name": "2",
+        "text": "李沧区",
+        "value": 200,
+        "unit": "个"
+      },
+      {
+        "name": "3",
+        "text": "李沧区",
+        "value": 150,
+        "unit": "个"
+      },
+      {
+        "name": "4",
+        "text": "李沧区",
+        "value": 100,
+        "unit": "个"
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "area",
+    "text": "中原区",
+    "value": "65821",
+    "unit": "km²"
+  },
+  {
+    "name": "cell",
+    "text": "管城区",
+    "value": "55471",
+    "unit": "个"
+  },
+  {
+    "name": "records",
+    "text": "金水区",
+    "value": "48978",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "二七区",
+    "value": "32558",
+    "unit": "万"
+  },
+  {
+    "name": "component",
+    "text": "经开区",
+    "value": "28554",
+    "unit": "万"
+  }
+]

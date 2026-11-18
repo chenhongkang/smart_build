@@ -1,0 +1,40 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "道路类型",
+      "value": 125,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "主干道",
+        "value": 12,
+        "unit": "座"
+      },
+      {
+        "name": "2",
+        "text": "次干道",
+        "value": 19,
+        "unit": "座"
+      },
+      {
+        "name": "3",
+        "text": "快速路",
+        "value": 5,
+        "unit": "座"
+      },
+      {
+        "name": "4",
+        "text": "支路",
+        "value": 1,
+        "unit": "座"
+      }
+    ]
+  }
+]

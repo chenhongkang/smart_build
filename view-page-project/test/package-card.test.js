@@ -9,10 +9,10 @@ const vm = require("node:vm");
 const ts = require("typescript");
 
 const source = fs.readFileSync(path.join(__dirname, "../src/views/view/package-card.ts"), "utf8");
-const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } });
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } });
 const moduleRef = { exports: {} };
 vm.runInNewContext(compiled.outputText, { module: moduleRef, exports: moduleRef.exports, Error });
-const { preparePackageCard, loadPreviewCards } = moduleRef.exports;
+const { preparePackageCard, loadPreviewCards, getPackagePage, getGridLayout, getPreviewFrame } = moduleRef.exports;
 
 const fixture = {
     base: { moduleName: "Swiper14", version: "v0.1.48", width: 420, height: 320 },
@@ -21,9 +21,9 @@ const fixture = {
 
 test("从目录名和 style.json 生成本地脚本地址与版本化组件名", () => {
     const card = preparePackageCard({ name: "Swiper14-v0.1.48", style: { top: 0, left: 100 } }, fixture, "/wukongview/");
-    assert.equal(card.scriptUrl, "/wukongview/package/Swiper14-v0.1.48/Swiper14.umd.min.js");
+    assert.equal(card.scriptUrl, "/wukongview/packages/Swiper14-v0.1.48/Swiper14.umd.min.js");
     assert.equal(card.componentName, "Swiper14v0148");
-    assert.equal(card.packagePath, "/wukongview/package/Swiper14-v0.1.48/");
+    assert.equal(card.packagePath, "/wukongview/packages/Swiper14-v0.1.48/");
     assert.equal(card.config.configuration, fixture.configuration);
     assert.equal(card.position.left, "100px");
     assert.equal(card.position.top, "0px");
@@ -32,7 +32,7 @@ test("从目录名和 style.json 生成本地脚本地址与版本化组件名",
 
 test("包目录名可以与组件编码和版本不同", () => {
     const card = preparePackageCard({ name: "PM202409140", style: {} }, fixture, "/");
-    assert.equal(card.scriptUrl, "/package/PM202409140/Swiper14.umd.min.js");
+    assert.equal(card.scriptUrl, "/packages/PM202409140/Swiper14.umd.min.js");
     assert.equal(card.componentName, "Swiper14v0148");
 });
 
@@ -75,7 +75,7 @@ test("独立加载多个包：失败卡片保留错误，成功卡片保留配�
     assert.equal(result[0].position.left, "20px");
     assert.equal(result[1].position.left, "40px");
     assert.equal(result[1].error, "HTTP 404");
-    assert.deepEqual(requests, ["/package/Swiper14-v0.1.48/style.json", "/package/Broken-v1.0.0/style.json"]);
+    assert.deepEqual(requests, ["/packages/Swiper14-v0.1.48/style.json", "/packages/Broken-v1.0.0/style.json"]);
     assert.equal(loadedScripts.length, 1);
     assert.equal(registered.length, 1);
 });
@@ -119,9 +119,74 @@ test("不同目录的同版本 Bar3d1 等待同一次脚本执行，并保留各
     assert.equal(result[1].error, undefined);
     assert.equal(result[0].moduleConfig.width, 420);
     assert.equal(result[1].moduleConfig.width, 464);
-    assert.equal(result[1].packagePath, "/package/PM202409142/");
+    assert.equal(result[1].packagePath, "/packages/PM202409142/");
     assert.equal(result[1].position.left, "600px");
-    assert.deepEqual(loadedScripts, ["/package/PM202409140/Bar3d1.umd.min.js"]);
+    assert.deepEqual(loadedScripts, ["/packages/PM202409140/Bar3d1.umd.min.js"]);
+});
+
+test("组件清单稳定排序、去重，最后一页不会借用前页的包", () => {
+    const names = Array.from({ length: 25 }, (_, i) => `P${String(i).padStart(2, "0")}`).reverse();
+    const first = getPackagePage([...names, "P00"], 1);
+    assert.equal(first.total, 25);
+    assert.equal(first.totalPages, 2);
+    assert.equal(first.names.length, 24);
+    assert.equal(first.names[0], "P00");
+    assert.equal(first.names[23], "P23");
+    const last = getPackagePage(names, 3);
+    assert.equal(last.page, 2);
+    assert.equal(last.names.join(","), "P24");
+    assert.equal(getPackagePage([], 1).names.length, 0);
+});
+
+test("网格随可用宽度换列，宽屏组件按比例缩小且窄屏不溢出", () => {
+    const wide = getGridLayout(992);
+    assert.equal(wide.columns, 3);
+    assert.equal(wide.width, 320);
+    const narrow = getGridLayout(280);
+    assert.equal(narrow.columns, 1);
+    assert.equal(narrow.width, 280);
+    const frame = getPreviewFrame({ style: { width: "1920px", height: "1080px" } }, { base: fixture.base }, 320);
+    assert.equal(frame.width, 1920);
+    assert.equal(frame.height, 1080);
+    assert.equal(frame.displayWidth, 320);
+    assert.equal(frame.displayHeight, 180);
+    const tall = getPreviewFrame({ style: { width: "100%", height: "960px" } }, fixture, 320);
+    assert.equal(tall.width, 420);
+    assert.ok(Math.abs(tall.displayHeight - 320) < 0.001);
+});
+
+test("中文目录使用编码后的独立路径，预览优先使用各包的数据", async () => {
+    const jsonRequests = [];
+    const [result] = await loadPreviewCards([{ name: "数据轮播", style: {} }], "/wukongview/", {
+        async fetchStyle(url) { jsonRequests.push(url); return fixture; },
+        async fetchData(url) { jsonRequests.push(url); return [{ label: "包内数据" }]; },
+        async loadScript() {},
+        getExport() { return { getConfigs() { return {}; }, staticData: { data: [{ label: "默认数据" }] } }; },
+        register() {}
+    });
+    const root = "/wukongview/packages/%E6%95%B0%E6%8D%AE%E8%BD%AE%E6%92%AD/";
+    assert.equal(result.name, "数据轮播");
+    assert.equal(result.scriptUrl, `${root}Swiper14.umd.min.js`);
+    assert.equal(result.data.cardData[0].label, "包内数据");
+    assert.deepEqual(jsonRequests, [`${root}style.json`, `${root}data.json`]);
+});
+
+test("翻页时复用已注册的组件，不复用上一页的样例数据", async () => {
+    const cache = new Map();
+    let scripts = 0;
+    let registrations = 0;
+    const loader = {
+        async fetchStyle() { return fixture; },
+        async fetchData(url) { return [url]; },
+        async loadScript() { scripts++; },
+        getExport() { return { getConfigs() { return {}; } }; },
+        register() { registrations++; }
+    };
+    await loadPreviewCards([{ name: "First", style: {} }], "/", loader, cache);
+    const [second] = await loadPreviewCards([{ name: "Second", style: {} }], "/", loader, cache);
+    assert.equal(second.data.cardData[0], "/packages/Second/data.json");
+    assert.equal(scripts, 1);
+    assert.equal(registrations, 1);
 });
 
 (async () => {

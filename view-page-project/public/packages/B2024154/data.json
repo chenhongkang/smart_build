@@ -1,0 +1,51 @@
+[
+  {
+    "name": "1",
+    "text": "巡查上报",
+    "value": 12,
+    "unit": "件"
+  },
+  {
+    "name": "2",
+    "text": "智能上报",
+    "value": 19
+  },
+  {
+    "name": "3",
+    "text": "市民投诉",
+    "value": 5
+  },
+  {
+    "name": "4",
+    "text": "部件",
+    "value": 1,
+    "unit": "万"
+  },
+  {
+    "name": "5",
+    "text": "巡查上报",
+    "value": 12
+  },
+  {
+    "name": "6",
+    "text": "智能上报",
+    "value": 19
+  },
+  {
+    "name": "7",
+    "text": "市民投诉",
+    "value": 5
+  },
+  {
+    "name": "8",
+    "text": "部件",
+    "value": 1,
+    "unit": "万"
+  },
+  {
+    "name": "9",
+    "text": "部件",
+    "value": 1,
+    "unit": "万"
+  }
+]

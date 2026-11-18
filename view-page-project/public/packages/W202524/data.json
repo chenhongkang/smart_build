@@ -1,0 +1,56 @@
+[
+  {
+    "name": "prevMonth",
+    "text": "上月",
+    "value": [
+      {
+        "name": "0",
+        "text": "泰山路",
+        "value": 26,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "工农路",
+        "value": 28,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "淮海路",
+        "value": 52,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "西安路",
+        "value": 52,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "民主路",
+        "value": 60,
+        "unit": "件"
+      },
+      {
+        "name": "5",
+        "text": "16",
+        "value": 60,
+        "unit": "件"
+      },
+      {
+        "name": "6",
+        "text": "19",
+        "value": 75,
+        "unit": "件"
+      },
+      {
+        "name": "7",
+        "text": "22",
+        "value": 52,
+        "unit": "件"
+      }
+    ]
+  }
+]

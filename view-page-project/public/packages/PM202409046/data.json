@@ -1,0 +1,74 @@
+[
+  {
+    "name": "completed",
+    "text": "已完成",
+    "value": [
+      {
+        "name": "0",
+        "text": "病虫害防治",
+        "value": 25,
+        "unit": "处"
+      },
+      {
+        "name": "1",
+        "text": "中耕开盘",
+        "value": 30,
+        "unit": "处"
+      },
+      {
+        "name": "2",
+        "text": "施肥",
+        "value": 15,
+        "unit": "千克"
+      },
+      {
+        "name": "3",
+        "text": "喷淋浇水",
+        "value": 20,
+        "unit": "吨"
+      },
+      {
+        "name": "4",
+        "text": "修剪",
+        "value": 35,
+        "unit": "课"
+      }
+    ]
+  },
+  {
+    "name": "undone",
+    "text": "未完成",
+    "value": [
+      {
+        "name": "0",
+        "text": "病虫害防治",
+        "value": 3,
+        "unit": "处"
+      },
+      {
+        "name": "1",
+        "text": "中耕开盘",
+        "value": 5,
+        "unit": "处"
+      },
+      {
+        "name": "2",
+        "text": "施肥",
+        "value": 3,
+        "unit": "千克"
+      },
+      {
+        "name": "3",
+        "text": "喷淋浇水",
+        "value": 2,
+        "unit": "吨"
+      },
+      {
+        "name": "4",
+        "text": "修剪",
+        "value": 4,
+        "unit": "课"
+      }
+    ]
+  }
+]

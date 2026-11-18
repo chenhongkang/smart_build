@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1",
+    "text": "现有企业",
+    "value": 125,
+    "unit": "家",
+    "total": 50,
+    "percent": "企业数",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "新设企业",
+    "value": 202,
+    "unit": "家",
+    "total": 50,
+    "percent": "企业数",
+    "tendency": "down",
+    "default": false
+  }
+]

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="13px" height="6px" preserveAspectRatio="none" viewBox="0 0 26 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>直线上移动的光斑1</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#00F9FF" offset="0%"></stop>
+            <stop stop-color="#00F9FF" offset="100%"></stop>
+        </linearGradient>
+        <path d="M5712.3,1723.4 C5713.5,1716.52193 5714.1,1712.59868 5714.1,1711.63025 C5714.1,1710.1776 5713.29411,1709 5712.3,1709 C5711.30589,1709 5710.5,1710.1776 5710.5,1711.63025 C5710.5,1712.59868 5711.1,1716.52193 5712.3,1723.4 Z" id="path-2"></path>
+        <filter x="-166.7%" y="-41.7%" width="433.3%" height="215.8%" filterUnits="objectBoundingBox" id="filter-3">
+            <feMorphology radius="0.5" operator="dilate" in="SourceAlpha" result="shadowSpreadOuter1"></feMorphology>
+            <feOffset dx="0" dy="0" in="shadowSpreadOuter1" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.976470588   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-5701.000000, -1710.000000)">
+            <g id="直线上移动的光斑1" transform="translate(5712.300000, 1716.200000) scale(-1, 1) rotate(-270.000000) translate(-5712.300000, -1716.200000) ">
+                <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+            </g>
+        </g>
+    </g>
+</svg>

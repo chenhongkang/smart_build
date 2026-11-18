@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "0-30cm",
+    "value": 0,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "30-50cm",
+    "value": 0,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "50-70cm",
+    "value": 0,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "≥70cm",
+    "value": 0,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

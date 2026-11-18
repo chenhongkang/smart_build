@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1",
+    "text": "《河北省城市照明管理规定》",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "《保定市城市照明管理规定》",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "1",
+    "text": "《城市光环境景观照明设施运行维护服务规范》",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "",
+    "tendency": "up",
+    "default": false
+  }
+]

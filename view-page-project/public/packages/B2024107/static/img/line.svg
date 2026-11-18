@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="260px" height="3px" preserveAspectRatio="none" viewBox="0 0 624 2" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>矩形备份 84</title>
+    <defs>
+        <linearGradient x1="0%" y1="50.0001856%" x2="100%" y2="49.9998144%" id="linearGradient-1">
+            <stop stop-color="#005FF2" offset="0%"></stop>
+            <stop stop-color="#01ECFB" offset="22.3474451%"></stop>
+            <stop stop-color="#01F1FE" offset="50.7363809%"></stop>
+            <stop stop-color="#00E4F4" offset="73.7278294%"></stop>
+            <stop stop-color="#0B5BF5" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-5171.000000, -2013.000000)" fill="url(#linearGradient-1)">
+            <rect id="矩形备份-84" x="5171.9" y="2013.47095" width="622.8" height="1.2"></rect>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,4091 @@
+{
+  "base": {
+    "moduleName": "SeniorRing3",
+    "version": "v0.1.38",
+    "developer": "陈岩",
+    "moduleText": "渐变环形图2",
+    "updateContent": "添加支持交互处理",
+    "systemVersion": "v1.7.0",
+    "x": 700,
+    "y": 300,
+    "width": 448,
+    "height": 248
+  },
+  "configuration": [
+    {
+      "name": "code",
+      "displayName": "组件编码",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "编码",
+          "value": "SeniorRing3",
+          "type": "w-input",
+          "copyEnable": true,
+          "config": {
+            "readonly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "title",
+      "displayName": "组件名称",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "名称",
+          "value": "渐变环形图",
+          "type": "w-input"
+        }
+      ]
+    },
+    {
+      "name": "screen",
+      "displayName": "位置和尺寸",
+      "warp": "w-item",
+      "className": "rowTwo",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "x",
+          "displayName": "X",
+          "value": 706,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "X"
+          }
+        },
+        {
+          "name": "y",
+          "displayName": "Y",
+          "value": 343,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "Y"
+          }
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "value": 468,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "value": 280,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "H"
+          }
+        }
+      ]
+    },
+    {
+      "name": "customModuleName",
+      "displayName": "名称获取(用于hook中自定义获取组件)",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "名称获取(用于hook中自定义获取组件)",
+          "value": "",
+          "type": "w-input"
+        }
+      ]
+    },
+    {
+      "name": "styleTempalteConfig",
+      "displayName": "",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "styleTempalte",
+          "displayName": "样式模板",
+          "value": "",
+          "type": "w-style-template"
+        }
+      ]
+    },
+    {
+      "name": "style",
+      "displayName": "样式",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "pie",
+          "displayName": "饼图大小",
+          "className": "w100 note",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "rateLabel",
+          "displayName": "饼图占比",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "rate",
+          "displayName": "饼图占比",
+          "value": 60,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": "%"
+          }
+        },
+        {
+          "name": "innerLabel",
+          "displayName": "内圈半径",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "inner",
+          "displayName": "内圈半径",
+          "value": 81,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": "%"
+          }
+        },
+        {
+          "name": "outerLabel",
+          "displayName": "外圈半径",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "outer",
+          "displayName": "外圈半径",
+          "value": 89,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": "%"
+          }
+        },
+        {
+          "name": "gapLabel",
+          "displayName": "间隔大小",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "gap",
+          "displayName": "间隔大小",
+          "value": 17,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": ""
+          }
+        },
+        {
+          "name": "radiusLabel",
+          "displayName": "圆角",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "radius",
+          "displayName": "圆角",
+          "value": 1,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": ""
+          }
+        },
+        {
+          "name": "color",
+          "displayName": "颜色设置",
+          "value": [
+            {
+              "name": 1,
+              "color": "#40A0F8"
+            },
+            {
+              "name": 2,
+              "color": "rgba(255,255,255,1)"
+            },
+            {
+              "name": 3,
+              "color": "#FFE063"
+            },
+            {
+              "name": 4,
+              "color": "#74F7F7"
+            },
+            {
+              "name": 5,
+              "color": "#FBC331"
+            },
+            {
+              "name": 6,
+              "color": "#ffffff"
+            }
+          ],
+          "type": "w-custom-color",
+          "props": {
+            "column": [
+              {
+                "key": "name",
+                "title": "序号",
+                "width": 40
+              },
+              {
+                "key": "color",
+                "title": "颜色",
+                "slot": "color",
+                "slotIndex": [],
+                "width": 60
+              },
+              {
+                "key": "action",
+                "title": "操作",
+                "slot": "action",
+                "slotIndex": [],
+                "width": 40
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "center",
+      "displayName": "饼图中间内容",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "centerShow",
+          "displayName": "",
+          "value": true,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "textLabel",
+          "displayName": "文本",
+          "className": "w100 note",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "textLabel",
+          "displayName": "文字内容",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "text",
+          "displayName": "文字内容",
+          "className": "w70",
+          "value": "信息源",
+          "type": "w-input"
+        },
+        {
+          "name": "istextLabel",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textcustomRadio",
+          "displayName": "单选",
+          "value": "textshow",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "显示",
+              "value": "textshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不显示",
+              "value": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "fontLabel",
+          "displayName": "选择字体",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "textfontFamily",
+          "displayName": "字体",
+          "value": "庞门正道标题体-免费商用",
+          "className": "w70",
+          "type": "w-select",
+          "$interface": true,
+          "options": []
+        },
+        {
+          "name": "fontparaLabel",
+          "displayName": "粗细/大小",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "textfontWeight",
+          "displayName": "字体粗细",
+          "value": "normal",
+          "type": "w-select",
+          "className": "w44",
+          "options": [
+            {
+              "name": "常规体",
+              "value": "normal"
+            },
+            {
+              "name": "粗体",
+              "value": "bolder"
+            },
+            {
+              "name": "细体",
+              "value": "lighter"
+            }
+          ]
+        },
+        {
+          "name": "textfontSize",
+          "displayName": "字号",
+          "value": "22",
+          "type": "w-select",
+          "className": "w24",
+          "options": [
+            {
+              "name": "12",
+              "value": "12"
+            },
+            {
+              "name": "14",
+              "value": "14"
+            },
+            {
+              "name": "16",
+              "value": "16"
+            },
+            {
+              "name": "18",
+              "value": "18"
+            },
+            {
+              "name": "20",
+              "value": "20"
+            },
+            {
+              "name": "22",
+              "value": "22"
+            },
+            {
+              "name": "24",
+              "value": "24"
+            },
+            {
+              "name": "26",
+              "value": "26"
+            },
+            {
+              "name": "28",
+              "value": "28"
+            },
+            {
+              "name": "30",
+              "value": "30"
+            },
+            {
+              "name": "32",
+              "value": "32"
+            },
+            {
+              "name": "34",
+              "value": "34"
+            },
+            {
+              "name": "36",
+              "value": "36"
+            },
+            {
+              "name": "38",
+              "value": "38"
+            },
+            {
+              "name": "40",
+              "value": "40"
+            },
+            {
+              "name": "42",
+              "value": "42"
+            },
+            {
+              "name": "44",
+              "value": "44"
+            },
+            {
+              "name": "46",
+              "value": "46"
+            },
+            {
+              "name": "48",
+              "value": "48"
+            },
+            {
+              "name": "50",
+              "value": "50"
+            },
+            {
+              "name": "52",
+              "value": "52"
+            },
+            {
+              "name": "54",
+              "value": "54"
+            },
+            {
+              "name": "56",
+              "value": "56"
+            },
+            {
+              "name": "58",
+              "value": "58"
+            },
+            {
+              "name": "60",
+              "value": "60"
+            },
+            {
+              "name": "62",
+              "value": "62"
+            },
+            {
+              "name": "64",
+              "value": "64"
+            },
+            {
+              "name": "66",
+              "value": "66"
+            },
+            {
+              "name": "68",
+              "value": "68"
+            },
+            {
+              "name": "70",
+              "value": "70"
+            },
+            {
+              "name": "72",
+              "value": "72"
+            }
+          ]
+        },
+        {
+          "name": "iscolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textcolorType",
+          "displayName": "字体颜色",
+          "value": "textjianbian",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatShadowEnabled",
+              "text": "纯色",
+              "value": "textnormal"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "渐变",
+              "value": "textjianbian"
+            }
+          ]
+        },
+        {
+          "name": "iscolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textnormal"
+            ]
+          }
+        },
+        {
+          "name": "textcolor",
+          "displayName": "颜色",
+          "value": "#fff",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "textnormal"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isjianbianLabel",
+          "displayName": "渐变颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textjianbian"
+            ]
+          }
+        },
+        {
+          "name": "textStartcolor",
+          "displayName": "渐变颜色",
+          "value": "rgba(124,255,227,1)",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "textjianbian"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isjianbianLabel",
+          "displayName": "",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textjianbian"
+            ]
+          }
+        },
+        {
+          "name": "textendcolor",
+          "displayName": "渐变颜色",
+          "value": "rgba(216, 216, 216, 1)",
+          "type": "w-color-picker",
+          "needRelation": true,
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "textjianbian"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isshadowLabel",
+          "displayName": "阴影效果",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "shadowcustomRadio",
+          "displayName": "单选",
+          "value": "textShadowhidden",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatShadowEnabled",
+              "text": "开启",
+              "value": "textShadowshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不开启",
+              "value": "textShadowhidden"
+            }
+          ]
+        },
+        {
+          "name": "textshadowLabel",
+          "displayName": "阴影颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          }
+        },
+        {
+          "name": "textShadowColor",
+          "displayName": "阴影颜色",
+          "value": "#6FFFF1",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowLabel",
+          "displayName": "偏移距离",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowOffsetX",
+          "displayName": "X偏移",
+          "value": "",
+          "type": "w-input-number",
+          "className": "w35",
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          },
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "shadowOffsetY",
+          "displayName": "Y偏移",
+          "value": "",
+          "type": "w-input-number",
+          "className": "w35",
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          },
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "badiusLabel",
+          "displayName": "模糊半径",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowBlurRadius",
+          "displayName": "模糊半径",
+          "value": 4,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0
+          },
+          "relation": {
+            "$&&": [
+              "textShadowshow"
+            ]
+          }
+        },
+        {
+          "name": "lineLabel",
+          "displayName": "",
+          "className": "w100",
+          "value": "",
+          "type": "w-line"
+        },
+        {
+          "name": "valueLabel",
+          "displayName": "数值",
+          "className": "w100 note",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "isvalueLabel",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valuecustomRadio",
+          "displayName": "单选",
+          "value": "valueshow",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "显示",
+              "value": "valueshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不显示",
+              "value": "valuehidden"
+            }
+          ]
+        },
+        {
+          "name": "fontLabel",
+          "displayName": "选择字体",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "valuefontFamily",
+          "displayName": "字体",
+          "value": "庞门正道标题体-免费商用",
+          "className": "w70",
+          "type": "w-select",
+          "$interface": true,
+          "options": []
+        },
+        {
+          "name": "fontparaLabel",
+          "displayName": "粗细/大小",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "valuefontWeight",
+          "displayName": "字体粗细",
+          "value": "bolder",
+          "type": "w-select",
+          "className": "w44",
+          "options": [
+            {
+              "name": "常规体",
+              "value": "normal"
+            },
+            {
+              "name": "粗体",
+              "value": "bolder"
+            },
+            {
+              "name": "细体",
+              "value": "lighter"
+            }
+          ]
+        },
+        {
+          "name": "valuefontSize",
+          "displayName": "字号",
+          "value": "30",
+          "type": "w-select",
+          "className": "w24",
+          "options": [
+            {
+              "name": "12",
+              "value": "12"
+            },
+            {
+              "name": "14",
+              "value": "14"
+            },
+            {
+              "name": "16",
+              "value": "16"
+            },
+            {
+              "name": "18",
+              "value": "18"
+            },
+            {
+              "name": "20",
+              "value": "20"
+            },
+            {
+              "name": "22",
+              "value": "22"
+            },
+            {
+              "name": "24",
+              "value": "24"
+            },
+            {
+              "name": "26",
+              "value": "26"
+            },
+            {
+              "name": "28",
+              "value": "28"
+            },
+            {
+              "name": "30",
+              "value": "30"
+            },
+            {
+              "name": "32",
+              "value": "32"
+            },
+            {
+              "name": "34",
+              "value": "34"
+            },
+            {
+              "name": "36",
+              "value": "36"
+            },
+            {
+              "name": "38",
+              "value": "38"
+            },
+            {
+              "name": "40",
+              "value": "40"
+            },
+            {
+              "name": "42",
+              "value": "42"
+            },
+            {
+              "name": "44",
+              "value": "44"
+            },
+            {
+              "name": "46",
+              "value": "46"
+            },
+            {
+              "name": "48",
+              "value": "48"
+            },
+            {
+              "name": "50",
+              "value": "50"
+            },
+            {
+              "name": "52",
+              "value": "52"
+            },
+            {
+              "name": "54",
+              "value": "54"
+            },
+            {
+              "name": "56",
+              "value": "56"
+            },
+            {
+              "name": "58",
+              "value": "58"
+            },
+            {
+              "name": "60",
+              "value": "60"
+            },
+            {
+              "name": "62",
+              "value": "62"
+            },
+            {
+              "name": "64",
+              "value": "64"
+            },
+            {
+              "name": "66",
+              "value": "66"
+            },
+            {
+              "name": "68",
+              "value": "68"
+            },
+            {
+              "name": "70",
+              "value": "70"
+            },
+            {
+              "name": "72",
+              "value": "72"
+            }
+          ]
+        },
+        {
+          "name": "iscolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valuecolorType",
+          "displayName": "字体颜色",
+          "value": "valuenormal",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatShadowEnabled",
+              "text": "纯色",
+              "value": "valuenormal"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "渐变",
+              "value": "valuejinbian"
+            }
+          ]
+        },
+        {
+          "name": "iscolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "valuenormal"
+            ]
+          }
+        },
+        {
+          "name": "valuecolor",
+          "displayName": "颜色",
+          "value": "#fff",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "valuenormal"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isjianbianLabel",
+          "displayName": "渐变颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "valuejinbian"
+            ]
+          }
+        },
+        {
+          "name": "valueStartcolor",
+          "displayName": "渐变颜色",
+          "value": "#7cf9ffff",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "valuejinbian"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isjianbianLabel",
+          "displayName": "",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "valuejinbian"
+            ]
+          }
+        },
+        {
+          "name": "valueendcolor",
+          "displayName": "渐变颜色",
+          "value": "#d8d8d8ff",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "valuejinbian"
+            ]
+          },
+          "className": "w70"
+        },
+        {
+          "name": "isshadowLabel",
+          "displayName": "阴影效果",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valueshadowcustomRadio",
+          "displayName": "单选",
+          "value": "valueShadowhidden",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatShadowEnabled",
+              "text": "开启",
+              "value": "valueShadowshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不开启",
+              "value": "valueShadowhidden"
+            }
+          ]
+        },
+        {
+          "name": "valueshadowLabel",
+          "displayName": "阴影颜色",
+          "value": "",
+          "type": "w-label",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "className": "w30"
+        },
+        {
+          "name": "valueShadowColor",
+          "displayName": "阴影颜色",
+          "value": "#6FFFF1",
+          "type": "w-color-picker",
+          "className": "w70",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "props": {
+            "isShowInput": true
+          }
+        },
+        {
+          "name": "badiusLabel",
+          "displayName": "偏移距离",
+          "value": "",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valueshadowOffsetX",
+          "displayName": "X偏移",
+          "value": "",
+          "type": "w-input-number",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "className": "w35",
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "valueshadowOffsetY",
+          "displayName": "Y偏移",
+          "value": "",
+          "type": "w-input-number",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "className": "w35",
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "badiusLabel",
+          "displayName": "模糊距离",
+          "value": "",
+          "type": "w-label",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "className": "w0"
+        },
+        {
+          "name": "valueBlurRadius",
+          "displayName": "模糊半径",
+          "value": 4,
+          "type": "w-input-number",
+          "relation": {
+            "$&&": [
+              "valueShadowshow"
+            ]
+          },
+          "className": "w70",
+          "config": {
+            "min": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "legend",
+      "displayName": "图例",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "config": {
+        "align": "horizon"
+      },
+      "value": [
+        {
+          "name": "legendShow",
+          "displayName": "",
+          "value": true,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "text",
+          "displayName": "文字",
+          "value": "",
+          "type": "w-label",
+          "className": "w100 note"
+        },
+        {
+          "name": "textfamilyLabel",
+          "displayName": "选择字体",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textfontFamily",
+          "displayName": "字体",
+          "value": "auto",
+          "className": "w70",
+          "type": "w-select",
+          "$interface": true,
+          "options": []
+        },
+        {
+          "name": "textsizeLabel",
+          "displayName": "粗细/大小",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textfontWeight",
+          "displayName": "字体粗细",
+          "value": "normal",
+          "type": "w-select",
+          "className": "w44",
+          "options": [
+            {
+              "name": "常规体",
+              "value": "normal"
+            },
+            {
+              "name": "粗体",
+              "value": "bolder"
+            },
+            {
+              "name": "细体",
+              "value": "lighter"
+            }
+          ]
+        },
+        {
+          "name": "textfontSize",
+          "displayName": "字号",
+          "value": "16",
+          "type": "w-select",
+          "className": "w24",
+          "options": [
+            {
+              "name": "12",
+              "value": "12"
+            },
+            {
+              "name": "14",
+              "value": "14"
+            },
+            {
+              "name": "16",
+              "value": "16"
+            },
+            {
+              "name": "18",
+              "value": "18"
+            },
+            {
+              "name": "20",
+              "value": "20"
+            },
+            {
+              "name": "22",
+              "value": "22"
+            },
+            {
+              "name": "24",
+              "value": "24"
+            },
+            {
+              "name": "26",
+              "value": "26"
+            },
+            {
+              "name": "28",
+              "value": "28"
+            },
+            {
+              "name": "30",
+              "value": "30"
+            },
+            {
+              "name": "32",
+              "value": "32"
+            },
+            {
+              "name": "34",
+              "value": "34"
+            },
+            {
+              "name": "36",
+              "value": "36"
+            },
+            {
+              "name": "38",
+              "value": "38"
+            },
+            {
+              "name": "40",
+              "value": "40"
+            },
+            {
+              "name": "42",
+              "value": "42"
+            },
+            {
+              "name": "44",
+              "value": "44"
+            },
+            {
+              "name": "46",
+              "value": "46"
+            },
+            {
+              "name": "48",
+              "value": "48"
+            },
+            {
+              "name": "50",
+              "value": "50"
+            },
+            {
+              "name": "52",
+              "value": "52"
+            },
+            {
+              "name": "54",
+              "value": "54"
+            },
+            {
+              "name": "56",
+              "value": "56"
+            },
+            {
+              "name": "58",
+              "value": "58"
+            },
+            {
+              "name": "60",
+              "value": "60"
+            },
+            {
+              "name": "62",
+              "value": "62"
+            },
+            {
+              "name": "64",
+              "value": "64"
+            },
+            {
+              "name": "66",
+              "value": "66"
+            },
+            {
+              "name": "68",
+              "value": "68"
+            },
+            {
+              "name": "70",
+              "value": "70"
+            },
+            {
+              "name": "72",
+              "value": "72"
+            }
+          ]
+        },
+        {
+          "name": "textcolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textColorcustomRadio",
+          "displayName": "单选",
+          "value": "texthidden",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "饼图色",
+              "value": "textshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "自定义",
+              "value": "texthidden"
+            }
+          ]
+        },
+        {
+          "name": "textcolorLabel",
+          "displayName": "自定义色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "textColor",
+          "displayName": "字体颜色",
+          "value": "#fff",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          }
+        },
+        {
+          "name": "lineLabel",
+          "displayName": "",
+          "className": "w100",
+          "value": "",
+          "type": "w-line"
+        },
+        {
+          "name": "value",
+          "displayName": "数值",
+          "value": "",
+          "type": "w-label",
+          "className": "w100 note"
+        },
+        {
+          "name": "valuefamilyLabel",
+          "displayName": "选择字体",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valuefontFamily",
+          "displayName": "字体",
+          "value": "DIN-Regular",
+          "className": "w70",
+          "type": "w-select",
+          "$interface": true,
+          "options": []
+        },
+        {
+          "name": "valuesizeLabel",
+          "displayName": "粗细/大小",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valuefontWeight",
+          "displayName": "字体粗细",
+          "value": "bolder",
+          "type": "w-select",
+          "className": "w44",
+          "options": [
+            {
+              "name": "常规体",
+              "value": "normal"
+            },
+            {
+              "name": "粗体",
+              "value": "bolder"
+            },
+            {
+              "name": "细体",
+              "value": "lighter"
+            }
+          ]
+        },
+        {
+          "name": "valuefontSize",
+          "displayName": "字号",
+          "value": "16",
+          "type": "w-select",
+          "className": "w24",
+          "options": [
+            {
+              "name": "12",
+              "value": "12"
+            },
+            {
+              "name": "14",
+              "value": "14"
+            },
+            {
+              "name": "16",
+              "value": "16"
+            },
+            {
+              "name": "18",
+              "value": "18"
+            },
+            {
+              "name": "20",
+              "value": "20"
+            },
+            {
+              "name": "22",
+              "value": "22"
+            },
+            {
+              "name": "24",
+              "value": "24"
+            },
+            {
+              "name": "26",
+              "value": "26"
+            },
+            {
+              "name": "28",
+              "value": "28"
+            },
+            {
+              "name": "30",
+              "value": "30"
+            },
+            {
+              "name": "32",
+              "value": "32"
+            },
+            {
+              "name": "34",
+              "value": "34"
+            },
+            {
+              "name": "36",
+              "value": "36"
+            },
+            {
+              "name": "38",
+              "value": "38"
+            },
+            {
+              "name": "40",
+              "value": "40"
+            },
+            {
+              "name": "42",
+              "value": "42"
+            },
+            {
+              "name": "44",
+              "value": "44"
+            },
+            {
+              "name": "46",
+              "value": "46"
+            },
+            {
+              "name": "48",
+              "value": "48"
+            },
+            {
+              "name": "50",
+              "value": "50"
+            },
+            {
+              "name": "52",
+              "value": "52"
+            },
+            {
+              "name": "54",
+              "value": "54"
+            },
+            {
+              "name": "56",
+              "value": "56"
+            },
+            {
+              "name": "58",
+              "value": "58"
+            },
+            {
+              "name": "60",
+              "value": "60"
+            },
+            {
+              "name": "62",
+              "value": "62"
+            },
+            {
+              "name": "64",
+              "value": "64"
+            },
+            {
+              "name": "66",
+              "value": "66"
+            },
+            {
+              "name": "68",
+              "value": "68"
+            },
+            {
+              "name": "70",
+              "value": "70"
+            },
+            {
+              "name": "72",
+              "value": "72"
+            }
+          ]
+        },
+        {
+          "name": "valuecolorLabel",
+          "displayName": "字体颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valueColorcustomRadio",
+          "displayName": "单选",
+          "value": "valuehidden",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "饼图色",
+              "value": "valueshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "自定义",
+              "value": "valuehidden"
+            }
+          ]
+        },
+        {
+          "name": "valuecolorLabel",
+          "displayName": "自定义色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "valueColor",
+          "displayName": "字体颜色",
+          "value": "#fff",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          }
+        },
+        {
+          "name": "precisionLabel",
+          "displayName": "小数位数",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "valuePrecision",
+          "displayName": "小数位数",
+          "className": "w70",
+          "value": 0,
+          "type": "w-input-number",
+          "config": {
+            "suffix": "位",
+            "min": 0
+          }
+        },
+        {
+          "name": "lineLabel",
+          "displayName": "",
+          "className": "w100",
+          "value": "",
+          "type": "w-line"
+        },
+        {
+          "name": "percent",
+          "displayName": "百分比",
+          "value": "",
+          "type": "w-label",
+          "className": "w100 note"
+        },
+        {
+          "name": "ispercentLabel",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "percentcustomRadio",
+          "displayName": "单选",
+          "value": "hidden",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "显示",
+              "value": "show"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不显示",
+              "value": "hidden"
+            }
+          ]
+        },
+        {
+          "name": "percentfamilyLabel",
+          "displayName": "选择字体",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "percentfontFamily",
+          "displayName": "字体",
+          "value": "auto",
+          "className": "w70",
+          "type": "w-select",
+          "$interface": true,
+          "options": []
+        },
+        {
+          "name": "percentsizeLabel",
+          "displayName": "粗细/大小",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "percentfontWeight",
+          "displayName": "字体粗细",
+          "value": "normal",
+          "type": "w-select",
+          "className": "w44",
+          "options": [
+            {
+              "name": "常规体",
+              "value": "normal"
+            },
+            {
+              "name": "粗体",
+              "value": "bolder"
+            },
+            {
+              "name": "细体",
+              "value": "lighter"
+            }
+          ]
+        },
+        {
+          "name": "percentfontSize",
+          "displayName": "字号",
+          "value": "14",
+          "type": "w-select",
+          "className": "w24",
+          "options": [
+            {
+              "name": "12",
+              "value": "12"
+            },
+            {
+              "name": "14",
+              "value": "14"
+            },
+            {
+              "name": "16",
+              "value": "16"
+            },
+            {
+              "name": "18",
+              "value": "18"
+            },
+            {
+              "name": "20",
+              "value": "20"
+            },
+            {
+              "name": "22",
+              "value": "22"
+            },
+            {
+              "name": "24",
+              "value": "24"
+            },
+            {
+              "name": "26",
+              "value": "26"
+            },
+            {
+              "name": "28",
+              "value": "28"
+            },
+            {
+              "name": "30",
+              "value": "30"
+            },
+            {
+              "name": "32",
+              "value": "32"
+            },
+            {
+              "name": "34",
+              "value": "34"
+            },
+            {
+              "name": "36",
+              "value": "36"
+            },
+            {
+              "name": "38",
+              "value": "38"
+            },
+            {
+              "name": "40",
+              "value": "40"
+            },
+            {
+              "name": "42",
+              "value": "42"
+            },
+            {
+              "name": "44",
+              "value": "44"
+            },
+            {
+              "name": "46",
+              "value": "46"
+            },
+            {
+              "name": "48",
+              "value": "48"
+            },
+            {
+              "name": "50",
+              "value": "50"
+            },
+            {
+              "name": "52",
+              "value": "52"
+            },
+            {
+              "name": "54",
+              "value": "54"
+            },
+            {
+              "name": "56",
+              "value": "56"
+            },
+            {
+              "name": "58",
+              "value": "58"
+            },
+            {
+              "name": "60",
+              "value": "60"
+            },
+            {
+              "name": "62",
+              "value": "62"
+            },
+            {
+              "name": "64",
+              "value": "64"
+            },
+            {
+              "name": "66",
+              "value": "66"
+            },
+            {
+              "name": "68",
+              "value": "68"
+            },
+            {
+              "name": "70",
+              "value": "70"
+            },
+            {
+              "name": "72",
+              "value": "72"
+            }
+          ]
+        },
+        {
+          "name": "isColorLabel",
+          "displayName": "颜色设置",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "percentColorcustomRadio",
+          "displayName": "单选",
+          "value": "show",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatEnabled",
+              "text": "饼图色",
+              "value": "percentshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "自定义",
+              "value": "percenthidden"
+            }
+          ]
+        },
+        {
+          "name": "percentcolorLabel",
+          "displayName": "自定义色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "percentColor",
+          "displayName": "字体颜色",
+          "value": "#fff",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          }
+        },
+        {
+          "name": "precisionLabel",
+          "displayName": "小数位数",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "percentPrecision",
+          "displayName": "小数位数",
+          "className": "w70",
+          "value": 0,
+          "type": "w-input-number",
+          "config": {
+            "suffix": "位",
+            "min": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "selectConfig",
+      "displayName": "选中样式",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "selectShow",
+          "displayName": "",
+          "value": true,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "interactiveDealLabel",
+          "displayName": "交互处理(目前不支持弹窗交互取消选中)",
+          "className": "w100 note",
+          "type": "w-label"
+        },
+        {
+          "name": "interactiveTypeLabel",
+          "displayName": "处理方式",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "interactiveType",
+          "displayName": "处理方式",
+          "value": "autoReverse",
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "取消选中交互自动取反",
+              "value": "autoReverse"
+            },
+            {
+              "name": "根据选中状态自定义配置",
+              "value": "customConfig"
+            }
+          ]
+        },
+        {
+          "name": "line",
+          "displayName": "分割线",
+          "className": "w100",
+          "type": "w-line"
+        },
+        {
+          "name": "border",
+          "displayName": "边框",
+          "value": "",
+          "className": "w100 note",
+          "type": "w-label"
+        },
+        {
+          "name": "isShowLabel",
+          "displayName": "是否显示",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "isShow",
+          "displayName": "是否显示",
+          "value": "hide",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "show",
+              "text": "显示",
+              "value": "show"
+            },
+            {
+              "name": "hide",
+              "text": "不显示",
+              "value": "hide"
+            }
+          ]
+        },
+        {
+          "name": "borderLabel",
+          "displayName": "类型/粗细",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "lineshape",
+          "displayName": "样式",
+          "value": "solid",
+          "type": "w-select",
+          "className": "w35",
+          "options": [
+            {
+              "name": "实线",
+              "value": "solid"
+            },
+            {
+              "name": "虚线",
+              "value": "dashed"
+            },
+            {
+              "name": "点状",
+              "value": "dotted"
+            }
+          ]
+        },
+        {
+          "name": "borderWidth",
+          "displayName": "边框宽度",
+          "value": 1,
+          "type": "w-input-number",
+          "className": "w35",
+          "config": {
+            "min": 1,
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "borderColorLabel",
+          "displayName": "颜色",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "borderColor",
+          "displayName": "边框颜色",
+          "value": "rgba(216,216,216,0.17)",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "className": "w70"
+        },
+        {
+          "name": "bg",
+          "displayName": "背景",
+          "value": "",
+          "className": "w100 note",
+          "type": "w-label"
+        },
+        {
+          "name": "bgColorLabel",
+          "displayName": "颜色",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "bgColor",
+          "displayName": "背景颜色",
+          "value": "rgba(216,216,216,0.17)",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "className": "w70"
+        }
+      ]
+    },
+    {
+      "name": "otherConfig",
+      "displayName": "其他设置",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "circleConfig",
+          "displayName": "饼图中间圆形样式",
+          "value": "",
+          "className": "w100 note",
+          "type": "w-label"
+        },
+        {
+          "name": "isShowLabel",
+          "displayName": "是否显示",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "isBgShow",
+          "displayName": "是否显示",
+          "value": "bgHide",
+          "type": "w-custom-radio",
+          "className": "w70",
+          "options": [
+            {
+              "name": "show",
+              "text": "显示",
+              "value": "bgShow"
+            },
+            {
+              "name": "hide",
+              "text": "不显示",
+              "value": "bgHide"
+            }
+          ]
+        },
+        {
+          "name": "widthLabel",
+          "displayName": "圆形直径",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "width",
+          "displayName": "圆形直径",
+          "value": 70,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "bgColorLabel",
+          "displayName": "背景颜色",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "bgColor",
+          "displayName": "背景颜色",
+          "value": "#050E25",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "className": "w70"
+        },
+        {
+          "name": "borderColorLabel",
+          "displayName": "边框颜色",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "borderColor",
+          "displayName": "边框颜色",
+          "value": "#306E9E",
+          "type": "w-color-picker",
+          "props": {
+            "isShowInput": true
+          },
+          "className": "w70"
+        },
+        {
+          "name": "borderWidthLabel",
+          "displayName": "边框宽度",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "borderWidth",
+          "displayName": "边框宽度",
+          "value": 1,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 1,
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "isshadowLabel",
+          "displayName": "阴影效果",
+          "value": "",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "shadowcustomRadio",
+          "displayName": "单选",
+          "value": "shadowhidden",
+          "type": "w-custom-radio",
+          "needRelation": true,
+          "className": "w70",
+          "options": [
+            {
+              "name": "floatShadowEnabled",
+              "text": "开启",
+              "value": "shadowshow"
+            },
+            {
+              "name": "waveEnabled",
+              "text": "不开启",
+              "value": "shadowhidden"
+            }
+          ]
+        },
+        {
+          "name": "shadowLabel",
+          "displayName": "阴影颜色",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowColor",
+          "displayName": "阴影颜色",
+          "value": "#0090FF",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          },
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowLabel",
+          "displayName": "偏移距离",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowOffsetX",
+          "displayName": "X偏移",
+          "value": "",
+          "type": "w-input-number",
+          "className": "w35",
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          },
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "shadowOffsetY",
+          "displayName": "Y偏移",
+          "value": "",
+          "type": "w-input-number",
+          "className": "w35",
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          },
+          "config": {
+            "min": 0
+          }
+        },
+        {
+          "name": "badiusLabel",
+          "displayName": "模糊半径",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          }
+        },
+        {
+          "name": "shadowBlurRadius",
+          "displayName": "模糊半径",
+          "value": 4,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0
+          },
+          "relation": {
+            "$&&": [
+              "shadowshow"
+            ]
+          }
+        },
+        {
+          "name": "lineLabel",
+          "displayName": "",
+          "className": "w100",
+          "value": "",
+          "type": "w-line"
+        },
+        {
+          "name": "legendAdvConfig",
+          "displayName": "图例高级配置",
+          "value": "",
+          "className": "w100 note",
+          "type": "w-label"
+        },
+        {
+          "name": "legendPositionLabel",
+          "displayName": "图例位置",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "legendPosition",
+          "displayName": "图例位置",
+          "value": "row",
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "饼图右侧",
+              "value": "row"
+            },
+            {
+              "name": "饼图下方",
+              "value": "column"
+            }
+          ]
+        },
+        {
+          "name": "legendRowLabel",
+          "displayName": "排列方式",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "legendRow",
+          "displayName": "排列方式",
+          "value": 1,
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "1列",
+              "value": 1
+            },
+            {
+              "name": "2列",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "name": "legendHeightLabel",
+          "displayName": "图例行高",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "legendHeight",
+          "displayName": "图例行高",
+          "className": "w70",
+          "value": 43,
+          "type": "w-input-number",
+          "config": {
+            "suffix": "px",
+            "min": 0
+          }
+        },
+        {
+          "name": "dotRadiusLabel",
+          "displayName": "圆点半径",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "dotRadius",
+          "displayName": "圆点半径",
+          "className": "w70",
+          "value": 4,
+          "type": "w-input-number",
+          "config": {
+            "suffix": "px",
+            "min": 0
+          }
+        },
+        {
+          "name": "legendLayoutLabel",
+          "displayName": "图例布局",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "legendLayout",
+          "displayName": "",
+          "value": [
+            {
+              "name": "文本",
+              "size": "90",
+              "select": "left"
+            },
+            {
+              "name": "数据",
+              "size": "40",
+              "select": "center"
+            },
+            {
+              "name": "百分比",
+              "size": 40,
+              "select": "right"
+            }
+          ],
+          "type": "w-custom-color",
+          "props": {
+            "showHeader": false,
+            "selectList": [
+              {
+                "name": "居中",
+                "value": "center"
+              },
+              {
+                "name": "左对齐",
+                "value": "left"
+              },
+              {
+                "name": "右对齐",
+                "value": "right"
+              }
+            ],
+            "column": [
+              {
+                "key": "name",
+                "title": "内容",
+                "width": 60
+              },
+              {
+                "key": "size",
+                "title": "列宽(px)",
+                "slot": "size",
+                "width": 70
+              },
+              {
+                "key": "select",
+                "title": "对齐方式",
+                "slot": "select"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "noDataConfig",
+      "displayName": "无数据配置",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "show",
+          "displayName": "开启",
+          "value": true,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "noData",
+          "displayName": "无数据",
+          "value": {
+            "layout": "top",
+            "type": "image",
+            "text": "暂无数据",
+            "imageUrl": "/files/iconfont/illustration/5pqC5peg5pWw5o2uLem7mOiupOWbvg.png",
+            "textStyle": {
+              "fontSize": "24px",
+              "fontFamily": "auto",
+              "fontWeight": "bolder",
+              "color": "#fff",
+              "background-image": "linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 30%, #31DEFB 100%)",
+              "-webkit-background-clip": "text",
+              "-webkit-text-fill-color": "transparent"
+            },
+            "imageStyle": {
+              "objectFit": "contain",
+              "width": "50%"
+            }
+          },
+          "type": "w-no-data-config",
+          "template": [
+            {
+              "name": "noDataConfig",
+              "displayName": "无数据配置",
+              "value": [
+                {
+                  "name": "typeLabel",
+                  "displayName": "样式类型",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label"
+                },
+                {
+                  "name": "type",
+                  "displayName": "样式类型",
+                  "value": "image",
+                  "type": "w-custom-radio",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "text",
+                      "text": "默认样式",
+                      "value": "text"
+                    },
+                    {
+                      "name": "image",
+                      "text": "自定义图片",
+                      "value": "image"
+                    }
+                  ]
+                },
+                {
+                  "name": "textConfig",
+                  "displayName": "文本配置",
+                  "value": "",
+                  "className": "w100 note",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textLabel",
+                  "displayName": "文本",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "text",
+                  "displayName": "文本",
+                  "value": "暂无数据",
+                  "type": "w-input",
+                  "className": "w70",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "layoutLabel",
+                  "displayName": "布局方式",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "layout",
+                  "displayName": "布局方式",
+                  "value": "top",
+                  "type": "w-custom-radio",
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "top",
+                      "text": "居上",
+                      "value": "top"
+                    },
+                    {
+                      "name": "center",
+                      "text": "居中",
+                      "value": "center"
+                    },
+                    {
+                      "name": "bottom",
+                      "text": "居下",
+                      "value": "bottom"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textFontFamilyLabel",
+                  "displayName": "选择字体",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textFontFamily",
+                  "displayName": "选择字体",
+                  "value": "auto",
+                  "className": "w70",
+                  "type": "w-select",
+                  "$interface": true,
+                  "options": [
+                    {
+                      "name": "默认",
+                      "value": "auto"
+                    },
+                    {
+                      "id": "1d833015-8a9c-4f0f-88c4-6a9540d385a8",
+                      "realName": "Source-KeynoteartHans-Regular演示斜黑体",
+                      "storeName": "Source-KeynoteartHans-Regular演示斜黑体",
+                      "description": null,
+                      "path": "/files/iconfont/font/KFNvdXJjZS1LZXlub3RlYXJ0SGFucy1SZWd1bGFyKea8lOekuuaWnOm7keS9kw.otf",
+                      "length": 10041147,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-13 14:27:58",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "685d18fc4ff56133fa2775f96a2d372bb483b102df045a0fde1da889cbbb5fc3",
+                      "thumbnail": null,
+                      "name": "Source-KeynoteartHans-Regular演示斜黑体",
+                      "value": "Source-KeynoteartHans-Regular演示斜黑体"
+                    },
+                    {
+                      "id": "929e88a0-c91e-4f88-87af-0e098a6ad5d0",
+                      "realName": "D-DINExp-Italic",
+                      "storeName": "D-DINExp-Italic",
+                      "description": null,
+                      "path": "/files/iconfont/font/KEQtRElORXhwLUl0YWxpYylELURJTkV4cC1JdGFsaWM.ttf",
+                      "length": 37302,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-13 14:27:57",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "08e81b20fe7a966170dc598f4ef1f5af1823ba3fb065b0369e3de78679ec7270",
+                      "thumbnail": null,
+                      "name": "D-DINExp-Italic",
+                      "value": "D-DINExp-Italic"
+                    },
+                    {
+                      "id": "be8eb352-e359-4ac6-bb99-053850b1f0e9",
+                      "realName": "D-DIN",
+                      "storeName": "D-DIN",
+                      "description": null,
+                      "path": "/files/iconfont/font/RC1ESU4.ttf",
+                      "length": 45540,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:17:45",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "b7eb356baee14b279e4fd03daede750fecd64fd8e0998378a19501d2f74e2621",
+                      "thumbnail": null,
+                      "name": "D-DIN",
+                      "value": "D-DIN"
+                    },
+                    {
+                      "id": "4b924c26-f410-493a-b838-58d82883b032",
+                      "realName": "wk-lcd",
+                      "storeName": "wk-lcd",
+                      "description": null,
+                      "path": "/files/iconfont/font/d2stbGNk.ttf",
+                      "length": 15917,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2022-12-07 14:03:23",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "7c5d073a201ae6a64cbdce66c6a232ef7db911ce7e112cba33c9635a5ab5cf27",
+                      "thumbnail": null,
+                      "name": "wk-lcd",
+                      "value": "wk-lcd"
+                    },
+                    {
+                      "id": "e6a62c49-51e7-4192-94af-691486ca1908",
+                      "realName": "小米字体",
+                      "storeName": "小米字体",
+                      "description": null,
+                      "path": "/files/iconfont/font/5bCP57Gz5a2X5L2T.ttf",
+                      "length": 7922645,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2022-01-06 20:09:56",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "3438d95f3a4d874afb7b39a45572242b",
+                      "thumbnail": null,
+                      "name": "小米字体",
+                      "value": "小米字体"
+                    },
+                    {
+                      "id": "5b2787a3-a327-4dd7-a15e-e724e8693c3f",
+                      "realName": "斗鱼追光体2",
+                      "storeName": "斗鱼追光体2",
+                      "description": null,
+                      "path": "/files/iconfont/font/5paX6bG86L+95YWJ5L2TMi4w.ttf",
+                      "length": 5156669,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2022-01-06 20:09:56",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "63e628d39c0958e41b1f4cbf71c06c89",
+                      "thumbnail": null,
+                      "name": "斗鱼追光体2",
+                      "value": "斗鱼追光体2"
+                    },
+                    {
+                      "id": "31e90a7c-a227-4ac2-a456-9fe174574979",
+                      "realName": "阿里巴巴普惠体-Regular",
+                      "storeName": "阿里巴巴普惠体-Regular",
+                      "description": null,
+                      "path": "/files/iconfont/font/6Zi6YeM5be05be05pmu5oOg5L2TLVJlZ3VsYXI.ttf",
+                      "length": 9716898,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:27",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "0b6ad0f700ec70ee9f0c6b5ef9e50077",
+                      "thumbnail": null,
+                      "name": "阿里巴巴普惠体-Regular",
+                      "value": "阿里巴巴普惠体-Regular"
+                    },
+                    {
+                      "id": "72b9aed1-a7c6-4843-a4a1-dbad7544c0dd",
+                      "realName": "方正黑体简体",
+                      "storeName": "方正黑体简体",
+                      "description": null,
+                      "path": "/files/iconfont/font/5pa55q2j6buR5L2T566A5L2T.ttf",
+                      "length": 3184504,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "e1ff1c12e72c5b641dc39e3192704d84",
+                      "thumbnail": null,
+                      "name": "方正黑体简体",
+                      "value": "方正黑体简体"
+                    },
+                    {
+                      "id": "d745765d-37db-44ed-99aa-54319e432637",
+                      "realName": "DIN Alternate-Regular",
+                      "storeName": "DIN Alternate-Regular",
+                      "description": null,
+                      "path": "/files/iconfont/font/RElOIEFsdGVybmF0ZS1SZWd1bGFy.otf",
+                      "length": 22860,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "318757116eee5ef2e68e46ec5cc2d9b2",
+                      "thumbnail": null,
+                      "name": "DIN Alternate-Regular",
+                      "value": "DIN Alternate-Regular"
+                    },
+                    {
+                      "id": "96f7970a-00e3-4d2c-89ad-c3e06633e7af",
+                      "realName": "联盟起艺卢帅正锐黑体",
+                      "storeName": "联盟起艺卢帅正锐黑体",
+                      "description": null,
+                      "path": "/files/iconfont/font/6IGU55uf6LW36Im65Y2i5biF5q2j6ZSQ6buR5L2T.ttf",
+                      "length": 1384285,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "f31712bae7aeb492299a2e9add2d47b5",
+                      "thumbnail": null,
+                      "name": "联盟起艺卢帅正锐黑体",
+                      "value": "联盟起艺卢帅正锐黑体"
+                    },
+                    {
+                      "id": "61275c07-d0d7-4140-96ff-6c0be220e683",
+                      "realName": "阿里巴巴普惠体-Bold",
+                      "storeName": "阿里巴巴普惠体-Bold",
+                      "description": null,
+                      "path": "/files/iconfont/font/6Zi6YeM5be05be05pmu5oOg5L2TLUJvbGQ.ttf",
+                      "length": 9310280,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "d97bf22e3c70f1befe2e0711a1f8691c",
+                      "thumbnail": null,
+                      "name": "阿里巴巴普惠体-Bold",
+                      "value": "阿里巴巴普惠体-Bold"
+                    },
+                    {
+                      "id": "49738e71-40d8-49a4-9551-484f11121063",
+                      "realName": "方正楷体简体",
+                      "storeName": "方正楷体简体",
+                      "description": null,
+                      "path": "/files/iconfont/font/5pa55q2j5qW35L2T566A5L2T.ttf",
+                      "length": 3926435,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "1b2d098c2a8904d2eb9fde3ae37f87ea",
+                      "thumbnail": null,
+                      "name": "方正楷体简体",
+                      "value": "方正楷体简体"
+                    },
+                    {
+                      "id": "2a50766e-9141-44c0-9fa5-12695598c519",
+                      "realName": "思源黑体SourceHanSansCN-Medium",
+                      "storeName": "思源黑体SourceHanSansCN-Medium",
+                      "description": null,
+                      "path": "/files/iconfont/font/5oCd5rqQ6buR5L2TU291cmNlSGFuU2Fuc0NOLU1lZGl1bQ.otf",
+                      "length": 8388279,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:32:26",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "dcb1c5a9b1be69c0843201594e256af0",
+                      "thumbnail": null,
+                      "name": "思源黑体SourceHanSansCN-Medium",
+                      "value": "思源黑体SourceHanSansCN-Medium"
+                    },
+                    {
+                      "id": "7050c868-819c-426f-8dc5-024d245a427d",
+                      "realName": "思源黑体 CN-Regular",
+                      "storeName": "思源黑体 CN-Regular",
+                      "description": null,
+                      "path": "/files/iconfont/font/5oCd5rqQ6buR5L2TIENOLVJlZ3VsYXI.otf",
+                      "length": 8357611,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:39",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "80a7daf27b051dbda6a6f26a9c21945e",
+                      "thumbnail": null,
+                      "name": "思源黑体 CN-Regular",
+                      "value": "思源黑体 CN-Regular"
+                    },
+                    {
+                      "id": "4402e639-189b-4916-bc9a-9136a4581135",
+                      "realName": "站酷酷黑体",
+                      "storeName": "站酷酷黑体",
+                      "description": null,
+                      "path": "/files/iconfont/font/56uZ6YW36YW36buR5L2T.ttf",
+                      "length": 2137335,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:39",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "32902363bac1eedf25c301cfed455229",
+                      "thumbnail": null,
+                      "name": "站酷酷黑体",
+                      "value": "站酷酷黑体"
+                    },
+                    {
+                      "id": "c7378dcf-889a-4396-900f-72bcc13155b0",
+                      "realName": "锐字真言体",
+                      "storeName": "锐字真言体",
+                      "description": null,
+                      "path": "/files/iconfont/font/6ZSQ5a2X55yf6KiA5L2T.ttf",
+                      "length": 1425107,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:39",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "c5b0b485d7e1a8e374096c249f96214e",
+                      "thumbnail": null,
+                      "name": "锐字真言体",
+                      "value": "锐字真言体"
+                    },
+                    {
+                      "id": "2146548b-78e8-4b51-ad4b-89b9d50767e8",
+                      "realName": "庞门正道粗书体6",
+                      "storeName": "庞门正道粗书体6",
+                      "description": null,
+                      "path": "/files/iconfont/font/5bqe6Zeo5q2j6YGT57KX5Lmm5L2TNi4w.ttf",
+                      "length": 11124339,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:39",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "dec90dddd0ce3677fb6c98bd1cadf1ef",
+                      "thumbnail": null,
+                      "name": "庞门正道粗书体6",
+                      "value": "庞门正道粗书体6"
+                    },
+                    {
+                      "id": "0694827d-cf66-4924-bbfb-5fb4b1ff1878",
+                      "realName": "DIN-Regular",
+                      "storeName": "DIN-Regular",
+                      "description": null,
+                      "path": "/files/iconfont/font/RElOLVJlZ3VsYXI.otf",
+                      "length": 23423,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "28fc604e3a1409353860f69aa72a577e",
+                      "thumbnail": null,
+                      "name": "DIN-Regular",
+                      "value": "DIN-Regular"
+                    },
+                    {
+                      "id": "7a2234af-168a-49f9-9f68-5cdc04bfb8f8",
+                      "realName": "Baloo2-Medium",
+                      "storeName": "Baloo2-Medium",
+                      "description": null,
+                      "path": "/files/iconfont/font/QmFsb28yLU1lZGl1bQ.ttf",
+                      "length": 650407,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "15ce75ab8954cbae5778edcb524f5d80",
+                      "thumbnail": null,
+                      "name": "Baloo2-Medium",
+                      "value": "Baloo2-Medium"
+                    },
+                    {
+                      "id": "7f5a79e6-90d9-45ad-8981-c5b21ecd955c",
+                      "realName": "庞门正道标题体3",
+                      "storeName": "庞门正道标题体3",
+                      "description": null,
+                      "path": "/files/iconfont/font/5bqe6Zeo5q2j6YGT5qCH6aKY5L2TMy4w.ttf",
+                      "length": 1172096,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "1b05da64295487e37a92fe7d4ba214ef",
+                      "thumbnail": null,
+                      "name": "庞门正道标题体3",
+                      "value": "庞门正道标题体3"
+                    },
+                    {
+                      "id": "8db42ad1-edb4-4f9e-8e23-0dede9e59b09",
+                      "realName": "优设标题黑",
+                      "storeName": "优设标题黑",
+                      "description": null,
+                      "path": "/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
+                      "length": 1411875,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "0b12b0b0ee7fe5362ee8e02133a3731a",
+                      "thumbnail": null,
+                      "name": "优设标题黑",
+                      "value": "优设标题黑"
+                    },
+                    {
+                      "id": "904ba8e9-abb9-40ce-b236-7dea4207647e",
+                      "realName": "免费商用-BaronNeue-Black",
+                      "storeName": "免费商用-BaronNeue-Black",
+                      "description": null,
+                      "path": "/files/iconfont/font/5YWN6LS55ZWG55SoLUJhcm9uTmV1ZS1CbGFjaw.otf",
+                      "length": 45037,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "90b20cd1d62ecd63f5906574c6f2d38d",
+                      "thumbnail": null,
+                      "name": "免费商用-BaronNeue-Black",
+                      "value": "免费商用-BaronNeue-Black"
+                    },
+                    {
+                      "id": "5eb0db0e-9301-4ea3-93b6-3da7f1861360",
+                      "realName": "免费商用-BaronNeue-Italic",
+                      "storeName": "免费商用-BaronNeue-Italic",
+                      "description": null,
+                      "path": "/files/iconfont/font/5YWN6LS55ZWG55SoLUJhcm9uTmV1ZS1JdGFsaWM.otf",
+                      "length": 35182,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "8bb0fc9240403ecbfd2982404f11ff1c",
+                      "thumbnail": null,
+                      "name": "免费商用-BaronNeue-Italic",
+                      "value": "免费商用-BaronNeue-Italic"
+                    },
+                    {
+                      "id": "98928a51-b2a7-419c-adb4-76f58a3907cd",
+                      "realName": "优设好身体",
+                      "storeName": "优设好身体",
+                      "description": null,
+                      "path": "/files/iconfont/font/5LyY6K6+5aW96Lqr5L2T.ttf",
+                      "length": 3268078,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "88470ff7d859e9719a250afb6add9ef4",
+                      "thumbnail": null,
+                      "name": "优设好身体",
+                      "value": "优设好身体"
+                    },
+                    {
+                      "id": "9d76ecb6-5902-4b69-9fa6-df0906e81b7f",
+                      "realName": "峰广明锐体",
+                      "storeName": "峰广明锐体",
+                      "description": null,
+                      "path": "/files/iconfont/font/5bOw5bm5piO6ZSQ5L2T.ttf",
+                      "length": 901168,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "6f78a5af86f717b398ed5b9a70546903",
+                      "thumbnail": null,
+                      "name": "峰广明锐体",
+                      "value": "峰广明锐体"
+                    },
+                    {
+                      "id": "adaafcff-9477-4e52-ba44-72e651383efa",
+                      "realName": "Baloo2-Bold",
+                      "storeName": "Baloo2-Bold",
+                      "description": null,
+                      "path": "/files/iconfont/font/QmFsb28yLUJvbGQ.ttf",
+                      "length": 670887,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "f4ad8cfba984beff4b14607503167567",
+                      "thumbnail": null,
+                      "name": "Baloo2-Bold",
+                      "value": "Baloo2-Bold"
+                    },
+                    {
+                      "id": "23a87d8d-ce3c-45db-954b-51e8aaa652f0",
+                      "realName": "Baloo2-Regular",
+                      "storeName": "Baloo2-Regular",
+                      "description": null,
+                      "path": "/files/iconfont/font/QmFsb28yLVJlZ3VsYXI.ttf",
+                      "length": 647278,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "c1a6263df1fde39321f4382e5bd312d6",
+                      "thumbnail": null,
+                      "name": "Baloo2-Regular",
+                      "value": "Baloo2-Regular"
+                    },
+                    {
+                      "id": "c29ac338-d8cb-4d63-b5a8-247227b1577f",
+                      "realName": "Gilroy-Light-11",
+                      "storeName": "Gilroy-Light-11",
+                      "description": null,
+                      "path": "/files/iconfont/font/R2lscm95LUxpZ2h0LTEx.otf",
+                      "length": 47199,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "5449808b64041f04e6f440bc16a6b9c0",
+                      "thumbnail": null,
+                      "name": "Gilroy-Light-11",
+                      "value": "Gilroy-Light-11"
+                    },
+                    {
+                      "id": "199999",
+                      "realName": "LCD",
+                      "storeName": "LCD-N",
+                      "description": null,
+                      "path": "/files/iconfont/font/LCD-N.ttf",
+                      "length": 453,
+                      "type": "image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2020-02-22 20:20:44",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "sss",
+                      "thumbnail": null,
+                      "name": "LCD",
+                      "value": "LCD-N"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textFontSizeLabel",
+                  "displayName": "粗细/大小",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textFontWeight",
+                  "displayName": "字体粗细",
+                  "value": "bolder",
+                  "type": "w-select",
+                  "className": "w37",
+                  "options": [
+                    {
+                      "name": "常规体",
+                      "value": "normal"
+                    },
+                    {
+                      "name": "粗体",
+                      "value": "bolder"
+                    },
+                    {
+                      "name": "细体",
+                      "value": "lighter"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textFontSize",
+                  "displayName": "字号",
+                  "value": "24",
+                  "type": "w-select",
+                  "className": "w25",
+                  "options": [
+                    {
+                      "name": "12",
+                      "value": "12"
+                    },
+                    {
+                      "name": "14",
+                      "value": "14"
+                    },
+                    {
+                      "name": "16",
+                      "value": "16"
+                    },
+                    {
+                      "name": "18",
+                      "value": "18"
+                    },
+                    {
+                      "name": "20",
+                      "value": "20"
+                    },
+                    {
+                      "name": "22",
+                      "value": "22"
+                    },
+                    {
+                      "name": "24",
+                      "value": "24"
+                    },
+                    {
+                      "name": "26",
+                      "value": "26"
+                    },
+                    {
+                      "name": "28",
+                      "value": "28"
+                    },
+                    {
+                      "name": "30",
+                      "value": "30"
+                    },
+                    {
+                      "name": "32",
+                      "value": "32"
+                    },
+                    {
+                      "name": "34",
+                      "value": "34"
+                    },
+                    {
+                      "name": "36",
+                      "value": "36"
+                    },
+                    {
+                      "name": "38",
+                      "value": "38"
+                    },
+                    {
+                      "name": "40",
+                      "value": "40"
+                    },
+                    {
+                      "name": "42",
+                      "value": "42"
+                    },
+                    {
+                      "name": "44",
+                      "value": "44"
+                    },
+                    {
+                      "name": "46",
+                      "value": "46"
+                    },
+                    {
+                      "name": "48",
+                      "value": "48"
+                    },
+                    {
+                      "name": "50",
+                      "value": "50"
+                    },
+                    {
+                      "name": "52",
+                      "value": "52"
+                    },
+                    {
+                      "name": "54",
+                      "value": "54"
+                    },
+                    {
+                      "name": "56",
+                      "value": "56"
+                    },
+                    {
+                      "name": "58",
+                      "value": "58"
+                    },
+                    {
+                      "name": "60",
+                      "value": "60"
+                    },
+                    {
+                      "name": "62",
+                      "value": "62"
+                    },
+                    {
+                      "name": "64",
+                      "value": "64"
+                    },
+                    {
+                      "name": "66",
+                      "value": "66"
+                    },
+                    {
+                      "name": "68",
+                      "value": "68"
+                    },
+                    {
+                      "name": "70",
+                      "value": "70"
+                    },
+                    {
+                      "name": "72",
+                      "value": "72"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textColorLabel",
+                  "displayName": "文字颜色",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "textColor",
+                  "displayName": "文字颜色",
+                  "value": "#fff",
+                  "type": "w-color-picker",
+                  "className": "w70",
+                  "props": {
+                    "isShowInput": true
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientShowLabel",
+                  "displayName": "渐变填充",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientShow",
+                  "displayName": "渐变填充",
+                  "value": "openGradient",
+                  "type": "w-custom-radio",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "openGradient",
+                      "text": "开启",
+                      "value": "openGradient"
+                    },
+                    {
+                      "name": "closeGradient",
+                      "text": "不开启",
+                      "value": "closeGradient"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientTypeLabel",
+                  "displayName": "渐变方式",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientType",
+                  "displayName": "渐变方式",
+                  "value": "bottom",
+                  "type": "w-select",
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "从上往下渐变",
+                      "value": "bottom"
+                    },
+                    {
+                      "name": "从下往上渐变",
+                      "value": "top"
+                    },
+                    {
+                      "name": "从左往右渐变",
+                      "value": "right"
+                    },
+                    {
+                      "name": "从右往左渐变",
+                      "value": "left"
+                    },
+                    {
+                      "name": "径向渐变",
+                      "value": "radial"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientStartLabel",
+                  "displayName": "起始颜色",
+                  "value": "",
+                  "type": "w-label",
+                  "className": "w30",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientStart",
+                  "displayName": "起始颜色",
+                  "value": "#FFFFFF",
+                  "type": "w-color-picker",
+                  "className": "w70",
+                  "props": {
+                    "isShowInput": true
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientEndLabel",
+                  "displayName": "结束颜色",
+                  "value": "",
+                  "type": "w-label",
+                  "className": "w30",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "gradientEnd",
+                  "displayName": "结束颜色",
+                  "value": "#31DEFB",
+                  "type": "w-color-picker",
+                  "className": "w70",
+                  "props": {
+                    "isShowInput": true
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openGradient"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowShowLabel",
+                  "displayName": "阴影效果",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowShow",
+                  "displayName": "阴影效果",
+                  "value": "closeShadow",
+                  "type": "w-custom-radio",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "openShadow",
+                      "text": "开启",
+                      "value": "openShadow"
+                    },
+                    {
+                      "name": "closeShadow",
+                      "text": "不开启",
+                      "value": "closeShadow"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowColorLabel",
+                  "displayName": "阴影颜色",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowColor",
+                  "displayName": "阴影颜色",
+                  "value": "#FFFFFFB8",
+                  "type": "w-color-picker",
+                  "className": "w70",
+                  "props": {
+                    "isShowInput": true
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowBlurRadiusLabel",
+                  "displayName": "模糊半径",
+                  "value": "",
+                  "type": "w-label",
+                  "className": "w30",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowBlurRadius",
+                  "displayName": "模糊半径",
+                  "value": 4,
+                  "type": "w-input-number",
+                  "className": "w70",
+                  "config": {
+                    "min": 0,
+                    "suffix": "B"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowOffsetLabel",
+                  "displayName": "偏移距离",
+                  "value": "",
+                  "type": "w-label",
+                  "className": "w30",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowOffsetX",
+                  "displayName": "X偏移",
+                  "value": 2,
+                  "type": "w-input-number",
+                  "className": "w35",
+                  "config": {
+                    "suffix": "X"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "shadowOffsetY",
+                  "displayName": "Y偏移",
+                  "value": 2,
+                  "type": "w-input-number",
+                  "className": "w35",
+                  "config": {
+                    "suffix": "Y"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openShadow"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeShowLabel",
+                  "displayName": "描边效果",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeShow",
+                  "displayName": "描边效果",
+                  "value": "closeStroke",
+                  "type": "w-custom-radio",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "openStroke",
+                      "text": "开启",
+                      "value": "openStroke"
+                    },
+                    {
+                      "name": "closeStroke",
+                      "text": "不开启",
+                      "value": "closeStroke"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "text"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeColorLabel",
+                  "displayName": "描边颜色",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openStroke"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeColor",
+                  "displayName": "描边颜色",
+                  "value": "#09E5F6",
+                  "type": "w-color-picker",
+                  "className": "w70",
+                  "props": {
+                    "isShowInput": true
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openStroke"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeWidthLabel",
+                  "displayName": "描边宽度",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openStroke"
+                    ]
+                  }
+                },
+                {
+                  "name": "strokeWidth",
+                  "displayName": "描边宽度",
+                  "value": 0.1,
+                  "type": "w-input-number",
+                  "className": "w70",
+                  "config": {
+                    "min": 0,
+                    "suffix": "W"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "text",
+                      "openStroke"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageConfig",
+                  "displayName": "图片配置",
+                  "value": "",
+                  "className": "w100 note",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "image"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageSourceLabel",
+                  "displayName": "图片来源",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "image"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageSource",
+                  "displayName": "图片来源",
+                  "value": "onlineUrl",
+                  "type": "w-custom-radio",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "onlineUrl",
+                      "text": "在线地址",
+                      "value": "onlineUrl"
+                    },
+                    {
+                      "name": "upload",
+                      "text": "本地上传",
+                      "value": "upload"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "image"
+                    ]
+                  }
+                },
+                {
+                  "name": "onlineUrlLabel",
+                  "displayName": "图片地址",
+                  "className": "w30",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "onlineUrl"
+                    ]
+                  }
+                },
+                {
+                  "name": "onlineUrl",
+                  "displayName": "图片地址",
+                  "value": "/files/iconfont/illustration/5pqC5peg5pWw5o2uLem7mOiupOWbvg.png",
+                  "type": "w-input",
+                  "className": "w70",
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "onlineUrl"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageUrlLabel",
+                  "displayName": "本地上传",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "upload"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageUrl",
+                  "displayName": "本地上传",
+                  "value": "./assets/images/notData.png",
+                  "className": "w70",
+                  "type": "w-image-upload",
+                  "config": {
+                    "url": "/free/image/upload?@state=single&kind=style"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "upload"
+                    ]
+                  }
+                },
+                {
+                  "name": "objectFitLabel",
+                  "displayName": "填充类型",
+                  "value": "",
+                  "type": "w-label",
+                  "relation": {
+                    "$&&": [
+                      "image"
+                    ]
+                  }
+                },
+                {
+                  "name": "objectFit",
+                  "displayName": "填充类型",
+                  "value": "contain",
+                  "type": "w-select",
+                  "needRelation": true,
+                  "className": "w70",
+                  "options": [
+                    {
+                      "name": "保持原有尺寸",
+                      "value": "none"
+                    },
+                    {
+                      "name": "拉伸并填充整个容器",
+                      "value": "fill"
+                    },
+                    {
+                      "name": "保持原有尺寸比例，内容被缩放",
+                      "value": "contain"
+                    },
+                    {
+                      "name": "保持原有尺寸比例，部分内容可能被剪切",
+                      "value": "cover"
+                    }
+                  ],
+                  "relation": {
+                    "$&&": [
+                      "image"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageSizeLabel",
+                  "displayName": "大小配置",
+                  "value": "",
+                  "type": "w-label",
+                  "className": "w30",
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "contain"
+                    ]
+                  }
+                },
+                {
+                  "name": "imageSize",
+                  "displayName": "大小配置",
+                  "value": 50,
+                  "type": "w-input-number",
+                  "className": "w70",
+                  "config": {
+                    "min": 1,
+                    "max": 100,
+                    "suffix": "%"
+                  },
+                  "relation": {
+                    "$&&": [
+                      "image",
+                      "contain"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

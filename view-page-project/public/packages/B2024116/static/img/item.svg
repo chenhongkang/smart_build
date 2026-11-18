@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="72px" height="72px" viewBox="0 0 72 72" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 55.1 (78136) - https://sketchapp.com -->
+    <title>椭圆形</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <radialGradient cx="69.6657801%" cy="62.270003%" fx="69.6657801%" fy="62.270003%" r="65.4703551%" gradientTransform="translate(0.696658,0.622700),scale(1.000000,0.990196),rotate(-150.196452),translate(-0.696658,-0.622700)" id="radialGradient-1">
+            <stop stop-color="#011D45" offset="0%"></stop>
+            <stop stop-color="#1879FF" stop-opacity="0.84888549" offset="100%"></stop>
+        </radialGradient>
+        <ellipse id="path-2" cx="49.552" cy="199.904" rx="35.552" ry="35.904"></ellipse>
+        <filter x="-7.0%" y="-7.0%" width="114.1%" height="113.9%" filterUnits="objectBoundingBox" id="filter-3">
+            <feMorphology radius="4" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="3" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.10929878   0 0 0 0 0.916934715   0 0 0 0 1  0 0 0 0.158763112 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="页面1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="便民服务-工单管理" transform="translate(-2289.000000, -894.000000)">
+            <g id="编组-33" transform="translate(2275.000000, 730.000000)">
+                <g id="编组-18">
+                    <g id="编组-17">
+                        <g id="椭圆形">
+                            <use fill="url(#radialGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                            <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

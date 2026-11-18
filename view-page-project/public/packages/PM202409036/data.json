@@ -1,0 +1,64 @@
+[
+  {
+    "name": "closed",
+    "text": "结案",
+    "value": [
+      {
+        "name": "0",
+        "text": "部件名称1",
+        "value": 98
+      },
+      {
+        "name": "1",
+        "text": "部件名称2",
+        "value": 68
+      },
+      {
+        "name": "2",
+        "text": "部件名称3",
+        "value": 52
+      },
+      {
+        "name": "3",
+        "text": "部件名称4",
+        "value": 30
+      },
+      {
+        "name": "4",
+        "text": "部件名称5",
+        "value": 13
+      }
+    ]
+  },
+  {
+    "name": "register",
+    "text": "立案",
+    "value": [
+      {
+        "name": "0",
+        "text": "部件名称1",
+        "value": 124
+      },
+      {
+        "name": "1",
+        "text": "部件名称2",
+        "value": 88
+      },
+      {
+        "name": "2",
+        "text": "部件名称3",
+        "value": 70
+      },
+      {
+        "name": "3",
+        "text": "部件名称4",
+        "value": 44
+      },
+      {
+        "name": "4",
+        "text": "部件名称5",
+        "value": 24
+      }
+    ]
+  }
+]

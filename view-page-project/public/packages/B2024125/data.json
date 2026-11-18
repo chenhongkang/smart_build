@@ -1,0 +1,37 @@
+[
+  {
+    "name": "1",
+    "text": "交通设施",
+    "value": "432",
+    "unit": "万",
+    "childrens": 54
+  },
+  {
+    "name": "1",
+    "text": "市政设施",
+    "value": "432",
+    "unit": "万",
+    "childrens": 54
+  },
+  {
+    "name": "1",
+    "text": "交通设施",
+    "value": "432",
+    "unit": "万",
+    "childrens": 54
+  },
+  {
+    "name": "1",
+    "text": "市政设施",
+    "value": "432",
+    "unit": "万",
+    "childrens": 54
+  },
+  {
+    "name": "1",
+    "text": "其他设施",
+    "value": "432",
+    "unit": "万",
+    "childrens": 54
+  }
+]

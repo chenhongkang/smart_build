@@ -1,0 +1,42 @@
+[
+  {
+    "name": "citySecondLevel",
+    "text": "诉求个人",
+    "value": 212
+  },
+  {
+    "name": "cityThridLevel",
+    "text": "热点话题",
+    "value": 66
+  },
+  {
+    "name": "districtSecondLevel",
+    "text": "诉求企业",
+    "value": 102
+  },
+  {
+    "name": "districtThridLevel",
+    "text": "热点预警",
+    "value": 338
+  },
+  {
+    "name": "cityFristLevel",
+    "text": "工单数量",
+    "value": 1372
+  },
+  {
+    "name": "districtSecondLevel",
+    "text": "汽车数量",
+    "value": 102
+  },
+  {
+    "name": "districtThridLevel",
+    "text": "汽车数量",
+    "value": 338
+  },
+  {
+    "name": "cityFristLevel",
+    "text": "汽车数量",
+    "value": 1372
+  }
+]

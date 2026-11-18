@@ -1,0 +1,12 @@
+[
+  {
+    "name": "1",
+    "text": "二级分类标题",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  }
+]

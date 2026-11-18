@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "疑似装卸点",
+    "value": 13,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "未密闭",
+    "value": 186,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "定位异常",
+    "value": 2589,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "未核准",
+    "value": 77,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

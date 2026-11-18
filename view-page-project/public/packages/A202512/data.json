@@ -1,0 +1,37 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "上报数",
+      "value": 13922,
+      "unit": "件",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "一般",
+        "value": 10035,
+        "unit": "件",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "紧急",
+        "value": 3887,
+        "unit": "件",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "area",
+    "text": "市民直通车",
+    "value": 231
+  },
+  {
+    "name": "cell",
+    "text": "数字城管",
+    "value": 166
+  },
+  {
+    "name": "records",
+    "text": "APP举报",
+    "value": 124
+  },
+  {
+    "name": "person",
+    "text": "网格员举报",
+    "value": 100
+  },
+  {
+    "name": "hotline",
+    "text": "热线举报",
+    "value": 127
+  },
+  {
+    "name": "other",
+    "text": "其他",
+    "value": 102
+  }
+]

@@ -1,0 +1,442 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 50,
+    "name": "3",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 70,
+    "name": "4",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 90,
+    "name": "5",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 110,
+    "name": "6",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 130,
+    "name": "7",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 150,
+    "name": "8",
+    "title": {
+      "text": "滨海一队",
+      "value": 45,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 45,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 31,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "开工率",
+        "value": 1,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "总人数",
+        "value": 9294,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

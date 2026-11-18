@@ -1,0 +1,52 @@
+[
+  {
+    "name": "1",
+    "text": "市北区鑫马力汽车服务中心",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "2025-09-17",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "市北区鑫马力汽车服务中心",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "2025-09-17",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "1",
+    "text": "市北区鑫马力汽车服务中心",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "2025-09-17",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "市北区鑫马力汽车服务中心",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "2025-09-17",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "市北区鑫马力汽车服务中心",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "2025-09-17",
+    "tendency": "down",
+    "default": false
+  }
+]

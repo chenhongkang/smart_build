@@ -1,0 +1,317 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "南京",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "苏州",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "4",
+    "title": {
+      "text": "宿迁",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "3",
+    "title": {
+      "text": "无锡",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "6",
+    "title": {
+      "text": "镇江",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "6",
+    "title": {
+      "text": "连云港",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "7",
+    "title": {
+      "text": "淮安",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "普查区域",
+        "value": 560,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "建成区",
+        "value": 720,
+        "unit": "",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "覆盖率",
+        "value": 89,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

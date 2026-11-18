@@ -42,6 +42,15 @@ def parse_json(response: httpx.Response) -> object:
         raise ValueError("悟空接口响应格式无效") from None
 
 
+def backend_message(data: dict) -> str:
+    """提取后端响应里的错误描述，便于定位业务失败原因。"""
+    for key in ("message", "errorMessage", "error", "msg"):
+        value = data.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return "（响应未含 message 字段，其余键：" + ",".join(k for k in data.keys() if k != "result") + "）"
+
+
 async def list_page_groups(token: str) -> list[dict[str, str]]:
     """获取当前用户的有效页面分组。"""
     try:
@@ -58,7 +67,7 @@ async def list_page_groups(token: str) -> list[dict[str, str]]:
     if not isinstance(data, dict) or type(data.get("hasError")) is not bool:
         raise ValueError("悟空分组响应格式无效")
     if data["hasError"]:
-        raise ValueError("悟空分组接口返回业务错误")
+        raise ValueError(f"悟空分组接口返回业务错误: {backend_message(data)}")
     result = data.get("result")
     if not isinstance(result, list) or any(
         not isinstance(item, dict)
@@ -100,19 +109,19 @@ async def list_component_style_templates(
     if not isinstance(data, dict) or type(data.get("hasError")) is not bool:
         raise ValueError("悟空组件样式模板响应格式无效")
     if data["hasError"]:
-        raise ValueError("悟空组件样式模板接口返回业务错误")
+        raise ValueError(f"悟空组件样式模板接口返回业务错误: {backend_message(data)}")
     items, total_count = data.get("result"), data.get("totalCount")
     if (not isinstance(items, list) or type(total_count) is not int or total_count < 0
             or any(not isinstance(item, dict)
-                   or not {"name", "cardId", "styleConfigId", "beGroup"} <= item.keys()
+                   or not {"name", "cardId", "id", "beGroup"} <= item.keys()
                    or not isinstance(item["name"], str)
                    or any(item[key] is not None and not isinstance(item[key], str)
-                          for key in ("cardId", "styleConfigId"))
+                          for key in ("cardId", "id"))
                    or item["beGroup"] is not None and type(item["beGroup"]) is not bool
                    for item in items)):
         raise ValueError("悟空组件样式模板响应格式无效")
     templates = [
-        {key: item[key] for key in ("name", "cardId", "styleConfigId", "beGroup")}
+        {key: item[key] for key in ("name", "cardId", "id", "beGroup")}
         for item in items
     ]
     reject_credentials(templates, token)
@@ -201,7 +210,7 @@ async def download_component_js(
     if not isinstance(data, dict) or type(data.get("hasError")) is not bool:
         raise ValueError("悟空组件响应格式无效")
     if data["hasError"]:
-        raise ValueError("悟空组件接口返回业务错误")
+        raise ValueError(f"悟空组件接口返回业务错误: {backend_message(data)}")
     result = data.get("result")
     base = result.get("base") if isinstance(result, dict) else None
     if not isinstance(base, dict):

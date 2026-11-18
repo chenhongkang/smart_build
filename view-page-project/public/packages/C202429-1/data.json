@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "城市公共停车场",
+    "value": 78779,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "建筑物配置停车场",
+    "value": 276300,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "路内停车场",
+    "value": 106678,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "其他停车场",
+    "value": 42161,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

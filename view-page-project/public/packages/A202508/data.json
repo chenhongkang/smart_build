@@ -1,0 +1,35 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "设备总数",
+      "value": 59,
+      "unit": "个",
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "在线设备",
+        "value": 52,
+        "unit": "次",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "离线设备",
+        "value": 7,
+        "unit": "次",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1",
+    "text": "焚烧发电设施",
+    "value": 31,
+    "unit": "个",
+    "total": 50,
+    "percent": "42.2%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "水泥窑协同",
+    "value": 12,
+    "unit": "个",
+    "total": 50,
+    "percent": "18.8%",
+    "tendency": "down",
+    "default": false
+  }
+]

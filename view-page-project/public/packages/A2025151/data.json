@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1",
+    "text": "疑似监装卸点",
+    "value": 125,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "疑似装卸车辆",
+    "value": 202,
+    "unit": "辆",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "平均停留时长",
+    "value": 0.7,
+    "unit": "h",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  }
+]

@@ -48,3 +48,5 @@ __pycache__/
 
 # 迁入专家包前的本地构建缓存与组件产物（保留原文件）
 /skills/generate-wukong-page/workspace/
+
+/packages/

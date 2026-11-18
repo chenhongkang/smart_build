@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "设备总数",
+    "value": 1126,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "正常设备数",
+    "value": 622,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "临期未检数",
+    "value": 378,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "超期未检数",
+    "value": 126,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

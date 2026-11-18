@@ -1,0 +1,227 @@
+[
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/guanggao.jpg"
+    },
+    "status": {
+      "text": "处置中",
+      "value": "processing"
+    },
+    "icons": {
+      "care": 1,
+      "partyMember": 0,
+      "control": 0
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "违法广告"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-19 15:11:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ],
+    "id": 1
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish1.png"
+    },
+    "status": {
+      "text": "处置中",
+      "value": "processing"
+    },
+    "icons": {
+      "care": 1,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "垃圾溢满"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-18 16:12:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/luantingluanfang.jpeg"
+    },
+    "status": {
+      "text": "已超期",
+      "value": "overdue"
+    },
+    "icons": {
+      "care": 1,
+      "partyMember": 0,
+      "control": 0
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "乱停乱放"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-17 12:35:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish2.png"
+    },
+    "status": {
+      "text": "",
+      "value": ""
+    },
+    "icons": {
+      "care": 0,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "垃圾溢满"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-16 10:22:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish2.png"
+    },
+    "status": {
+      "text": "",
+      "value": ""
+    },
+    "icons": {
+      "care": 0,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "垃圾溢满"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-16 10:22:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish2.png"
+    },
+    "status": {
+      "text": "",
+      "value": ""
+    },
+    "icons": {
+      "care": 0,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "垃圾溢满"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-16 10:22:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "./assets/images/rubbish2.png"
+    },
+    "status": {
+      "text": "",
+      "value": ""
+    },
+    "icons": {
+      "care": 0,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "上报内容",
+        "value": "垃圾溢满"
+      },
+      {
+        "name": "timestamp",
+        "text": "上报时间",
+        "value": "2021-05-16 10:22:03"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "光谷金融港A12号楼(光谷金融港内)的东南方向80.35米"
+      }
+    ]
+  }
+]

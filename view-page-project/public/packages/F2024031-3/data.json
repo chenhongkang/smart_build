@@ -1,0 +1,162 @@
+[
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "双墩镇",
+      "styleValue": 10
+    },
+    {
+      "name": "field2",
+      "text": "有效上报数",
+      "value": "58",
+      "styleValue": 20
+    },
+    {
+      "name": "field4",
+      "text": "按期核查数",
+      "value": "55",
+      "styleValue": 30
+    },
+    {
+      "name": "field6",
+      "text": "综合评分",
+      "value": "98",
+      "styleValue": 40
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/57yW57uEIDM1.png",
+      "styleValue": 10
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "水湖镇",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "有效上报数",
+      "value": "50",
+      "styleValue": 50
+    },
+    {
+      "name": "field4",
+      "text": "按期核查数",
+      "value": "45",
+      "styleValue": 50
+    },
+    {
+      "name": "field6",
+      "text": "综合评分",
+      "value": "97",
+      "styleValue": 50
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "双凤经开区",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "有效上报数",
+      "value": "44",
+      "styleValue": 50
+    },
+    {
+      "name": "field4",
+      "text": "按期核查数",
+      "value": "40",
+      "styleValue": 50
+    },
+    {
+      "name": "field6",
+      "text": "综合评分",
+      "value": "96",
+      "styleValue": 50
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDI.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "杜集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "有效上报数",
+      "value": "41",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "按期核查数",
+      "value": "35",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "综合评分",
+      "value": "95",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDM.png",
+      "styleValue": 100
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "岗集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "有效上报数",
+      "value": "35",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "按期核查数",
+      "value": "30",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "综合评分",
+      "value": "94",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDQ.png",
+      "styleValue": 100
+    }
+  ]
+]

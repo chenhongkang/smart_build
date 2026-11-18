@@ -1,0 +1,104 @@
+[
+  {
+    "title": {
+      "text": "高昌取水口",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "id": 32
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "年分配指标",
+        "value": 9490,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "1",
+        "text": "年实际取水量",
+        "value": 3384,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "1%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "title": {
+      "text": "郑家佐取水口",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "id": 34
+    },
+    "content": [
+      {
+        "name": "2",
+        "text": "年分配指标",
+        "value": 10950,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "年实际取水量",
+        "value": 1180,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "title": {
+      "text": "西大洋水库",
+      "value": 145,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "id": 33
+    },
+    "content": [
+      {
+        "name": "3",
+        "text": "年分配指标",
+        "value": 9490,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "年实际取水量",
+        "value": 886,
+        "unit": "万吨",
+        "total": 1,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "平台架构",
+    "relation": "",
+    "inputAddr": "",
+    "children": []
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "业务智能化",
+    "relation": "",
+    "inputAddr": "",
+    "children": []
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "热线“双轮”",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "大模型智能标签平台",
+        "relation": "",
+        "inputAddr": "",
+        "children": []
+      },
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "事项清单管理平台",
+        "relation": "",
+        "inputAddr": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "热线“三宝”",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "大模型智能标签平台",
+        "relation": "",
+        "inputAddr": "",
+        "children": []
+      },
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "事项清单管理平台",
+        "relation": "",
+        "inputAddr": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "projectId": "test3",
+    "pageId": "111",
+    "name": "项目案例",
+    "relation": null,
+    "inputAddr": null,
+    "children": []
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "1",
+    "text": "疑似装卸点",
+    "value": 13,
+    "unit": "|",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "未密闭",
+    "value": 186,
+    "unit": "|",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "定位异常",
+    "value": 2589,
+    "unit": "|",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "1",
+    "text": "疑似装卸点",
+    "value": 13,
+    "unit": "|",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "未密闭",
+    "value": 186,
+    "unit": "|",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "定位异常",
+    "value": 2589,
+    "unit": "|",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  }
+]

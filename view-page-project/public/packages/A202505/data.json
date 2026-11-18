@@ -1,0 +1,12 @@
+[
+  {
+    "name": "1",
+    "text": "完成率",
+    "value": 80,
+    "unit": "%",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  }
+]

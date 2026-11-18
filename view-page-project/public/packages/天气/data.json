@@ -1,0 +1,209 @@
+[
+  {
+    "now": {
+      "temperature": 24,
+      "maxTemperature": 30,
+      "minTemperature": 15,
+      "code": "101",
+      "name": "多云",
+      "direction": "西南风",
+      "windGrade": 3,
+      "humidity": 63,
+      "visibility": 16,
+      "cloud": 45,
+      "updateTime": "2020-04-30 13:03:18",
+      "iconName": "101.png",
+      "quality": "65",
+      "qualityName": "良"
+    },
+    "hourTrend": [
+      {
+        "text": "13:00",
+        "name": 1,
+        "value": 21
+      },
+      {
+        "text": "14:00",
+        "name": 2,
+        "value": 18
+      },
+      {
+        "text": "现在",
+        "name": 3,
+        "value": 21,
+        "isFirst": true
+      },
+      {
+        "text": "16:00",
+        "name": 4,
+        "value": 2
+      },
+      {
+        "text": "17:00",
+        "name": 5,
+        "value": 21
+      },
+      {
+        "text": "18:00",
+        "name": 6,
+        "value": 21
+      },
+      {
+        "text": "19:00",
+        "name": 7,
+        "value": 21
+      },
+      {
+        "text": "20:00",
+        "name": 8,
+        "value": 21
+      },
+      {
+        "text": "21:00",
+        "name": 9,
+        "value": 21
+      },
+      {
+        "text": "22:00",
+        "name": 10,
+        "value": 21
+      }
+    ],
+    "forecast": [
+      {
+        "name": "1",
+        "text": "10/10",
+        "week": "今天",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 33,
+          "minTemperature": 17,
+          "code": "305",
+          "name": "小雨",
+          "direction": "西南风",
+          "windGrade": 0,
+          "humidity": 94,
+          "visibility": 21,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "305.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/11",
+        "week": "周二",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 30,
+          "minTemperature": 18,
+          "code": "100",
+          "name": "晴",
+          "direction": "南风",
+          "windGrade": 0,
+          "humidity": 91,
+          "visibility": 25,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "100.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/12",
+        "week": "周三",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 33,
+          "minTemperature": 19,
+          "code": "100",
+          "name": "晴",
+          "direction": "南风",
+          "windGrade": 0,
+          "humidity": 61,
+          "visibility": 25,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "100.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/13",
+        "week": "周四",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 33,
+          "minTemperature": 20,
+          "code": "101",
+          "name": "多云",
+          "direction": "南风",
+          "windGrade": 0,
+          "humidity": 61,
+          "visibility": 25,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "101.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/14",
+        "week": "周五",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 32,
+          "minTemperature": 20,
+          "code": "101",
+          "name": "多云",
+          "direction": "南风",
+          "windGrade": 0,
+          "humidity": 75,
+          "visibility": 25,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "101.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/15",
+        "week": "周六",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 29,
+          "minTemperature": 19,
+          "code": "305",
+          "name": "小雨",
+          "direction": "北风",
+          "windGrade": 0,
+          "humidity": 94,
+          "visibility": 24,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "305.png"
+        }
+      },
+      {
+        "name": "2",
+        "text": "10/16",
+        "week": "周日",
+        "value": {
+          "temperature": 0,
+          "maxTemperature": 21,
+          "minTemperature": 19,
+          "code": "305",
+          "name": "小雨",
+          "direction": "无持续风向",
+          "windGrade": 0,
+          "humidity": 85,
+          "visibility": 25,
+          "cloud": 0,
+          "updateTime": null,
+          "iconName": "305.png"
+        }
+      }
+    ],
+    "updateTime": "2020-04-30 12:58:48"
+  }
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="242px" height="101px" preserveAspectRatio="none" viewBox="0 0 242 101" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>方框1</title>
+    <defs>
+        <path d="M15588.8358,2062.45324 C15589.609,2062.45324 15590.2358,2063.08004 15590.2358,2063.85324 L15590.2352,2063.8244 C15574.2655,2074.27762 15563.74,2092.15506 15563.74,2112.45324 C15563.74,2132.75142 15574.2655,2150.62886 15590.2352,2161.08208 C15590.2204,2161.84175 15589.5995,2162.45324 15588.8358,2162.45324 L15588.8358,2162.45324 L15351.6358,2162.45324 C15350.8626,2162.45324 15350.2358,2161.82644 15350.2358,2161.05324 L15350.2358,2161.05324 L15350.2358,2063.85324 C15350.2358,2063.08004 15350.8626,2062.45324 15351.6358,2062.45324 L15351.6358,2062.45324 Z" id="path-1"></path>
+        <filter x="-1.4%" y="-3.2%" width="102.7%" height="106.5%" filterUnits="objectBoundingBox" id="filter-2">
+            <feMorphology radius="1" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="2.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.176470588   0 0 0 0 0.901960784   0 0 0 0 1  0 0 0 0.516307911 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-15349.000000, -2062.000000)">
+            <g id="方框1">
+                <use fill-opacity="0.5" fill="#0C2258" fill-rule="evenodd" xlink:href="#path-1"></use>
+                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                <use stroke="#2DE6FF" stroke-width="0.5" xlink:href="#path-1"></use>
+            </g>
+        </g>
+    </g>
+</svg>

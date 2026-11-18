@@ -1,0 +1,87 @@
+[
+  [
+    {
+      "name": "0",
+      "text": "",
+      "value": "武昌区"
+    },
+    {
+      "name": "warning",
+      "text": "告警数",
+      "value": "8"
+    },
+    {
+      "name": "score",
+      "text": "",
+      "value": "89分"
+    }
+  ],
+  [
+    {
+      "name": "1",
+      "text": "",
+      "value": "汉口区"
+    },
+    {
+      "name": "warning",
+      "text": "告警数",
+      "value": "18"
+    },
+    {
+      "name": "score",
+      "text": "",
+      "value": "89分"
+    }
+  ],
+  [
+    {
+      "name": "2",
+      "text": "",
+      "value": "汉阳区"
+    },
+    {
+      "name": "warning",
+      "text": "告警数",
+      "value": "48"
+    },
+    {
+      "name": "score",
+      "text": "",
+      "value": "89分"
+    }
+  ],
+  [
+    {
+      "name": "3",
+      "text": "",
+      "value": "新洲区"
+    },
+    {
+      "name": "warning",
+      "text": "告警数",
+      "value": "48"
+    },
+    {
+      "name": "score",
+      "text": "",
+      "value": "89分"
+    }
+  ],
+  [
+    {
+      "name": "4",
+      "text": "",
+      "value": "阳逻区"
+    },
+    {
+      "name": "warning",
+      "text": "告警数",
+      "value": "48"
+    },
+    {
+      "name": "score",
+      "text": "",
+      "value": "89分"
+    }
+  ]
+]

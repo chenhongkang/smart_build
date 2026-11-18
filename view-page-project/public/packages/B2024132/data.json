@@ -1,0 +1,122 @@
+[
+  {
+    "subTypeValue": "419",
+    "subTypeName": "机动车违停",
+    "recognition": 2591,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 14,
+    "recognitionRate": 29.1,
+    "color": null,
+    "order": 0,
+    "relatedCode": "11"
+  },
+  {
+    "subTypeValue": "420",
+    "subTypeName": "非机动车乱停",
+    "recognition": 2561,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 25,
+    "recognitionRate": 48.9,
+    "color": null,
+    "order": 0,
+    "relatedCode": "10"
+  },
+  {
+    "subTypeValue": "416",
+    "subTypeName": "占道经营",
+    "recognition": 2044,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 17,
+    "recognitionRate": 25.1,
+    "color": null,
+    "order": 0,
+    "relatedCode": "6"
+  },
+  {
+    "subTypeValue": "411",
+    "subTypeName": "无照经营游商",
+    "recognition": 1829,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 23,
+    "recognitionRate": 43.5,
+    "color": null,
+    "order": 0,
+    "relatedCode": "1"
+  },
+  {
+    "subTypeValue": "389",
+    "subTypeName": "乱堆物料",
+    "recognition": 1806,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 7,
+    "recognitionRate": 33.3,
+    "color": null,
+    "order": 0,
+    "relatedCode": "3"
+  },
+  {
+    "subTypeValue": "363",
+    "subTypeName": "暴露垃圾",
+    "recognition": 771,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 0,
+    "recognitionRate": 55.7,
+    "color": null,
+    "order": 0,
+    "relatedCode": "7"
+  },
+  {
+    "subTypeValue": "415",
+    "subTypeName": "店外经营",
+    "recognition": 548,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 61,
+    "recognitionRate": 44,
+    "color": null,
+    "order": 0,
+    "relatedCode": "2"
+  },
+  {
+    "subTypeValue": "80153",
+    "subTypeName": "违规撑伞",
+    "recognition": 515,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 9,
+    "recognitionRate": 43.8,
+    "color": null,
+    "order": 0,
+    "relatedCode": "0"
+  },
+  {
+    "subTypeValue": "360",
+    "subTypeName": "沿街晾晒",
+    "recognition": 411,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 6,
+    "recognitionRate": 23,
+    "color": null,
+    "order": 0,
+    "relatedCode": "4"
+  },
+  {
+    "subTypeValue": "394",
+    "subTypeName": "非法户外广告",
+    "recognition": 340,
+    "report": 0,
+    "registered": 0,
+    "recognitionAccuracy": 6,
+    "recognitionRate": 52.5,
+    "color": null,
+    "order": 0,
+    "relatedCode": "5"
+  }
+]

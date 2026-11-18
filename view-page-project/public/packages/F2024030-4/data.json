@@ -1,0 +1,42 @@
+[
+  {
+    "name": "实有人口",
+    "text": "实有人口",
+    "value": 167,
+    "unit": "W",
+    "max": 200,
+    "beraising": true
+  },
+  {
+    "name": "户籍人口",
+    "text": "户籍人口",
+    "value": 177,
+    "unit": "W",
+    "max": 200,
+    "beraising": true
+  },
+  {
+    "name": "法人",
+    "text": "法人",
+    "value": 127,
+    "unit": "W",
+    "max": 200,
+    "beraising": true
+  },
+  {
+    "name": "房屋",
+    "text": "房屋",
+    "value": 150,
+    "unit": "W",
+    "max": 200,
+    "beraising": false
+  },
+  {
+    "name": "网格",
+    "text": "网格",
+    "value": 128,
+    "unit": "W",
+    "max": 200,
+    "beraising": true
+  }
+]

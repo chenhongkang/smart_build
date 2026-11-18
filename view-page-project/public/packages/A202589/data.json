@@ -1,0 +1,92 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "执法对象",
+      "value": 68607,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "个人",
+        "value": 43246,
+        "unit": "个",
+        "total": 50,
+        "percent": "63%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "公民",
+        "value": 23123,
+        "unit": "个",
+        "total": 50,
+        "percent": "34%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "个体工商户",
+        "value": 596,
+        "unit": "%",
+        "total": 50,
+        "percent": "1%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "滨海二队",
+      "value": 208,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "计划开工",
+        "value": 48,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "已开工",
+        "value": 42,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "已完工",
+        "value": 118,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

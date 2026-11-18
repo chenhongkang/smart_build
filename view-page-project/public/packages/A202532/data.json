@@ -1,0 +1,31 @@
+[
+  {
+    "name": "1",
+    "text": "四级报警",
+    "value": 125,
+    "total": 50,
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "消除风险点",
+    "value": 202,
+    "total": 50,
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "一级泄漏报警",
+    "value": 73,
+    "total": 50,
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "报警准确率",
+    "value": 91.7,
+    "unit": "%",
+    "total": 50,
+    "default": false
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "records",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": true
+  },
+  {
+    "name": "area",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": true
+  },
+  {
+    "name": "cell",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": true
+  },
+  {
+    "name": "records",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "收费站",
+    "value": "666",
+    "unit": "个",
+    "beraising": true
+  },
+  {
+    "name": "records",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "收费站",
+    "value": "666",
+    "unit": "",
+    "beraising": true
+  }
+]

@@ -22,7 +22,19 @@ mcp/.venv/Scripts/python.exe mcp/server.py
 
 此命令使用 MCP 专属虚拟环境中的 Python 运行服务；保持终端打开即可持续提供 MCP 接口，按 Ctrl+C 停止。
 
-默认监听 `127.0.0.1:8800`，MCP 地址为 `http://127.0.0.1:8800/mcp`。可通过 `MCP_HOST`、`MCP_PORT` 修改监听地址和端口；`WUKONG_BASE_URL` 指定悟空后端基址，默认 `http://10.250.1.250:8042/wukong-backend/`。这些地址由服务端配置，工具调用方不能指定上游地址。
+默认监听 `127.0.0.1:8800`，MCP 地址为 `http://127.0.0.1:8800/mcp`。可通过 `MCP_HOST`、`MCP_PORT` 修改监听地址和端口；`WUKONG_BASE_URL` 指定悟空后端基址。这些地址由服务端配置，工具调用方不能指定上游地址。
+
+### Linux 启动脚本
+
+将 [start.sh](start.sh) 与服务源码、依赖清单放在同一个目录。进入该服务目录后，首次部署执行：
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+bash start.sh
+```
+
+第一条在 Linux 上创建虚拟环境，第二条安装依赖，第三条以前台方式启动 MCP 服务。依赖已安装时只需执行第三条；在仓库根目录也可运行 `bash mcp/start.sh`。脚本默认监听 `127.0.0.1:8800`，组件文件默认保存在脚本同级的 `downloads/`，可通过 `WUKONG_COMPONENT_DOWNLOAD_DIR` 覆盖。脚本不会安装依赖，也不存储 Token。
 
 ## 工具及使用顺序
 

@@ -1,0 +1,33 @@
+[
+  {
+    "name": "closed",
+    "text": "结案数",
+    "value": [
+      {
+        "name": "1",
+        "text": "部件1",
+        "value": 812
+      },
+      {
+        "name": "2",
+        "text": "部件2",
+        "value": 621
+      },
+      {
+        "name": "3",
+        "text": "部件3",
+        "value": 521
+      },
+      {
+        "name": "4",
+        "text": "部件4",
+        "value": 312
+      },
+      {
+        "name": "5",
+        "text": "部件5",
+        "value": 721
+      }
+    ]
+  }
+]

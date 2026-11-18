@@ -1,53 +1,104 @@
 import { Vue, Component } from "vue-property-decorator";
-import { loadScript } from "@/common/utils/function";
-import { loadPreviewCards } from "./package-card";
+import { getGridLayout, getPackagePage, getPackageRoot, getPreviewFrame, loadPreviewCards } from "./package-card";
+
 const WithRender = require("./index.html");
 require("./index.scss");
+
+const publicPath = process.env.BASE_URL || "/";
+const loadingComponents = new Map<string, Promise<any>>();
+type LoadedCard = Awaited<ReturnType<typeof loadPreviewCards>>[number];
+
+async function fetchJson(url: string) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`加载失败 (${response.status})：${url}`);
+    return response.json();
+}
+
+function loadPackageScript(url: string) {
+    return new Promise<void>((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = () => resolve();
+        script.onerror = () => {
+            script.remove();
+            reject(new Error(`组件脚本加载失败：${url}`));
+        };
+        document.head.appendChild(script);
+    });
+}
 
 @WithRender
 @Component
 export default class Preview extends Vue {
-    cardList = [
-        {
-            name: "A2025117",
-            style: {
-                top: 0,
-                left: 0
-            }
-        },
-        {
-            name: "PM202409140",
-            style: {
-                top: 500,
-                left: 0
-            }
-        },
-        {
-            name: "PM202409142",
-            style: {
-                top: 0,
-                left: 600
-            }
-        }
-    ];
-    loadedCards: any[] = [];
-    private loadingScripts = new Map<string, Promise<any>>();
+    packageNames: string[] = [];
+    loadedCards: LoadedCard[] = [];
+    page = 1;
+    gridWidth = 0;
+    loading = true;
+    error = "";
+    private gridObserver: ResizeObserver | null = null;
+
+    get pagination() {
+        return getPackagePage(this.packageNames, this.page);
+    }
+
+    get layout() {
+        return getGridLayout(this.gridWidth);
+    }
+
+    get previewCards() {
+        return this.loadedCards.map(card => ({
+            ...card,
+            frame: "config" in card ? getPreviewFrame(card.moduleConfig, card.config, this.layout.width) : null
+        }));
+    }
 
     async mounted() {
-        this.loadedCards = await loadPreviewCards(this.cardList, process.env.BASE_URL || "/", {
-            fetchStyle: async url => {
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`配置加载失败 (${response.status})：${url}`);
-                return response.json();
-            },
-            loadScript: (url, code, version) => {
-                if (!this.loadingScripts.has(url)) {
-                    this.loadingScripts.set(url, loadScript({ para: { src: url, code, version } }));
-                }
-                return this.loadingScripts.get(url)!;
-            },
-            getExport: name => (window as any)[name],
-            register: (name, component) => Vue.component(name, component)
+        const grid = this.$refs.grid as HTMLElement;
+        this.gridWidth = grid.clientWidth;
+        this.gridObserver = new ResizeObserver(([entry]) => {
+            this.gridWidth = entry.contentRect.width;
         });
+        this.gridObserver.observe(grid);
+        try {
+            const names = await fetchJson(`${getPackageRoot(publicPath)}manifest.json`);
+            if (!Array.isArray(names) || names.some(name => typeof name !== "string")) {
+                throw new Error("组件清单格式不正确");
+            }
+            this.packageNames = names;
+            await this.loadPage(1);
+        } catch (error) {
+            this.error = error instanceof Error ? error.message : String(error);
+        } finally {
+            this.loading = false;
+        }
+    }
+
+    beforeDestroy() {
+        this.gridObserver?.disconnect();
+    }
+
+    async changePage(page: number) {
+        if (this.loading || page === this.page) return;
+        this.$el.scrollIntoView({ block: "start" });
+        await this.loadPage(page);
+    }
+
+    private async loadPage(requestedPage: number) {
+        const { names, page } = getPackagePage(this.packageNames, requestedPage);
+        this.page = page;
+        this.loading = true;
+        this.loadedCards = [];
+        try {
+            this.loadedCards = await loadPreviewCards(names.map(name => ({ name, style: {} })), publicPath, {
+                fetchStyle: fetchJson,
+                fetchData: fetchJson,
+                loadScript: loadPackageScript,
+                getExport: name => (window as any)[name],
+                register: (name, component) => Vue.component(name, component)
+            }, loadingComponents);
+        } finally {
+            this.loading = false;
+        }
     }
 }

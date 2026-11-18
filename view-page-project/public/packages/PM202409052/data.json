@@ -1,0 +1,95 @@
+[
+  {
+    "name": "transport",
+    "text": "收运量",
+    "value": [
+      {
+        "name": "0",
+        "text": "2-21",
+        "value": 2000
+      },
+      {
+        "name": "1",
+        "text": "2-22",
+        "value": 4400
+      },
+      {
+        "name": "2",
+        "text": "2-23",
+        "value": 1500
+      },
+      {
+        "name": "3",
+        "text": "2-24",
+        "value": 7300
+      },
+      {
+        "name": "4",
+        "text": "2-25",
+        "value": 4200
+      }
+    ]
+  },
+  {
+    "name": "car",
+    "text": "车次",
+    "value": [
+      {
+        "name": "0",
+        "text": "2-21",
+        "value": 6000
+      },
+      {
+        "name": "1",
+        "text": "2-22",
+        "value": 5400
+      },
+      {
+        "name": "2",
+        "text": "2-23",
+        "value": 3500
+      },
+      {
+        "name": "3",
+        "text": "2-24",
+        "value": 2300
+      },
+      {
+        "name": "4",
+        "text": "2-25",
+        "value": 8200
+      }
+    ]
+  },
+  {
+    "name": "citizen",
+    "text": "市民投诉",
+    "value": [
+      {
+        "name": "0",
+        "text": "2-21",
+        "value": 40
+      },
+      {
+        "name": "1",
+        "text": "2-22",
+        "value": 34
+      },
+      {
+        "name": "2",
+        "text": "2-23",
+        "value": 65
+      },
+      {
+        "name": "3",
+        "text": "2-24",
+        "value": 43
+      },
+      {
+        "name": "4",
+        "text": "2-25",
+        "value": 72
+      }
+    ]
+  }
+]

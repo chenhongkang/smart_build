@@ -1,0 +1,36 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "供水监测",
+      "value": 125,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "报警次数",
+        "value": 187,
+        "unit": "次",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "压力过低",
+        "value": 202,
+        "unit": "次",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "单位面积执法人员密度",
+      "value": 0.41,
+      "unit": "人/平方公里",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "",
+        "value": 382,
+        "unit": "万执法人员",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "",
+        "value": 947.8,
+        "unit": "万平方公里",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "每百万人口执法人员密度",
+      "value": 0.15,
+      "unit": "人/百万人",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "",
+        "value": 382.4,
+        "unit": "万执法人员",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "",
+        "value": 14.1,
+        "unit": "亿人口",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

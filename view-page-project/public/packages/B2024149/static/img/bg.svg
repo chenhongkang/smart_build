@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="97px" height="97px" preserveAspectRatio="none" viewBox="0 0 97 97" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>小球球</title>
+    <defs>
+        <linearGradient x1="10.9565093%" y1="21.6582959%" x2="66.5652889%" y2="97.1996253%" id="linearGradient-1">
+            <stop stop-color="#1A5DA6" offset="0%"></stop>
+            <stop stop-color="#1C4F7C" offset="88.1829822%"></stop>
+            <stop stop-color="#66C0C5" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="-11.2050668%" y1="6.61977975%" x2="44.6521116%" y2="55.6302205%" id="linearGradient-2">
+            <stop stop-color="#169DE7" stop-opacity="0.977040252" offset="0%"></stop>
+            <stop stop-color="#136B9D" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <circle id="path-3" cx="47.5" cy="47.5" r="41.5"></circle>
+        <filter x="-21.1%" y="-21.1%" width="142.2%" height="142.2%" filterUnits="objectBoundingBox" id="filter-4">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="16.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.72198534   0 0 0 0 0.773835838  0 0 0 0.52076049 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <circle id="path-5" cx="47.5" cy="47.5" r="41.5"></circle>
+        <filter x="-21.1%" y="-21.1%" width="142.2%" height="142.2%" filterUnits="objectBoundingBox" id="filter-7">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="16.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.72198534   0 0 0 0 0.773835838  0 0 0 0.52076049 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="66.1543929%" y1="2.52586571%" x2="32.9861111%" y2="100%" id="linearGradient-8">
+            <stop stop-color="#0EE5FF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#06E1FB" offset="54.2942356%"></stop>
+            <stop stop-color="#00DDF8" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-47.6%" y="-27.5%" width="192.6%" height="152.5%" filterUnits="objectBoundingBox" id="filter-9">
+            <feGaussianBlur stdDeviation="3" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <linearGradient x1="66.1543929%" y1="2.52586571%" x2="32.9861111%" y2="100%" id="linearGradient-10">
+            <stop stop-color="#0EE5FF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" offset="55.1057183%"></stop>
+            <stop stop-color="#00DDF8" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-33.3%" y="-19.2%" width="164.0%" height="135.8%" filterUnits="objectBoundingBox" id="filter-11">
+            <feGaussianBlur stdDeviation="2" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <linearGradient x1="5.6386406%" y1="28.0016059%" x2="14.3530861%" y2="36.7552537%" id="linearGradient-12">
+            <stop stop-color="#00C5FF" offset="0%"></stop>
+            <stop stop-color="#47C0FF" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-25.3%" y="-25.3%" width="150.6%" height="150.6%" filterUnits="objectBoundingBox" id="filter-13">
+            <feGaussianBlur stdDeviation="7" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <linearGradient x1="5.6386406%" y1="28.0016059%" x2="16.8280128%" y2="37.9038584%" id="linearGradient-14">
+            <stop stop-color="#00C5FF" offset="0%"></stop>
+            <stop stop-color="#47C0FF" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-7.2%" y="-7.2%" width="114.5%" height="114.5%" filterUnits="objectBoundingBox" id="filter-15">
+            <feGaussianBlur stdDeviation="2" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <path d="M33.343591,71.4957494 C44.4302965,71.4957494 49.5500387,68.6332978 64.0285438,66.79234 C72.3371888,65.7358867 80.0297899,65.7358867 88,66.79234 C82.357631,80.292907 66.7186806,90 48.3092317,90 C30.3135746,90 14.96527,80.7243782 9.01406372,67.6967298 C8.50501291,66.5823785 21.9129274,71.4957494 33.343591,71.4957494 Z" id="path-16"></path>
+        <filter x="-22.2%" y="-72.9%" width="144.3%" height="245.8%" filterUnits="objectBoundingBox" id="filter-17">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="16.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.72198534   0 0 0 0 0.773835838  0 0 0 0.52076049 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <path d="M37.132318,65.2588202 C51.5087577,66.6451908 55.4428762,71.5178631 69.8999032,69.6652326 C78.1962228,68.6020808 80.0416132,65.582039 88,66.6451908 C82.3660011,80.2313587 66.7502502,90 48.3681107,90 C30.2737958,90 14.8599165,80.5348754 9.00824319,67.28039 C8.55171288,66.2463141 27.169536,64.2980742 37.132318,65.2588202 Z" id="path-18"></path>
+        <filter x="-22.2%" y="-70.0%" width="144.3%" height="240.0%" filterUnits="objectBoundingBox" id="filter-19">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="16.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.72198534   0 0 0 0 0.773835838  0 0 0 0.52076049 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-27058.000000, -782.000000)">
+            <g id="小球球" transform="translate(27058.022305, 782.000000)">
+                <g id="编组-99">
+                    <circle id="椭圆形" stroke="url(#linearGradient-1)" stroke-width="2" cx="48" cy="48" r="47"></circle>
+                    <circle id="椭圆形" fill="#67D1DA" cx="49" cy="95" r="2"></circle>
+                    <g id="椭圆形" opacity="0.638834635">
+                        <use fill="url(#linearGradient-2)" fill-rule="evenodd" xlink:href="#path-3"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-4)" xlink:href="#path-3"></use>
+                    </g>
+                    <mask id="mask-6" fill="white">
+                        <use xlink:href="#path-5"></use>
+                    </mask>
+                    <g id="椭圆形" opacity="0.188081287" fill="black" fill-opacity="1">
+                        <use filter="url(#filter-7)" xlink:href="#path-5"></use>
+                    </g>
+                    <path d="M27,12 C19.3035435,15.7709152 9.43298885,29.8873991 7.47965905,36.9909694 C6.5148001,40.4998204 6,44.1907379 6,48" id="路径" stroke="url(#linearGradient-8)" stroke-width="2" filter="url(#filter-9)" mask="url(#mask-6)"></path>
+                    <path d="M27,12 C19.3035435,15.7709152 9.43298885,29.8873991 7.47965905,36.9909694 C6.5148001,40.4998204 6,44.1907379 6,48" id="路径" stroke="url(#linearGradient-10)" stroke-width="2" filter="url(#filter-11)" mask="url(#mask-6)"></path>
+                    <path d="M43.9704103,7.15660483 C32.8298893,8.13127412 23.1391033,13.5292599 16.4771149,21.4687085 C9.81512643,29.4081572 6.18193554,39.8890688 7.15660483,51.0295897 C8.13127412,62.1701107 13.5292599,71.8608967 21.4687085,78.5228851 C29.4081572,85.1848736 39.8890688,88.8180645 51.0295897,87.8433952 C62.1701107,86.8687259 71.8608967,81.4707401 78.5228851,73.5312915 C85.1848736,65.5918428 88.8180645,55.1109312 87.8433952,43.9704103 C86.8687259,32.8298893 81.4707401,23.1391033 73.5312915,16.4771149 C65.5918428,9.81512643 55.1109312,6.18193554 43.9704103,7.15660483 Z" id="椭圆形" stroke="url(#linearGradient-12)" stroke-width="2" filter="url(#filter-13)" mask="url(#mask-6)"></path>
+                    <path d="M43.9704103,7.15660483 C32.8298893,8.13127412 23.1391033,13.5292599 16.4771149,21.4687085 C9.81512643,29.4081572 6.18193554,39.8890688 7.15660483,51.0295897 C8.13127412,62.1701107 13.5292599,71.8608967 21.4687085,78.5228851 C29.4081572,85.1848736 39.8890688,88.8180645 51.0295897,87.8433952 C62.1701107,86.8687259 71.8608967,81.4707401 78.5228851,73.5312915 C85.1848736,65.5918428 88.8180645,55.1109312 87.8433952,43.9704103 C86.8687259,32.8298893 81.4707401,23.1391033 73.5312915,16.4771149 C65.5918428,9.81512643 55.1109312,6.18193554 43.9704103,7.15660483 Z" id="椭圆形" stroke="url(#linearGradient-14)" stroke-width="2" filter="url(#filter-15)" mask="url(#mask-6)"></path>
+                    <g id="路径" opacity="0.456821987" mask="url(#mask-6)">
+                        <use fill="#1CF7FF" fill-rule="evenodd" xlink:href="#path-16"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-17)" xlink:href="#path-16"></use>
+                    </g>
+                    <g id="路径" opacity="0.456821987" mask="url(#mask-6)">
+                        <use fill="#1CF7FF" fill-rule="evenodd" xlink:href="#path-18"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-19)" xlink:href="#path-18"></use>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

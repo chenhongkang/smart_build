@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1",
+    "text": "法律职业资格证比率",
+    "value": 84.5,
+    "unit": "%",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "法学专业比率",
+    "value": 84.5,
+    "unit": "%",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  }
+]

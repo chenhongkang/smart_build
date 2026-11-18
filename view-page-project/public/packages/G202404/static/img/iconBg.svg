@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="50px" height="43px" viewBox="0 0 50 43" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 74备份 5</title>
+    <defs>
+        <polygon id="path-1" points="24 0.269099406 41.7669531 10.5268545 41.7669531 31.0423648 24 41.30012 6.23304692 31.0423648 6.23304692 10.5268545"></polygon>
+        <filter x="-8.4%" y="-7.3%" width="116.9%" height="114.6%" filterUnits="objectBoundingBox" id="filter-2">
+            <feGaussianBlur stdDeviation="3" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.0352941176   0 0 0 0 0.788235294   0 0 0 0 0.952941176  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件升级" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.800556001">
+        <g id="沂源项目（新组件）" transform="translate(-355.000000, -34.000000)">
+            <g id="编组-74备份-5" transform="translate(356.000000, 34.621118)">
+                <g id="多边形" transform="translate(24.000000, 20.784610) rotate(-90.000000) translate(-24.000000, -20.784610) ">
+                    <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                    <path stroke="#0AD5FF" stroke-width="0.5" d="M24,0.55777454 L41.5169531,10.6711921 L41.5169531,30.8980273 L24,41.0114448 L6.48304692,30.8980273 L6.48304692,10.6711921 L24,0.55777454 Z" stroke-linejoin="square"></path>
+                </g>
+                <path d="M42.3149534,7.35875295 L44.7846097,8.78460969 L44.7846097,11.8017318 M44.7846097,29.9690149 L44.7846097,32.7846097 L42.4224116,34.1484254 M26.2653956,43.4766829 L24,44.7846097 L21.5161666,43.3505678 M5.86802523,34.3161092 L3.21539031,32.7846097 L3.21539031,29.5376221 M3.21539031,11.7080498 L3.21539031,8.78460969 L5.79373075,7.29600414 M21.3480118,-1.68426421 L24,-3.21539031 L26.9702053,-1.50054147" id="形状" stroke="#0AD5FF" stroke-width="0.5" transform="translate(24.000000, 20.784610) rotate(-90.000000) translate(-24.000000, -20.784610) "></path>
+                <path d="M24,-2.92671517 L44.5346097,8.92894726 L44.5346097,32.6402721 L24,44.4959346 L3.46539031,32.6402721 L3.46539031,8.92894726 L24,-2.92671517 Z" id="多边形" stroke="#0AD5FF" stroke-width="0.5" opacity="0.343843006" transform="translate(24.000000, 20.784610) rotate(-90.000000) translate(-24.000000, -20.784610) "></path>
+            </g>
+        </g>
+    </g>
+</svg>

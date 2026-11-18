@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "消纳场数量",
+    "value": 3,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "总受纳量",
+    "value": 3,
+    "unit": "万立方",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "临界消纳场数量",
+    "value": 4,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "剩余受纳量",
+    "value": 1.6,
+    "unit": "万立方",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

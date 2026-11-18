@@ -1,0 +1,37 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "用户总数",
+      "value": 53.5,
+      "unit": "万",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "企业用户",
+        "value": 2,
+        "unit": "万",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "居民用户",
+        "value": 51.5,
+        "unit": "万",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

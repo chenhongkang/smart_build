@@ -1,0 +1,46 @@
+[
+  {
+    "name": "area",
+    "text": "覆盖面积",
+    "value": "1000",
+    "unit": "km²",
+    "total": 0,
+    "beraising": true
+  },
+  {
+    "name": "cell",
+    "text": "单元网格",
+    "value": "700",
+    "unit": "个",
+    "total": 100,
+    "beraising": true
+  },
+  {
+    "name": "records",
+    "text": "案件受理量",
+    "value": -5,
+    "unit": "万",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "部件",
+    "value": "3",
+    "unit": "万",
+    "beraising": true
+  },
+  {
+    "name": "records",
+    "text": "案件受理量",
+    "value": -5,
+    "unit": "万",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "部件",
+    "value": "3",
+    "unit": "万",
+    "beraising": true
+  }
+]

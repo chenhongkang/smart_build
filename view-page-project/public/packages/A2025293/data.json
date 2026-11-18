@@ -1,0 +1,37 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "维修工单",
+      "value": 125,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "url": ""
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "巡查上报",
+        "value": 8562,
+        "unit": "人",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "智能上报",
+        "value": 8562,
+        "unit": "人",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      }
+    ]
+  }
+]

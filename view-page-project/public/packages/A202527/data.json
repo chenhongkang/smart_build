@@ -1,0 +1,46 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "设备总数",
+      "value": 17826,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "泄漏报警",
+        "value": 325,
+        "unit": "个",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "压力监测",
+        "value": 2018,
+        "unit": "个",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "管网哨兵",
+        "value": 2018,
+        "unit": "个",
+        "total": 50,
+        "percent": "20%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

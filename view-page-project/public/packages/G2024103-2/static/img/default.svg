@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="161px" height="99px" viewBox="0 0 161 99" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 50</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="104.661458%" id="linearGradient-1">
+            <stop stop-color="#87F1F2" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#4FDEE1" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="21.1024539%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#EEEEEE" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#00EEFF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="48.4620181%" x2="54.8021611%" y2="52.8308451%" id="linearGradient-3">
+            <stop stop-color="#2D8A88" offset="0%"></stop>
+            <stop stop-color="#35AFB2" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="47.9350796%" y1="11.4947775%" x2="49.9688256%" y2="98.6638253%" id="linearGradient-4">
+            <stop stop-color="#5E9AE3" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#69A1FF" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="60.4877819%" id="linearGradient-5">
+            <stop stop-color="#5FBAE0" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#51E3E7" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="组件" transform="translate(-7152.000000, -205.000000)">
+            <g id="编组-50" transform="translate(7152.225217, 205.920457)">
+                <ellipse id="椭圆形" stroke="url(#linearGradient-1)" stroke-width="1.49969168" cx="79.7924668" cy="72.6668327" rx="64.2652841" ry="17.1900851"></ellipse>
+                <path d="M79.936237,94.7274422 C120.907718,94.7274422 154.121666,85.3636551 154.121666,73.8128383 C154.121666,62.2620221 120.907718,52.898235 79.936237,52.898235 C38.9647562,52.898235 5.75080842,62.2620221 5.75080842,73.8128383 C5.75080842,85.3636551 38.9647562,94.7274422 79.936237,94.7274422 Z" id="椭圆形" stroke="#4FDEE1" stroke-width="0.866071942" opacity="0.600000024" stroke-dasharray="3.749229337059091"></path>
+                <path d="M79.6486966,6.25224229 C111.568339,6.25224229 137.444321,11.1265424 137.444321,17.1392962 L137.444321,72.09383 L137.395006,72.0941521 C136.131825,79.4233276 110.761199,85.2728951 79.6486966,85.2728951 C48.5361945,85.2728951 23.1655689,79.4233276 21.9023877,72.0941521 L21.853072,72.09383 L21.853072,17.1392962 L21.860815,16.9592589 C22.371196,11.0295438 48.048251,6.25224229 79.6486966,6.25224229 Z" id="形状结合" fill="url(#linearGradient-2)" fill-rule="nonzero" opacity="0.539999962"></path>
+                <g id="椭圆形" opacity="0.5" transform="translate(20.809119, 57.553883)">
+                    <g id="path-4-link" fill="url(#linearGradient-3)">
+                        <ellipse id="path-4" cx="58.2644969" cy="13.9669443" rx="57.7956247" ry="13.7520681"></ellipse>
+                    </g>
+                    <g id="path-4-link" fill="#000000" fill-rule="nonzero">
+                        <ellipse id="path-4" cx="58.2644969" cy="13.9669443" rx="57.7956247" ry="13.7520681"></ellipse>
+                    </g>
+                </g>
+                <ellipse id="椭圆形" stroke="#FFFFFF" stroke-width="1.12476876" fill="#71DEE9" fill-rule="nonzero" opacity="0.35484096" cx="79.6486966" cy="71.5208272" rx="38.5304164" ry="9.16804539"></ellipse>
+                <path d="M108.690279,1.3500312e-13 L108.690279,72.09383 L108.591514,72.0934066 C107.368657,75.6230364 94.941941,78.3968611 79.7924668,78.3968611 C64.6429928,78.3968611 52.216277,75.6230364 50.9934197,72.0934066 L50.8946545,72.09383 L50.8946545,1.3500312e-13 L108.690279,1.3500312e-13 Z" id="形状结合" fill="url(#linearGradient-4)" fill-rule="nonzero" opacity="0.419935829"></path>
+                <ellipse id="椭圆形" fill="url(#linearGradient-5)" fill-rule="nonzero" opacity="0.400000006" cx="79.7924668" cy="71.5208272" rx="28.8978123" ry="6.87603404"></ellipse>
+                <ellipse id="椭圆形" fill="#31ACCB" fill-rule="nonzero" cx="153.834126" cy="73.6695876" rx="5.463268" ry="1.28925638"></ellipse>
+                <ellipse id="椭圆形备份-32" fill="#31ACCB" fill-rule="nonzero" cx="82.5241007" cy="52.7549843" rx="5.463268" ry="1.28925638"></ellipse>
+                <ellipse id="椭圆形备份-18" fill="#31ACCB" fill-rule="nonzero" cx="5.463268" cy="73.6695876" rx="5.463268" ry="1.28925638"></ellipse>
+                <ellipse id="椭圆形备份-19" fill="#31ACCB" fill-rule="nonzero" cx="82.5241007" cy="95.0139436" rx="5.463268" ry="2.00550993"></ellipse>
+            </g>
+        </g>
+    </g>
+</svg>

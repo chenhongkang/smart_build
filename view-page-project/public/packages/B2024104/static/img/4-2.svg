@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560px" height="101px" viewBox="0 0 560 101" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>四等分2</title>
+    <defs>
+        <linearGradient x1="10.3733684%" y1="67.1054455%" x2="100%" y2="67.1054455%" id="linearGradient-1">
+            <stop stop-color="#0A5C8A" offset="0%"></stop>
+            <stop stop-color="#044E76" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <path d="M478,0.00458119819 L478,100.004581 L19.8240049,100.004581 L19.7957997,96.7585114 C19.2032663,62.7383907 12.2519406,30.1572041 0,0 L478,0.00458119819 Z" id="path-2"></path>
+        <filter x="-1.9%" y="-9.0%" width="103.8%" height="118.0%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="18" dy="0" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.470995069   0 0 0 0 0.670666695  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-121.000000, -1596.000000)">
+            <g id="四等分2" transform="translate(121.000000, 1596.006566)">
+                <g id="四等分2备份" transform="translate(239.000000, 50.002291) scale(-1, 1) translate(-239.000000, -50.002291) ">
+                    <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                    <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                </g>
+                <rect id="矩形备份-8" fill-opacity="0" fill="#D8D8D8" x="0" y="0.00458119819" width="560" height="100"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

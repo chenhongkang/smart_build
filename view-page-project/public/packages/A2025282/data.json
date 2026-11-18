@@ -1,0 +1,38 @@
+[
+  {
+    "name": "closed",
+    "text": "结案数",
+    "value": [
+      {
+        "name": "1",
+        "text": "A类",
+        "value": 6
+      },
+      {
+        "name": "2",
+        "text": "B类",
+        "value": 7
+      },
+      {
+        "name": "3",
+        "text": "C类",
+        "value": 9
+      },
+      {
+        "name": "4",
+        "text": "D类",
+        "value": 9
+      },
+      {
+        "name": "5",
+        "text": "E类",
+        "value": 7
+      },
+      {
+        "name": "6",
+        "text": "部件名称6",
+        "value": 1021
+      }
+    ]
+  }
+]

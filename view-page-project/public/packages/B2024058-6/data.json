@@ -1,0 +1,10 @@
+[
+  {
+    "name": "1",
+    "text": "计划完成度",
+    "value": 20,
+    "unit": "%",
+    "total": 50,
+    "default": false
+  }
+]

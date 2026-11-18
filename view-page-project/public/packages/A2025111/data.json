@@ -1,0 +1,38 @@
+[
+  {
+    "name": "closed",
+    "text": "结案数",
+    "value": [
+      {
+        "name": "1",
+        "text": "xxx街道",
+        "value": 9812
+      },
+      {
+        "name": "2",
+        "text": "xxx街道",
+        "value": 6821
+      },
+      {
+        "name": "3",
+        "text": "xxx街道",
+        "value": 5221
+      },
+      {
+        "name": "4",
+        "text": "xxx街道",
+        "value": 3012
+      },
+      {
+        "name": "5",
+        "text": "xxx街道",
+        "value": 1321
+      },
+      {
+        "name": "6",
+        "text": "xxx街道",
+        "value": 1021
+      }
+    ]
+  }
+]

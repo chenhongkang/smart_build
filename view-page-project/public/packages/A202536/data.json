@@ -1,0 +1,40 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "室温监测点",
+      "value": 125,
+      "unit": "个",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "达标监测点",
+        "value": 121,
+        "unit": "个"
+      },
+      {
+        "name": "2",
+        "text": "不达标监测点",
+        "value": 192,
+        "unit": "个"
+      },
+      {
+        "name": "3",
+        "text": "室内达标率",
+        "value": 52,
+        "unit": "%"
+      },
+      {
+        "name": "4",
+        "text": "室内不达标率",
+        "value": 31,
+        "unit": "%"
+      }
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "1",
+    "text": "服务阵地",
+    "value": 125,
+    "unit": "个",
+    "total": 30,
+    "percent": "30.00%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "服务队伍",
+    "value": 202,
+    "unit": "个",
+    "total": 50,
+    "percent": "20.00%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "市民投诉",
+    "value": 73,
+    "unit": "个",
+    "total": 50,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "APP上报",
+    "value": 104,
+    "unit": "个",
+    "total": 50,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  },
+  {
+    "name": "5",
+    "text": "热线12345",
+    "value": 5,
+    "unit": "个",
+    "total": 50,
+    "percent": "-100%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "6",
+    "text": "其他",
+    "value": 6,
+    "unit": "个",
+    "total": 50,
+    "percent": "0%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "7",
+    "text": "热线12345",
+    "value": 7,
+    "unit": "个",
+    "total": 50,
+    "percent": "-210%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "8",
+    "text": "其他",
+    "value": 8,
+    "unit": "个",
+    "total": 50,
+    "percent": "410%",
+    "tendency": "equal",
+    "default": false
+  }
+]

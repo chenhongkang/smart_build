@@ -1,0 +1,98 @@
+[
+  {
+    "name": "line1",
+    "text": "折线1",
+    "value": [
+      {
+        "name": "南阳",
+        "text": "南阳",
+        "value": 167,
+        "unit": "件"
+      },
+      {
+        "name": "周口",
+        "text": "周口",
+        "value": 67,
+        "unit": "件"
+      },
+      {
+        "name": "漯河",
+        "text": "漯河",
+        "value": 127,
+        "unit": "件"
+      },
+      {
+        "name": "郑州",
+        "text": "郑州",
+        "value": 57,
+        "unit": "件"
+      },
+      {
+        "name": "西峡",
+        "text": "西峡",
+        "value": 98,
+        "unit": "件"
+      },
+      {
+        "name": "驻马店",
+        "text": "驻马店",
+        "value": 198,
+        "unit": "件"
+      },
+      {
+        "name": "洛阳",
+        "text": "洛阳",
+        "value": 20,
+        "unit": "件"
+      }
+    ]
+  },
+  {
+    "name": "line2",
+    "text": "折线2",
+    "value": [
+      {
+        "name": "南阳",
+        "text": "南阳",
+        "value": 267,
+        "unit": "件"
+      },
+      {
+        "name": "周口",
+        "text": "周口",
+        "value": 267,
+        "unit": "件"
+      },
+      {
+        "name": "漯河",
+        "text": "漯河",
+        "value": 227,
+        "unit": "件"
+      },
+      {
+        "name": "郑州",
+        "text": "郑州",
+        "value": 257,
+        "unit": "件"
+      },
+      {
+        "name": "西峡",
+        "text": "西峡",
+        "value": 298,
+        "unit": "件"
+      },
+      {
+        "name": "驻马店",
+        "text": "驻马店",
+        "value": 198,
+        "unit": "件"
+      },
+      {
+        "name": "洛阳",
+        "text": "洛阳",
+        "value": 120,
+        "unit": "件"
+      }
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "南京",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "类别数量",
+      "value": "75",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "类别完整率",
+      "value": "98%",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "普查日期",
+      "value": "2025-03-23",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/5894c801-6324-455d-b1f3-18d833f7e8d7.png",
+      "styleValue": 10
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "苏州",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "类别数量",
+      "value": "75",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "类别完整率",
+      "value": "98%",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "普查日期",
+      "value": "2025-03-23",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/825e8de0-2788-43ae-a4c1-16836ae24e59.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "无锡",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "类别数量",
+      "value": "75",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "类别完整率",
+      "value": "97%",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "普查日期",
+      "value": "2025-03-23",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/736f84fe-f11a-4520-b0b4-db0da00e002f.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "宿迁",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "类别数量",
+      "value": "75",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "类别完整率",
+      "value": "97%",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "普查日期",
+      "value": "2025-03-23",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/47484f42-a4e7-4c48-b386-0eb7121fabcd.png",
+      "styleValue": 100
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "徐州",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "类别数量",
+      "value": "74",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "类别完整率",
+      "value": "95%",
+      "styleValue": 100
+    },
+    {
+      "name": "field6",
+      "text": "普查日期",
+      "value": "2025-03-23",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/ce0f306c-e4a7-49cb-a106-2635976e35aa.png",
+      "styleValue": 100
+    }
+  ]
+]

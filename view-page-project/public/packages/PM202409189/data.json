@@ -1,0 +1,146 @@
+[
+  {
+    "name": "accept",
+    "text": "受理",
+    "value": [
+      {
+        "name": "0",
+        "text": "2月",
+        "value": 12000,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "3月",
+        "value": 14000,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "4月",
+        "value": 11000,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "5月",
+        "value": 13000,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "6月",
+        "value": 15500,
+        "unit": "件"
+      }
+    ]
+  },
+  {
+    "name": "register",
+    "text": "立案",
+    "value": [
+      {
+        "name": "0",
+        "text": "2月",
+        "value": 10000,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "3月",
+        "value": 13000,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "4月",
+        "value": 10000,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "5月",
+        "value": 11000,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "6月",
+        "value": 14500,
+        "unit": "件"
+      }
+    ]
+  },
+  {
+    "name": "dispose",
+    "text": "处置",
+    "value": [
+      {
+        "name": "0",
+        "text": "2月",
+        "value": 9000,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "3月",
+        "value": 11000,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "4月",
+        "value": 9000,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "5月",
+        "value": 9800,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "6月",
+        "value": 12500,
+        "unit": "件"
+      }
+    ]
+  },
+  {
+    "name": "overdue",
+    "text": "超期",
+    "value": [
+      {
+        "name": "0",
+        "text": "2月",
+        "value": 5000,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "3月",
+        "value": 7000,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "4月",
+        "value": 6000,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "5月",
+        "value": 4800,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "6月",
+        "value": 7500,
+        "unit": "件"
+      }
+    ]
+  }
+]

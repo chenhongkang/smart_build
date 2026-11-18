@@ -1,0 +1,47 @@
+[
+  {
+    "name": "0",
+    "text": "街面秩序",
+    "value": {
+      "count": 3049,
+      "unit": "个",
+      "rate": 0.8734
+    }
+  },
+  {
+    "name": "1",
+    "text": "公共设施",
+    "value": {
+      "count": 1974,
+      "unit": "个",
+      "rate": 0.75
+    }
+  },
+  {
+    "name": "2",
+    "text": "园林绿化设施",
+    "value": {
+      "count": 937,
+      "unit": "个",
+      "rate": 0.4
+    }
+  },
+  {
+    "name": "3",
+    "text": "环境卫生",
+    "value": {
+      "count": 533,
+      "unit": "个",
+      "rate": 0.3417
+    }
+  },
+  {
+    "name": "4",
+    "text": "宣传广告",
+    "value": {
+      "count": 470,
+      "unit": "个",
+      "rate": 0.322453
+    }
+  }
+]

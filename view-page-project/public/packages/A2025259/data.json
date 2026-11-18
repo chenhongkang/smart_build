@@ -1,0 +1,42 @@
+[
+  {
+    "name": "1",
+    "text": "水质监测",
+    "value": 10,
+    "unit": "个",
+    "total": 150,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "出水流量监测",
+    "value": 15,
+    "unit": "个",
+    "total": 100,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "液位监测",
+    "value": 10,
+    "unit": "个",
+    "total": 100,
+    "percent": "20%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "进水流量监测",
+    "value": 15,
+    "unit": "个",
+    "total": 100,
+    "percent": "40%",
+    "tendency": "equal",
+    "default": false
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "1",
+    "text": "黄石市",
+    "value": 96.55,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "宜昌市",
+    "value": 94.37,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "襄阳市",
+    "value": 94.22,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "武汉市",
+    "value": 90.98,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "5",
+    "text": "荆州市",
+    "value": 88.76,
+    "unit": "个",
+    "total": 50,
+    "percent": "01",
+    "tendency": "up",
+    "default": false
+  }
+]

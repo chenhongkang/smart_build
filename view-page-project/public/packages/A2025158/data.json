@@ -1,0 +1,44 @@
+[
+  {
+    "name": "1",
+    "text": "人工探漏",
+    "value": 183,
+    "unit": "件",
+    "trend": "up"
+  },
+  {
+    "name": "2",
+    "text": "智瞳内窥",
+    "value": 28,
+    "unit": "件",
+    "trend": "equal"
+  },
+  {
+    "name": "3",
+    "text": "物联监控",
+    "value": 372,
+    "unit": "件",
+    "trend": "equal"
+  },
+  {
+    "name": "4",
+    "text": "遥感探漏",
+    "value": 65,
+    "unit": "件",
+    "trend": "down"
+  },
+  {
+    "name": "5",
+    "text": "巡查上报",
+    "value": 48,
+    "unit": "件",
+    "trend": "down"
+  },
+  {
+    "name": "6",
+    "text": "隐患上报",
+    "value": 36,
+    "unit": "件",
+    "trend": "down"
+  }
+]

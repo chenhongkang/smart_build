@@ -1,0 +1,30 @@
+[
+  {
+    "name": "1",
+    "text": "公共设施",
+    "value": 238,
+    "unit": "个",
+    "trend": "up"
+  },
+  {
+    "name": "2",
+    "text": "市容环境设施",
+    "value": 123,
+    "unit": "个",
+    "trend": "equal"
+  },
+  {
+    "name": "3",
+    "text": "园林绿化设施",
+    "value": 432,
+    "unit": "个",
+    "trend": "equal"
+  },
+  {
+    "name": "4",
+    "text": "交通设施",
+    "value": 837,
+    "unit": "个",
+    "trend": "down"
+  }
+]

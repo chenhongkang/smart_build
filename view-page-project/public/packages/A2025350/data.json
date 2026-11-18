@@ -1,0 +1,137 @@
+[
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "绿地",
+      "value": 145,
+      "unit": "公顷",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "公园绿地",
+        "value": 45,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "防护绿地",
+        "value": 31,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "广场绿地",
+        "value": 69,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 30,
+    "name": "2",
+    "title": {
+      "text": "绿地",
+      "value": 208,
+      "unit": "公顷",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "公园绿地",
+        "value": 48,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "防护绿地",
+        "value": 42,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "广场绿地",
+        "value": 118,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  },
+  {
+    "value": 10,
+    "name": "1",
+    "title": {
+      "text": "绿地",
+      "value": 145,
+      "unit": "公顷",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false
+    },
+    "content": [
+      {
+        "name": "1",
+        "text": "公园绿地",
+        "value": 45,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "防护绿地",
+        "value": 31,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "广场绿地",
+        "value": 69,
+        "unit": "公顷",
+        "total": 50,
+        "percent": "10公顷",
+        "tendency": "up",
+        "default": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="560px" height="137px" viewBox="0 0 560 137" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>三等分2</title>
+    <defs>
+        <linearGradient x1="10.3733684%" y1="67.1054455%" x2="100%" y2="67.1054455%" id="linearGradient-1">
+            <stop stop-color="#044E76" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#0A5C8A" offset="100%"></stop>
+        </linearGradient>
+        <path d="M462.5,63.5040501 C462.5,88.9102325 465.801207,113.545377 471.99807,137.00405 L0,137.00405 L0,0.00405012874 L469.549659,0.000514669698 C464.935553,20.4281735 462.5,41.6816849 462.5,63.5040501 Z" id="path-2"></path>
+        <filter x="-1.9%" y="-6.6%" width="103.8%" height="113.1%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="-18" dy="0" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.470995069   0 0 0 0 0.670666695  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="组件整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="高级组件3" transform="translate(-121.000000, -1030.000000)">
+            <g id="三等分2" transform="translate(121.000000, 1030.003987)">
+                <g id="三等分2备份">
+                    <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                    <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                </g>
+                <rect id="矩形" fill-opacity="0" fill="#D8D8D8" x="0" y="0" width="560" height="137.00405"></rect>
+            </g>
+        </g>
+    </g>
+</svg>

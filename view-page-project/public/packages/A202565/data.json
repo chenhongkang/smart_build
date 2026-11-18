@@ -1,0 +1,62 @@
+[
+  {
+    "name": "1",
+    "text": "常住人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "境外人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "流动人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "up2",
+    "default": false
+  },
+  {
+    "name": "4",
+    "text": "境外人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "5",
+    "text": "境外人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "up3",
+    "default": false
+  },
+  {
+    "name": "6",
+    "text": "境外人口",
+    "value": 14329,
+    "unit": "个",
+    "total": 50,
+    "percent": "52.5%",
+    "tendency": "down",
+    "default": false
+  }
+]

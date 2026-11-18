@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="148px" height="48px" preserveAspectRatio="none" viewBox="0 0 148 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>矩形</title>
+    <defs>
+        <linearGradient x1="100%" y1="50%" x2="25.7736452%" y2="50%" id="linearGradient-1">
+            <stop stop-color="#35C4EC" stop-opacity="0.50304749" offset="0%"></stop>
+            <stop stop-color="#34BAE7" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.6">
+        <g id="农业农村" transform="translate(-4974.000000, -509.000000)" fill="url(#linearGradient-1)">
+            <polygon id="矩形" points="4922 509 5122 509 5122 557 4922 557"></polygon>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1",
+    "text": "历史文化街区",
+    "value": 1230,
+    "unit": "个",
+    "total": 50,
+    "percent": "10%",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "历史建筑",
+    "value": 68072,
+    "unit": "个",
+    "total": 50,
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  }
+]

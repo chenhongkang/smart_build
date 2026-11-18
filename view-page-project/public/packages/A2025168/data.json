@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1",
+    "text": "政府监督机构人员",
+    "value": 125,
+    "unit": "人",
+    "total": 50,
+    "percent": "",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "部门监督机构人员",
+    "value": 202,
+    "unit": "人",
+    "total": 50,
+    "percent": "",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "法制审核人员",
+    "value": 202,
+    "unit": "人",
+    "total": 50,
+    "percent": "",
+    "tendency": "down",
+    "default": false
+  }
+]

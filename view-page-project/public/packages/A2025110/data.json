@@ -1,0 +1,71 @@
+[
+  {
+    "name": "completed",
+    "text": "热源清洁化改造面积",
+    "value": [
+      {
+        "name": "0",
+        "text": "城区",
+        "value": 30
+      },
+      {
+        "name": "1",
+        "text": "县城",
+        "value": 25
+      },
+      {
+        "name": "2",
+        "text": "农村",
+        "value": 15
+      },
+      {
+        "name": "3",
+        "text": "喷淋浇水",
+        "value": 20,
+        "unit": "吨"
+      },
+      {
+        "name": "4",
+        "text": "修剪",
+        "value": 35,
+        "unit": "课"
+      }
+    ]
+  },
+  {
+    "name": "undone",
+    "text": "建筑能效提升面积",
+    "value": [
+      {
+        "name": "0",
+        "text": "病虫害防治",
+        "value": 3,
+        "unit": "处"
+      },
+      {
+        "name": "1",
+        "text": "中耕开盘",
+        "value": 5,
+        "unit": "处"
+      },
+      {
+        "name": "2",
+        "text": "施肥",
+        "value": 3,
+        "unit": "千克"
+      },
+      {
+        "name": "3",
+        "text": "喷淋浇水",
+        "value": 2,
+        "unit": "吨"
+      },
+      {
+        "name": "4",
+        "text": "修剪",
+        "value": 4,
+        "unit": "课"
+      }
+    ]
+  }
+]

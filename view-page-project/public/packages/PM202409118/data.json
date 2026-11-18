@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1",
+    "text": "巡查上报",
+    "value": 12,
+    "unit": "件"
+  },
+  {
+    "name": "2",
+    "text": "智能上报",
+    "value": 19,
+    "unit": "件"
+  },
+  {
+    "name": "3",
+    "text": "市民投诉",
+    "value": 5,
+    "unit": "件"
+  },
+  {
+    "name": "component",
+    "text": "部件",
+    "value": 1,
+    "unit": "万"
+  }
+]

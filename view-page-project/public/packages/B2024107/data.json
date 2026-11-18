@@ -1,0 +1,38 @@
+[
+  {
+    "name": "records",
+    "text": "收费站",
+    "value": "666",
+    "beraising": false
+  },
+  {
+    "name": "area",
+    "text": "收费站",
+    "value": "666",
+    "beraising": true
+  },
+  {
+    "name": "cell",
+    "text": "收费站",
+    "value": "666",
+    "beraising": true
+  },
+  {
+    "name": "records",
+    "text": "收费站",
+    "value": "666",
+    "beraising": false
+  },
+  {
+    "name": "component",
+    "text": "收费站",
+    "value": "666",
+    "beraising": true
+  },
+  {
+    "name": "component",
+    "text": "收费站",
+    "value": "666",
+    "beraising": true
+  }
+]

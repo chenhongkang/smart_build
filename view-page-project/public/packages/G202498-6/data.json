@@ -1,0 +1,56 @@
+[
+  {
+    "name": "prevMonth",
+    "text": "立案数",
+    "value": [
+      {
+        "name": "0",
+        "text": "1",
+        "value": 26,
+        "unit": "件"
+      },
+      {
+        "name": "1",
+        "text": "4",
+        "value": 28,
+        "unit": "件"
+      },
+      {
+        "name": "2",
+        "text": "7",
+        "value": 52,
+        "unit": "件"
+      },
+      {
+        "name": "3",
+        "text": "10",
+        "value": 52,
+        "unit": "件"
+      },
+      {
+        "name": "4",
+        "text": "13",
+        "value": 60,
+        "unit": "件"
+      },
+      {
+        "name": "5",
+        "text": "16",
+        "value": 60,
+        "unit": "件"
+      },
+      {
+        "name": "6",
+        "text": "19",
+        "value": 75,
+        "unit": "件"
+      },
+      {
+        "name": "7",
+        "text": "22",
+        "value": 52,
+        "unit": "件"
+      }
+    ]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "picture": {
+      "text": "",
+      "value": "/files/iconfont/image/5YWs5ZutNA.png"
+    },
+    "status": {
+      "text": "处置中",
+      "value": "processing"
+    },
+    "icons": {
+      "care": 1,
+      "partyMember": 0,
+      "control": 0
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "广告编码",
+        "value": "238084039-093"
+      },
+      {
+        "name": "timestamp",
+        "text": "广告内容",
+        "value": "内容描述内容描述"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "徐州市鼓楼区苏宁广场"
+      }
+    ],
+    "id": 1
+  },
+  {
+    "picture": {
+      "text": "",
+      "value": "/files/iconfont/image/5YWs5ZutNA.png"
+    },
+    "status": {
+      "text": "处置中",
+      "value": "processing"
+    },
+    "icons": {
+      "care": 1,
+      "partyMember": 1,
+      "control": 1
+    },
+    "list": [
+      {
+        "name": "type",
+        "text": "广告编码",
+        "value": "238084039-093"
+      },
+      {
+        "name": "timestamp",
+        "text": "广告内容",
+        "value": "内容描述内容描述"
+      },
+      {
+        "name": "address",
+        "text": "案件地址",
+        "value": "徐州市鼓楼区苏宁广场"
+      }
+    ]
+  }
+]

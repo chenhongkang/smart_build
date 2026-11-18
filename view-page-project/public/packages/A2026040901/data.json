@@ -1,0 +1,212 @@
+[
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录1",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "内部链接",
+        "relation": "",
+        "inputAddr": "",
+        "children": [
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          }
+        ]
+      },
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "内部链接",
+        "relation": "",
+        "inputAddr": "",
+        "children": [
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          }
+        ]
+      },
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "外部地址",
+        "relation": "",
+        "inputAddr": "",
+        "children": [
+          {
+            "projectId": "",
+            "pageId": "",
+            "name": "外部地址",
+            "relation": "external",
+            "inputAddr": "https://www.baidu.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录2",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "外部地址",
+        "relation": "external",
+        "jumpType": "curPage",
+        "inputAddr": "https://www.baidu.com"
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录2",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "内部链接",
+        "relation": "",
+        "inputAddr": "",
+        "children": [
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          },
+          {
+            "projectId": "test1-1-1",
+            "pageId": "Page_00005435",
+            "name": "内部链接",
+            "relation": "INNER",
+            "inputAddr": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录2",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "外部地址",
+        "relation": "external",
+        "inputAddr": "https://www.baidu.com"
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录2",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "外部地址",
+        "relation": "external",
+        "inputAddr": "https://www.baidu.com"
+      }
+    ]
+  },
+  {
+    "projectId": "",
+    "pageId": "",
+    "name": "目录2",
+    "relation": "",
+    "inputAddr": "",
+    "children": [
+      {
+        "projectId": "",
+        "pageId": "",
+        "name": "外部地址",
+        "relation": "external",
+        "inputAddr": "https://www.baidu.com"
+      }
+    ]
+  }
+]

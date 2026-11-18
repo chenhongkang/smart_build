@@ -1,0 +1,132 @@
+[
+  [
+    {
+      "name": "field1",
+      "text": "企业名称",
+      "value": "双墩镇",
+      "styleValue": 10
+    },
+    {
+      "name": "field2",
+      "text": "得分",
+      "value": "58",
+      "styleValue": 20
+    },
+    {
+      "name": "field4",
+      "text": "覆盖率",
+      "value": "55%",
+      "styleValue": 30
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/869fe24b-bf61-4736-8750-e51e7a0db434.png",
+      "styleValue": 10
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "企业名称",
+      "value": "水湖镇",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "得分",
+      "value": "50",
+      "styleValue": 50
+    },
+    {
+      "name": "field4",
+      "text": "覆盖率",
+      "value": "45%",
+      "styleValue": 50
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/c018b41d-49c2-45c4-a611-9c226728136a.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "企业名称",
+      "value": "双凤经开区",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "得分",
+      "value": "44",
+      "styleValue": 50
+    },
+    {
+      "name": "field4",
+      "text": "覆盖率",
+      "value": "40%",
+      "styleValue": 50
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/18af220e-0129-48a3-8089-b48b49ab0552.png",
+      "styleValue": 50
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "企业名称",
+      "value": "杜集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "得分",
+      "value": "41",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "覆盖率",
+      "value": "35%",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/6dcc741d-7e88-4c48-a9cd-70720f894193.png",
+      "styleValue": 100
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "企业名称",
+      "value": "岗集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "得分",
+      "value": "35",
+      "styleValue": 100
+    },
+    {
+      "name": "field4",
+      "text": "覆盖率",
+      "value": "30%",
+      "styleValue": 100
+    },
+    {
+      "name": "field7",
+      "text": "排名",
+      "value": "/files/iconfont/illustration/3f7cde7e-0562-4f13-816a-0dbd85aa994f.png",
+      "styleValue": 100
+    }
+  ]
+]

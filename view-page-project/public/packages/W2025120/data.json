@@ -1,0 +1,57 @@
+[
+  {
+    "main": {
+      "name": "1",
+      "text": "巡查上报",
+      "value": 125,
+      "unit": "%",
+      "total": 50,
+      "percent": "10%",
+      "tendency": "up",
+      "default": false,
+      "url": ""
+    },
+    "list": [
+      {
+        "name": "1",
+        "text": "巡查上报",
+        "value": 125,
+        "unit": "%",
+        "total": 50,
+        "percent": "10%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "2",
+        "text": "智能上报",
+        "value": 202,
+        "unit": "%",
+        "total": 50,
+        "percent": "-10%",
+        "tendency": "down",
+        "default": false
+      },
+      {
+        "name": "3",
+        "text": "市民投诉",
+        "value": 73,
+        "unit": "%",
+        "total": 50,
+        "percent": "20%",
+        "tendency": "up",
+        "default": false
+      },
+      {
+        "name": "4",
+        "text": "APP上报",
+        "value": 104,
+        "unit": "%",
+        "total": 50,
+        "percent": "40%",
+        "tendency": "equal",
+        "default": false
+      }
+    ]
+  }
+]

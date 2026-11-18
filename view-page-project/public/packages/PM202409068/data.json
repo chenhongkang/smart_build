@@ -1,0 +1,38 @@
+[
+  {
+    "name": "城管系统",
+    "text": "城管系统%s过多,请及时处理",
+    "value": [
+      "超期案件"
+    ],
+    "timestamp": "2020-09-11 11:11:11",
+    "status": {
+      "text": "处置中",
+      "value": "processing"
+    }
+  },
+  {
+    "name": "环卫系统",
+    "text": "环卫系统%s,请及时处理",
+    "value": [
+      "无法正常访问"
+    ],
+    "timestamp": "2020-09-11 11:11:11",
+    "status": {
+      "text": "已超期",
+      "value": "overdue"
+    }
+  },
+  {
+    "name": "环卫系统1",
+    "text": "环卫系统1%s,请及时处理",
+    "value": [
+      "无法正常访问"
+    ],
+    "timestamp": "2020-09-11 11:11:11",
+    "status": {
+      "text": "上报中",
+      "value": "reported"
+    }
+  }
+]

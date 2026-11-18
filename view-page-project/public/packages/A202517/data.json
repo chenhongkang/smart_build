@@ -1,0 +1,32 @@
+[
+  {
+    "name": "1",
+    "text": "自闭阀",
+    "value": 22.8,
+    "total": 50,
+    "percent": "10%",
+    "unit": "万",
+    "tendency": "up",
+    "default": false
+  },
+  {
+    "name": "2",
+    "text": "金属软管",
+    "value": 38.6,
+    "total": 50,
+    "unit": "万",
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  },
+  {
+    "name": "3",
+    "text": "报警器",
+    "value": 3.8,
+    "total": 50,
+    "unit": "万",
+    "percent": "-10%",
+    "tendency": "down",
+    "default": false
+  }
+]
