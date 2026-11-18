@@ -290,7 +290,7 @@
         {
           "name": "localImageCenter",
           "displayName": "图片上传",
-          "value": "/files/images/cardTemplate/a60724f2-c1b0-4dde-a264-fcb3858fd0eb/2024111967384.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/a60724f2-c1b0-4dde-a264-fcb3858fd0eb/2024111967384.png",
           "type": "w-image-upload",
           "config": {
             "url": "/free/image/upload?@state=single&kind=style"
@@ -318,7 +318,7 @@
         {
           "name": "onlineImageCenter",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/5pa55b2i6KOF6aWwMg.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5pa55b2i6KOF6aWwMg.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
@@ -446,7 +446,7 @@
         {
           "name": "onlineImage",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
@@ -918,7 +918,7 @@
         {
           "name": "onlineImage",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
@@ -935,23 +935,23 @@
           "value": [
             {
               "name": 1,
-              "icon": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png"
+              "icon": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png"
             },
             {
               "name": 2,
-              "icon": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png"
+              "icon": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png"
             },
             {
               "name": 3,
-              "icon": "/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
+              "icon": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
             },
             {
               "name": 4,
-              "icon": "/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
+              "icon": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
             },
             {
               "name": 5,
-              "icon": "/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
+              "icon": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/6JOdLeaXi+i9rOeQgw.png"
             }
           ],
           "type": "w-custom-color",
@@ -1525,7 +1525,7 @@
               "realName": "思源黑体 CN-Regular",
               "storeName": "思源黑体 CN-Regular",
               "description": null,
-              "path": "/files/iconfont/font/5oCd5rqQ6buR5L2TIENOLVJlZ3VsYXI.otf",
+              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5oCd5rqQ6buR5L2TIENOLVJlZ3VsYXI.otf",
               "length": 8357611,
               "type": "Image",
               "kind": "font",
@@ -1866,7 +1866,7 @@
               "realName": "D-DIN",
               "storeName": "D-DIN",
               "description": null,
-              "path": "/files/iconfont/font/RC1ESU4.ttf",
+              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU4.ttf",
               "length": 45540,
               "type": "Image",
               "kind": "font",
@@ -3390,7 +3390,7 @@
         {
           "name": "onlineImage",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/5pa55b2i6KOF6aWwMg.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5pa55b2i6KOF6aWwMg.png",
           "type": "w-input",
           "className": "w70",
           "relation": {

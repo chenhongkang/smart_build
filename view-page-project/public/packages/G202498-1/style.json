@@ -769,7 +769,7 @@
         {
           "name": "localImage",
           "displayName": "图片上传",
-          "value": "/files/images/cardTemplate/581e685a-9d1d-4076-84ab-085c06e14ca5/2024112873798.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/581e685a-9d1d-4076-84ab-085c06e14ca5/2024112873798.png",
           "type": "w-image-upload",
           "config": {
             "url": "/free/image/upload?@state=single&kind=style"
@@ -795,7 +795,7 @@
         {
           "name": "onlineImage",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
           "type": "w-input",
           "className": "w70",
           "relation": {

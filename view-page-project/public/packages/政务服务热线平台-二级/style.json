@@ -2058,7 +2058,7 @@
         {
           "name": "pictureSrc",
           "displayName": "",
-          "value": "/files/iconfont/illustration/8eac4cdb-f7cd-4d3a-a0cc-35b0c6835fc4.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/8eac4cdb-f7cd-4d3a-a0cc-35b0c6835fc4.png",
           "type": "w-input",
           "relation": {
             "$&&": [
@@ -2146,7 +2146,7 @@
         {
           "name": "selectPictureSrc",
           "displayName": "",
-          "value": "/files/iconfont/illustration/3d1a37d6-48b1-4360-987e-95fc80726a43.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/3d1a37d6-48b1-4360-987e-95fc80726a43.png",
           "type": "w-input",
           "relation": {
             "$&&": [
@@ -2235,7 +2235,7 @@
         {
           "name": "hoverPictureSrc",
           "displayName": "",
-          "value": "/files/iconfont/illustration/3d1a37d6-48b1-4360-987e-95fc80726a43.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/3d1a37d6-48b1-4360-987e-95fc80726a43.png",
           "type": "w-input",
           "relation": {
             "$&&": [
@@ -2264,15 +2264,15 @@
           "value": [
             {
               "name": 1,
-              "pictureSrc": "/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
             },
             {
               "name": 2,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
             },
             {
               "name": 3,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
             }
           ],
           "type": "w-custom-color",
@@ -2373,15 +2373,15 @@
           "value": [
             {
               "name": 1,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
             },
             {
               "name": 2,
-              "pictureSrc": "/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
             },
             {
               "name": 3,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
             }
           ],
           "type": "w-custom-color",
@@ -2483,15 +2483,15 @@
           "value": [
             {
               "name": 1,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
             },
             {
               "name": 2,
-              "pictureSrc": "/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
             },
             {
               "name": 3,
-              "pictureSrc": "/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              "pictureSrc": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
             }
           ],
           "type": "w-custom-color",
@@ -2691,7 +2691,7 @@
         {
           "name": "bgSrc",
           "displayName": "",
-          "value": "/files/iconfont/illustration/0c2dafd1-8f30-4c24-a915-a9a02208cc3b.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/0c2dafd1-8f30-4c24-a915-a9a02208cc3b.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
@@ -3514,22 +3514,22 @@
             {
               "name": 1,
               "position": "左下",
-              "url": "/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeW3puS4iw.png"
+              "url": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeW3puS4iw.png"
             },
             {
               "name": 2,
               "position": "左上",
-              "url": "/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeW3puS4ig.png"
+              "url": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeW3puS4ig.png"
             },
             {
               "name": 3,
               "position": "右上",
-              "url": "/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeWPs+S4ig.png"
+              "url": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeWPs+S4ig.png"
             },
             {
               "name": 4,
               "position": "右下",
-              "url": "/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeWPs+S4iw.png"
+              "url": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5a+86Iiq5qyh57qn6I+c5Y2V6KeS5qCHLeWPs+S4iw.png"
             }
           ],
           "type": "w-custom-color",
@@ -4069,7 +4069,7 @@
               "realName": "优设标题黑",
               "storeName": "优设标题黑",
               "description": null,
-              "path": "/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
+              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
               "length": 1411875,
               "type": "Image",
               "kind": "font",
@@ -4522,7 +4522,7 @@
               "realName": "优设标题黑",
               "storeName": "优设标题黑",
               "description": null,
-              "path": "/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
+              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
               "length": 1411875,
               "type": "Image",
               "kind": "font",

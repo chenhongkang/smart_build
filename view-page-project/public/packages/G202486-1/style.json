@@ -205,7 +205,7 @@
               "realName": "优设标题黑",
               "storeName": "优设标题黑",
               "description": null,
-              "path": "/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
+              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5LyY6K6+5qCH6aKY6buR.ttf",
               "length": 1411875,
               "type": "Image",
               "kind": "font",
@@ -672,7 +672,7 @@
         {
           "name": "onlineImageCenter",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
@@ -798,7 +798,7 @@
         {
           "name": "localImage",
           "displayName": "图片上传",
-          "value": "/files/images/cardTemplate/Title5/1b48a52a-a63d-4f48-b744-fc17fce49bd4/2024110643622.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/Title5/1b48a52a-a63d-4f48-b744-fc17fce49bd4/2024110643622.png",
           "type": "w-image-upload",
           "config": {
             "url": "/free/image/upload?@state=single&kind=style"
@@ -824,7 +824,7 @@
         {
           "name": "onlineImage",
           "displayName": "素材地址",
-          "value": "/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/eWVsbG93LWNpcmNsZQ.png",
           "type": "w-input",
           "className": "w70",
           "relation": {
