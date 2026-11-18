@@ -1,0 +1,32 @@
+<div class="info-window-8" ref="info" :style="exteriorStyle">
+    <span class=" info-window-8-close" :style="closeStyle" @click="close">
+        <em class=" icon base base-cuocha_kuai"></em>
+    </span>
+    <div class="info-window-8-title" ref="title" :style="titleStyle">
+        <div class="header-bg" :style="titleBgStyle" />
+        <span :style="titleTextStyle">{{titleData?.text + (titleData?.value || "")}}</span>
+    </div>
+    <div ref="content" class="info-window-8-content" :style="contentStyle">
+        <img class="image" :style="imageStyle" @click="viewPic" :src="imageData?.value || placeholderImg" alt="" />
+        <ul ref="field" class="field-list" :style="fieldStyle">
+            <li
+                v-for="(field,index) in fieldData"
+                :key="`${field.name}-${index}`"
+                :style="{ ...fieldContainerStyle, ...contentMode[index] }"
+                class="field"
+                @click="handleClick(field)"
+            >
+                <span :style="propertyStyle">{{field?.text}}</span>
+                <span :style="valueStyle(field)">{{field?.value}}</span>
+            </li>
+        </ul>
+    </div>
+    <ul class="info-window-8-btn-groups" :style="buttonGroupStyle">
+        <li class="button" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData"
+            :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+            <i v-if="buttonIconList[index]?.icon" v-cloak :class="['btn-icon', buttonIconList[index]?.icon]" :style="buttonIconList[index]?.style"></i>
+            {{btn?.text}}
+        </li>
+    </ul>
+    <div class="arrow-container" :style="arrowStyle"></div>
+</div>

@@ -1,0 +1,294 @@
+{
+    "base": {
+        "moduleName": "TraceXZ2d",
+        "version": "v0.0.2",
+        "developer": "程卓",
+        "moduleText": "二维轨迹图层"
+    },
+    "configuration": [{
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "城管轨迹",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "common",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "dataWayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "dataWay",
+                    "displayName": "",
+                    "value": "xuanzang",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "xuanzang",
+                            "text": "玄藏接口",
+                            "value": "xuanzang"
+                        },
+                        {
+                            "name": "panel",
+                            "text": "数据面板",
+                            "value": "panel"
+                        }
+                    ]
+                },
+                {
+                    "name": "relativePosLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "relativePos",
+                    "displayName": "relativePos",
+                    "value": "leftTop",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "左上角",
+                            "value": "leftTop"
+                        },
+                        {
+                            "name": "右上角",
+                            "value": "rightTop"
+                        },
+                        {
+                            "name": "左下角",
+                            "value": "leftBottom"
+                        },
+                        {
+                            "name": "右下角",
+                            "value": "rightBottom"
+                        }
+                    ]
+                },
+                {
+                    "name": "positionLabel",
+                    "displayName": "坐标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xoffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "yoffset",
+                    "displayName": "",
+                    "value": 60,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "playTimeLabel",
+                    "displayName": "播放时长",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "playTime",
+                    "displayName": "playTime",
+                    "value": 10,
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "5秒",
+                            "value": 5
+                        },
+                        {
+                            "name": "10秒",
+                            "value": 10
+                        },
+                        {
+                            "name": "15秒",
+                            "value": 15
+                        }
+                    ]
+                },
+                {
+                    "name": "arrowLabel",
+                    "displayName": "轨迹箭头",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "arrow",
+                    "displayName": "arrow",
+                    "value": "true",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "关闭",
+                            "value": "false"
+                        },
+                        {
+                            "name": "开启",
+                            "value": "true"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "keyPointConfig",
+            "displayName": "关键点列表配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "showKeyPointList",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "keyrelativePosLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "keyrelativePos",
+                    "displayName": "keyrelativePos",
+                    "value": "rightTop",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "左上角",
+                            "value": "leftTop"
+                        },
+                        {
+                            "name": "右上角",
+                            "value": "rightTop"
+                        },
+                        {
+                            "name": "左下角",
+                            "value": "leftBottom"
+                        },
+                        {
+                            "name": "右下角",
+                            "value": "rightBottom"
+                        }
+                    ]
+                },
+                {
+                    "name": "positionLabel",
+                    "displayName": "坐标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "keyxoffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "keyyoffset",
+                    "displayName": "",
+                    "value": 60,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "sizeLabel",
+                    "displayName": "尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 257,
+                    "type": "w-input",
+                    "className": "w35",
+                    "config": {
+                        "suffix": "W",
+                        "disabled": true
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "",
+                    "value": 781,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": 0,
+                        "max": 1000,
+                        "suffix": "H"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [{
+                "name": "code",
+                "displayName": "code",
+                "language": "json",
+                "value": {
+                },
+                "type": "w-editor"
+            }
+            ]
+        }
+    ]
+}

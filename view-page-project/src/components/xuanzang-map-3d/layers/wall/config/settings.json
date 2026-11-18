@@ -1,0 +1,418 @@
+{
+    "base": {
+        "moduleName": "WallXZ3d",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "三维光墙图层"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "WallXZ3d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "光墙",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "缩放",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": false,
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": true
+                        },
+                        {
+                            "name": "关闭",
+                            "value": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "baseStyle",
+            "displayName": "基础样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "wallTypeLabel",
+                    "displayName": "填充类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "wallType",
+                    "displayName": "填充类型",
+                    "value": "pureColor",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "单一颜色",
+                            "displayName": "单一颜色",
+                            "value": "pureColor"
+                        },
+                        {
+                            "name": "纹理填充",
+                            "displayName": "纹理填充",
+                            "value": "texture"
+                        }
+                    ]
+                },
+                {
+                    "name": "baseColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "baseColor",
+                    "displayName": "baseColor",
+                    "value": "#006EFF4C",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "textureUrlTypeLabel",
+                    "displayName": "纹理获取",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "texture"
+                        ]
+                    }
+                },
+                {
+                    "name": "textureUrlType",
+                    "displayName": "纹理获取",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "uploadFromLocal",
+                    "options": [
+                        {
+                            "name": "uploadFromLocal",
+                            "text": "本地上传",
+                            "value": "uploadFromLocal"
+                        },
+                        {
+                            "name": "useUrlString",
+                            "text": "使用地址",
+                            "value": "useUrlString"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "texture"
+                        ]
+                    }
+                },
+                {
+                    "name": "textureLabel",
+                    "displayName": "纹理图片",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "texture",
+                            "uploadFromLocal"
+                        ]
+                    }
+                },
+                {
+                    "name": "texture",
+                    "displayName": "纹理图片",
+                    "value": "",
+                    "type": "w-image-upload",
+                    "className": "w70",
+                    "config": {
+                        "url": "/free/image/upload?@state=single&kind=common/map"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "texture",
+                            "uploadFromLocal"
+                        ]
+                    }
+                },
+                {
+                    "name": "textureUrlLabel",
+                    "displayName": "图片地址",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "texture",
+                            "useUrlString"
+                        ]
+                    }
+                },
+                {
+                    "name": "textureUrl",
+                    "displayName": "图片地址",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "texture",
+                            "useUrlString"
+                        ]
+                    }
+                },
+                {
+                    "name": "heightLabel",
+                    "displayName": "高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "height",
+                    "displayName": "height",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "heightOffsetLabel",
+                    "displayName": "高度偏移",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "heightOffset",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -1000,
+                        "max": 1000
+                    }
+                },
+                {
+                    "name": "heightOffsetLabel",
+                    "displayName": "边缘采样密度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w35"
+                },
+                {
+                    "name": "edgeSampleDensity",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w54",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "alphaFactorLabel",
+                    "displayName": "透明因子",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "alphaFactor",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 1,
+                        "step": 0.1
+                    }
+                }
+            ]
+        },
+        {
+            "name": "advStyle",
+            "displayName": "高级样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "animationEnable",
+                    "displayName": "开启扫描效果",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "animationDurationLabel",
+                    "displayName": "扫描周期",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "animationDuration",
+                    "displayName": "",
+                    "value": 4,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10,
+                        "step": 0.1
+                    }
+                },
+                {
+                    "name": "laserColorLabel",
+                    "displayName": "扫描颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "laserColor",
+                    "displayName": "laserColor",
+                    "value": "#34A4D7E6",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "laserIntensityLabel",
+                    "displayName": "泛光强度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "laserIntensity",
+                    "displayName": "",
+                    "value": 0.3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10,
+                        "step": 0.1
+                    }
+                },
+                {
+                    "name": "laserWidthPercentLabel",
+                    "displayName": "扫描宽度占比",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w35"
+                },
+                {
+                    "name": "laserWidthPercent",
+                    "displayName": "",
+                    "value": 0.5,
+                    "type": "w-input-number",
+                    "className": "w54",
+                    "config": {
+                        "min": 0,
+                        "max": 1,
+                        "step": 0.1
+                    }
+                },
+                {
+                    "name": "clampToGround",
+                    "displayName": "开启贴地",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        },
+        {
+            "name": "engineExtension",
+            "displayName": "引擎扩展参数",
+            "value": [
+                {
+                    "name": "enabled",
+                    "type": "w-checkbox",
+                    "value": false
+                },
+                {
+                    "name": "parameters",
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

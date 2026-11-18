@@ -1,0 +1,305 @@
+{
+    "base": {
+        "moduleName": "HeatMapAmap",
+        "version": "v0.0.1",
+        "developer": "耿振坤",
+        "moduleText": "高德热力图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "热力",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "热力图样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "heightScaleLabel",
+                    "displayName": "高度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100000
+                    }
+                },
+                {
+                    "name": "radiusLable",
+                    "displayName": "热力半径",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "radius",
+                    "displayName": "热力半径",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w30"
+                },
+                {
+                    "name": "radiusUnitLabel",
+                    "displayName": "半径单位",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "radiusUnit",
+                    "displayName": "",
+                    "value": "px",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "px",
+                            "value": "px"
+                        },
+                        {
+                            "name": "米",
+                            "value": "meter"
+                        }
+                    ]
+                },
+                {
+                    "name": "xFieldLabel",
+                    "displayName": "x字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xField",
+                    "displayName": "x字段名称",
+                    "value": "x",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "yFieldLabel",
+                    "displayName": "y字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "yField",
+                    "displayName": "y字段名称",
+                    "value": "y",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "valueFieldLabel",
+                    "displayName": "值字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "valueField",
+                    "displayName": "值字段名称",
+                    "value": "value",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "getMinMaxTypeLabel",
+                    "displayName": "最大最小值",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "getMinMaxType",
+                    "displayName": "getMinMaxType",
+                    "value": "auto",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "默认",
+                            "value": "auto"
+                        },
+                        {
+                            "name": "自定义",
+                            "value": "custom"
+                        }
+                    ]
+                },
+                {
+                    "name": "minVLabel",
+                    "displayName": "最小值",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "minValue",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "maxVLabel",
+                    "displayName": "最大值",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "maxValue",
+                    "displayName": "",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "levelLabel",
+                    "displayName": "可见级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "startLevel",
+                    "displayName": "",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 2,
+                        "max": 21
+                    }
+                },
+                {
+                    "name": "midLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "endLevel",
+                    "displayName": "",
+                    "value": 22,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 3,
+                        "max": 22
+                    }
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "gradient",
+            "displayName": "配色",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "color",
+                    "displayName": "热力颜色",
+                    "value": [
+                        {
+                            "name": 1,
+                            "percentage": 0.2,
+                            "color": "#29CF6F"
+                        },
+                        {
+                            "name": 2,
+                            "percentage": 0.4,
+                            "color": "#5CE182"
+                        },
+                        {
+                            "name": 3,
+                            "percentage": 0.5,
+                            "color": "#7DF675"
+                        },
+                        {
+                            "name": 4,
+                            "percentage": 0.6,
+                            "color": "#FFF100"
+                        },
+                        {
+                            "name": 5,
+                            "percentage": 0.8,
+                            "color": "#FAA53F"
+                        },
+                        {
+                            "name": 6,
+                            "percentage": 1.0,
+                            "color": "#FF4C2F"
+                        }
+                    ],
+                    "type": "w-custom-color"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "commonSettings": {},
+                        "styleSetting": {}
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

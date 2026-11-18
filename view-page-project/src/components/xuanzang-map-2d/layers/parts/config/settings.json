@@ -1,0 +1,376 @@
+{
+    "base": {
+        "moduleName": "PartsXZ2d",
+        "version": "v0.0.1",
+        "developer": "chengzhuo",
+        "moduleText": "玄藏二维部件图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "部件图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "layerTreeStyle",
+            "displayName": "部件树样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "props": {
+                "defaultState": true
+            },
+            "value": [
+                {
+                    "name": "positionOrSizeLabel",
+                    "displayName": "位置/尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "panelPositionLabel",
+                    "displayName": "面板位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "panelSizeLabel",
+                    "displayName": "尺寸大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 480,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "",
+                    "value": 800,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "H"
+                    }
+                },
+                {
+                    "name": "mapTypeLabel",
+                    "displayName": "专题",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "mapIdLabel",
+                    "displayName": "专题ID",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mapId",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-select",
+                    "className": "w70",
+                    "$interface": "getMapIdList",
+                    "options": []
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "partTreeStyleLabel",
+                    "displayName": "部件树样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "themeStyle",
+                    "displayName": "themeStyle",
+                    "value": "deep",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "partList1",
+                            "text": "深色版",
+                            "value": "deep",
+                            "imgUrl": "@/assets/images/map/part/part-list-1.png"
+                        },
+                        {
+                            "name": "partList2",
+                            "text": "浅色版",
+                            "value": "shallow",
+                            "imgUrl": "@/assets/images/map/part/part-list-2.png"
+                        }
+                    ],
+                    "config": {
+                        "imgStyle": {
+                            "width": 132,
+                            "height": 148
+                        }
+                    }
+                },
+                {
+                    "name": "partAdvancedStyle",
+                    "displayName": "样式高级配置",
+                    "type": "w-part-advanced-style",
+                    "config": {
+                        "component": null,
+                        "componentName": "",
+                        "style": null
+                    },
+                    "value": {
+                        "mapId": null,
+                        "WPartInfoWindowConfig": {
+                            "style": {
+                                "exteriorConf": {
+                                    "enable": true,
+                                    "style": {
+                                        "width": "380px",
+                                        "height": "220px",
+                                        "color": "#00FFFF",
+                                        "backgroundColor": "#122236"
+                                    }
+                                },
+                                "titleConf": {
+                                    "fontStyle": {
+                                        "fontFamily": "优设标题黑",
+                                        "fontWeight": "normal",
+                                        "color": "#fff",
+                                        "fontSize": "22px"
+                                    }
+                                },
+                                "contentConf": {
+                                    "propertyStyle": {
+                                        "color": "#3AC4FF",
+                                        "fontSize": "14px"
+                                    },
+                                    "valueStyle": {
+                                        "color": "#fff",
+                                        "fontSize": "14px",
+                                        "rowLimit": true,
+                                        "rowCount": 2
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "projectRegionType": "",
+                        "projectRegionCode": "",
+                        "regionPlaceHolder": {
+                            "1": "",
+                            "2": "",
+                            "3": "",
+                            "4": "",
+                            "5": ""
+                        },
+                        "enableRegionCell": false,
+                        "selectedPromptBtn": false,
+                        "defaultInfowindow": true,
+                        "clickCenterZoom": false,
+                        "cluster": {
+                            "distance": 50,
+                            "level": 12,
+                            "labelXOffset": 0,
+                            "labelYOffset": 0,
+                            "labelFont":{
+                                "size":"10px",
+                                "family":"Arial"
+                            },
+                            "symbol":{
+                                "url":"",
+                                "scale":""
+                            }
+                        },
+                        "heatMapOptions": {
+                            "zoom": true,
+                            "zoomLevel": null,
+                            "gradient": {
+                                "1": "rgba(208,2,27, 0.2)",
+                                "0.2": "rgba(74,144,226, 0.2)",
+                                "0.4": "rgba(126,211,33, 0.2)",
+                                "0.6": "rgba(248,231,28, 0.2)",
+                                "0.8": "rgba(245,166,35, 0.2)"
+                            },
+                            "min": 0,
+                            "max": 0,
+                            "radius": 20,
+                            "radiusInMeter": 0
+                        },
+                        "defaultSubField": "",
+                        "layerLoadingEnable": false,
+                        "partsCountsStyle": {
+                            "symbolUrl": "",
+                            "scaleArray": {
+                                "100": 0.8,
+                                "1000": 1
+                            },
+                            "scale": 0.6,
+                            "mouseOverScale":1.2,
+                            "labelStyle": {
+                                "color": [
+                                    255,
+                                    255,
+                                    255,
+                                    1
+                                ],
+                                "xoffset": 0,
+                                "yoffset": 0,
+                                "font": {
+                                    "family": "Arial",
+                                    "size": 12
+                                }
+                            }
+                        },
+                        "pgEnable": true,
+                        "primaryKey": "gid",
+                        "regionKeyFieldList": [
+                            "_citycode",
+                            "_distcode",
+                            "_streetcode",
+                            "_commcode",
+                            "_cellcode"
+                        ],
+                        "buttonText":{
+                            "text":["落点","取消勾选","数据看板"],
+                            "showPanel":false,
+                            "style":{
+                                "solid":{
+                                    "backgroundColor":"#0095A2",
+                                    "color":"#FFFFFF"
+                                },
+                                "hollow":{
+                                    "backgroundColor": "#F2F9F9",
+                                    "color": "#4D4B65",
+                                    "borderColor": "#4d4b6566"
+                                }
+                            }
+                        },
+                        "subTypeNumberLimit":1,
+                        "scatterPointRegionType":4,
+                        "isRegionLink": false,
+                        "clusterPopupOffset":{
+                            "x":10,
+                            "y":-5
+                        },
+                        "multiPartsQueryType":0,
+                        "multiPartsParams":{
+                            "renderCanvas": true,
+                            "symbolSize":{
+                                "width": 32,
+                                "height": 32
+                            },
+                            "lineStyle":{
+                                "normal":{
+                                    "style": "line",
+                                    "color": "green",
+                                    "width": 1,
+                                    "cap": "round",
+                                    "join": "round"
+                                },
+                                "highlight":{
+                                    "color": "red",
+                                    "width": "2px",
+                                    "style": "solid",
+                                    "cap": "round",
+                                    "join": "round"
+                                }
+                            },
+                            "planeStyle":{
+                                "normal":{
+                                    "style": "solid",
+                                    "color": "rgba(239,65,22,0.5)",
+                                    "outlineStyle": "solid",
+                                    "outlineColor": "green",
+                                    "outlineWidth": 1,
+                                    "outlineCap": "round",
+                                    "outlineJoin": "round"
+                                },
+                                "highlight":{
+                                    "style": "solid",
+                                    "color": [51, 51, 204, 0.9],
+                                    "outlineStyle": "solid",
+                                    "outlineColor": "blue",
+                                    "outlineWidth": 1,
+                                    "outlineCap": "round",
+                                    "outlineJoin": "round"
+                                }
+                            }
+                        },
+                        "initailCenterZoom": true,
+                        "orderFiled": "",
+                        "mainTypeOrder": [],
+                        "customizeRequest": {
+                            "enableField": "",
+                            "region": {
+                                "url": "",
+                                "params": {}
+                            },
+                            "parts": {
+                                "url": "",
+                                "params": {}
+                            }
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

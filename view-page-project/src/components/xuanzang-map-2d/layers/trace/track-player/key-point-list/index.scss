@@ -1,0 +1,52 @@
+.key-point-list {
+    @include bg-img("../assets/images/track-player-bg.png", $size: 100% 100%);
+    position: absolute;
+
+    .header {
+        @include size(100%, 32px);
+        @include flex(row, flex-start, center);
+
+        .cancle {
+            position: absolute;
+            right: 12px;
+            margin: 8px;
+            width: 16px;
+            height: 16px;
+            color: #3388FF;
+            cursor: pointer;
+    
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+
+    .content {
+        @include size(100%, calc(100% - 32px));
+
+        display: flex;
+        flex-direction: column; /* 设置主轴为垂直方向 */
+        gap: 5px;
+        overflow-y: scroll;
+    }
+
+    ::-webkit-scrollbar {
+        @include bg-img("../assets/images/track-player-bg.png", $size: 100% 100%);
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+        background: rgba(158, 158, 158, 0.4);
+    
+        &:hover {
+            background: rgba(158, 158, 158, 0.6);
+        }
+    }
+}

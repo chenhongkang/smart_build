@@ -1,0 +1,116 @@
+{
+    "base": {
+        "moduleName": "StaticLayerUnity",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "晶石静态图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "GIS静态图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "staticLayerNameLabel",
+                    "displayName": "静态要素名",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "staticLayerName",
+                    "displayName": "staticLayerName",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "mapClickEnabled",
+                    "displayName": "是否启用地图点击事件",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w60"
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "commonStylelabel",
+                    "displayName": "通用配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "isClickCenterLabel",
+                    "displayName": "点击后效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "isClickCenter",
+                    "displayName": "isClickCenter",
+                    "value": "stay",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "自动居中",
+                            "value": "autoCenter"
+                        },
+                        {
+                            "name": "位置不变",
+                            "value": "stay"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "mmsServerUrl": "",
+                        "staticClickEnabled": false,
+                        "layerType": "",
+                        "panelLeft": 40,
+                        "panelTop": 40,
+                        "showAndClick": false
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

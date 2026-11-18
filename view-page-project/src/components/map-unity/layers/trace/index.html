@@ -1,0 +1,17 @@
+<div class="trace-unity">
+    <UnityTrackPlayer
+        v-if="playerShow"
+        :id="id"
+        :info="control"
+        :control-info="controlInfo"
+        :emap="emap"
+        :viewOpt="viewOpt"
+        :spinning="loading"
+        :chart-data="chartData"
+        :close="clearTrace"
+        :nodata="nodata"
+        @datechange="dateChange"
+        @trackrepaint="trackRepaint"
+    >
+    </UnityTrackPlayer>
+</div>

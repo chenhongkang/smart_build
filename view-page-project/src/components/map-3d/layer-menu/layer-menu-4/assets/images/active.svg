@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 73 73" class="design-iconfont">
+  <defs>
+    <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="oai8hldrlc">
+      <stop stop-color="#A3ECFF" offset="0%"/>
+      <stop stop-color="#00AFFF" offset="100%"/>
+    </linearGradient>
+    <filter x="-17.8%" y="-17.8%" width="135.6%" height="135.6%" filterUnits="objectBoundingBox" id="thb1lov7ca">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="3.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.0829939561 0 0 0 0 0.72603511 0 0 0 0 0.989441803 0 0 0 1 0" in="shadowBlurOuter1"/>
+    </filter>
+    <rect id="i0jbsh2dkb" x="213" y="32" width="59" height="59" rx="4.68292683"/>
+  </defs>
+  <g transform="translate(-206 -25)" fill="none" fill-rule="evenodd">
+    <use fill="#000" filter="url(#thb1lov7ca)" xlink:href="#i0jbsh2dkb"/>
+    <rect stroke="#FFF" stroke-width="1.17073171" stroke-linejoin="square" fill="url(#oai8hldrlc)" x="213.585366" y="32.5853659" width="57.8292683" height="57.8292683" rx="4.68292683"/>
+  </g>
+</svg>

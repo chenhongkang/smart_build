@@ -1,0 +1,90 @@
+@charset 'UTF-8';
+
+.wukong-part-default-config {
+    &>.title {
+        margin: 10px 40px 10px 40px;
+
+        &::before {
+            content: "";
+            margin-right: 8px;
+            display: inline-block;
+            width: 4px;
+            height: 12px;
+            background-image: linear-gradient(180deg, #00B7FF 0%, #3C75E3 100%);
+        }
+
+        &>span {
+            font-family: PingFangSC-Semibold, sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: #FFFFFF;
+            line-height: 28px;
+        }
+
+        .reset {
+            position: absolute;
+            right: 41px;
+            display: inline;
+
+            .reset-btn-label {
+                @include flex($align-items:center);
+                background-color: transparent;
+                color: rgba(255, 255, 255, 0.40);
+                font-size: 12px;
+
+                .iconfont {
+                    margin-right: 5px;
+                }
+
+                &.active {
+                    color: rgba(255, 255, 255, 0.70);
+                    cursor: pointer;
+
+                    &:hover {
+                        color: rgba(255, 255, 255, 1);
+                    }
+                }
+
+
+            }
+        }
+    }
+
+    .module-style-settings {
+        .wukong-item-title {
+            opacity: 0.6;
+            font-weight: 400;
+            font-size: 14px;
+            color: #FFFFFF;
+            letter-spacing: 0;
+        }
+
+        .wukong-item-content {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .wukong-item.horizon .wukong-item-title {
+            width: 15%;
+            flex-flow: nowrap;
+        }
+
+        .wk-select,
+        .wukong-input-number-wrap input,
+        .wk-color-picker input {
+            background: rgba(30, 38, 59, 0.40);
+            border: 1px solid #444A61;
+            border-radius: 2px;
+        }
+
+        .wk-select-header .iconfont {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .wukong-color-picker .wk-color-picker-color>div {
+            border: 1px solid rgba(163, 193, 254, 0.20);
+            border-radius: 2px;
+        }
+    }
+
+}

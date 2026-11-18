@@ -1,0 +1,1346 @@
+{
+    "base": {
+        "moduleName": "StandardPoint",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "晶石标准点图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "标准点图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "layerBaseOption",
+            "displayName": "基础配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "开启时视角自动缩放到该图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "clear",
+                    "displayName": "清除上次绘制结果",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "levelLabel",
+                    "displayName": "可见级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "beginLevel",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "midLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "endLevel",
+                    "displayName": "",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "数据变化时自动刷新",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "全局缩放比例",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w60",
+                    "config": {
+                        "min": 0.01,
+                        "max": 100,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "heightOffsetLabel",
+                    "displayName": "全局高度偏移",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "heightOffset",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w60",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "zTest",
+                    "displayName": "开启深度检测",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w50"
+                },
+                {
+                    "name": "collisionEnabled",
+                    "displayName": "开启碰撞检测",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w50"
+                },
+                {
+                    "name": "waveEnabled",
+                    "displayName": "开启波浪效果",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100",
+                    "needRelation": true
+                },
+                {
+                    "name": "waveColorLabel",
+                    "displayName": "波浪颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w50",
+                    "relation": {
+                        "$&&": [
+                           true
+                        ]
+                    }
+                },
+                {
+                    "name": "waveColor",
+                    "displayName": "",
+                    "value": "#FFFF00FF",
+                    "type": "w-color-picker",
+                    "className": "w50",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "zoomSettings",
+            "displayName": "点击缩放配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "isClickCenterLabel",
+                    "displayName": "点击后聚焦",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "isClickCenter",
+                    "displayName": "isClickCenter",
+                    "value": "autoCenter",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "autoCenter"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "stay"
+                        }
+                    ]
+                },
+                {
+                    "name": "autoZoomLabel",
+                    "displayName": "聚焦后放大",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "autoCenter"
+                        ]
+                    }
+                },
+                {
+                    "name": "autoZoom",
+                    "displayName": "autoZoom",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "autoCenter"
+                        ]
+                    }
+                },
+                {
+                    "name": "autoZoomLevelLabel",
+                    "displayName": "缩放等级",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "autoCenter"
+                        ]
+                    }
+                },
+                {
+                    "name": "autoZoomLevel",
+                    "displayName": "",
+                    "value": 14,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    },
+                    "relation": {
+                        "$&&": [
+                            "autoCenter"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bizDistanceOption",
+            "displayName": "点位距离和比例配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "midRadiolabel",
+                    "displayName": "说明：根据点与摄像机的距离，调整点位的显示比例；距离在远-近之间时，缩放比例为线性内插值",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "farRadioLabel",
+                    "displayName": "远距离 > ",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fardis",
+                    "displayName": "fardis",
+                    "value": 20000,
+                    "type": "w-input-number",
+                    "className": "w40",
+                    "config": {
+                        "min": 0,
+                        "max": 10000000,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "farscale",
+                    "displayName": "farscale",
+                    "value": 1.0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0.001,
+                        "max": 100,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "nearRadioLabel",
+                    "displayName": "近距离 < ",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "neardis",
+                    "displayName": "neardis",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w40",
+                    "config": {
+                        "min": 0,
+                        "max": 10000000,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "nearscale",
+                    "displayName": "nearscale",
+                    "value": 0.2,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0.001,
+                        "max": 100,
+                        "suffix": "倍"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "farPointStyle",
+            "displayName": "远距离点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "distanceStyleTypeLabel",
+                    "displayName": "样式类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "distanceStyleType",
+                    "displayName": "",
+                    "needRelation": true,
+                    "type": "w-select",
+                    "value": "Fluo",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "闪烁样式",
+                            "value": "Fluo"
+                        },
+                        {
+                            "name": "普通样式",
+                            "value": "Base"
+                        },
+                        {
+                            "name": "无样式",
+                            "value": "None"
+                        }
+                    ]
+                },
+                {
+                    "name": "fluoTwinkleSpeedLabel",
+                    "displayName": "闪烁速度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoTwinkleSpeed",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoSizeLabel",
+                    "displayName": "荧光点大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoSize",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoColorLabel",
+                    "displayName": "荧光点颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoColor",
+                    "displayName": "",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoIntensityLabel",
+                    "displayName": "荧光点强度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                },
+                {
+                    "name": "fluoIntensity",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Fluo"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "midPointStyle",
+            "displayName": "中距离点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "symbolLabel",
+                    "displayName": "点位图标",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "symbolUrl",
+                    "value": "/files/iconfont/map/6JOd6ImyNA.png",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "markScale",
+                    "displayName": "markScale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "markOffsetLabel",
+                    "displayName": "图标偏移(X,Y)",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -100,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -100,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "flashTypeLabel",
+                    "displayName": "图标闪烁方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "flashType",
+                    "displayName": "",
+                    "needRelation": true,
+                    "value": "0",
+                    "type": "w-select",
+                    "className": "w60",
+                    "options": [
+                        {
+                            "name": "透明度闪烁",
+                            "value": "0"
+                        },
+                        {
+                            "name": "亮度闪烁",
+                            "value": "1"
+                        },
+                        {
+                            "name": "不闪烁",
+                            "value": "2"
+                        }
+                    ]
+                },
+                {
+                    "name": "flashDurationLabel",
+                    "displayName": "闪烁间隔时间",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$||": [
+                            "0","1"
+                        ]
+                    }
+                },
+                {
+                    "name": "flashDuration",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w60",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "秒"
+                    },
+                    "relation": {
+                        "$||": [
+                            "0","1"
+                        ]
+                    }
+                },
+                {
+                    "name": "flashEndAlphaLabel",
+                    "displayName": "闪烁结束透明度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$||": [
+                            "0","1"
+                        ]
+                    }
+                },
+                {
+                    "name": "flashEndAlpha",
+                    "displayName": "",
+                    "value": 0.2,
+                    "type": "w-input-number",
+                    "className": "w60",
+                    "config": {
+                        "min": 0,
+                        "max": 1
+                    },
+                    "relation": {
+                        "$||": [
+                            "0","1"
+                        ]
+                    }
+                },
+                {
+                    "name": "lableStyleLabel",
+                    "displayName": "文本样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "displayTypeLabel",
+                    "displayName": "文本显示方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "labelDisplayType",
+                    "displayName": "",
+                    "needRelation": true,
+                    "value": "Show",
+                    "type": "w-select",
+                    "className": "w60",
+                    "options": [
+                        {
+                            "name": "显示",
+                            "value": "Show"
+                        },
+                        {
+                            "name": "隐藏",
+                            "value": "Hide"
+                        },
+                        {
+                            "name": "范围显示",
+                            "value": "Range"
+                        }
+                    ]
+                },
+                {
+                    "name": "labelRangeLabel",
+                    "displayName": "文本显示范围",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$&&": [
+                            "Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelRangX",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 0,
+                        "max": 1000,
+                        "suffix": "米"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "midDistanceLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center",
+                    "relation": {
+                        "$&&": [
+                            "Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelRangY",
+                    "displayName": "",
+                    "value": 10000,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 1,
+                        "max": 50000,
+                        "suffix": "米"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelPivotLabel",
+                    "displayName": "文本框相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelPivot",
+                    "displayName": "",
+                    "needRelation": true,
+                    "value": "Left",
+                    "type": "w-select",
+                    "className": "w60",
+                    "options": [
+                        {
+                            "name": "左",
+                            "value": "Left"
+                        },
+                        {
+                            "name": "中",
+                            "value": "Center"
+                        },
+                        {
+                            "name": "右",
+                            "value": "Right"
+                        }
+                    ],
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelStartLabel",
+                    "displayName": "文本框相对偏移",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelOffsetX",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": -1000,
+                        "max": 1000,
+                        "suffix": "X"
+                    },
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelOffsetY",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": -1000,
+                        "max": 1000,
+                        "suffix": "Y"
+                    },
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                 {
+                    "name": "labelTextWarpping",
+                    "displayName": "自动居中换行",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w50",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                 {
+                    "name": "labelSizeAutoFit",
+                    "displayName": "文本框大小自适应",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w50",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContentTypeabel",
+                    "displayName": "文本值类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContentType",
+                    "displayName": "",
+                    "value": "Static",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "静态值",
+                            "text": "静态值",
+                            "value": "Static"
+                        },
+                        {
+                            "name": "字段值",
+                            "text": "字段值",
+                            "value": "Field"
+                        }
+                    ],
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContent",
+                    "displayName": "文本值",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelText",
+                    "displayName": "文本值",
+                    "value": "测试文本",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContentColorAndSizeLabel",
+                    "displayName": "颜色/大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContentColor",
+                    "displayName": "字体颜色",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w40",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                },
+                {
+                    "name": "labelContentFontSize",
+                    "displayName": "字号",
+                    "value": 28,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1,
+                        "max": 1000
+                    },
+                    "relation": {
+                        "$||": [
+                            "Show","Range"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "nearPointStyle",
+            "displayName": "近距离点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "modelEnabled",
+                    "displayName": "显示模型",
+                    "needRelation": true,
+                    "type": "w-checkbox",
+                    "className": "w100",
+                    "value": true
+                },
+                {
+                    "name": "modelTypeLabel",
+                    "displayName": "模型类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "modelType",
+                    "displayName": "",
+                    "needRelation": true,
+                    "type": "w-select",
+                    "value": "man",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "人员",
+                            "value": "man"
+                        },
+                        {
+                            "name": "车辆",
+                            "value": "car"
+                        },
+                        {
+                            "name": "环卫车",
+                            "value": "sanitation_car"
+                        },
+                        {
+                            "name": "渣土车",
+                            "value": "muck_truck"
+                        },
+                        {
+                            "name": "洗扫车",
+                            "value": "sweeping_truck"
+                        },
+                        {
+                            "name": "环卫人员",
+                            "value": "sanitation_man"
+                        },
+                        {
+                            "name": "送气车",
+                            "value": "SQC"
+                        },
+                        {
+                            "name": "环卫车",
+                            "value": "sanitation_car"
+                        },
+                        {
+                            "name": "送气员",
+                            "value": "SQY"
+                        },
+                        {
+                            "name": "燃气三轮车",
+                            "value": "RQSLC"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "infoWindowEnabled",
+                    "displayName": "开启信息窗体",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100",
+                    "needRelation": true
+                },
+                {
+                    "name": "infoWindowFieldsLabel",
+                    "displayName": "信息窗体字段映射",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100",
+                    "config": {
+                        "labelFunction": "hover-event",
+                        "note": "键为信息窗体中显示的名称，值为点位数据中的字段名，例如：{\"名称\":\"name\",\"完成率\":\"processValue\"}。清空为 {} 时不显示字段。"
+                    }
+                },
+                {
+                    "name": "infoWindowFields",
+                    "displayName": "信息窗体字段映射",
+                    "value": {
+                        "字段一": "id",
+                        "字段二": "field1",
+                        "字段三": "field2"
+                    },
+                    "type": "w-editor",
+                    "className": "w100",
+                    "language": "json"
+                },
+                {
+                    "name": "progressEnabled",
+                    "displayName": "开启进度条",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100",
+                    "needRelation": true
+                },
+                {
+                    "name": "progressBarSizeLabel",
+                    "displayName": "进度条宽高",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "progressBarWidth",
+                    "displayName": "进度条宽度",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": 0.01,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "progressBarHeight",
+                    "displayName": "进度条高度",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": 0.01,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "progressBarOffsetLabel",
+                    "displayName": "偏移(X,Y)",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "progressBarOffsetX",
+                    "displayName": "进度条X偏移",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "progressBarOffsetY",
+                    "displayName": "进度条Y偏移",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "progressBarFieldLabel",
+                    "displayName": "进度数值字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "config": {
+                        "labelFunction": "hover-event",
+                        "note": "填写点位数据中存放进度值的字段名。"
+                    }
+                },
+                {
+                    "name": "progressBarField",
+                    "displayName": "进度数值字段",
+                    "value": "processValue",
+                    "type": "w-input",
+                    "className": "w60"
+                }
+            ]
+        },
+        {
+            "name": "bizClusterSettings",
+            "displayName": "聚类配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "clusterEnabled",
+                    "displayName": "开启",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header",
+                    "needRelation": true
+                },
+                 {
+                    "name": "clusterStyleFieldLabel",
+                    "displayName": "聚类字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "clusterStyleField",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w60",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                 {
+                    "name": "clusterParameterLabel",
+                    "displayName": "聚类距离",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "clusterParameter",
+                    "displayName": "",
+                    "value": "10",
+                    "type": "w-input-number",
+                    "config": {
+                        "min": 0.1,
+                        "max": 1000
+                    },
+                    "className": "w60",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "defaultKeyValue": "default",
+                        "styleMapping": {
+                            "default": {
+                                "type": "None",
+                                "labelSettings": {
+                                    "enabled": true,
+                                    "textWarpping": false,
+                                    "sizeAutoFit": true,
+                                    "pivot": "Left",
+                                    "displayType": "Show",
+                                    "range": {
+                                        "x": 100,
+                                        "y": 2000
+                                    },
+                                    "backgroundSettings": {
+                                        "enabled": true,
+                                        "color": "rgba(0,0,0,0.8)",
+                                        "offsetX": 130,
+                                        "offsetY": 65,
+                                        "imageUrl": "",
+                                        "paddingX": 5,
+                                        "paddingY": 5
+                                    },
+                                    "contentSettings": [
+                                        {
+                                            "contentType": "Static",
+                                            "content": "测试文本",
+                                            "fontType": "fonts/MSYH.TTF",
+                                            "fontSize": 20,
+                                            "color": "#FFFFFF",
+                                            "boxWidth": 200,
+                                            "scrollSpeed": 0,
+                                            "align": "Center",
+                                            "offsetX": 0,
+                                            "offsetY": 0
+                                        }
+                                    ]
+                                },
+                                "markerSettings": {
+                                    "enabled": true,
+                                    "scale": 1,
+                                    "imageUrl": "images/point/案件图标/案件.png",
+                                    "offsetX": 0,
+                                    "offsetY": 0
+                                },
+                                "distanceStyleSettings": {
+                                    "type": "Fluo",
+                                    "scale": 1,
+                                    "twinkleSpeed": 0,
+                                    "color": "rgba(1,1,1,1)",
+                                    "intensity": 0
+                                },
+                                "advStyleSettings": {
+                                    "scale": 1,
+                                    "heightOffset": 0,
+                                    "modelType": "sanitation_car",
+                                    "progressBarSettings": {
+                                        "offsetX": 0,
+                                        "offsetY": 200,
+                                        "size": {
+                                            "width": 5,
+                                            "height": 10
+                                        },
+                                        "progressField": "processValue"
+                                    }
+                                },
+                                "nearFarScalar": {
+                                    "nearDis": 100,
+                                    "nearValue": 2,
+                                    "farDis": 2000,
+                                    "farValue": 1
+                                }
+                            }
+                        },
+                        "commonSettings": {
+                            "clampToGround": true
+                        },
+                        "clusterSettings": {
+                            "clusterEnabled": false,
+                            "styleKeyValue": "cluster",
+                            "numberThreshold": 50
+                        },
+                        "popupSettings": {
+                            "keys": [
+                                "字段一",
+                                "字段二",
+                                "字段三"
+                            ],
+                            "values": [
+                                "id",
+                                "field1",
+                                "field2"
+                            ]
+                        },
+                        "advSettings": {
+                            "infoWindowEnabled": true,
+                            "modelEnabled": true,
+                            "fluoEnabled": false,
+                            "progressEnabled": true,
+                            "collisionEnabled": true,
+                            "sizeFloatEnabled": false,
+                            "flashEnabled": true,
+                            "flashType": 0,
+                            "flashEndApha": 0.2,
+                            "flashDuration": 1,
+                            "showRangeEnabled": false
+                        },
+                        "dataSettings": {},
+                        "eventSettings": {}
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+<div class="parts-panel-select" :class="{'is-disabled':regionDisabled}" @mouseleave="isOpen = false" :style="theme">
+    <div class="parts-panel-select-content" @click="regionClick" @mousemove="inputMousemove" v-show="show"
+        @mouseout="isDelete = false">
+        <span class="select-value" :class="{'placeholder':isPlaceholder}" v-show-tootip="currentValue"
+            :style="{color,fontSize,lineHeight}">{{ currentValue || placeholder }}</span>
+        <em class="iconfont" v-show="!regionDisabled"
+            :class="[{'triangle-open':isOpen && !isDelete}, isDelete ? 'icon-kongxinyuanguanbi':'icon-xiasanjiaoxing']"
+            :style="{color,fontSize}" @click.stop="clearValue"></em>
+    </div>
+
+    <div class="parts-panel-select-dropdown" :class="{'parts-panel-select-dropdown-close':!isOpen}"
+        :style="{width:dropdown.width + 'px',height:dropdown.height + 1 + 'px'}">
+        <svg class="parts-panel-select-dropdown-svg-container">
+            <defs>
+                <linearGradient x1="50%" y1="0.906905594%" x2="50%" y2="100%" id="linearGradient">
+                    <stop :stop-color="dropdownStartColor" offset="0%" />
+                    <stop :stop-color="dropdownEndColor" offset="100%" />
+                </linearGradient>
+            </defs>
+            <g id="parts-panel-select">
+                <path :d="path" :stroke="dropdownStrokeColor" fill-opacity="1" fill="url(#linearGradient)" />
+            </g>
+        </svg>
+        <ul class="parts-panel-select-dropdown-options" v-if="selectOptions && selectOptions.length > 0">
+            <template v-for="(option,index) in selectOptions">
+                <li v-show-tootip :key="`${option[labelValue]}-${index}`" @click="change(option)">
+                    {{ option[labelName] }}</li>
+            </template>
+        </ul>
+        <div v-else class="no-data">暂无数据</div>
+    </div>
+</div>

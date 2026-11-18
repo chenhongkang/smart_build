@@ -1,0 +1,38 @@
+<div class="info-window-base" ref="info" :style="wrapperStyle">
+    <div class="info-window-base-wrapper" :style="exteriorStyle">
+        <span class=" info-window-base-close" data-functionid="close" :style="closeStyle" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <p class="info-window-base-title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>
+        </p>
+        <div ref="content" class="info-window-base-content" :style="contentStyle">
+            <img class="image" :style="imageStyle" @click="viewPic" :src="imageData?.value || placeholderImg" alt="" />
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`" @click="handleClick(field)">
+                    <span :style="propertyStyle">{{field?.text}}</span>
+                    <span :style="valueStyle(field)">{{field?.value}}</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-base-btn-groups" :style="buttonGropuStyle">
+            <li class="button" :data-functionid="btn.id" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData" :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+                {{btn?.text}}
+            </li>
+        </ul>
+        <dl class="info-common-bg">
+            <dd class="iconfont icon-left-top"></dd>
+            <dd class="iconfont icon-right-top"></dd>
+            <dd class="iconfont icon-left-bottom"></dd>
+            <dd class="iconfont icon-right-bottom"></dd>
+        </dl>
+        <div class="info-footer-level-line" :style="footerLineStyle">
+            <p class="center-line"></p>
+        </div>
+        <div class="footer-line" :style="footerLineStyle">
+            <div class="info-footer-point"></div>
+            <div class="info-footer-line"></div>
+        </div>
+    </div>
+</div>

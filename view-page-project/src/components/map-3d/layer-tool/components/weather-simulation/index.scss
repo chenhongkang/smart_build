@@ -1,0 +1,92 @@
+.weather-simulation {
+    position: fixed;
+    right: 20px;
+    top: 100px;
+    @include size($width: 403px, $height: 130px);
+    background: rgba(3, 16, 35, 0.8);
+    color: #ffffff;
+    border-radius: 4px;
+    font-family: "PingFangSC", sans-serif;
+    user-select: none;
+
+    & > .close {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        @include size($width: 20px, $height: 20px);
+        @include bg-img("~@/assets/images/close.svg");
+    }
+
+    .title {
+        @include size($width: 363px, $height: 35px);
+        margin-left: 20px;
+        margin-top: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+        .label {
+            font-size: 18px;
+            padding-left: 10px;
+            border-left: 4px solid #3388ff;
+        }
+    }
+
+    .content {
+        width: 363px;
+        margin-left: 20px;
+        margin-top: 20px;
+
+        .content-bar {
+            width: 100%;
+            display: flex;
+
+            .item {
+                flex: 1;
+                height: 34px;
+                background: rgba(51, 136, 255, 0.5);
+                border: 1px solid #3388ff;
+                font-size: 16px;
+                color: #ffffff;
+                display: flex;
+                cursor: pointer;
+                justify-content: center;
+                align-items: center;
+
+                .icon {
+                    width: 17.6px;
+                    height: 17.6px;
+                    margin-right: 10px;
+                    filter: brightness(100);
+                }
+
+                .rain {
+                    @include size($width: 20px, $height: 20px);
+                    @include bg-img("~@/assets/images/rain.svg");
+                }
+
+                .sunny {
+                    @include size($width: 20px, $height: 20px);
+                    @include bg-img("~@/assets/images/sunny.svg");
+                }
+                .snow {
+                    @include size($width: 20px, $height: 20px);
+                    @include bg-img("~@/assets/images/snow.svg");
+                }
+                .forst {
+                    @include size($width: 20px, $height: 20px);
+                    @include bg-img("~@/assets/images/forst.svg");
+                }
+
+                label {
+                    cursor: pointer;
+                }
+            }
+            .item:hover {
+                background: #3388ff;
+            }
+            .active {
+                background: #3388ff;
+            }
+        }
+    }
+}

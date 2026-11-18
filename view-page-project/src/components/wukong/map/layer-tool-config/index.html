@@ -1,0 +1,37 @@
+<article class="layer-tool-config">
+    <p class="title">
+        <span>选择关联功能：{{count}}/8</span>
+        <w-label class="label" @change="onAddTableBody" slot="extra" :info="tabLabelData">
+            <template #iconfont>
+                <em class="iconfont icon-tianjiacaidan"></em>
+            </template>
+        </w-label>
+    </p>
+    <w-table :columns="columns" :data="tableBody" :maxHeight="300">
+        <template slot-scope="{ row, column, index }" slot="checkbox">
+            <w-checkbox class="checkbox" :disabled="!row.isChecked && count === 8" :info="getCheckboxInfo(row)" @change="(item)=>onCheckboxChange(item,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="title">
+            <w-input class="input" placeholder="请输入名称" :info="getTitleInfo(row)" @change="(item) => onTitleChange(item,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="icon">
+            <w-input class="input" placeholder="请输入图标" :info="getInputData(row)" :isHandleInputEmit="true" @change="(item) => onIconChange(item,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="sort">
+            <w-input-number2 class="input-number" :step="1" :min="1" :max="count" :name="row.name" :value="row.sortIdx" @on-change="(val) => onSortIdxChange(val,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="state">
+            <w-switch class="switch" :info="getSwitchData(row)" :open="switchStateText('open',row.name)" :close="switchStateText('close',row.name)" @change="(item) => onStateChange(item,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="fn">
+            <w-editor v-if="isShowFnColumn(row.name)" class="editor" :info="customFn(row.fn, row.name)" @change="(item)=>onEditorChange(item,row)" />
+        </template>
+        <template slot-scope="{ row, column, index }" slot="action">
+            <div class="action" v-if="isShowActionColumn(row.name)">
+                <a-popconfirm overlayClassName="create-popconfirm" placement="left" title="确定删除吗？" ok-text="删除" cancel-text="取消" @confirm="onDeleteTableBody(index)">
+                    <em class="iconfont icon-shanchu1"></em>
+                </a-popconfirm>
+            </div>
+        </template>
+    </w-table>
+</article>

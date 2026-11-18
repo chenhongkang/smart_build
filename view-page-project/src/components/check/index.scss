@@ -1,0 +1,37 @@
+@charset 'UTF-8';
+
+.check {
+    @include size;
+    @include flex(row, center, center);
+    padding-bottom: 50px;
+    font-size: 16px;
+
+    .wrapper {
+        @include size(670px, 290px);
+        @include flex(column, center, center);
+        background: linear-gradient(180deg, #303750 0%, #131930);
+        box-shadow: 0px 2px 18px 1px rgba(0, 0, 0, 0.45);
+        border-radius: 6px;
+        color: #fff;
+
+        .sub-title {
+            font-size: 26px;
+        }
+
+        .ant-input {
+            @include size(360px, 48px);
+            margin: 40px auto 24px;
+            border: 1px solid #5e77b8;
+            background-color: transparent;
+        }
+
+        .btn {
+            @include size(116px, 40px);
+            @include flex(column, center, center);
+            background: linear-gradient(180deg, #00b7ff, #3c75e3);
+            border: 0px solid #90cbff;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+    }
+}

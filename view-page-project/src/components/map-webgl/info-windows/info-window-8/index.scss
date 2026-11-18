@@ -1,0 +1,105 @@
+@charset 'UTF-8';
+
+.info-window-8 {
+    @include bg-img("../../../../assets/images/infowindow/bg.png");
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 0 20px 20px;
+    background-size: 100% 100%;
+
+    &-close {
+        position: absolute;
+        color: var(--theme-color);
+        z-index: 100;
+
+        > .icon {
+            font-size: var(--icon-fontSize);
+            cursor: pointer;
+        }
+    }
+
+    &-title {
+        position: relative;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+        flex-shrink: 0;
+        z-index: 1;
+        .header-bg {
+            @include bg-img("../../../../assets/images/infowindow/header-bg.png");
+            @include absolute($top: 0, $left: 50%);
+            transform: translateX(-50%);
+            background-size: 100% 100%;
+        }
+        > span {
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    &-content {
+        display: flex;
+        flex-flow: row;
+        justify-content: center;
+        align-items: flex-start;
+        width: 100%;
+        // flex: 1;
+
+        .image {
+            margin-right: 20px;
+        }
+
+        .field-list {
+            @include flex(row, flex-start, center, wrap);
+            .field {
+                @include ellipsis;
+
+                span {
+                    white-space: nowrap;
+                }
+
+                &:last-child {
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    &-btn-groups {
+        display: flex;
+        flex-flow: row;
+        justify-content: center;
+        align-items: center;
+
+        .button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4px;
+            text-align: center;
+            margin-right: 26px;
+
+            background: rgba(9, 229, 246, 0.6);
+            border-radius: 2px;
+            box-shadow: 0px 0px 11px 2px var(--theme-color) inset;
+
+            cursor: pointer;
+            .btn-icon {
+                margin-right: 5px;
+            }
+        }
+        .button:last-child {
+            margin: 0;
+        }
+    }
+
+    .arrow-container {
+        @include bg-img("../../../../assets/images/infowindow/arrow.png");
+        position: absolute;
+        transform: translateX(-50%);
+        z-index: -1;
+    }
+}

@@ -1,0 +1,121 @@
+{
+    "base": {
+        "moduleName": "BuildingLink",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "晶石房屋关联图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "房屋关联",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": {},
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "$interfacePara": {
+                        "type": "cell3d"
+                    },
+                    "options": []
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "视角自动聚焦到该图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "linkStyle",
+            "displayName": "高亮设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "extendScaleLabel",
+                    "displayName": "上浮比例",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w30"
+                },
+                {
+                    "name": "extendScale",
+                    "displayName": "上浮比例",
+                    "value": 1,
+                    "type": "w-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 1,
+                        "max": 2,
+                        "step": 0.1,
+                        "minLabel": "低",
+                        "maxLabel": "高"
+                    }
+                },
+                {
+                    "name": "linkColorLabel",
+                    "displayName": "高亮颜色",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w30"
+                },
+                {
+                    "name": "linkColor",
+                    "displayName": "stroke",
+                    "value": "#0000FF",
+                    "type": "w-color-picker",
+                    "className": "w44",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "fresnelPower": 0.1
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

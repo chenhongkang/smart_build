@@ -1,0 +1,37 @@
+.list-item {
+    position: relative;
+    width: 217px;
+    height: 54px;
+    vertical-align: middle;
+    background: linear-gradient(90deg, #3388ff1a 1%, #3388ff0d 99%, #f5f7fa21 99%);
+    border-radius: 4px;
+
+    .logo {
+        width: 48px;
+        height: 51px;
+    }
+
+    .title {
+        position: absolute;
+        top: 16px;
+        width: 56px;
+        height: 22px;
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .time {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 34px;
+        height: 22px;
+        color: #fff;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 22px;
+        text-align: right;
+    }
+}

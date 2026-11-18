@@ -1,0 +1,48 @@
+{
+    "base": {
+        "moduleName": "Cockpit",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "飞行界面图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "飞行界面图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "serverUrl": "http://127.0.0.1:8080/cloudapi/",
+                        "wsOpt": {
+                            "url": "http://127.0.0.1:20040/cloudapi/stomp-websocket",
+                            "workspaceId": "45b655fe-45bd-4464-8aad-36d575559f96"
+                        },
+                        "showManual": false
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

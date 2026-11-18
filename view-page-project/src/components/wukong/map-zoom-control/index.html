@@ -1,0 +1,46 @@
+<div v-if="normalizedConfig.visible" class="wukong-map-zoom-control" :class="[`is-${normalizedConfig.mode}`, { 'is-rotate-disabled': !canRotateMap }]" :style="rootStyle">
+    <div class="zoom-control-content">
+        <div class="map-orientation-tools">
+            <div class="map-compass-btn" aria-label="map orientation control">
+                <span class="compass-arrow compass-arrow-up"></span>
+                <span class="compass-arrow compass-arrow-down"></span>
+                <button class="compass-turn compass-turn-left" type="button" aria-label="rotate clockwise" :disabled="!canRotateMap" @click="onRotateClockwise"></button>
+                <button class="compass-pointer" type="button" aria-label="reset north" :style="compassPointerStyle" @click="onResetNorth">
+                    <span class="compass-reset"></span>
+                </button>
+                <button class="compass-turn compass-turn-right" type="button" aria-label="rotate anti clockwise" :disabled="!canRotateMap" @click="onRotateAntiClockwise"></button>
+            </div>
+            <button class="map-crosshair-btn" type="button" aria-label="reset center" @click="handleResetCenter">
+                <span class="crosshair-icon"></span>
+            </button>
+        </div>
+        <template v-if="!isSliderMode">
+            <button class="zoom-btn zoom-btn-in" type="button" :disabled="!canZoomIn" aria-label="zoom in" @click="onZoomIn">
+                <span class="zoom-icon zoom-icon-plus"></span>
+            </button>
+            <button class="zoom-btn zoom-btn-out" type="button" :disabled="!canZoomOut" aria-label="zoom out" @click="onZoomOut">
+                <span class="zoom-icon zoom-icon-minus"></span>
+            </button>
+        </template>
+        <template v-else>
+            <div class="zoom-slider-panel">
+                <div class="zoom-level">{{ displayZoom }}级</div>
+                <button class="zoom-btn zoom-btn-in slider-btn" type="button" :disabled="!canZoomIn" aria-label="zoom in" @click="onZoomIn">
+                    <span class="zoom-icon zoom-icon-plus"></span>
+                </button>
+                <div class="zoom-slider" ref="track" @click="onTrackClick">
+                    <div class="zoom-slider-track"></div>
+                    <div class="zoom-slider-fill" :style="sliderFillStyle"></div>
+                    <div class="zoom-slider-thumb" :style="sliderThumbStyle" @mousedown="onThumbMouseDown"></div>
+                </div>
+                <button class="zoom-btn zoom-btn-out slider-btn" type="button" :disabled="!canZoomOut" aria-label="zoom out" @click="onZoomOut">
+                    <span class="zoom-icon zoom-icon-minus"></span>
+                </button>
+            </div>
+            <div class="zoom-scale">
+                <div class="zoom-scale-label">{{ scaleLabel }}</div>
+                <div class="zoom-scale-line"></div>
+            </div>
+        </template>
+    </div>
+</div>

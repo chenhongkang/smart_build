@@ -1,0 +1,159 @@
+{
+    "base": {
+        "moduleName": "TilesetXZ3d",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "倾斜模型图层"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "TilesetXZ3d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "倾斜模型图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                },
+                {
+                    "name": "sceneTip",
+                    "displayName": "一个场景中只能存在一个该图层",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "多个模型图层，只第一个图层缩放有效",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note mtopf10 tip"
+                },
+                {
+                    "name": "clickEnableLabel",
+                    "displayName": "开启点击",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickEnable",
+                    "displayName": "开启点击",
+                    "value": "click",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "click"
+                        },
+                        {
+                            "name": "否",
+                            "value": "false"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "focusStyle",
+            "displayName": "高亮样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "focusStyleEnable",
+                    "displayName": "开启",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header",
+                    "needRelation": true
+                },
+                {
+                    "name": "focusStyleColorLabel",
+                    "displayName": "高亮颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "focusStyleColor",
+                    "displayName": "高亮颜色",
+                    "value": "#FF7300FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

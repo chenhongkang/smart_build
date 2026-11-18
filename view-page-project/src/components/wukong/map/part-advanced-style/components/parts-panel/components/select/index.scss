@@ -1,0 +1,101 @@
+.parts-panel-select {
+    position: relative;
+    height: 100%;
+    @include size(100%, 100%);
+
+    &-content {
+        @include flex($align-items: center, $justify-content: center);
+        cursor: pointer;
+        @include size(100%, 100%);
+
+        .select-value {
+            position: relative;
+            height: 100%;
+            display: inline-block;
+            line-height: 100%;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            max-width: calc(100% - 50px);
+            user-select: none;
+        }
+
+        .triangle-open {
+            transform: rotate(180deg);
+        }
+
+        .iconfont {
+            margin-left: 5px;
+            color: #fff;
+            transition: transform 0.5s;
+        }
+
+        .placeholder {
+            color: var(--placeholder-color) !important;
+        }
+    }
+
+    .parts-panel-select-dropdown {
+        @include absolute();
+        overflow: hidden;
+        transition: height 0.3s;
+
+        &-svg-container {
+            @include size(100%, 100%);
+            @include absolute($top: 0px, $left: 0px);
+            z-index: 1;
+        }
+
+        .no-data {
+            @include absolute($top: 50px, $left: 0px);
+            text-align: center;
+            width: 100%;
+            z-index: 2;
+        }
+
+        &-options {
+            @include absolute($top: 20px, $left: 0px);
+            padding-left: 0px;
+            width: 100%;
+            height: calc(100% - 20px);
+            overflow: auto;
+            z-index: 2;
+
+            &::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            li {
+                @include ellipsis();
+                line-height: 40px;
+                padding-left: 20px;
+                font-size: 14px;
+                color: var(--font-color);
+
+                &:hover {
+                    background-color: var(--region-hover-color);
+                    color: var(--font-color);
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    .parts-panel-select-dropdown-close {
+        height: 0px !important;
+    }
+}
+
+.is-disabled {
+    color: #c0c4cc !important;
+    // background-color: #f5f7fa;
+    cursor: not-allowed;
+
+    .parts-panel-select-content {
+        pointer-events: none;
+
+        .iconfont {
+            color: #c0c4cc;
+        }
+    }
+}

@@ -1,0 +1,44 @@
+<article class="track-player-3d" :style="location">
+    <a-spin tip="Loading..." :spinning="spinning" wrapperClassName="track-player-spinning">
+        <div class="close" @click="close">×</div>
+        <div class="prev-day" @click="onPrevDay"></div>
+        <div class="no-data" v-if="nodata">无轨迹数据</div>
+        <div :class="['next-day',isToday?'disabled':'active']" @click="onNextDay"></div>
+        <g-ECharts v-if="!nodata" :option="chartOption" autoresize />
+        <a-slider class="slider" v-model="timeInterval" :tip-formatter="timeTips" :step=".25" :min="0" :max="24" range> </a-slider>
+        <div class="footer">
+            <div class="date">
+                <p>时间选择</p>
+                <a-date-picker
+                    class="date"
+                    :default-value="defaultDate"
+                    :value="date"
+                    placeholder="选择日期"
+                    :disabledDate="disabledDate"
+                    dropdownClassName="track-player-date-picker-dropdown"
+                    :allowClear="false"
+                    @change="onDateChange"
+                >
+                </a-date-picker>
+            </div>
+            <div class="track-repaint" @click="onTrackRepaint">
+                <span class="iconfont icon-huizhi" title="重新绘制"></span>
+                <p>重新绘制</p>
+            </div>
+            <div class="footer-center">
+                <div class="track-control">
+                    <span v-if="isRunning" title="暂停" class="center iconfont icon--zanting" @click="onPause"></span>
+                    <span v-else class="center iconfont icon--bofang" title="播放" @click="onPlay"></span>
+                </div>
+                <div class="play-speed">
+                    <p>倍速:</p>
+                    <a-select class="select ivu-select-g" v-model="curSpeed" dropdownClassName="track-player-select-dropdown">
+                        <a-select-option v-for="item in speedList" :value="item.value" :key="item.value">
+                            {{ item.label }}
+                        </a-select-option>
+                    </a-select>
+                </div>
+            </div>
+        </div>
+    </a-spin>
+</article>

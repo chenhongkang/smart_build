@@ -1,0 +1,203 @@
+{
+    "base": {
+        "moduleName": "GraphicTG",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "图观点图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "地标图",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "iconStyle",
+            "displayName": "图标样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "iconNameLabel",
+                    "displayName": "图标名称",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "iconName",
+                    "displayName": "iconName",
+                    "value": "icon_03",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "图片比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10,
+                        "suffix": "倍"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "textStyle",
+            "displayName": "点位数据",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableText",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "fontStyleLabel",
+                    "displayName": "颜色/大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "填充色",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w44",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "matchFieldLabel",
+                    "displayName": "匹配字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "matchField",
+                    "displayName": "matchField",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "开启时视角自动聚焦",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "pitchLabel",
+                    "displayName": "聚焦俯仰角度",
+                    "type": "w-label",
+                    "className": "w50 mtop20"
+                },
+                {
+                    "name": "pitch",
+                    "displayName": "pitch",
+                    "value": 30,
+                    "type": "w-input-number",
+                    "className": "w50 mtop20",
+                    "config": {
+                        "min": 0,
+                        "max": 90
+                    }
+                },
+                {
+                    "name": "distanceLabel",
+                    "displayName": "聚焦距离",
+                    "type": "w-label",
+                    "className": "w50 mtop20"
+                },
+                {
+                    "name": "distance",
+                    "displayName": "distance",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w50 mtop20",
+                    "config": {
+                        "min": 1,
+                        "max": 5000
+                    }
+                },
+                {
+                    "name": "autoScale",
+                    "displayName": "自动缩放",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "onlyFocus": false
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

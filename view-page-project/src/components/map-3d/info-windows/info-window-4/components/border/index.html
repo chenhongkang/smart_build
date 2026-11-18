@@ -1,0 +1,58 @@
+<article class="info-window-4-border">
+    <svg class="svg-container" :style="svgStyle">
+        <defs>
+            <radialGradient cx="50%" cy="52.7588125%" fx="50%" fy="52.7588125%" r="96.0547489%"
+                gradientTransform="translate(0.500000,0.527588),scale(0.818292,1.000000),rotate(90.000000),translate(-0.500000,-0.527588)"
+                id="radialGradient-1">
+                <stop :stop-color="backgroundColor" offset="0%"></stop>
+                <stop :stop-color="backgroundColor" offset="100%"></stop>
+            </radialGradient>
+            <linearGradient x1="2.84349327%" y1="19.0453097%" x2="97.3568522%" y2="79.2248559%" id="linearGradient-2">
+                <stop stop-color="#136B9E" stop-opacity="0.701021635" offset="0%"></stop>
+                <stop stop-color="#B4CCE5" stop-opacity="0.701021635" offset="100%"></stop>
+            </linearGradient>
+            <linearGradient x1="3.99909109%" y1="16.8231231%" x2="100%" y2="79.719628%" id="linearGradient-3">
+                <stop stop-color="#27B1D2" offset="0%"></stop>
+                <stop stop-color="#94BBC3" offset="100%"></stop>
+            </linearGradient>
+            <linearGradient x1="0%" y1="48.6111111%" x2="100%" y2="51.3888889%" id="linearGradient-4">
+                <stop stop-color="#59C1E2" stop-opacity="0" offset="0%"></stop>
+                <stop stop-color="#68EAD0" offset="100%"></stop>
+            </linearGradient>
+            <linearGradient x1="0%" y1="48.6111111%" x2="100%" y2="51.3888889%" id="linearGradient-5">
+                <stop stop-color="#599EE2" stop-opacity="0" offset="0%"></stop>
+                <stop stop-color="#26B1D1" offset="100%"></stop>
+            </linearGradient>
+            <linearGradient x1="0%" y1="48.9795918%" x2="100%" y2="51.0204082%" id="linearGradient-7">
+                <stop stop-color="#68EAD0" offset="0%"></stop>
+                <stop stop-color="#59C1E2" stop-opacity="0" offset="100%"></stop>
+            </linearGradient>
+            <linearGradient x1="0%" y1="48.9795918%" x2="100%" y2="51.0204082%" id="linearGradient-8">
+                <stop stop-color="#26B1D1" offset="0%"></stop>
+                <stop stop-color="#599EE2" stop-opacity="0" offset="100%"></stop>
+            </linearGradient>
+            <path :d="decorate1" id="decorate-1"></path>
+            <path :d="decorate2" id="decorate-2"></path>
+            <path :d="decorate3" id="decorate-3"></path>
+        </defs>
+        <g id="info-window-4-border" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <path :d="bgPath" id="info-window-4-border-bg" stroke="url(#linearGradient-2)" stroke-width="1.5"
+                fill="url(#radialGradient-1)" opacity="0.8">
+            </path>
+            <path :d="borderPath" id="info-window-4-border" stroke="url(#linearGradient-3)" stroke-width="3"></path>
+            <g id="info-window-4-decorate-1">
+                <use fill="url(#linearGradient-7)" xlink:href="#decorate-1"></use>
+                <use fill="url(#linearGradient-8)" xlink:href="#decorate-1"></use>
+            </g>
+            <g id="info-window-4-decorate-2">
+                <use fill="url(#linearGradient-7)" xlink:href="#decorate-2"></use>
+                <use fill="url(#linearGradient-8)" xlink:href="#decorate-2"></use>
+            </g>
+            <g id="info-window-4-decorate-3">
+                <use fill="url(#linearGradient-4)" xlink:href="#decorate-3"></use>
+                <use fill="url(#linearGradient-5)" xlink:href="#decorate-3"></use>
+            </g>
+        </g>
+    </svg>
+    <slot></slot>
+</article>

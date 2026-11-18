@@ -1,0 +1,16 @@
+$table-caption-font-color: rgba(255, 255, 255, 0.6);
+
+.wk-infowindow-table-wrapper {
+    width: 100%;
+
+    .wk-infowindow-table-caption {
+        @include flex(row, space-between, center);
+        @include font(14px);
+        @include size($height: 26px);
+        color: $table-caption-font-color;
+
+        >.wukong-label {
+            margin: 0;
+        }
+    }
+}

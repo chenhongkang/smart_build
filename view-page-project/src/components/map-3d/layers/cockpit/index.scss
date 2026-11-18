@@ -1,0 +1,368 @@
+%side {
+    @extend %flex-column;
+    @include size(346px, 100%);
+    justify-content: center;
+
+    top: -100px;
+    position: absolute;
+}
+
+%flex-row {
+    display: flex;
+    flex-direction: row;
+}
+%flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.cockpit {
+    @include bg-img("./assets/images/bg.png", $size: 200% 200%);
+    @include size(100%, 100%);
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    pointer-events: none;
+    transition: background-size 0.5s ease-in-out;
+
+    > .header {
+        @extend %flex-row;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 112px;
+        transition: opacity 1s;
+
+        > .box {
+            @extend %flex-row;
+            justify-content: center;
+            align-items: end;
+
+            > .title {
+                @include size(120px, 24px);
+                background: #ffffff45;
+                text-align: center;
+
+                line-height: 24px;
+                font-family: SourceHanSansCN-Medium;
+                font-weight: 500;
+                font-size: 16px;
+                color: #e9faff;
+                letter-spacing: 0;
+                margin-right: 10px;
+            }
+            .val {
+                line-height: 24px;
+                font-family: PangMenZhengDao-3;
+                font-weight: 800;
+                font-size: 24px;
+                color: #5eeeff;
+                letter-spacing: 0;
+                margin: 0 2px;
+            }
+            > .unit {
+                line-height: 16px;
+                font-family: SourceHanSansCN-Medium;
+                font-weight: 500;
+                font-size: 16px;
+                color: #e9faff;
+                letter-spacing: 0;
+                vertical-align: bottom;
+            }
+
+            &:first-child {
+                margin-right: 25px;
+            }
+        }
+    }
+
+    > .left {
+        @extend %side;
+        align-items: flex-start;
+        padding-left: 45px;
+        transition: left 0.8s ease-in-out;
+        left: -346px;
+
+        // background-image: linear-gradient(90deg, #00211372 0%, #00000054 64%, #000e1f00 100%);
+    }
+
+    > .left.active {
+        left: 0px;
+    }
+
+    > .right {
+        @extend %side;
+        align-items: flex-end;
+        padding-right: 45px;
+        transition: right 0.8s ease-in-out;
+        right: -346px;
+
+        // background-image: linear-gradient(-90deg, #00211372 0%, #00000054 64%, #000e1f00 100%);
+    }
+
+    > .right.active {
+        right: 0px;
+    }
+
+    > .footer {
+        @include size(100%, 234px);
+        transition: bottom 1s ease-in-out;
+
+        bottom: -234px;
+        position: absolute;
+
+        @extend %flex-row;
+        justify-content: center;
+        align-items: flex-end;
+
+        .dashboard {
+            position: relative;
+            width: 703px;
+            height: 234px;
+            // background-image: url("./assets/images/dashboard.png");
+            // background-repeat: no-repeat;
+            // background-size: contain;
+            @include bg-img("./assets/images/dashboard.png", $size: 100% 100%);
+            & > div {
+                position: absolute;
+            }
+
+            // 指南针表盘
+            > .compass-box {
+                @include size(142px, 142px);
+                @include bg-img("./assets/images/compass-outer-pan.png", $size: 100% 100%);
+                left: 50%;
+                transform: translateX(-50%);
+                top: 16px;
+
+                > .inner-pan {
+                    @include size(100%, 100%);
+                    @include bg-img("./assets/images/compass-inner-pan.png", $size: 100% 100%);
+                    position: absolute;
+                    transition: transform 1s ease-in-out;
+                }
+
+                > .needle {
+                    @include size(16px, 28px);
+                    @include bg-img("./assets/images/compass-needle.png", $size: 100% 100%);
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                }
+            }
+
+            // 状态显示
+            > .state-box {
+                @include size(112px, 30px);
+                @include bg-img("./assets/images/state-bg.png", $size: 100% 100%);
+                left: 50%;
+                transform: translateX(-50%);
+                top: 158px;
+                border-radius: 4px;
+                text-align: center;
+                line-height: 30px;
+                font-family: PangMenZhengDao-3;
+                font-weight: 600;
+                font-size: 16px;
+                color: #5eeeff;
+                letter-spacing: 1.6px;
+            }
+
+            // 按钮区域
+            > .btn-box {
+                @extend %flex-row;
+                gap: 24px;
+                left: 50%;
+                transform: translateX(-50%);
+                pointer-events: all;
+                bottom: 12px;
+
+                > .btn {
+                    @include size(100px, 26px);
+                    @include bg-img("./assets/images/btn-normal.png", $size: 100% 100%);
+                    text-align: center;
+                    -webkit-user-select: none;
+                    user-select: none;
+
+                    font-weight: 600;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #ffffff;
+                    letter-spacing: 0;
+
+                    &:hover:not(.btnDisabled),
+                    &.active {
+                        @include bg-img("./assets/images/btn-active.png", $size: 100% 100%);
+                        cursor: pointer;
+                        color: #4effb6;
+                    }
+                    &.btnDisabled {
+                        cursor: not-allowed;
+                    }
+                }
+            }
+
+            // 速度表盘
+            > .speed-box {
+                @include size(101px, 101px);
+                @include bg-img("./assets/images/speed-pan.png", $size: 100% 100%);
+                bottom: 60px;
+                &.left {
+                    left: 160px;
+                }
+                &.right {
+                    right: 160px;
+                }
+
+                > .needle {
+                    @include size(8px, 38px);
+                    @include bg-img("./assets/images/speed-needle.png", $size: 100% 100%);
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transition: transform 1s ease-in-out;
+                    transform-origin: 0 18px;
+                }
+
+                > .desc {
+                    @extend %flex-column;
+                    justify-content: center;
+                    align-items: center;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    position: absolute;
+                    font-weight: 600;
+                    bottom: 14px;
+
+                    > :first-child {
+                        font-family: PangMenZhengDao;
+                        font-size: 10px;
+                        line-height: 10px;
+                        color: #ffffff;
+                        text-shadow: 0 1px 1px #00000080;
+                    }
+                    > :last-child {
+                        font-family: PangMenZhengDao;
+                        font-size: 6.5px;
+                        color: #ffffff;
+                    }
+                }
+            }
+
+            // 右侧云台表盘
+            > .gimbal-box {
+                @include size(80px, 80px);
+                @include bg-img("./assets/images/gimbal-pan.png", $size: 100% 100%);
+                right: 76px;
+                bottom: 0px;
+
+                > .needle {
+                    @include size(26px, 36px);
+                    @include bg-img("./assets/images/gimbal-needle.png", $size: 100% 100%);
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transition: transform 1s ease-in-out;
+                    transform-origin: 0 0px;
+                }
+            }
+
+            // 左侧横滚角表盘
+            > .roll-box {
+                @include size(80px, 80px);
+                @include bg-img("./assets/images/roll-pan.png", $size: 100% 100%);
+                left: 76px;
+                bottom: 0px;
+
+                > .needle {
+                    @include size(56px, 19px);
+                    @include bg-img("./assets/images/roll-needle.png", $size: 100% 100%);
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transition: transform 1s ease-in-out;
+                    transform-origin: 0 0px;
+                }
+            }
+        }
+    }
+    > .footer.active {
+        bottom: 0px;
+    }
+
+    > .status-bar {
+        @extend %flex-row;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s;
+
+        position: absolute;
+        right: 90px;
+        top: 60px;
+
+        > .st-box {
+            @extend %flex-row;
+            justify-content: center;
+            align-items: center;
+            padding-left: 20px;
+            padding-right: 25px;
+
+            > .st-img {
+                @include size(30px, 30px);
+            }
+
+            > .st-text {
+                margin-left: 9px;
+                height: 20px;
+                display: block;
+                text-align: center;
+                font-family: PangMenZhengDao-3;
+                font-weight: 600;
+                font-size: 20px;
+                line-height: 20px;
+                color: #5eeeff;
+                letter-spacing: 0;
+
+                &.fixed-width {
+                    // 设定宽度确保百分比变化时整体不移动
+                    width: 85px;
+                }
+
+                &.w40 {
+                    width: 40px;
+                }
+
+                &.rate {
+                    width: 120px;
+                }
+            }
+
+            &:not(:last-child)::after {
+                @include size(1px, 20px);
+                content: "";
+                background-image: linear-gradient(0deg, #ffffff 0%, #9c9c9c 100%);
+                position: relative;
+                left: 25px;
+            }
+
+            &:last-child {
+                overflow: hidden;
+                position: relative;
+
+                > .btPercent {
+                    transition: width 0.5s ease-in-out;
+                    min-width: 0px;
+                    max-width: 24px;
+                    height: 12px;
+                    background-image: linear-gradient(180deg, #ffffff 0%, #7d7d7d 100%);
+                    position: absolute;
+                    display: block;
+                    left: 22px;
+                    top: calc(50% - 5px);
+                    border-radius: 2px;
+                }
+            }
+        }
+    }
+}

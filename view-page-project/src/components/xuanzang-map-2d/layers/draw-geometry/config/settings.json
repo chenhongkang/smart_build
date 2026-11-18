@@ -1,0 +1,144 @@
+{
+    "base": {
+        "moduleName": "DrawGeometryXZ2d",
+        "version": "v0.0.1",
+        "developer": "loubenke",
+        "moduleText": "绘制图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "地图绘制",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "polygonStyle",
+            "displayName": "绘制样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "drawTypeLabel",
+                    "displayName": "绘制类型:",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "drawType",
+                    "displayName": "drawType",
+                    "value": "polygon",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "多边形",
+                            "value": "polygon"
+                        },
+                        {
+                            "name": "矩形",
+                            "value": "rectangle"
+                        },
+                        {
+                            "name": "圆形",
+                            "value": "circle"
+                        }
+                    ]
+                },
+                {
+                    "name": "continuousLabel",
+                    "displayName": "连续绘制",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "continuous",
+                    "displayName": "continuous",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "offsetTip",
+                    "displayName": "关闭状态时，绘制完成一次后默认结束绘制状态",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note mtopf10 tip"
+                },
+                {
+                    "name": "fillColorStrLabel",
+                    "displayName": "填充色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "fillColor",
+                    "value": "#043aff4d",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "strokeLabel",
+                    "displayName": "边框颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "strokeColor",
+                    "displayName": "strokeColor",
+                    "value": "#50d3e3ff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "outlineWidthLabel",
+                    "displayName": "边框宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineWidth",
+                    "displayName": "边框宽度",
+                    "value": 1.5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        }
+    ]
+}

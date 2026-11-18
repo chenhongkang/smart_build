@@ -1,0 +1,53 @@
+<article :class="!isVertical ? 'slider-panel-control': 'vertical-slider-panel-control'">
+    <div class="dark" :class="!isVertical ? 'content' : 'vertical-content'">
+        <div class="headPart">
+            <div class="title">{{panelTitle}}</div>
+            <div class="closeBtn" @click="closePanel">
+                <svg width="13px" height="12px" viewBox="0 0 13 12" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <title>关闭</title>
+                    <g id="地图（升级）" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                        <g id="晶石" transform="translate(-2003.000000, -491.000000)" fill="#A3C4E5" fill-rule="nonzero">
+                            <g id="关闭" transform="translate(2003.802802, 491.000000)">
+                                <rect id="矩形" opacity="0" x="0" y="0" width="12" height="12"></rect>
+                                <path
+                                    d="M6.93502996,5.99287682 L11.8070795,10.8649263 C11.9302613,10.9878989 11.9994817,11.1548111 11.9994817,11.3288685 C11.9994817,11.502926 11.9302613,11.6698382 11.8070795,11.7928108 C11.6841069,11.9159926 11.5171947,11.985213 11.3431372,11.985213 C11.1690798,11.985213 11.0021676,11.9159926 10.879195,11.7928108 L6.00714552,6.92076125 L1.13509601,11.7928108 C0.969345419,11.95862 0.727727398,12.0234071 0.501257118,11.9627675 C0.274786838,11.9021279 0.0978705239,11.7252741 0.0371508407,11.4988253 C-0.0235688426,11.2723764 0.0411328701,11.0307355 0.206883469,10.8649263 L5.07893297,5.99287682 L0.206883469,1.1208273 C-0.0494353462,0.86450849 -0.0494353462,0.448933581 0.206883469,0.192614766 C0.463202284,-0.0637040493 0.878777193,-0.0637040493 1.13509601,0.192614766 L6.00714552,5.06466427 L10.879195,0.192614766 C11.0450042,0.0268641669 11.2866451,-0.0378375457 11.513094,0.0228821376 C11.7395428,0.0836018208 11.9163966,0.260518135 11.9770362,0.486988415 C12.0376758,0.713458695 11.9728887,0.955076716 11.8070795,1.1208273 L6.93502996,5.99287682 Z"
+                                    id="路径"
+                                ></path>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div v-if="!isVertical" class="sliderBar">
+            <a-row>
+                <a-col :span="16">
+                    <a-slider v-model="inputValue" :min="sliderMin" :max="sliderMax" :step="sliderStep" @change="onSliderChange" />
+                </a-col>
+                <a-col :span="6">
+                    <a-input-number
+                        v-model="inputValue"
+                        :min="sliderMin"
+                        :max="sliderMax"
+                        :step="sliderStep"
+                        :formatter="value => `${value}${sliderSuffix}`"
+                        style="margin-left: 8px"
+                        @change="onInputChange"
+                    />
+                </a-col>
+            </a-row>
+        </div>
+        <div v-else class="sliderBar">
+            <a-slider v-model="inputValue" :min="sliderMin" :max="sliderMax" :step="sliderStep" @change="onSliderChange" vertical />
+            <a-input-number
+                v-model="inputValue"
+                :min="sliderMin"
+                :max="sliderMax"
+                :step="sliderStep"
+                :formatter="value => `${value}${sliderSuffix}`"
+                style="margin-top: 4px;width: 100%;"
+                @change="onInputChange"
+            />
+        </div>
+    </div>
+</article>

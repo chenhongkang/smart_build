@@ -1,0 +1,40 @@
+<InfoWindowBorder :borderStyle="borderStyle">
+    <div class="info-window-7" ref="info" :style="exteriorStyle">
+        <span v-if="closeConf?.show" class=" info-window-7-close" :style="closeConf?.style" @click="close">
+            <em class="icon base base-cuocha_kuai"></em>
+        </span>
+        <div class="info-window-7-title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>  
+        </div>
+        <div ref="content" class="info-window-7-content" :style="domStyle.contentStyle">
+            <ul ref="field" class="field-list">
+                <li
+                    class="field"
+                    v-for="(field, index) in fieldData"
+                    :key="`${field.name}-${index}`"
+                    :style="domStyle.listItemStyle"
+                    @click="handleClick(field)"
+                >
+                    <span
+                        v-if="field.text"
+                        :style="propertyStyle"
+                        :key="`${field.text}-${index}`">
+                        {{field.text}}
+                    </span>
+                    <span
+                        v-html="field.value"
+                        :style="propertyStyle"
+                        :key="`${field.name}-${index}`">
+                    </span>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-7-btn-groups" :style="domStyle.btnGroupStyle">
+            <li class="button" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData"
+                :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+                {{btn?.text}}
+            </li>
+        </ul>
+    </div>
+</InfoWindowBorder>

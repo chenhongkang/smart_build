@@ -1,0 +1,426 @@
+{
+    "base": {
+        "moduleName": "LineUnity",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "晶石线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "线",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "dataWay",
+            "displayName": "数据接入方式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "wayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "way",
+                    "displayName": "way",
+                    "value": "panel",
+                    "type": "w-custom-radio",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "usage",
+                            "text": "图层用途",
+                            "value": "usage"
+                        },
+                        {
+                            "name": "panel",
+                            "text": "数据面板",
+                            "value": "panel"
+                        }
+                    ]
+                },
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["usage"]
+                    }
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": {},
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "$interfacePara": {
+                        "type": "line"
+                    },
+                    "options": [],
+                    "relation": {
+                        "$&&": ["usage"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "general",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "可见层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "最小可见级别",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "最大可见级别",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "filterStringLabel",
+                    "displayName": "过滤条件",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "filterString",
+                    "displayName": "1=1",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "线样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "styleTypeLabel",
+                    "displayName": "样式类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "styleType",
+                    "displayName": "styleType",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "统一样式",
+                            "value": "default"
+                        },
+                        {
+                            "name": "条件样式",
+                            "value": "condition"
+                        }
+                    ],
+                    "props": {
+                        "popconfirm": {
+                            "show": true,
+                            "title": "切换类型需重新绑定图层控制菜单，确认切换？",
+                            "okText": "确认",
+                            "cancelText": "取消"
+                        }
+                    }
+                },
+
+                {
+                    "name": "widthLabel",
+                    "displayName": "宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "线粗细值",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["default"]
+                    }
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["default"]
+                    }
+                },
+                {
+                    "name": "customStyleLabel",
+                    "displayName": "被动选中效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note",
+                    "relation": {
+                        "$&&": ["default"]
+                    }
+                },
+                {
+                    "name": "fillLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["default"]
+                    }
+                },
+                {
+                    "name": "fill",
+                    "displayName": "fillColor",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["default"]
+                    }
+                },
+                {
+                    "name": "conditionTypeLable",
+                    "displayName": "条件类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30 rowHide",
+                    "relation": {
+                        "$&&": ["condition"]
+                    }
+                },
+                {
+                    "name": "conditionType",
+                    "displayName": "conditionType",
+                    "value": "frontend",
+                    "type": "w-select",
+                    "className": "w70 rowHide",
+                    "options": [
+                        {
+                            "name": "返回值中字段",
+                            "value": "frontend"
+                        },
+                        {
+                            "name": "接口参数",
+                            "value": "backend"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["condition"]
+                    }
+                },
+                {
+                    "name": "conditionFieldLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": ["condition"]
+                    }
+                },
+                {
+                    "name": "conditionField",
+                    "displayName": "conditionField",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": ["condition"]
+                    }
+                },
+                {
+                    "name": "styleList",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "relation": {
+                        "$&&": ["condition"]
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "valueLabel",
+                                    "displayName": "参数值",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "value",
+                                    "displayName": "value",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "fillLabel",
+                                    "displayName": "颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "fill",
+                                    "displayName": "fillColor",
+                                    "value": "#00CFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    }
+                                },
+                                {
+                                    "name": "intensityLabel",
+                                    "displayName": "发光强度",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "bloomIntensity",
+                                    "displayName": "bloomIntensity",
+                                    "value": 1,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "max": 50,
+                                        "suffix": ""
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "focusWithLayerHide",
+                    "displayName": "图层菜单关闭时显示元素聚焦",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "awakenWithLayerHide",
+                    "displayName": "图层关闭时支持被动唤醒",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "height": 10,
+                        "ZTest": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

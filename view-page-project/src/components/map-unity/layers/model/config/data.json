@@ -1,0 +1,1256 @@
+{
+	"data":{
+		"type": "FeatureCollection",
+		"name": "stationPoint",
+		"crs": {
+			"type": "name",
+			"properties": {
+				"name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+			}
+		},
+		"features": [
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 4,
+					"custom_nam": "华源服务二部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市迎江区华中西路北一巷13#门面",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05864820690002,
+						30.5107589129
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 5,
+					"custom_nam": "华源服务三部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市迎江区大二郎巷小区B号门面",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0377888103,
+						30.5060665692
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 6,
+					"custom_nam": "华源服务五部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市大观区福利院地块腊树苑小区1幢一层1室",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0278450427,
+						30.5111591931
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 7,
+					"custom_nam": "华源服务七部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市开发区同兴街156号海燕东村4号楼29号门面",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0492935042,
+						30.539759124700005
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 8,
+					"custom_nam": "华源服务八部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市北正街中泰城4-5#楼之间平房西第一间",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0331932846,
+						30.514540297299998
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 9,
+					"custom_nam": "华源服务九部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市大观区月亮城小区东头一层7-9#楼16室",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.041283,
+						30.51242
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 10,
+					"custom_nam": "华源服务十部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市迎江区锡麟街1幢裙房北二",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.055949,
+						30.515459
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 11,
+					"custom_nam": "华源服务十一部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市大观区花亭新村内商业平房1#",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.053396,
+						30.536014
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 12,
+					"custom_nam": "华源服务十二部",
+					"enterpri_1": "安庆市华源液化气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市开发区站东花园5#楼东北边2#门面",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.078254,
+						30.55249
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 13,
+					"custom_nam": "泰康液化气有限公司第二分公司",
+					"enterpri_1": "安庆市泰康液化气有限公司",
+					"business_s": "在营",
+					"address": "安庆市迎江区少年宫东路60-18号",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.068838,
+						30.516445
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 14,
+					"custom_nam": "蓝焰燃气有限责任公司第三门市部",
+					"enterpri_1": "安庆蓝焰燃气有限责任公司",
+					"business_s": "在营",
+					"address": "安庆市大观区玉琳路50号",
+					"type": "2"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.041031,
+						30.513268
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 1,
+					"custom_nam": "宜秀区杨桥液化气站",
+					"enterpri_1": "瓶装气",
+					"business_s": "在营",
+					"address": "安庆市宜秀区杨桥镇宣店村",
+					"type": "1"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.083615,
+						30.65555
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 2,
+					"custom_nam": "永安液化气站",
+					"enterpri_1": "瓶装气",
+					"business_s": "在营",
+					"address": "安庆市宜秀区白泽湖乡大枫社区祝塘组（1-1）号",
+					"type": "1"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.13348,
+						30.610092
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 3,
+					"custom_nam": "运通化工有限责任公司液化气站",
+					"enterpri_1": "瓶装气",
+					"business_s": "在营",
+					"address": "安庆市大观区腈北路与集安路交叉口西北角",
+					"type": "1"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.026815,
+						30.542254
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 15,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06705672998075,
+						30.55499328725849
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 16,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.07804802131506,
+						30.558568431159703
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 17,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0862844180283,
+						30.55906281953066
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 18,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.09459,
+						30.556976
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 19,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.08767967098292,
+						30.547593445850755
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 20,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.08029886967518,
+						30.54259299941034
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 21,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0740701269967,
+						30.546570579133324
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 22,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05740948465014,
+						30.549536487997106
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 23,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04852,
+						30.54779
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 24,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04163914883218,
+						30.539625303482037
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 25,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05813264493185,
+						30.543107588065347
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 26,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06253857418375,
+						30.540518403532726
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 27,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06709256588645,
+						30.538154799565493
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 28,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06658886439834,
+						30.533687733672153
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 29,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03592166883863,
+						30.545580018928575
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 30,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02834402837631,
+						30.521341420515103
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 31,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03612286,
+						30.52048492
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 32,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0312555385596,
+						30.513476336711204
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 33,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02684716202931,
+						30.512823074219234
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 34,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02998130186799,
+						30.512828841911183
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 35,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03115770874464,
+						30.508272106891763
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 36,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02791461414925,
+						30.506854873782103
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 37,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02580916391305,
+						30.50698361373877
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 38,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.02421813082901,
+						30.50888903953258
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 39,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0361368074557,
+						30.51424780667266
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 40,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04151434467883,
+						30.518457133261755
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 41,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04305882944149,
+						30.515567580257894
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 42,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03963474799757,
+						30.514843057647724
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 43,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03583026953156,
+						30.511235761636176
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 44,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03726541691312,
+						30.509341511467817
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 45,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04697346699362,
+						30.51392734656098
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 46,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.046054037093,
+						30.51182594969257
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 47,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04296790254358,
+						30.509603659535635
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 48,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03951809899887,
+						30.50954845033832
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 49,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03280162966882,
+						30.503893881358717
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 50,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03353974766604,
+						30.50642938670783
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 51,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0368303002744,
+						30.50803451473206
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 52,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04222728,
+						30.5055848
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 53,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.03861141731952,
+						30.503783535081862
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 54,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0509701464346,
+						30.51299989339631
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 55,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05489779294632,
+						30.51155320479769
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 56,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05938,
+						30.513027
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 57,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06004,
+						30.515438
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 58,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05177331539102,
+						30.50955736977579
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 59,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.05483424896006,
+						30.50680101416387
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 60,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.0607309301683,
+						30.505703466768765
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 61,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06164512715993,
+						30.509519928920216
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 62,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06130580652,
+						30.51191585106444
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 63,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.07287671394478,
+						30.520221636658867
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 64,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.07660516595725,
+						30.51735363355528
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 65,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.07475459713842,
+						30.513137600863686
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 66,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.069715,
+						30.513285
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 67,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.06567129620677,
+						30.514889692493266
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 68,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04923943131196,
+						30.524910139811823
+					]
+				}
+			},
+			{
+				"type": "Feature",
+				"properties": {
+					"id": 69,
+					"custom_nam": null,
+					"enterpri_1": null,
+					"business_s": null,
+					"address": null,
+					"type": "3"
+				},
+				"geometry": {
+					"type": "Point",
+					"coordinates": [
+						117.04058666666667,
+						30.530503333333332
+					]
+				}
+			}
+		]
+	}
+}

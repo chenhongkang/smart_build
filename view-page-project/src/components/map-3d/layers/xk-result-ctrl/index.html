@@ -1,0 +1,71 @@
+<div class="xk-result-ctrl" v-show="isShow" :style="style">
+  <div class="bar-contain">
+    <a-popover placement="top">
+      <template #content>
+        <div class="no-fly-layer">
+          <div class="temp-forbidden-zone">
+            <label class="textlabel" @click="flyZoneChange('custom', true)">自定义禁飞区</label>
+            <a-switch v-model:checked="customCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('custom')" />
+          </div>
+          <div class="forbidden-zone">
+            <label class="textlabel" @click="flyZoneChange('forbid', true)">禁飞区</label>
+            <a-switch v-model:checked="forbidFlyCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('forbid')" />
+          </div>
+          <div class="limit-zone">
+            <label class="textlabel" @click="flyZoneChange('limit', true)">限高区</label>
+            <a-switch v-model:checked="limitHighCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('limit')" />
+          </div>
+          <div class="enpower-zone">
+            <label class="textlabel" @click="flyZoneChange('enpower', true)">授权区</label>
+            <a-switch v-model:checked="enpowerCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('enpower')" />
+          </div>
+          <div class="warn0-zone">
+            <label class="textlabel" @click="flyZoneChange('warn0', true)">警示区</label>
+            <a-switch v-model:checked="warn0Check" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('warn0')" />
+          </div>
+          <div class="warn-zone">
+            <label class="textlabel" @click="flyZoneChange('warn', true)">加强警示区</label>
+            <a-switch v-model:checked="warnAreaCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('warn')" />
+          </div>
+          <div class="limitlaw-zone">
+            <label class="textlabel" @click="flyZoneChange('limitlaw', true)">法规限制区域</label>
+            <a-switch v-model:checked="limitlawCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('limitlaw')" />
+          </div>
+          <div class="fitlaw-zone">
+            <label class="textlabel" @click="flyZoneChange('fitlaw', true)">法规适飞区</label>
+            <a-switch v-model:checked="fitlawCheck" checked-children="开" un-checked-children="关"
+              @change="flyZoneChange('fitlaw')" />
+          </div>
+        </div>
+      </template>
+      <div class="c-button-s" :class="{ 'c-celect': selectButton === 'zone' }" @click="changeButton('zone')">
+        <span class="text">空域</span>
+      </div>
+    </a-popover>
+    <div class="c-button-s m-l-4" :class="{ 'c-celect': selectButton === 'region' }" @click="changeButton('region')">
+      <span class="text">网格</span>
+    </div>
+    <div class="c-button-s m-l-4" :class="{ 'c-celect': selectButton === 'raster' }" @click="changeButton('raster')">
+      <span class="text">正射</span>
+    </div>
+    <div class="c-button-s m-l-4" :class="{ 'c-celect': selectButton === 'model' }" @click="changeButton('model')">
+      <span class="text">三维</span>
+    </div>
+    <div class="c-button-s m-l-4" :class="{ 'c-celect': selectButton === 'panorama' }"
+      @click="changeButton('panorama')">
+      <span class="text">全景</span>
+    </div>
+  </div>
+  <ZoneLayer :emap="emap"></ZoneLayer>
+  <ModelLayer v-if="selectButton === 'model'" :emap="emap" :pointStyle="modelPointStyle"></ModelLayer>
+  <RasterLayer v-if="selectButton === 'raster'" :emap="emap" :pointStyle="rasterPointStyle"></RasterLayer>
+  <PanoramaLayer v-if="selectButton === 'panorama'" :emap="emap" :pointStyle="panoramaPointStyle" @preview="previewPano"></PanoramaLayer>
+  <RegionLayer v-if="selectButton === 'region'" :emap="emap" @click="gridClick"></RegionLayer>
+</div>

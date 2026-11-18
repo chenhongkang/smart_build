@@ -1,0 +1,18 @@
+<div class="trace">
+    <TrackPlayer
+        v-if="playerShow"
+        :id="id"
+        :info="control"
+        :control-info="controlInfo"
+        :emap="emap"
+        :spinning="loading"
+        :chart-data="chartData"
+        :close="clearTrace"
+        :nodata="nodata"
+        :traceTime="traceTime"
+        :first-view-enabled="firstViewEnabled"
+        @datechange="dateChange"
+        @trackrepaint="trackRepaint"
+    >
+    </TrackPlayer>
+</div>

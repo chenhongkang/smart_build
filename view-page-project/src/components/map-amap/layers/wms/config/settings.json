@@ -1,0 +1,136 @@
+{
+    "base": {
+        "moduleName": "WMSAmap",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "高德WMS图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "动态瓦片图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "commonSettings",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "opacityLabel",
+                    "displayName": "透明度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "opacity",
+                    "displayName": "opacity",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "step": 0.1,
+                        "min": 0,
+                        "max": 1
+                    }
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "最大层级",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "maxZoom",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "最小层级",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "minZoom",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "zIndexLabel",
+                    "displayName": "图层叠加顺序",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "zIndex",
+                    "displayName": "zIndex",
+                    "value": 4,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 999
+                    }
+                },
+                {
+                    "name": "blend",
+                    "displayName": "是否混合",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "url": "",
+                        "layers": "",
+                        "styles": "",
+                        "version": "1.0.0",
+                        "format": "image/png",
+                        "transparent": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

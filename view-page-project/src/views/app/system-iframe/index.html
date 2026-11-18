@@ -1,0 +1,6 @@
+<article class="system-iframe">
+    <template v-if="source">
+        <iframe :key="navigation.id + source" :src="source" :title="navigation.name" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </template>
+    <a-empty v-else :description="message" />
+</article>

@@ -1,0 +1,748 @@
+@charset 'UTF-8';
+$prefixAntWk: welcon;
+
+/* --------------------------------------------
+1、Menu 导航菜单样式处理
+---------------------------------------------*/
+.#{$prefixAntWk}-menu {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 18px;
+    background: none;
+    color: #ffffff;
+}
+
+.#{$prefixAntWk}-menu-submenu > .#{$prefixAntWk}-menu {
+    min-width: auto;
+    background: #121b32;
+}
+
+.#{$prefixAntWk}-menu-submenu-popup {
+    .#{$prefixAntWk}-menu-item-group-title {
+        display: none;
+    }
+    .#{$prefixAntWk}-menu:not(.#{$prefixAntWk}-menu-horizontal) {
+        .#{$prefixAntWk}-menu-item {
+            font-weight: 400;
+            font-size: 18px;
+            color: #ffffff;
+            padding: 0px 33.5px;
+            border: none;
+            background: none;
+            margin: 0;
+        }
+
+        .#{$prefixAntWk}-menu-item-active,
+        .#{$prefixAntWk}-menu-item-selected {
+            font-size: 18px;
+            font-weight: 500;
+            color: #0086ff;
+        }
+    }
+}
+
+.#{$prefixAntWk}-menu-horizontal {
+    line-height: 57px;
+    border: none;
+
+    .menuitem-overflowed,
+    .#{$prefixAntWk}-menu-item {
+        padding: 0 26px;
+        border-bottom: 3px solid transparent;
+        background: none;
+    }
+
+    .#{$prefixAntWk}-menu-submenu:hover,
+    .#{$prefixAntWk}-menu-submenu-active,
+    .#{$prefixAntWk}-menu-submenu-selected,
+    .#{$prefixAntWk}-menu-item:hover,
+    .#{$prefixAntWk}-menu-item-active,
+    .#{$prefixAntWk}-menu-item-selected {
+        font-weight: 500;
+        color: #40a3ff;
+        border-bottom: 3px solid #40a3ff;
+        background: linear-gradient(0deg, #414864, rgba(65, 72, 100, 0));
+    }
+}
+
+/* --------------------------------------------
+2、Input 输入框
+---------------------------------------------*/
+.#{$prefixAntWk}-input-search {
+    height: 40px;
+    line-height: 40px;
+
+    .#{$prefixAntWk}-input {
+        height: 40px;
+        line-height: 40px;
+        font-size: 16px;
+        padding-left: 25px;
+        background: linear-gradient(153deg, #303750 0%, #222941 68%, #131930 100%);
+        box-shadow: 0px 0px 10px 4px rgba(0, 0, 0, 0.25);
+        // border: 1px solid #536a9c;
+        border: none;
+        border-radius: 28px;
+        color: #fff;
+    }
+
+    .#{$prefixAntWk}-input-suffix {
+        > .anticon {
+            color: #a3b2d1;
+        }
+    }
+}
+
+.#{$prefixAntWk}-input-group-addon {
+    background: none;
+
+    > .#{$prefixAntWk}-btn {
+        height: 40px;
+        line-height: 40px;
+        padding: 0 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 28px;
+        border: none;
+        background: linear-gradient(180deg, rgba(0, 183, 255, 0.6), rgba(60, 117, 227, 0.6));
+    }
+}
+
+/* --------------------------------------------
+3、Popover 气泡卡片
+---------------------------------------------*/
+
+.#{$prefixAntWk}-popover {
+    .#{$prefixAntWk}-popover-inner {
+        border-radius: 6px;
+        background: #2a314a;
+        box-shadow: 0px 2px 18px 1px rgba(0, 0, 0, 0.45);
+        border: 1px solid transparent;
+
+        .#{$prefixAntWk}-popover-message {
+            max-width: 250px;
+        }
+
+        .function {
+            cursor: pointer;
+            line-height: 28px;
+            color: #fff;
+
+            &:active {
+                color: #0086ff;
+            }
+        }
+
+        .explain {
+            width: 200px;
+            font-size: 14px;
+            color: #d7e6ff;
+            line-height: 20px;
+
+            &:first-child {
+                margin-bottom: 10px;
+            }
+
+            .title {
+                color: #fff;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .#{$prefixAntWk}-popover-arrow {
+        background: #2a314a;
+        // box-shadow: 0px 2px 6px 0px rgba(7, 24, 47, 0.5);
+        border: 1px solid #2a314a;
+        border-color: #2a314a !important;
+    }
+
+    &.create-popconfirm {
+        .#{$prefixAntWk}-popover-inner {
+            background: #282c34;
+            box-shadow: 0 4px 12px rgba($color: #000, $alpha: 0.8);
+        }
+
+        .#{$prefixAntWk}-popover-arrow {
+            background: #282c34;
+            border: 1px solid;
+            border-color: #282c34 !important;
+        }
+    }
+}
+
+.#{$prefixAntWk}-popover-message {
+    color: #fff;
+}
+
+/* --------------------------------------------
+4、Pagination 分页
+---------------------------------------------*/
+.#{$prefixAntWk}-pagination {
+    color: #fff;
+
+    .#{$prefixAntWk}-pagination-item {
+        background: rgba(105, 129, 238, 0.2);
+        border: 1px solid rgba(105, 129, 238, 0.5);
+
+        a {
+            color: #fff;
+        }
+    }
+
+    .#{$prefixAntWk}-pagination-item-active {
+        background: #40a3ff;
+    }
+
+    .#{$prefixAntWk}-pagination-jump-prev,
+    .#{$prefixAntWk}-pagination-jump-next {
+        .#{$prefixAntWk}-pagination-item-link-icon {
+            color: #40a3ff;
+        }
+
+        .#{$prefixAntWk}-pagination-item-ellipsis {
+            color: #fff;
+        }
+    }
+
+    .#{$prefixAntWk}-pagination-prev,
+    .#{$prefixAntWk}-pagination-next {
+        a {
+            color: #fff;
+        }
+
+        .#{$prefixAntWk}-pagination-item-link {
+            background: rgba(105, 129, 238, 0.2);
+            border: 1px solid rgba(105, 129, 238, 0.5);
+        }
+    }
+
+    .#{$prefixAntWk}-pagination-options {
+        .#{$prefixAntWk}-select {
+            color: #fff;
+
+            .#{$prefixAntWk}-select-selection {
+                background: rgba(105, 129, 238, 0.2);
+                border: 1px solid rgba(105, 129, 238, 0.5);
+            }
+
+            .#{$prefixAntWk}-select-arrow {
+                color: #fff;
+            }
+        }
+
+        .#{$prefixAntWk}-pagination-options-quick-jumper {
+            input {
+                background: rgba(105, 129, 238, 0.2);
+                border: 1px solid rgba(105, 129, 238, 0.5);
+                color: #fff;
+            }
+        }
+
+        .#{$prefixAntWk}-select-dropdown {
+            background: rgba(105, 129, 238, 0.2);
+            border: 1px solid rgba(105, 129, 238, 0.5);
+
+            .#{$prefixAntWk}-select-dropdown-menu-item {
+                color: #fff;
+            }
+
+            .#{$prefixAntWk}-select-dropdown-menu-item-active,
+            .#{$prefixAntWk}-select-dropdown-menu-item-selected {
+                background: #40a3ff;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+5、Tooltip 简单的文字提示气泡框
+---------------------------------------------*/
+.#{$prefixAntWk}-tooltip {
+    .#{$prefixAntWk}-tooltip-inner {
+        // background: rgba(68, 220, 255, 0.8);
+        // box-shadow: inset 0px 0px 4px 0px rgba(68, 184, 255, 0.9), 0px 0px 6px 0px rgba(68, 220, 255, 0.8);
+    }
+}
+
+/* --------------------------------------------
+6、modal 对话框
+---------------------------------------------*/
+.#{$prefixAntWk}-modal {
+    color: #fff;
+
+    .#{$prefixAntWk}-modal-content {
+        background: linear-gradient(180deg, #303750 0%, #131930);
+    }
+
+    .#{$prefixAntWk}-modal-close-x {
+        @include size(36px, 36px);
+        @include flex(row, center, center);
+        color: #d9e8ff;
+    }
+
+    .#{$prefixAntWk}-modal-header {
+        padding: 8px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px 6px 0px 0px;
+        border-bottom: none;
+
+        .#{$prefixAntWk}-modal-title {
+            color: #fff;
+            font-weight: 600;
+        }
+    }
+
+    .#{$prefixAntWk}-modal-body,
+    .#{$prefixAntWk}-modal-footer {
+        border: none;
+        border-radius: 0 0 6px 6px;
+    }
+
+    .#{$prefixAntWk}-modal-body {
+        border: none;
+    }
+
+    .#{$prefixAntWk}-modal-footer {
+        padding-bottom: 20px;
+    }
+}
+
+/* --------------------------------------------
+7、input 输入框//下拉框
+---------------------------------------------*/
+.#{$prefixAntWk}-input,
+.#{$prefixAntWk}-input[disabled],
+.#{$prefixAntWk}-select-selection {
+    border: 1px solid #5e77b8;
+    background-color: transparent;
+    color: #fff;
+
+    .#{$prefixAntWk}-select-selection__clear {
+        .anticon {
+            color: black;
+        }
+    }
+
+    .#{$prefixAntWk}-select-arrow {
+        color: #fff;
+    }
+
+    &:hover {
+        background-color: transparent;
+    }
+}
+
+.#{$prefixAntWk}-select-dropdown,
+.#{$prefixAntWk}-cascader-menus {
+    background-color: #24304e;
+
+    .#{$prefixAntWk}-select-dropdown-menu {
+        .#{$prefixAntWk}-select-dropdown-menu-item-active {
+            background-color: rgba(20, 35, 73, 0.8);
+        }
+    }
+
+    .#{$prefixAntWk}-select-dropdown-menu-item-selected {
+        background-color: #142349;
+    }
+
+    .#{$prefixAntWk}-select-dropdown-menu-item {
+        color: #fff;
+
+        &:hover {
+            background-color: rgba(20, 35, 73, 0.8);
+        }
+    }
+}
+
+.#{$prefixAntWk}-cascader-menu-item:hover {
+    background-color: #3a508a;
+}
+
+.#{$prefixAntWk}-cascader-menu-item-active:not(.#{$prefixAntWk}-cascader-menu-item-disabled),
+.#{$prefixAntWk}-cascader-menu-item-active:not(.#{$prefixAntWk}-cascader-menu-item-disabled):hover {
+    background-color: #24304e;
+}
+
+/* --------------------------------------------
+8、btn 按钮
+---------------------------------------------*/
+.#{$prefixAntWk}-btn {
+    font-size: 14px;
+    font-weight: 600;
+    background: #303750;
+    color: #fff;
+    border-radius: 2px;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.25);
+    border: none;
+
+    &:hover,
+    &:active,
+    &:focus,
+    &.active {
+        background: #303750;
+        color: #fff;
+    }
+}
+
+.#{$prefixAntWk}-btn-primary {
+    background: linear-gradient(180deg, rgba(0, 183, 255, 0.8), rgba(60, 117, 227, 0.8));
+
+    &:hover,
+    &:focus {
+        background: linear-gradient(180deg, rgba(0, 183, 255, 0.8), rgba(60, 117, 227, 0.8));
+        color: #fff;
+    }
+}
+
+// cascader 级联框
+.#{$prefixAntWk}-cascader-picker {
+    // border: 1px solid #5e77b8;
+    background-color: transparent;
+    color: #fff;
+}
+
+.#{$prefixAntWk}-cascader-menu-item svg {
+    color: #fff;
+}
+
+/* --------------------------------------------
+9、ant-tree
+---------------------------------------------*/
+.#{$prefixAntWk}-tree {
+    font-size: 16px;
+    color: #fff;
+
+    li {
+        // padding: 0;
+
+        .#{$prefixAntWk}-tree-switcher {
+            > .anticon {
+                font-size: 16px !important;
+                color: #b4dbff;
+            }
+        }
+
+        .#{$prefixAntWk}-tree-node-content-wrapper {
+            font-size: 16px;
+            color: #fff;
+
+            &:hover,
+            &.#{$prefixAntWk}-tree-node-selected {
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+10、ant-calendar-picker
+---------------------------------------------*/
+.#{$prefixAntWk}-calendar-picker {
+    .#{$prefixAntWk}-calendar-picker-input {
+        > .anticon {
+            &.#{$prefixAntWk}-calendar-picker-clear,
+            &.#{$prefixAntWk}-calendar-picker-icon {
+                color: #a3b2d1;
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+.#{$prefixAntWk}-calendar-picker-container {
+    color: rgba(255, 255, 255, 0.8);
+
+    .#{$prefixAntWk}-calendar {
+        border: 1px solid rgba(24, 144, 255, 0.4);
+        background-color: rgba(5, 47, 86, 0.98);
+
+        .#{$prefixAntWk}-calendar-disabled-cell .#{$prefixAntWk}-calendar-date {
+            background-color: #1319304a;
+            &:hover {
+                background-color: #1319304a;
+            }
+        }
+
+        .#{$prefixAntWk}-calendar-time-picker,
+        .#{$prefixAntWk}-calendar-time-picker-inner,
+        .#{$prefixAntWk}-calendar-time-picker-select-option-selected {
+            background-color: rgba(5, 47, 86, 0.98);
+        }
+
+        .#{$prefixAntWk}-calendar-input {
+            background-color: rgba(5, 47, 86, 0.98);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .#{$prefixAntWk}-calendar-my-select a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .#{$prefixAntWk}-calendar-date {
+            color: rgba(255, 255, 255, 0.8);
+
+            &:hover {
+                background: rgba(0, 157, 255, 1);
+            }
+        }
+
+        .#{$prefixAntWk}-calendar-selected-date div {
+            background: rgba(0, 157, 255, 1);
+        }
+
+        .#{$prefixAntWk}-calendar-input-wrap,
+        .#{$prefixAntWk}-calendar-header,
+        .#{$prefixAntWk}-calendar-month-panel-header {
+            border-bottom: 1px solid rgba(24, 144, 255, 0.4);
+
+            div {
+                background-color: rgba(5, 47, 86, 0.98);
+
+                a {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+            }
+        }
+
+        .#{$prefixAntWk}-calendar-footer {
+            border-top: 1px solid rgba(24, 144, 255, 0.4);
+
+            a {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .#{$prefixAntWk}-calendar-footer-btn {
+                .#{$prefixAntWk}-calendar-footer-extra.#{$prefixAntWk}-calendar-range-quick-selector {
+                    display: flex;
+                    flex-flow: column;
+
+                    position: absolute;
+                    top: 0;
+                    left: -80px;
+
+                    width: 80px;
+                    height: 100%;
+                    padding: 8px;
+                    border: 1px solid rgba(24, 144, 255, 0.4);
+                    background-color: rgba(5, 47, 86, 0.98);
+
+                    .#{$prefixAntWk}-tag.#{$prefixAntWk}-tag-blue {
+                        margin: 0 0 8px 0;
+                        background-color: transparent;
+                        border: none;
+
+                        color: #fff;
+                        font-size: 14px;
+
+                        cursor: pointer;
+
+                        &:hover {
+                            color: #009dff;
+                        }
+                    }
+                }
+                .#{$prefixAntWk}-calendar-ok-btn-disabled {
+                    background-color: rgba(255, 255, 255, 0.3);
+                    border-color: rgba(255, 255, 255, 0.3);
+                }
+            }
+        }
+
+        .#{$prefixAntWk}-calendar-time-picker-select {
+            border-right: 1px solid rgba(24, 144, 255, 0.4);
+            background-color: rgba(5, 47, 86, 0.98);
+
+            li {
+                background-color: rgba(5, 47, 86, 0.98);
+            }
+
+            li:hover {
+                background: rgba(0, 157, 255, 1);
+            }
+        }
+
+        .#{$prefixAntWk}-calendar-month-panel-month:hover,
+        .#{$prefixAntWk}-calendar-in-range-cell::before {
+            background: rgba(0, 157, 255, 1);
+        }
+
+        .#{$prefixAntWk}-calendar-body tr:hover,
+        .#{$prefixAntWk}-calendar-active-week {
+            background: transparent;
+        }
+    }
+}
+
+/* --------------------------------------------
+11、modal 对话框之confirm
+---------------------------------------------*/
+.#{$prefixAntWk}-modal-confirm {
+    .#{$prefixAntWk}-modal {
+        .#{$prefixAntWk}-modal-content {
+            .#{$prefixAntWk}-modal-body {
+                .#{$prefixAntWk}-modal-confirm-body-wrapper {
+                    .#{$prefixAntWk}-modal-confirm-body {
+                        .#{$prefixAntWk}-modal-confirm-title {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: #ffffff;
+                        }
+
+                        .#{$prefixAntWk}-modal-confirm-content {
+                            color: #ffffff;
+                        }
+                    }
+
+                    .#{$prefixAntWk}-modal-confirm-btns {
+                        .#{$prefixAntWk}-btn.#{$prefixAntWk}-btn-danger {
+                            background-color: #d81e06;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+12、Table 表格
+---------------------------------------------*/
+.#{$prefixAntWk}-table-wrapper {
+    .#{$prefixAntWk}-table {
+        font-size: 16px;
+        color: #fff;
+
+        .#{$prefixAntWk}-table-content {
+            .#{$prefixAntWk}-table-body {
+                .#{$prefixAntWk}-table-thead > tr > th {
+                    height: 40px;
+                    line-height: 40px;
+                    color: rgba(255, 255, 255, 0.8);
+                    padding: 0 0 0 20px;
+                    background: #2d2e38;
+                    border: none;
+                }
+
+                .#{$prefixAntWk}-table-tbody > tr > td {
+                    height: 50px;
+                    line-height: 50px;
+                    padding: 0 0 0 20px;
+                    background: none;
+                    border: none;
+                }
+            }
+
+            .#{$prefixAntWk}-table-placeholder {
+                background: none;
+                border: 1px solid #2d2e38;
+
+                > .#{$prefixAntWk}-empty-normal {
+                    font-size: 16px;
+                    color: #fff;
+                }
+            }
+
+            .#{$prefixAntWk}-table-scroll {
+                > .#{$prefixAntWk}-table-header {
+                    background: none;
+
+                    .#{$prefixAntWk}-table-thead > tr > th {
+                        font-size: 14px;
+                        color: rgba(255, 255, 255, 0.6);
+                        background: none;
+                        border-bottom: 1px solid #363e59;
+                    }
+
+                    &::-webkit-scrollbar {
+                        border: none;
+                    }
+                }
+
+                > .#{$prefixAntWk}-table-body {
+                    background: none;
+                }
+            }
+        }
+    }
+
+    .#{$prefixAntWk}-table-bordered {
+        table {
+            border: 1px solid #2d2e38;
+            border-right: 0;
+            border-bottom: 0;
+        }
+
+        .#{$prefixAntWk}-table-thead > tr > th,
+        .#{$prefixAntWk}-table-tbody > tr > td {
+            border-right: 1px solid #2d2e38;
+            border-bottom: 1px solid #2d2e38;
+        }
+    }
+}
+
+/* --------------------------------------------
+13、Drawer 抽屉
+---------------------------------------------*/
+.#{$prefixAntWk}-drawer {
+    .#{$prefixAntWk}-drawer-mask {
+        backdrop-filter: blur(5px);
+    }
+
+    .#{$prefixAntWk}-drawer-content-wrapper {
+        .#{$prefixAntWk}-drawer-content {
+            overflow: hidden;
+            background: linear-gradient(180deg, #303750 0%, #131930);
+
+            .#{$prefixAntWk}-drawer-body {
+                padding: 0;
+                height: 100%;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+14、InputNumber 数字输入框
+---------------------------------------------*/
+.#{$prefixAntWk}-input-number {
+    background-color: transparent;
+    border: 1px solid #5e77b8;
+    color: #fff;
+
+    .#{$prefixAntWk}-input-number-handler-wrap {
+        background-color: transparent;
+        border-left: 1px solid transparent;
+
+        .#{$prefixAntWk}-input-number-handler {
+            .anticon {
+                color: #40a9ff;
+            }
+        }
+
+        .#{$prefixAntWk}-input-number-handler-down {
+            border-top: 1px solid transparent;
+        }
+    }
+}
+
+/* --------------------------------------------
+15、Checkbox 多选框
+---------------------------------------------*/
+.#{$prefixAntWk}-checkbox-wrapper {
+    color: #fff;
+    line-height: 20px;
+    margin-bottom: 8px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* --------------------------------------------
+16、Message 全局提示
+---------------------------------------------*/
+.#{$prefixAntWk}-message {
+    z-index: 1110;
+}

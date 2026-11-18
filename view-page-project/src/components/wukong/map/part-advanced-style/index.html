@@ -1,0 +1,7 @@
+<article class="wukong-part-advanced-style">
+    <div class="style-show" @click="visible=true">
+        <p>{{cloneData?.displayName}}</p>
+    </div>
+    <WPartAdvancedConfig v-model="visible" :getResponse="getResponse" :info="defaultLayOutConfig" :mapId="mapId" :themeStyle="themeStyle"
+        :curComponentName="componentName" @submit="onSelectStyle" />
+</article>

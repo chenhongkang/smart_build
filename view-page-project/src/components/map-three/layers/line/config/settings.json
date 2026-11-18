@@ -1,0 +1,184 @@
+{
+    "base": {
+        "moduleName": "LineThree",
+        "version": "v0.0.1",
+        "developer": "chenhongkang",
+        "moduleText": "线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "线",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "dataWay",
+            "displayName": "数据接入方式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "wayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "way",
+                    "displayName": "way",
+                    "value": "panel",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "在线地址",
+                            "value": "online"
+                        },
+                        {
+                            "name": "数据面板",
+                            "value": "panel"
+                        }
+                    ]
+                },
+                {
+                    "name": "",
+                    "displayName": "数据地址",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "online"
+                        ]
+                    }
+                },
+                {
+                    "name": "onlineUrl",
+                    "displayName": "",
+                    "value": "http://127.0.0.1:8080/wukong/hubei-stroke.json",
+                    "className": "w70",
+                    "type": "w-input",
+                    "relation": {
+                        "$&&": [
+                            "online"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "线样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "",
+                    "displayName": "宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "z轴偏移",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "depth",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70"
+                },
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其他配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "awakenLabel",
+                    "displayName": "被动唤醒",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "awaken",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "awakenTipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awakenTip",
+                    "displayName": "开启后，图层关闭时也可以被交互",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                }
+            ]
+        }
+    ]
+}

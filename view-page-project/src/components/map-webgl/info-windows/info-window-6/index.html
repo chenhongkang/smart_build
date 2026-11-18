@@ -1,0 +1,33 @@
+<InfoWindow1Border :borderStyle="borderStyle">
+    <div class="info-window-6" ref="info" :style="exteriorStyle">
+        <span v-if="closeConf?.show" class=" info-window-6-close" :style="closeConf?.style" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <div ref="content" class="info-window-6-content">
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`"
+                    @click="handleClick(field)" :style="contentStyle">
+                    <template v-for="(item, indexItem) in getFields(field)">
+                        <img class="info-window-6-img" v-if="isImg(item.value)" :src="item.value" alt=""
+                            :style="valueStyle({...field,value:item.value}, item.key)" />
+                        <template v-else>
+                            <i v-if="indexItem === 0" class="info-window-6-icon" :class="item.value"
+                                :style="valueStyle({...field,value:item.value}, item.key)"></i>
+                            <span v-else
+                                :style="field?.text === item.value ? propertyStyle : valueStyle({...field,value:item.value}, item.key)"
+                                :key="`${field.name}-${item.value}-${index}`">
+                                {{item.value}}
+                            </span>
+                        </template>
+                    </template>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-6-btn-groups" :style="buttonGropuStyle">
+            <li class="button" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData"
+                :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+                {{btn?.text}}
+            </li>
+        </ul>
+    </div>
+</InfoWindow1Border>

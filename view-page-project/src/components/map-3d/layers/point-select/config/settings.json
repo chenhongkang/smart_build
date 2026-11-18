@@ -1,0 +1,105 @@
+{
+    "base": {
+        "moduleName": "PointSelect",
+        "version": "v0.0.1",
+        "developer": "易阳",
+        "moduleText": "三维选点图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "地图选点",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "聚焦选点",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "isZoom",
+                    "displayName": "isZoom",
+                    "value": true,
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": true
+                        },
+                        {
+                            "name": "否",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "name": "defaultIcon",
+                    "displayName": "显示图标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "showDefault",
+                    "displayName": "showDefault",
+                    "value": "default",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "noIcon",
+                            "text": "无",
+                            "value": "none"
+                        },
+                        {
+                            "name": "defaultIcon",
+                            "text": "默认",
+                            "value": "default"
+                        },
+                        {
+                            "name": "customIcon",
+                            "text": "自定义",
+                            "value": "custom"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "imgUrl": "point.png"
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

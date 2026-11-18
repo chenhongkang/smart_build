@@ -1,0 +1,126 @@
+<article class="draw-tool-3d" :style="{right: toolRight+'px', bottom: toolBottom+'px'}">
+    <!-- 工具栏主题按钮 -->
+    <div class="mainIcon" @click="switchToolDetail"></div>
+    <!-- 工具栏弹具体选择容器 -->
+    <div class="selectBox" @click="selectTool" :style="{opacity: toolDetailShow ? 1: 0}">
+        <div v-for="(tool, index) in toolList" :key="index" class="toolItem"
+            :class="{active: selectID === index, unclickable: !tool.enabled}">
+            <span class="itemText" :data-id="index">{{tool.toolName}}</span>
+        </div>
+    </div>
+    <!-- 机场选择弹窗，目前包含两个部分 -->
+    <Transition name="slide-fade">
+        <div class="dockModal" v-show="dockModal.show">
+            <span class="closeBtn" @click="closeModal"></span>
+            <!-- 标题 -->
+            <div class="title">{{dockModal.title}}</div>
+
+            <div class="mid">
+                <div class="title">飞行设备选择</div>
+                <!-- 当前详细内容 -->
+                <div v-if="dockModal.phase === 'dockSelect'" class="detail">
+                    <span v-if="isSearching">正在查询可用设备,请稍等······</span>
+                    <span v-else-if="dockModal.dockList.length === 0">所选位置附近没有可执行任务的无人机</span>
+                </div>
+                <div v-else class="detail">
+                    <span v-if="dockModal.isPlanning">您已选择“<span
+                            class="highlight">{{selectedDeviceName}}</span>”无人机执行本次飞行任务，正在进行航线规划和起飞条件检查，请稍后···</span>
+                    <span v-else>航线规划已经完成。“<span class="highlight">{{selectedDeviceName}}</span>”无人机具备起飞条件，<span
+                            class="highlight">点击"确定"</span>开始执行飞行任务</span>
+                </div>
+                <!-- 机场选择，有可能不显示 -->
+                <div class="dockSelect"
+                    v-if="dockModal.phase === 'dockSelect' && dockModal.dockList && dockModal.dockList.length > 0">
+                    <div class="dockItem" :class="{active: index === selectedDock}"
+                        v-for="(dock, index) in dockModal.dockList" :key="index" @click="selectDock(index)">
+                        <span class="name">{{ dock.nickName + (dock.domain === 3 ? '(机场）' : '(单兵)') + '-' +
+                            (dock.uav?.nickName || '')}}</span>
+                        <div class="distance">
+                            <div class="icon"></div>
+                            <div>{{dock.distance.toFixed(0) ?? '-'}}m</div>
+                        </div>
+                        <template v-if=""></template>
+                    </div>
+                </div>
+                <!-- 飞行参数，有可能不显示 -->
+                <div v-show="waylineCategory === 3" class="params">
+                    <div class="title">飞行参数</div>
+                    <div class="fly-mode-box p-item">
+                        <div class="title">飞行模式:</div>
+                        <select class="select" name="flymode" id="1" title="a"
+                            v-model:value="wayLineParams.observationMode">
+                            <option class="options" v-for="(item,index) in flyModeList" :value="item.val"
+                                :key="item.val">{{item.label}}</option>
+                        </select>
+                        <div class="downArrow"></div>
+                    </div>
+                    <template v-for="item in wayLineParamsField[wayLineParams.observationMode]">
+                        <div class="p-item" :key="'wp-' + item.key">
+                            <div class="title">{{item.label}}:</div>
+                            <a-input-number class="ipt" type="number" v-model:value="wayLineParams[item.key]"
+                                :min="item.min" :max="item.max"></a-input-number>
+                            <div class="addon">米</div>
+                        </div>
+                    </template>
+                </div>
+                <div v-show="waylineCategory === 0" class="params">
+                    <div class="title">飞行参数</div>
+                    <div class="fly-mode-box p-item">
+                        <div class="title">飞行高度：</div>
+                        <a-input-number v-model:value="wayLineParams.flyHeight" type="number" :min="0" :max="1000"
+                            addon-after="米" class="ipt"></a-input-number>
+                        <div class="addon">米</div>
+                    </div>
+                    <div class="p-item">
+                        <div class="title">无人机速度：</div>
+                        <a-input-number v-model:value="wayLineParams.speed" type="number" :min="1" :max="15"
+                            addon-after="米" class="ipt"></a-input-number>
+                        <div class="addon">米/秒</div>
+                    </div>
+                </div>
+                <div v-show="waylineCategory === 1" class="params">
+                    <div class="title">飞行参数</div>
+                    <div class="fly-mode-box p-item">
+                        <div class="title">飞行高度：</div>
+                        <a-input-number v-model:value="wayLineParams.flyHeight" type="number" :min="10" :max="1000"
+                            addon-after="米" class="ipt"></a-input-number>
+                        <div class="addon">米</div>
+                    </div>
+                    <div class="p-item">
+                        <div class="title">无人机速度：</div>
+                        <a-input-number v-model:value="wayLineParams.speed" type="number" :min="1" :max="15"
+                            addon-after="米" class="ipt"></a-input-number>
+                        <div class="addon">米/秒</div>
+                    </div>
+                    <div class="fly-mode-box p-item">
+                        <div class="title">布设模式：</div>
+                        <select v-model:value="axisType" class="select" placeholder="请选择">
+                            <option class="options" v-for="(item,index) in axisTypeOptions" :value="item.val"
+                                :key="item.val">{{item.label}}</option>
+                        </select>
+                        <div class="downArrow"></div>
+                    </div>
+                    <div class="p-item">
+                        <div class="title">航向重叠率：</div>
+                        <a-input-number v-model:value="horizontalOverlapped" :min="0" :max="100" class="ipt" />
+                        <div class="addon">%</div>
+                    </div>
+                    <div class="p-item">
+                        <div class="title">旁向重叠率：</div>
+                        <a-input-number v-model:value="verticalOverlapped" :min="0" :max="100" class="ipt" />
+                        <div class="addon">%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="btnPart">
+                <button class="btn" @click="closeModal">取消</button>
+                <button v-if="dockModal.phase === 'dockSelect'" class="btn confirm" @click="confirmDock"
+                    :class="{unclickable: isSearching}">确认</button>
+                <button v-else-if="!flyEnable" class="btn confirm" @click="executeTask"
+                    :class="{unclickable:dockModal.isPlanning}">创建任务</button>
+                <button v-else class="btn confirm" @click="executeTask"
+                    :class="{unclickable:dockModal.isPlanning}">起飞</button>
+            </div>
+        </div>
+    </Transition>
+</article>

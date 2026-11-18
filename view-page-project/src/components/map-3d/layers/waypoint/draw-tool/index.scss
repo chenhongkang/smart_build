@@ -1,0 +1,339 @@
+.draw-tool-3d {
+    @include size(54px, 54px);
+    position: absolute;
+    cursor: pointer;
+
+    .mainIcon {
+        @include size(100%, 100%);
+        @include bg-img("./assets/images/toolMain.png", $size: 100% 100%);
+    }
+
+    .selectBox {
+        @include size(216px, 37px);
+        @include bg-img("./assets/images/itemBG.png", $size: 100% 100%);
+        position: absolute;
+        right: 54px;
+        top: 8.5px;
+        transition: opacity 0.5s;
+
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+
+        .toolItem {
+            @include size(40px, 100%);
+
+            .itemText {
+                display: block;
+                font-family: PangMenZhengDao;
+                font-size: 14px;
+                color: #ffffff;
+                text-align: center;
+                line-height: 37px;
+                height: 100%;
+            }
+        }
+
+        .toolItem.unclickable {
+            .itemText {
+                color: gray;
+            }
+        }
+
+        .toolItem.active:not(.unclickable) {
+            @include bg-img("./assets/images/selectBG.png", $size: 100% 100%);
+        }
+
+        .toolItem:hover:not(.unclickable) {
+            .itemText {
+                color: #46e6ff;
+            }
+        }
+    }
+
+    .dockModal {
+        @include size(515px, auto);
+        @include bg-img("./assets/images/dockModalBG.png", $size: 100% 100%);
+        position: fixed;
+        left: 50%;
+        top: 40%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding: 9px 41px 33px;
+        cursor: auto;
+        -webkit-user-select: none;
+        user-select: none;
+
+        .title {
+            font-family: PangMenZhengDao;
+            font-size: 24px;
+            color: #ffffff;
+            letter-spacing: 3.6px;
+            text-align: center;
+            text-shadow: 0 4px 8px #00000080;
+            margin-top: 9px;
+        }
+
+        .mid {
+            @include size(441.44px, auto);
+            background: #20232a;
+            box-shadow: inset 0 0 26px 0 #00000057;
+            padding: 5px 16px 13px;
+            margin-bottom: 16px;
+
+            .title {
+                line-height: 16px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #ffffff;
+                letter-spacing: 2.4px;
+                text-align: center;
+                text-shadow: 0 4px 8px #00000080;
+                margin-bottom: 9px;
+                text-align: left;
+            }
+
+            .detail {
+                @include size(407px, auto);
+                color: #ffffff;
+                font-size: 14px;
+                line-height: 24px;
+                letter-spacing: 0;
+                text-align: left;
+                word-wrap: normal;
+                margin-bottom: 16px;
+
+                .highlight {
+                    color: #5eeeff;
+                }
+            }
+
+            .dockSelect {
+                // @include size(407px, 125px);
+                // background: #20232a;
+                // border: 0.5px solid #6e6e6e45;
+                // box-shadow: inset 0 0 26px 0 #00000057;
+                // padding: 12px 6px;
+
+                .dockItem {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    align-items: center;
+                    cursor: pointer;
+
+                    width: 100%;
+                    height: 26px;
+                    padding: 0 7px;
+                    opacity: 0.95;
+                    background-image: linear-gradient(180deg, #33363a 0%, #1a1f23 100%);
+                    border: 1px solid #6e6e6e;
+
+                    .name {
+                        color: #e4e4e4;
+                    }
+
+                    .distance {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: flex-end;
+                        align-items: center;
+                        overflow: hidden;
+
+                        .icon {
+                            @include size(12px, 14px);
+                            @include bg-img("./assets/images/location.svg", $size: 100% 100%);
+                            margin-right: 5px;
+                            mix-blend-mode: "multiply";
+                            filter: drop-shadow(100px 0 0 #e4e4e4);
+                            transform: translateX(-100px);
+                        }
+                    }
+                }
+
+                .dockItem:hover,
+                .dockItem.active {
+                    background-image: linear-gradient(180deg, #637399 0%, #2e3f4e 51%, #20232a 100%);
+                    border: 0.5px solid #6e6e6e;
+                    box-shadow: inset 0 0 6px 0 #001d2e;
+
+                    .name {
+                        color: #5eeeff;
+                    }
+
+                    .distance {
+                        .icon {
+                            filter: drop-shadow(100px 0 0 #5eeeff);
+                        }
+                    }
+                }
+            }
+
+            > .params {
+                margin-top: 14px;
+
+                > .title {
+                    line-height: 16px;
+                    font-size: 16px;
+                    color: #ffffff;
+                    font-weight: 600;
+                    letter-spacing: 2.4px;
+                    text-shadow: 0 4px 8px #00000080;
+                    margin-bottom: 14px;
+                }
+                > .p-item {
+                    @include size(100%, auto);
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 10px;
+                    position: relative;
+
+                    > .title {
+                        line-height: 14px;
+                        font-weight: 400;
+                        font-size: 14px;
+                        color: #ffffff;
+                    }
+
+                    > .select {
+                        outline: none;
+                        appearance: none;
+                        // width: 322px;
+                        max-width: 260px;
+                        flex: 1;
+                        height: 32px;
+                        padding: 2px 6px;
+
+                        border: 1px solid #5e77b8;
+                        background-color: transparent;
+                        color: #fff;
+                        &:hover {
+                            background-color: rgba(20, 35, 73, 0.8);
+                        }
+
+                        > .options {
+                            background-color: #24304e;
+                        }
+                    }
+
+                    > .select:focus-visible {
+                        border-color: #5e77b8;
+                    }
+
+                    > .ipt {
+                        // width: 322px;
+                        flex: 1;
+                        max-width: 260px;
+                    }
+
+                    input[type="number"]::-webkit-inner-spin-button,
+                    input[type="number"]::-webkit-outer-spin-button {
+                        -webkit-appearance: none;
+                        margin: 0; /* 有些浏览器需要设置margin为0来完全隐藏箭头 */
+                    }
+
+                    .ant-input-number-handler-wrap {
+                        display: none;
+                    }
+
+                    > .addon {
+                        position: absolute;
+                        right: 6px;
+                    }
+                }
+
+                .fly-mode-box {
+                    position: relative;
+
+                    .downArrow {
+                        @include bg-img("./assets/images/downArrow.svg", $size: 100% 100%);
+                        width: 12.27px;
+                        height: 9px;
+                        position: absolute;
+                        right: 10px;
+                    }
+                }
+            }
+        }
+
+        .btnPart {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+
+            .btn {
+                @include size(80px, 24px);
+                margin: 0 6px;
+                cursor: pointer;
+                font-family: PangMenZhengDao-3;
+                font-weight: 3;
+                font-size: 12px;
+                color: #ededed;
+                letter-spacing: 0.88px;
+                text-align: center;
+
+                background-image: linear-gradient(180deg, #4b5257 0%, #191c23 100%);
+                border-radius: 2px;
+            }
+
+            .confirm {
+                background-image: linear-gradient(180deg, #175f91 0%, #1a3548 100%);
+                box-shadow: inset 0 0 6px 0 #00343200;
+                border-radius: 2px;
+            }
+
+            .confirm.unclickable {
+                pointer-events: none;
+                cursor: not-allowed;
+                color: #6e6e6e;
+            }
+        }
+
+        .closeBtn {
+            @include size(22.6px, 22.6px);
+            @include bg-img("./assets/images/closeBtn.png", $size: 100% 100%);
+
+            position: absolute;
+            right: 30px;
+            top: 24px;
+            cursor: pointer;
+        }
+    }
+
+    /*
+    进入和离开动画可以使用不同
+    持续时间和速度曲线。
+    */
+    .slide-fade-enter-active {
+        transition: all 0.5s ease;
+    }
+
+    .slide-fade-leave-active {
+        transition: all 0.6s cubic-bezier(1, 0.5, 0.8, 1);
+    }
+
+    .slide-fade-enter {
+        top: 10%;
+        opacity: 0;
+    }
+
+    .slide-fade-enter-to {
+        top: 40%;
+        opacity: 1;
+    }
+
+    // .slide-fade-enter-from,
+    .slide-fade-leave-to {
+        // transform: translateX(-50%);
+        top: 20%;
+        opacity: 0;
+    }
+}

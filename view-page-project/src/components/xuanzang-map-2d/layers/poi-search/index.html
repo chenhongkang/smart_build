@@ -1,0 +1,122 @@
+<article v-if="isShow" class="poi-search" :style="style">
+  <div class="poi-search-normal" :class="{ 'poi-search-mini': style.panelsize === 'mini' }">
+    <!-- 头部搜索区域 -->
+    <header class="search-header">
+      <div class="search-header-contain">
+        <!-- 下拉选择器（Vue2 中 a-dropdown 对应 API 调整） -->
+        <a-dropdown>
+          <template slot="overlay"> <!-- Vue2 用 slot 替代 #overlay 具名插槽 -->
+            <a-menu :style="panelStyle">
+              <a-menu-item 
+                v-for="(item, index) in poiTypes" 
+                :key="`poi-type${index}`" 
+                @click="changeType(item)" :style="{backgroundColor:'transparent',color:panelStyle.color}"
+              >
+                <em class="iconfont icon-putongdianwei"></em>
+                {{ item.displayName }}
+              </a-menu-item>
+            </a-menu>
+          </template>
+          <div class="poi-type" :style="panelStyle">
+            <div class="flex-element">
+              <em class="iconfont icon-putongdianwei"></em>
+              <label class="poi-type-text">{{ currentPoiType ? currentPoiType.displayName : '' }}</label>
+              <em class="iconfont icon-jiantouxia"></em>
+            </div>
+          </div>
+        </a-dropdown>
+
+        <!-- 输入框（Vue2 调整 v-model、事件绑定） -->
+        <a-input
+          v-model="poiKey" 
+          placeholder="请输入"
+          class="poi-key width-calc"
+          allow-clear
+          @change = "poiKeyClear()"
+          @keyup.enter="poiKeyChange({ type: 'enter' })"
+          @click="poiInputClick()"
+          :style="panelStyle"
+        >
+          <template slot="suffix"> <!-- Vue2 用 slot 替代 #suffix 具名插槽 -->
+            <em v-show="searchingServer" class="iconfont icon-loading"></em>
+            <em class="iconfont icon-search" @click="poiKeyChange({ type: 'enter' })"></em>
+          </template>
+        </a-input>
+      </div>
+    </header>
+
+    <!-- 搜索结果区域 -->
+    <section v-show="resultContentShow" class="search-result" :style="resultStyle">
+      <div class="result-content">
+        <!-- 结果列表（Vue2 调整 v-for 索引、事件绑定） -->
+        <li
+          v-for="(item, index) in poiResults"
+          :key="`poi-reslut${item.objectID}`"
+          class="result-bar"
+          :class="{ 'result-bar-select': selectPoiId === item.objectID }"
+          @click="poiResultClick(item)"
+        >
+          <!-- 图片显示（Vue2 保持 v-show 逻辑，调整 src 绑定） -->
+          <img 
+            v-show="selectPoiId !== item.objectID" 
+            :src="item.imageInfo && item.imageInfo.src"
+            alt="" 
+            class="reslut-img" 
+          />
+          <img 
+            v-show="selectPoiId === item.objectID" 
+            :src="item.imageInfo && item.imageInfo.hSrc"
+            alt="" 
+            class="reslut-img" 
+          />
+
+          <!-- 提示框（Vue2 调整具名插槽） -->
+          <a-tooltip>
+            <template slot="title"> <!-- Vue2 用 slot 替代 #title 具名插槽 -->
+              <span v-html="item.displayAddressName || item.address"></span>
+              <br />
+            </template>
+            <div class="text-content">
+              <div class="result-title-content">
+                <span  class="result-title-text" v-html="item.address"></span>
+                <span 
+                  v-if="poiConfig.resultTagEnable" 
+                  class="result-tag" 
+                  :style="resultTagConfig" 
+                  v-html="item.tagText"
+                ></span>
+              </div>
+            </div>
+          </a-tooltip>
+        </li>
+      </div>
+
+      <!-- 无结果提示 -->
+      <div v-show="poiResults.length === 0" class="result-none-tip" :style="panelStyle">{{ resultTipText }}</div>
+    </section>
+
+    <!-- 底部分页区域 -->
+    <footer v-show="resultContentShow && poiTotal > 0" class="search-foot" :style="panelStyle">
+      <div v-if="style.panelsize === 'normal'" class="total">共{{ poiTotal }}条</div>
+      <div class="pagination">
+        <em
+          class="iconfont icon-zuojiantou"
+          :class="{ 'cursor-disabled': currentPageNo <= 1, 'margin-l-0': style.panelsize === 'mini' }"
+          @click="pageOption('minus')"
+        ></em>
+        <label
+          v-for="(page, idx) in pageArray"
+          :key="`page-item-${idx}`"
+          class="pagination-item"
+          :class="{ 'page-active': currentPageNo === page }"
+          @click="pageChange(page)"
+        >{{ page }}</label>
+        <em
+          class="iconfont icon-youjiantou"
+          :class="{ 'cursor-disabled': currentPageNo >= maxPage }"
+          @click="pageOption('add')"
+        ></em>
+      </div>
+    </footer>
+  </div>
+</article>

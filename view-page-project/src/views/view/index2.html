@@ -1,0 +1,35 @@
+<div id="view" class="view">
+    <Check class="view-check" v-if="checkFlag" @onChecked="onChecked" />
+    <template v-else>
+        <div class="loading" v-if="isLoading"><em class="iconfont icon-loading2"></em></div>
+        <template v-if="pageInfo?.pageCards?.length || projectTheme.length">
+            <div class="view-box" :data-module="pageId" ref="viewBox" v-if="!checkFlag" :style="{...style }">
+                <template v-if="pageInfo?.pageCards?.length">
+                    <template v-for="item in pageCardsUse">
+                        <component :key="item.type === 'map' ? 'map': item.id" class="view-item"
+                            :class="item.base?.categoryCode" :beHidden="item.beHidden" :projectMap="getProjectMap(item)"
+                            :menus="layerMenus" :layers="pageLayers" :pageLayerRequest="true" :data-module="item.id"
+                            :base="item.base" :is="getCode(item)"
+                            :data="dataType ? {...item.data, type: dataType} : item.data" :config="item.style"
+                            :interaction="{...item.wukong_emit_interaction, moduleData: item?.moduleData}" :id="item.id"
+                            :popupPara="urlPara" :onInteraction="item.wukong_on_interaction"
+                            :style="{...(isMapCode(item) ? getCmp(item) : item?.moduleConfig)?.style, 'z-index': (item.type === 'map' || item.base?.categoryCode === 'map') ? item.level : item.level + themeMaxLevel}"
+                            :ref="item.id" :packagesPath="packagesPath(item)" :getIconUnicode="getIconUnicode" />
+                    </template>
+                </template>
+                <template v-if="projectTheme?.length && themeEnable">
+                    <template v-for="item in projectThemeUse">
+                        <component class="view-item" :class="item.base?.categoryCode" :navigation="navigation"
+                            :key="item.id" :data-module="item.id" :config="item.style" :popupPara="urlPara"
+                            :data="projectDataType ? {...item.data, type: projectDataType} : item.data" :ref="item.id"
+                            :interaction="{...item.wukong_emit_interaction, moduleData: item?.moduleData}"
+                            :beHidden="item.beHidden" :id="item.id"
+                            :style="{...item?.moduleConfig?.style, 'z-index': item.base?.categoryCode === 'navigation' ? item.level + pageMaxLevel : item.level}"
+                            :is="getCode(item)" :onInteraction="item.wukong_on_interaction"
+                            :getIconUnicode="getIconUnicode" />
+                    </template>
+                </template>
+            </div>
+        </template>
+    </template>
+</div>

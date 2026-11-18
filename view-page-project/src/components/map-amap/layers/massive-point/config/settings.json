@@ -1,0 +1,411 @@
+{
+    "base": {
+        "moduleName": "MassivePointAmap",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "高德海量点图层",
+        "updateContent": ""
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "海量点图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "pointStyle",
+            "displayName": "点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "anchorLabel",
+                    "displayName": "锚点",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "anchor",
+                    "displayName": "anchor",
+                    "value": "top-left",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "左上",
+                            "value": "top-left"
+                        },
+                        {
+                            "name": "中上",
+                            "value": "top-center"
+                        },
+                        {
+                            "name": "右上",
+                            "value": "top-right"
+                        },
+                        {
+                            "name": "左中",
+                            "value": "middle-left"
+                        },
+                        {
+                            "name": "正中",
+                            "value": "center"
+                        },
+                        {
+                            "name": "右中",
+                            "value": "middle-right"
+                        },
+                        {
+                            "name": "左下",
+                            "value": "bottom-left"
+                        },
+                        {
+                            "name": "中下",
+                            "value": "bottom-center"
+                        },
+                        {
+                            "name": "右下",
+                            "value": "bottom-right"
+                        }
+                    ]
+                },
+                {
+                    "name": "styleTypeLabel",
+                    "displayName": "样式类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "styleType",
+                    "displayName": "styleType",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "统一样式",
+                            "value": "default"
+                        },
+                        {
+                            "name": "条件样式",
+                            "value": "condition"
+                        }
+                    ],
+                    "props": {
+                        "popconfirm": {
+                            "show": true,
+                            "title": "切换类型需重新绑定图层控制菜单，确认切换？",
+                            "okText": "确认",
+                            "cancelText": "取消"
+                        }
+                    }
+                },
+                {
+                    "name": "symbolLabel",
+                    "displayName": "点位样式",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "symbolUrl",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "倍"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionTypeLable",
+                    "displayName": "条件类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionType",
+                    "displayName": "conditionType",
+                    "value": "frontend",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "返回值中字段",
+                            "value": "frontend"
+                        },
+                        {
+                            "name": "接口参数",
+                            "value": "backend"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionFieldLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionField",
+                    "displayName": "conditionField",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "styleList",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "valueLabel",
+                                    "displayName": "参数值",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "value",
+                                    "displayName": "value",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "symbolUrlLabel",
+                                    "displayName": "点位样式",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "symbolUrl",
+                                    "displayName": "symbolUrl",
+                                    "value": "",
+                                    "type": "w-image-compositing",
+                                    "className": "w70",
+                                    "config": {
+                                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                                        "iconConfig": {
+                                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                                            "icon": "senior senior-yishangbao",
+                                            "iconColor": "#00FFFF",
+                                            "iconFamily": "senior",
+                                            "iconFontSize": "46",
+                                            "x": 65,
+                                            "y": 108
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "scaleLabel",
+                                    "displayName": "显示比例",
+                                    "className": "w30 mtop20",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "scale",
+                                    "displayName": "scale",
+                                    "value": 1,
+                                    "type": "w-input-number",
+                                    "className": "w70 mtop20",
+                                    "config": {
+                                        "min": 0.01,
+                                        "max": 1000,
+                                        "suffix": "倍"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，打开图层时缩放到全局视角",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "clickEnabledLabel",
+                    "displayName": "clickEnabled",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickEnabled",
+                    "displayName": "clickEnabled",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

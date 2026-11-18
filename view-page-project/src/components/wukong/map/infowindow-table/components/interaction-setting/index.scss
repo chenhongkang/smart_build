@@ -1,0 +1,40 @@
+.interaction-setting {
+    @include absolute($top: 0, $right: 0);
+    @include size(320px, 100%);
+    padding: 10px;
+    background: #2d2e38;
+    box-shadow: -2px 0px 5px 0px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+
+    >.back {
+        height: 26px;
+
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 26px;
+        text-align: center;
+        cursor: pointer;
+
+        background: #22242b;
+
+        &:hover,
+        &:active {
+            color: #177ddc;
+        }
+    }
+
+    >.module-interaction-settings {
+        height: calc(100% - 26px);
+        overflow: hidden;
+
+        >.interaction-content {
+            height: calc(100% - 56px);
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            .wukong-buttons-list {
+                // background: none;
+                margin: 0;
+            }
+        }
+    }
+}

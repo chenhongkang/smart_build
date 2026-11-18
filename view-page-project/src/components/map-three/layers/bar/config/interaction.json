@@ -1,0 +1,1154 @@
+{
+    "name": "events",
+    "displayName": "交互事件列表",
+    "type": "array",
+    "value": [],
+    "template": [
+        {
+            "name": "itemInfo",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "action",
+                    "displayName": "",
+                    "value": "map",
+                    "className": "w100",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "弹窗",
+                            "value": "popup"
+                        },
+                        {
+                            "name": "组件",
+                            "value": "component"
+                        },
+                        {
+                            "name": "地图",
+                            "value": "map"
+                        }
+                    ]
+                },
+                {
+                    "name": "eventNameLabel",
+                    "displayName": "交互名称",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "eventName",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-input"
+                }
+            ]
+        },
+        {
+            "name": "itemEvents",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "eventLabel",
+                    "displayName": "触发事件",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "event",
+                    "displayName": "",
+                    "value": "click",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "单击",
+                            "value": "click"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "itemMap",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "map"
+                ]
+            },
+            "value": [
+                {
+                    "name": "layerDownstreamTypeLabel",
+                    "displayName": "下游类型",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "layerDownstreamType",
+                    "displayName": "",
+                    "value": "infoWindow",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "信息框",
+                            "value": "infoWindow"
+                        },
+                        {
+                            "name": "图层",
+                            "value": "layer"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "itemPopup",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "popup"
+                ]
+            },
+            "value": [
+                {
+                    "name": "popupTypeLabel",
+                    "displayName": "弹窗类型",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupType",
+                    "displayName": "",
+                    "value": "exist",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "已有弹窗",
+                            "value": "exist"
+                        },
+                        {
+                            "name": "外部页面",
+                            "value": "external"
+                        }
+                    ]
+                },
+                {
+                    "name": "popupPageLabel",
+                    "displayName": "下游弹窗",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "exist"
+                        ]
+                    }
+                },
+                {
+                    "name": "popupPage",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-single-poupup",
+                    "$interface": true,
+                    "options": [],
+                    "relation": {
+                        "$&&": [
+                            "exist"
+                        ]
+                    },
+                    "config": {
+                        "suffix": "选择",
+                        "tipContent": "点击名称可查看弹窗"
+                    }
+                },
+                {
+                    "name": "popupUrlLabel",
+                    "displayName": "链接地址",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "external"
+                        ]
+                    }
+                },
+                {
+                    "name": "popupUrl",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-input",
+                    "relation": {
+                        "$&&": [
+                            "external"
+                        ]
+                    }
+                },
+                {
+                    "name": "popupPositionLabel",
+                    "displayName": "弹窗位置",
+                    "value": "",
+                    "className": "w24",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupPositionType",
+                    "displayName": "",
+                    "value": "singleRight",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "relations": ["value[9]", "value[10]"],
+                    "options": [
+                        {
+                            "name": "单屏默认居右",
+                            "value": "singleRight",
+                            "popupX": {
+                                "value": 1440,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "双屏默认居右",
+                            "value": "doubleRight",
+                            "popupX": {
+                                "value": 2368,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "三屏默认居右",
+                            "value": "threeRight",
+                            "popupX": {
+                                "value": 3804,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "居中",
+                            "value": "center",
+                            "popupX": {
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "config": {
+                                    "readonly": true
+                                }
+                            }
+                        },
+                        {
+                            "name": "自定义",
+                            "value": "custom",
+                            "popupX": {
+                                "config": {
+                                    "readonly": false
+                                }
+                            },
+                            "popupY": {
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "单屏默认居左",
+                            "value": "singleLeft",
+                            "popupX": {
+                                "value": 16,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "双屏默认居左",
+                            "value": "doubleLeft",
+                            "popupX": {
+                                "value": 1008,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        },
+                        {
+                            "name": "三屏默认居左",
+                            "value": "threeLeft",
+                            "popupX": {
+                                "value": 1492,
+                                "config": {
+                                    "readonly": true
+                                }
+                            },
+                            "popupY": {
+                                "value": 80,
+                                "config": {
+                                    "readonly": false
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "seatLabel",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w24",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupX",
+                    "displayName": "X",
+                    "value": 700,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": 0,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "popupY",
+                    "displayName": "Y",
+                    "value": 300,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": 0,
+                        "suffix": "Y"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "closeBtn",
+            "displayName": "关闭按钮",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "popup"
+                ]
+            },
+            "value": [
+                {
+                    "name": "closeBtnEnable",
+                    "displayName": "",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "popupCloseLabel",
+                    "displayName": "图标ID",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupCloseIcon",
+                    "displayName": "",
+                    "value": "base base-guanbi",
+                    "className": "w70",
+                    "type": "w-input",
+                    "iconEnable": true,
+                    "props": {
+                        "placeholder": "icon名称"
+                    }
+                },
+                {
+                    "name": "popupCloseIconColorLabel",
+                    "displayName": "颜色/大小",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupCloseIconColor",
+                    "displayName": "",
+                    "value": "rgba(74, 221, 255, 1)",
+                    "type": "w-color-picker",
+                    "className": "w48",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "popupCloseIconSize",
+                    "displayName": "字号",
+                    "value": 20,
+                    "className": "w20",
+                    "type": "w-input-number",
+                    "config": {
+                        "min": 0,
+                        "suffix": "S"
+                    }
+                },
+                {
+                    "name": "popupCloseIconPositionLabel",
+                    "displayName": "按钮位置",
+                    "value": "",
+                    "className": "w24",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupCloseIconX",
+                    "displayName": "R",
+                    "value": 16,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "R"
+                    }
+                },
+                {
+                    "name": "popupCloseIconY",
+                    "displayName": "T",
+                    "value": 12,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "T"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "itemInfoWindow",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "infoWindow",
+                    "map"
+                ]
+            },
+            "value": [
+                {
+                    "name": "infoWindowStyle",
+                    "displayName": "信息框样式",
+                    "value": "",
+                    "type": "w-info-window-style",
+                    "config": {
+                        "component": null,
+                        "componentName": "",
+                        "style": null
+                    }
+                },
+                {
+                    "name": "inforwindowOffsetLabel",
+                    "displayName": "偏移位置",
+                    "type": "w-label"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "X",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -1000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "Y",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -1000,
+                        "suffix": "Y"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "itemJump",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "jump"
+                ]
+            },
+            "value": [
+                {
+                    "name": "jumpTypeLabel",
+                    "displayName": "页面类型",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-label"
+                },
+                {
+                    "name": "jumpType",
+                    "displayName": "",
+                    "value": "exist",
+                    "className": "w100",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "已有页面",
+                            "value": "exist"
+                        },
+                        {
+                            "name": "外部页面",
+                            "value": "external"
+                        }
+                    ]
+                },
+                {
+                    "name": "jumpPageLabel",
+                    "displayName": "选择页面",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "exist"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpPage",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-radios",
+                    "relation": {
+                        "$&&": [
+                            "exist"
+                        ]
+                    },
+                    "$interface": true,
+                    "options": []
+                },
+                {
+                    "name": "jumpUrlLabel",
+                    "displayName": "跳转至",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "external"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpUrl",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w100",
+                    "type": "w-input",
+                    "relation": {
+                        "$&&": [
+                            "external"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "itemComponent",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "component"
+                ]
+            },
+            "value": [
+                {
+                    "name": "componentModeLabel",
+                    "displayName": "交互方式",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "componentMode",
+                    "displayName": "",
+                    "value": "show",
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "显示",
+                            "value": "show"
+                        },
+                        {
+                            "name": "隐藏",
+                            "value": "hide"
+                        }
+                    ]
+                },
+                {
+                    "name": "componentDownstreamLabel",
+                    "displayName": "下游组件",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "componentDownstream",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-multiple-poupup",
+                    "options": []
+                }
+            ]
+        },
+        {
+            "name": "itemLayer",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "layer",
+                    "map"
+                ]
+            },
+            "value": [
+                {
+                    "name": "layerDownstreamActionLabel",
+                    "displayName": "图层动作",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "layerDownstreamAction",
+                    "displayName": "",
+                    "value": "layerRequest",
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "数据请求",
+                            "value": "layerRequest"
+                        },
+                        {
+                            "name": "元素聚焦",
+                            "value": "layerFocus"
+                        },
+                        {
+                            "name": "图层显示",
+                            "value": "layerShow"
+                        },
+                        {
+                            "name": "图层隐藏",
+                            "value": "layerHide"
+                        },
+                        {
+                            "name": "显隐切换",
+                            "value": "layerShowHide"
+                        }
+                    ]
+                },
+                {
+                    "name": "layerDownstreamLabel",
+                    "displayName": "下游图层",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "layerDownstream",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-multiple-poupup",
+                    "$interface": true,
+                    "options": [],
+                    "config": {
+                        "layerFlag": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "itemAnimate",
+            "displayName": "动画效果",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click"
+                ],
+                "$||": [
+                    "component",
+                    "popup"
+                ]
+            },
+            "value": [
+                {
+                    "name": "animate",
+                    "displayName": "",
+                    "value": "open",
+                    "type": "w-switch",
+                    "position": "header",
+                    "config": {
+                        "stringFlag": true
+                    },
+                    "needRelation": true,
+                    "relations": ["value[2]", "value[4]"],
+                    "options": [
+                        {
+                            "name": "开启",
+                            "text": "开启",
+                            "value": "open",
+                            "animateIn": {
+                                "value": "animate__fadeIn"
+                            },
+                            "animateOut": {
+                                "value": "animate__fadeOut"
+                            }
+                        },
+                        {
+                            "name": "不开启",
+                            "text": "不开启",
+                            "value": "close",
+                            "animateIn": {
+                                "value": "",
+                                "selected": []
+                            },
+                            "animateOut": {
+                                "value": "",
+                                "selected": []
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "animateInLabel",
+                    "displayName": "进入动效",
+                    "value": "",
+                    "className": "w24",
+                    "type": "w-label"
+                },
+                {
+                    "name": "animateIn",
+                    "displayName": "",
+                    "value": "animate__fadeIn",
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "淡入",
+                            "value": "animate__fadeIn"
+                        },
+                        {
+                            "name": "向下淡入",
+                            "value": "animate__fadeInDown"
+                        },
+                        {
+                            "name": "大幅向下淡入",
+                            "value": "animate__fadeInDownBig"
+                        },
+                        {
+                            "name": "向右淡入",
+                            "value": "animate__fadeInLeft"
+                        },
+                        {
+                            "name": "大幅向右淡入",
+                            "value": "animate__fadeInLeftBig"
+                        },
+                        {
+                            "name": "向左淡入",
+                            "value": "animate__fadeInRight"
+                        },
+                        {
+                            "name": "大幅向左淡入",
+                            "value": "animate__fadeInRightBig"
+                        },
+                        {
+                            "name": "向上淡入",
+                            "value": "animate__fadeInUp"
+                        },
+                        {
+                            "name": "大幅向上淡入",
+                            "value": "animate__fadeInUpBig"
+                        },
+                        {
+                            "name": "右下淡入",
+                            "value": "animate__fadeInTopLeft"
+                        },
+                        {
+                            "name": "左下淡入",
+                            "value": "animate__fadeInTopRight"
+                        },
+                        {
+                            "name": "右上淡入",
+                            "value": "animate__fadeInBottomLeft"
+                        },
+                        {
+                            "name": "左上淡入",
+                            "value": "animate__fadeInBottomRight"
+                        }
+                    ]
+                },
+                {
+                    "name": "animateOutLabel",
+                    "displayName": "离开动效",
+                    "value": "",
+                    "className": "w24",
+                    "type": "w-label"
+                },
+                {
+                    "name": "animateOut",
+                    "displayName": "",
+                    "value": "animate__fadeOut",
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "淡出",
+                            "value": "animate__fadeOut"
+                        },
+                        {
+                            "name": "向下淡出",
+                            "value": "animate__fadeOutDown"
+                        },
+                        {
+                            "name": "大幅向下淡出",
+                            "value": "animate__fadeOutDownBig"
+                        },
+                        {
+                            "name": "向左淡出",
+                            "value": "animate__fadeOutLeft"
+                        },
+                        {
+                            "name": "大幅向左淡出",
+                            "value": "animate__fadeOutLeftBig"
+                        },
+                        {
+                            "name": "向右淡出",
+                            "value": "animate__fadeOutRight"
+                        },
+                        {
+                            "name": "大幅向右淡出",
+                            "value": "animate__fadeOutRightBig"
+                        },
+                        {
+                            "name": "向上淡出",
+                            "value": "animate__fadeOutUp"
+                        },
+                        {
+                            "name": "大幅向上淡出",
+                            "value": "animate__fadeOutUpBig"
+                        },
+                        {
+                            "name": "左上淡出",
+                            "value": "animate__fadeOutTopLeft"
+                        },
+                        {
+                            "name": "右上淡出",
+                            "value": "animate__fadeOutTopRight"
+                        },
+                        {
+                            "name": "右下淡出",
+                            "value": "animate__fadeOutBottomRight"
+                        },
+                        {
+                            "name": "左下淡出",
+                            "value": "animate__fadeOutBottomLeft"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "popupSetting",
+            "displayName": "高级功能",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "popup"
+                ]
+            },
+            "value": [
+                {
+                    "name": "popupFunctionLabel",
+                    "displayName": "弹窗功能",
+                    "className": "w24",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "popupFunction",
+                    "className": "w70",
+                    "value": "none",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "1",
+                            "text": "拖拽",
+                            "value": "drag"
+                        },
+                        {
+                            "name": "2",
+                            "text": "蒙层",
+                            "value": "mask"
+                        },
+                        {
+                            "name": "3",
+                            "text": "无",
+                            "value": "none"
+                        }
+                    ]
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "pointEventLabel",
+                    "displayName": "事件穿透",
+                    "className": "w100 note",
+                    "type": "w-label"
+                },
+                {
+                    "name": "pointEventOpenLabel",
+                    "displayName": "是否开启",
+                    "className": "w24",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "pointEventOpen",
+                    "className": "w70",
+                    "value": "close",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "1",
+                            "text": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "2",
+                            "text": "不开启",
+                            "value": "close"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "componentSetting",
+            "displayName": "高级功能",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "click",
+                    "component"
+                ]
+            },
+            "value": [
+                {
+                    "name": "componentlabel",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w100 rowHide",
+                    "type": "w-label"
+                }
+            ]
+        },
+        {
+            "name": "parameter",
+            "displayName": "数据映射",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "mappingEnable",
+                    "displayName": "",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "mapping",
+                    "displayName": "数据映射",
+                    "language": "json",
+                    "value": "",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "converter",
+            "displayName": "参数转换器",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "converterEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "converterContent",
+                    "displayName": "参数转换器",
+                    "language": "javascript",
+                    "value": "function converter(data) { \nreturn data; \n}",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logic",
+            "displayName": "逻辑处理",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "logicEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "logicContent",
+                    "displayName": "逻辑处理",
+                    "language": "javascript",
+                    "value": "",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

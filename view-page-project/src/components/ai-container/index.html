@@ -1,0 +1,62 @@
+<!-- syncTransitionDuration防止外部设置的动画时间与组件内部动画时间不一致，导致动画异常 -->
+<transition
+    :appear="true"
+    :enter-active-class="enterActiveClass"
+    :leave-active-class="leaveActiveClass"
+    @before-enter="syncTransitionDuration"
+    @before-leave="syncTransitionDuration"
+    @after-leave="onContainerAfterLeave"
+>
+    <div
+        v-if="shouldRender"
+        v-show="shouldShow"
+        :class="['comp-ai-container', hasCommand ? 'has-command' : '', isSlotRootPointerEventsNone ? 'pointer-events-none' : '']"
+        :style="animationStyle"
+        ref="aiContainer"
+    >
+        <div class="comp-ai-container-transform" :style="containerTransformStyle">
+            <div :class="['ai-entry', ...aiPosClass]" @click="showAiDetail"/>
+            <div :class="['ai-detail', ...aiPosClass]" v-if="isDetailShow">
+                <div class="close" @click="hideAiDetail" />
+                <div class="ai-detail-tip">
+                    <p>AI图表分析</p>
+                    <p>选择指令，AI会帮您数据分析</p>
+                </div>
+                <div class="scroll-container" ref="scrollContainer">
+                    <div class="talk-container">
+                        <div v-for="talkItem in talkList" :key="talkItem.id" :class="['talk-item', talkItem.type]">
+                            <div class="user-talk" v-if="talkItem.type === 'user'" v-html="$xss?.(talkItem.content)" />
+                            <div v-else class="ai-talk">
+                                <div class="ai-content" v-html="$xss?.(talkItem.content)" />
+                                <div class="ai-footer" v-if="talkItem.isEnd">
+                                    <div class="ai-footer-left">
+                                        <div class="ai-footer-left-item re-select" @click="reselectCommand">重选指令</div>
+                                        <div class="ai-footer-left-item copy" @click="copyCommand(talkItem)">复制</div>
+                                    </div>
+                                    <ul class="ai-footer-right">
+                                        <li class="ai-footer-right-item" v-for="operateItem in aiOperateList" :key="operateItem.name" @click="handleAiOperate(operateItem, talkItem)">{{operateItem.text}}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="instruction-container" v-if="showInstructionList">
+                        <span class="instruction-title">分析指令</span>
+                        <swiper class="ai-swiper-container" ref="swiperRef" :options="swiperOption">
+                            <swiper-slide
+                                :class="{'ai-swiper-item': true, 'empty': command.isEmpty}"
+                                v-for="(command, index) in commandList"
+                                :key="command.id"
+                                @click.native="selectCommand(command)"
+                            >
+                                <img class="instruction-img" v-lazy="command.imageUrl" alt="img" />
+                                <span :title="command.name" class="instruction-text">{{command.name}}</span>
+                            </swiper-slide>
+                        </swiper>
+                    </div>
+                </div>
+            </div>
+            <slot :compHide="hide" :handleEventBus="handleEventBus" :reInitEventBus="reInitEventBus" :registerChild="registerChild"></slot>
+        </div>
+    </div>
+</transition>

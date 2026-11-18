@@ -1,0 +1,50 @@
+<main id="map-contain-main" class="map">
+    <div class="map-3d" id="map-3d" ref="mapEl"></div>
+    <div id="mapClickHandleEl"></div>
+    <template v-if="mapLoad && emap">
+        <template v-if="showLayers?.length">
+            <template v-for="(item, index) in showLayers">
+                <component
+                    v-if="item && item.enable"
+                    :ref="`layer${item.id}`"
+                    :pageLayerRequest="pageLayerRequest"
+                    :key="item.id"
+                    :data-name="item.customModuleName"
+                    :data-module="item.id"
+                    :is="item?.style?.base?.moduleName"
+                    :config="item.style"
+                    :emap="emap"
+                    :infoWindowData="item.infoWindowData"
+                    :interaction="getEmitInteraction(item)"
+                    :onInteraction="getOnInteraction(item)"
+                    :data="item.data"
+                    :id="item.id"
+                    :subLayers="item.subLayers"
+                    @layerStateChange="onLayerStateChange"
+                />
+            </template>
+        </template>
+        <template v-if="infoWindowLayers?.length">
+            <template v-for="(item, index) in infoWindowLayers">
+                <InfoWindowCreate v-if="item && item.layerIsEnable" :data-module="item.id" :key="item.id" :config="item" :interaction="getInfoEmitInteraction(item)" :emap="emap" />
+            </template>
+        </template>
+        <div class="layer-menu-wrapper com" :key="`${id}-${layerMenu?.name}`" :style="toolsStyle?.menu" v-if="menus?.length && layerMenu?.name">
+            <component
+                :is="layerMenu.name"
+                :subMenuTriggerMode="layerMenu.subMenuTriggerMode"
+                :passiveTriggerData="passiveTriggerData"
+                :menus="menus"
+                :mapLoad="mapLoad"
+                :interaction="menusEmitInteraction"
+            />
+        </div>
+        <div class="circle-tools-wrapper com" :key="`${id}-${layerTool?.name}`" :style="toolsStyle?.tool" v-if="layerTools?.length && layerTool?.name">
+            <component :is="layerTool.name" :tools="layerTools" :emap="emap" />
+        </div>
+        <div class="map-search-wrapper com" :key="`${id}-${searchTool?.name}`" :style="toolsStyle?.search" v-if="searchTool?.name">
+            <component :is="searchTool.name" />
+        </div>
+        <MapZoomControl v-if="showZoomControl" :emap="emap" map-type="globe" :zoomControl="zoomControlConfig" :onResetCenter="backMapCenter" />
+    </template>
+</main>

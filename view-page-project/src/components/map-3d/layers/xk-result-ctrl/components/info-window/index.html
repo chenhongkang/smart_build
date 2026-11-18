@@ -1,0 +1,32 @@
+<div class="xk-monitor-info-window xk-box-size">
+    <div class="xk-c-flex xk-header-bar xk-box-size">
+        <label class="xk-header-laber xk-ellipsis" :title="domName">{{ domName }}</label>
+        <svg t="1722220998010" class="xk-icon-custom" viewBox="0 0 1024 1024" version="1.1"
+            xmlns="http://www.w3.org/2000/svg" p-id="8652" width="32" height="32" @click="closeInfo">
+            <path
+                d="M813.696 210.304c16.64 16.64 16.64 43.648 0 60.352l-241.344 241.28 241.344 241.408a42.688 42.688 0 0 1-60.352 60.352L512 572.352l-241.344 241.344a42.688 42.688 0 0 1-60.352-60.352L451.648 512 210.304 270.656a42.688 42.688 0 1 1 60.352-60.352L512 451.584l241.344-241.28c16.64-16.64 43.712-16.64 60.352 0z"
+                p-id="8653"></path>
+        </svg>
+    </div>
+    <div class="xk-divier xk-box-size"></div>
+    <div class="xk-info-content">
+        <div v-for="item in domList" :key="`info-${item.id}`" class="xk-c-flex xk-info-bar xk-box-size"
+            :class="{ 'xk-info-bar-slect': selectId === item.id }">
+            <label class="xk-content-laber xk-ellipsis" :title="item.name">{{ item.name }}</label>
+            <div class="xk-right-option xk-c-flex xk-box-size">
+                <label class="xk-time-info xk-ellipsis">{{ item.time }}</label>
+                <svg t="1722221651674" class="xk-icon-custom" :class="{ 'xk-select-color': selectId === item.id }"
+                    viewBox="0 0 1088 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8897" width="32"
+                    height="32" @click="previewInfo(item)">
+                    <path
+                        d="M544 234.688c157.12 0 299.328 92.416 426.688 277.312-127.36 184.896-269.568 277.312-426.688 277.312S244.672 696.96 117.312 512C244.672 327.104 386.88 234.688 544 234.688zM544 320c-111.68 0-217.344 60.608-318.592 189.056L223.104 512l2.304 2.944c99.2 125.76 202.56 186.496 311.68 188.992L544 704c109.248 0 212.736-57.984 312-180.8L864.896 512l-2.304-2.944C763.392 383.296 660.032 322.56 550.912 320L544 320z m0 42.688a149.312 149.312 0 1 1 0 298.624 149.312 149.312 0 0 1 0-298.624zM544 448a64 64 0 1 0 0 128 64 64 0 0 0 0-128z"
+                        p-id="8898"></path>
+                </svg>
+                <a v-if="item?.uuid" class="xk-info-download" @click="downloadInfo(item)">下载</a>
+            </div>
+        </div>
+    </div>
+    <div v-if="domList.length === 0" class="xk-c-flex xk-info-bar xk-box-size">
+        <label class="xk-none-text">暂无数据</label>
+    </div>
+</div>

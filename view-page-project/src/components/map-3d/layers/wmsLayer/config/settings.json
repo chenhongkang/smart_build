@@ -1,0 +1,51 @@
+{
+    "base": {
+        "moduleName": "WMSLayer",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "三维WMS图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "动态瓦片图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": {},
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "options": []
+                }
+            ]
+        }
+    ]
+}

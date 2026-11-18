@@ -1,0 +1,43 @@
+<div class="info-window-5" ref="info" :style="wrapperStyle">
+    <div class="info-window-5-wrapper" :style="exteriorStyle">
+        <span class=" info-window-5-close" :style="closeStyle" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <p class="info-window-5-title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>
+        </p>
+        <div class="image-list">
+            <img v-for="(imageSrc, index) in imageData" class="image" :style="imageStyle" :src="getImageUrl(imageSrc)" alt="" :key="`${imageSrc}-${index}`" @click="viewPic(index)" />
+        </div>
+        <div ref="content" class="info-window-5-content" :style="contentStyle">
+
+            <!-- <swiper class="image-list" v-if="isRefresh" ref="mySwiper" :options="swiperOption" key="swiper">
+                <swiper-slide class="image" v-for="(imageSrc, index) in imageData" :key="`${imageSrc}-${index}`">
+                    <img :style="imageStyle" v-lazy="imageSrc || placeholderImg" alt="" />
+                </swiper-slide>
+            </swiper> -->
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`"
+                    @click="handleClick(field)">
+                    <span class="text" :style="propertyStyle">{{field?.text}}</span>
+                    <span class="text" :style="valueStyle(field)">{{field?.value}}</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-5-btn-groups" :style="buttonGropuStyle">
+            <li class="button" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData"
+                :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+                {{btn?.text}}
+            </li>
+        </ul>
+        <dl class="info-common-bg">
+            <dd class="iconfont icon-left-bottom"></dd>
+            <dd class="iconfont icon-right-bottom"></dd>
+        </dl>
+        <div class="footer-line" :style="footerLineStyle">
+            <div class="info-footer-point"></div>
+            <div class="info-footer-line"></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="440px" height="248px" viewBox="0 0 440 248" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 8</title>
+    <defs>
+        <path d="M1.05098039,2.63716814 L438.669853,2.63716814 L438.669853,209 L417.169853,236.451327 L22.5509804,236.451327 L1.05098039,209 L1.05098039,2.63716814 Z" id="path-1"></path>
+        <filter x="-1.7%" y="-3.2%" width="103.4%" height="106.4%" filterUnits="objectBoundingBox" id="filter-2">
+            <feMorphology radius="4" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.4   0 0 0 0 0.949019608   0 0 0 0 0.980392157  0 0 0 0.32 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <rect id="path-3" x="0" y="0" width="97.4666667" height="27" rx="2"></rect>
+        <filter x="-6.7%" y="-24.1%" width="113.3%" height="148.1%" filterUnits="objectBoundingBox" id="filter-4">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="5.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.257983994   0 0 0 0 0.945325136   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <text id="text-5" font-family="PingFangSC-Semibold, PingFang SC" font-size="14" font-weight="500" fill="#FFFFFF">
+            <tspan x="35" y="19">播放</tspan>
+        </text>
+        <filter x="-25.0%" y="-25.0%" width="150.0%" height="170.0%" filterUnits="objectBoundingBox" id="filter-6">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <rect id="path-7" x="-2.55795385e-13" y="0" width="97.4666667" height="27" rx="2"></rect>
+        <filter x="-6.7%" y="-24.1%" width="113.3%" height="148.1%" filterUnits="objectBoundingBox" id="filter-8">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="5.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.257983994   0 0 0 0 0.945325136   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <text id="text-9" font-family="PingFangSC-Semibold, PingFang SC" font-size="14" font-weight="500" fill="#FFFFFF">
+            <tspan x="35" y="19">收藏</tspan>
+        </text>
+        <filter x="-25.0%" y="-25.0%" width="150.0%" height="170.0%" filterUnits="objectBoundingBox" id="filter-10">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <rect id="path-11" x="0" y="0" width="97.4666667" height="27" rx="2"></rect>
+        <filter x="-6.7%" y="-24.1%" width="113.3%" height="148.1%" filterUnits="objectBoundingBox" id="filter-12">
+            <feMorphology radius="2" operator="erode" in="SourceAlpha" result="shadowSpreadInner1"></feMorphology>
+            <feGaussianBlur stdDeviation="5.5" in="shadowSpreadInner1" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0.257983994   0 0 0 0 0.945325136   0 0 0 0 1  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <text id="text-13" font-family="PingFangSC-Semibold, PingFang SC" font-size="14" font-weight="500" fill="#FFFFFF">
+            <tspan x="28" y="19">到这里</tspan>
+        </text>
+        <filter x="-16.7%" y="-25.0%" width="133.3%" height="170.0%" filterUnits="objectBoundingBox" id="filter-14">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="121.753861%" id="linearGradient-15">
+            <stop stop-color="#FFFFFF" offset="0%"></stop>
+            <stop stop-color="#09E5F6" offset="100%"></stop>
+        </linearGradient>
+        <text id="text-16" font-family="BigruixianBlackGBV1.0" font-size="18" font-weight="700" line-spacing="24" letter-spacing="3.6">
+            <tspan x="198.4" y="25">标题</tspan>
+        </text>
+        <filter x="-15.9%" y="-20.8%" width="131.8%" height="158.3%" filterUnits="objectBoundingBox" id="filter-17">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.585199956 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="素材整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="地图信息框/弹窗" transform="translate(-1061.000000, -104.000000)">
+            <g id="编组-8" transform="translate(1061.000000, 104.000000)">
+                <g id="编组-13">
+                    <g id="形状结合">
+                        <use fill-opacity="0.789007867" fill="#031B36" fill-rule="evenodd" xlink:href="#path-1"></use>
+                        <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                        <use stroke="#66F2FA" stroke-width="1" xlink:href="#path-1"></use>
+                    </g>
+                    <path d="M40.388848,0 L36.2588235,3.95575221 L3.152,3.955 L3.15294118,45.4911504 L1.84741111e-13,50.237538 L1.94066985e-13,0.659292035 L0.525,0.659 L0.525490196,0 L40.388848,0 Z" id="形状结合" fill="#66F2FA"></path>
+                    <path d="M439.917892,-1.58806301e-12 L435.270588,3.95575221 L402.163765,3.955 L402.164706,45.4911504 L399.011765,50.237538 L399.011765,0.659292035 L399.536765,0.659 L399.537255,-1.58806301e-12 L439.917892,-1.58806301e-12 Z" id="形状结合备份-27" fill="#66F2FA" transform="translate(419.464828, 25.118769) scale(-1, 1) translate(-419.464828, -25.118769) "></path>
+                    <polygon id="路径-19" stroke="#66F2FA" stroke-width="2" fill="#66F2FA" points="1.05098039 217.99115 1.05098039 236.451327 15.7647059 236.451327"></polygon>
+                    <polygon id="路径-19" stroke="#66F2FA" stroke-width="2" fill="#66F2FA" transform="translate(431.312990, 227.221239) scale(-1, 1) translate(-431.312990, -227.221239) " points="423.956127 217.99115 423.956127 236.451327 438.669853 236.451327"></polygon>
+                    <g id="编组-99" transform="translate(0.000000, 244.362832)" fill="#66F2FA">
+                        <polygon id="矩形" points="3.73269178 0 179.45098 0 175.718289 2.63716814 0 2.63716814"></polygon>
+                        <polygon id="矩形备份-86" points="264.281711 0 440 0 436.267308 2.63716814 260.54902 2.63716814"></polygon>
+                        <polygon id="矩形备份-85" points="198.893708 -2.19588359e-16 251.921569 0 248.008253 2.63716814 194.980392 2.63716814"></polygon>
+                    </g>
+                </g>
+                <g id="编组-16" transform="translate(47.500000, 189.000000)">
+                    <g id="编组-6">
+                        <g id="矩形">
+                            <use fill-opacity="0.6" fill="#09E5F6" fill-rule="evenodd" xlink:href="#path-3"></use>
+                            <use fill="black" fill-opacity="1" filter="url(#filter-4)" xlink:href="#path-3"></use>
+                        </g>
+                        <g id="播放" fill="#FFFFFF" fill-opacity="1">
+                            <use filter="url(#filter-6)" xlink:href="#text-5"></use>
+                            <use xlink:href="#text-5"></use>
+                        </g>
+                    </g>
+                    <g id="编组-7" transform="translate(123.000000, 0.000000)">
+                        <g id="矩形备份-13">
+                            <use fill-opacity="0.6" fill="#09E5F6" fill-rule="evenodd" xlink:href="#path-7"></use>
+                            <use fill="black" fill-opacity="1" filter="url(#filter-8)" xlink:href="#path-7"></use>
+                        </g>
+                        <g id="收藏" fill="#FFFFFF" fill-opacity="1">
+                            <use filter="url(#filter-10)" xlink:href="#text-9"></use>
+                            <use xlink:href="#text-9"></use>
+                        </g>
+                    </g>
+                    <g id="编组-9" transform="translate(247.000000, 0.000000)">
+                        <g id="矩形备份-14">
+                            <use fill-opacity="0.6" fill="#09E5F6" fill-rule="evenodd" xlink:href="#path-11"></use>
+                            <use fill="black" fill-opacity="1" filter="url(#filter-12)" xlink:href="#path-11"></use>
+                        </g>
+                        <g id="到这里" fill="#FFFFFF" fill-opacity="1">
+                            <use filter="url(#filter-14)" xlink:href="#text-13"></use>
+                            <use xlink:href="#text-13"></use>
+                        </g>
+                    </g>
+                </g>
+                <g id="编组-3" transform="translate(179.000000, 45.000000)" font-size="16">
+                    <text id="设备名称：" font-family="PingFangSC-Medium, PingFang SC" font-weight="400" fill="#09E5F6">
+                        <tspan x="0" y="17">设备名称：</tspan>
+                    </text>
+                    <text id="胜利路与新华路交叉口" font-family="PingFangSC-Regular, PingFang SC" font-weight="normal" fill="#FFFFFF">
+                        <tspan x="80" y="17">胜利路与新华路交叉口</tspan>
+                    </text>
+                    <text id="设备编号：" font-family="PingFangSC-Medium, PingFang SC" font-weight="400" fill="#09E5F6">
+                        <tspan x="0" y="51">设备编号：</tspan>
+                    </text>
+                    <text id="3221112321123" font-family="PingFangSC-Regular, PingFang SC" font-weight="normal" fill="#FFFFFF">
+                        <tspan x="80" y="51">3221112321123</tspan>
+                    </text>
+                    <text id="设备类型：" font-family="PingFangSC-Medium, PingFang SC" font-weight="400" fill="#09E5F6">
+                        <tspan x="0" y="85">设备类型：</tspan>
+                    </text>
+                    <text id="暂无" font-family="PingFangSC-Regular, PingFang SC" font-weight="normal" fill="#FFFFFF">
+                        <tspan x="80" y="85">暂无</tspan>
+                    </text>
+                    <text id="设备状态" font-family="PingFangSC-Medium, PingFang SC" font-weight="400" fill="#09E5F6">
+                        <tspan x="1" y="119">设备状态</tspan>
+                    </text>
+                    <text id="正常" font-family="PingFangSC-Medium, PingFang SC" font-weight="400" fill="#00C41B">
+                        <tspan x="80" y="119">正常</tspan>
+                    </text>
+                </g>
+                <g id="标题" fill-rule="nonzero">
+                    <use fill="#D8D8D8" fill-opacity="1" filter="url(#filter-17)" xlink:href="#text-16"></use>
+                    <use fill="url(#linearGradient-15)" xlink:href="#text-16"></use>
+                    <use fill="#D8D8D8" fill-opacity="1" xlink:href="#text-16"></use>
+                </g>
+                <g id="YY-guanbi_2" transform="translate(414.000000, 10.000000)">
+                    <rect id="矩形" fill="#000000" fill-rule="nonzero" opacity="0" x="0" y="0" width="16" height="16"></rect>
+                    <path d="M9.061,8.001 L13.481,3.581 C13.774,3.288 13.774,2.813 13.481,2.52 C13.188,2.227 12.713,2.227 12.42,2.52 L8,6.94 L3.58,2.52 C3.287,2.227 2.812,2.227 2.519,2.52 C2.226,2.813 2.226,3.288 2.519,3.581 L6.939,8.001 L2.519,12.421 C2.226,12.714 2.226,13.189 2.519,13.482 C2.666,13.628 2.857,13.7 3.05,13.7 C3.243,13.7 3.434,13.628 3.58,13.481 L8,9.062 L12.42,13.482 C12.566,13.628 12.758,13.701 12.95,13.701 C13.142,13.701 13.334,13.629 13.48,13.482 C13.773,13.189 13.773,12.714 13.48,12.421 L9.061,8.001 Z" id="路径" fill="#66F2FA"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

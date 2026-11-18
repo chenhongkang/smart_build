@@ -1,0 +1,112 @@
+{
+    "data": [
+        {
+            "pointX": 114.4213395392783,
+            "pointY": 30.45227937871135,
+            "stateTime": "2023-08-12 08:50:10",
+            "speed": 10,
+            "keyPointType": 1,
+            "desc": "起始点",
+            "address": "起始点位置描述"
+        },
+        {
+            "pointX": 114.42585647213774,
+            "pointY": 30.453002498571124,
+            "stateTime": "2023-08-12 08:50:15",
+            "speed": 3,
+            "keyPointType": 100,
+            "desc": "",
+            "address": "最慢速度地址描述"
+        },
+        {
+            "pointX": 114.42690658584495,
+            "pointY": 30.449070599244266,
+            "stateTime": "2023-08-12 08:50:20",
+            "speed": 8,
+            "keyPointType": 3,
+            "desc": "0.5",
+            "address": "停留点位置描述"
+        },
+        {
+            "pointX": 114.42802691119468,
+            "pointY": 30.444755906080555,
+            "stateTime": "2023-08-12 08:50:25",
+            "speed": 10,
+            "keyPointType": 0,
+            "desc": "",
+            "address": ""
+        },
+        {
+            "pointX": 114.43541003633126,
+            "pointY": 30.44771984334856,
+            "stateTime": "2023-08-12 08:50:30",
+            "speed": 30,
+            "keyPointType": 101,
+            "desc": "",
+            "address": "最快速度位置描述"
+        },
+        {
+            "pointX": 114.43432451378071,
+            "pointY": 30.450533587751494,
+            "stateTime": "2023-08-12 08:50:35",
+            "speed": 0,
+            "keyPointType": 4,
+            "desc": "",
+            "address": "离线点位置描述"
+        },
+        {
+            "pointX": 114.43035673307574,
+            "pointY": 30.449732488402976,
+            "stateTime": "2023-08-12 08:50:40",
+            "speed": 9,
+            "keyPointType": 5,
+            "desc": "1.2",
+            "address": "信号恢复点位置描述"
+        },
+        {
+            "pointX": 114.42907604028532,
+            "pointY": 30.45343500716334,
+            "stateTime": "2023-08-12 08:50:45",
+            "speed": 7,
+            "keyPointType": 0,
+            "desc": "",
+            "address": ""
+        },
+        {
+            "pointX": 114.43295441239931,
+            "pointY": 30.454051809226236,
+            "stateTime": "2023-08-12 08:50:50",
+            "speed": 8,
+            "keyPointType": 0,
+            "desc": "",
+            "address": ""
+        },
+        {
+            "pointX": 114.43658395510494,
+            "pointY": 30.454729859335195,
+            "stateTime": "2023-08-12 08:50:55",
+            "speed": 4,
+            "keyPointType": 0,
+            "desc": "",
+            "address": ""
+        },
+        {
+            "pointX": 114.43770440647987,
+            "pointY": 30.454961524037586,
+            "stateTime": "2023-08-12 08:51:00",
+            "speed": 0,
+            "keyPointType": 2,
+            "desc": "结束点",
+            "address": "结束点位置描述"
+        }
+    ],
+    "positionStatistics":{
+        "traceOnlineTime": 0.1,
+        "averageSpeed": 2,
+        "traceLength": 0.3,
+        "maxSpeed": 106.3,
+        "minSpeed": 0,
+        "keyPointNum": 5
+    },
+    "fields": []
+}

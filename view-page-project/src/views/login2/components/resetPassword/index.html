@@ -1,0 +1,35 @@
+<a-modal class="reset-password" title="重置密码" :visible="visible" :width="480" :height="560" :footer="null" @ok="handleOk" @cancel="handleCancle">
+    <a-form-model ref="phoneForm" :model="phoneForm" :rules="rules" v-if="!showResult">
+        <a-form-model-item prop="phone">
+            <a-input placeholder="请输入手机号" v-model.trim="phoneForm.phone">
+                <i class="iconfont icon-reset-verify" slot="prefix"></i>
+            </a-input>
+        </a-form-model-item>
+        <a-form-model-item prop="verifyCode">
+            <a-input placeholder="请输入验证码" v-model.trim="phoneForm.verifyCode">
+                <i class="iconfont icon-reset-phone" slot="prefix"></i>
+                <div class="verify" slot="suffix" @click="getVerifyCode">{{verifyCodeText}}</div>
+            </a-input>
+        </a-form-model-item>
+        <a-form-model-item prop="p">
+            <a-input type="password" autocomplete="new-password" placeholder="请输入新密码" v-model.trim="phoneForm.p">
+                <i class="iconfont icon-reset-phone" slot="prefix"></i>
+            </a-input>
+        </a-form-model-item>
+        <a-form-model-item prop="confirm">
+            <a-input type="password" autocomplete="new-password" placeholder="请再次输入新密码" v-model.trim="phoneForm.confirm">
+                <i class="iconfont icon-reset-phone" slot="prefix"></i>
+            </a-input>
+        </a-form-model-item>
+        <a-form-model-item class="btn-container">
+            <a-button @click="handleOk" class="ready">确定</a-button>
+        </a-form-model-item>
+    </a-form-model>
+    <div v-else class="result-container">
+        <div class="result">
+            <div class="result-icon"></div>
+            <span>密码重置成功，请使用新密码登录</span>
+        </div>
+        <div class="ready" @click="handleCancle">完成</div>
+    </div>
+</a-modal>

@@ -1,0 +1,101 @@
+@charset 'UTF-8';
+
+.popup-box {
+    @include absolute(0, 0, 0, 0);
+    @include flex(row, center, center);
+    max-height: 100%;
+
+    &.left {
+        right: unset !important;
+        left: 40px !important;
+    }
+
+    &.right {
+        right: 40px !important;
+        left: unset !important;
+    }
+
+    &.center {
+        right: unset !important;
+        left: calc(50% - var(--widthHalf)) !important;
+    }
+
+    .popup-mask {
+        @include absolute(0, 0, 0, 0);
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 1;
+    }
+
+    .popup {
+        @include size;
+        @include flex(column, flex-start, flex-start);
+        position: absolute;
+        z-index: 2;
+
+        &.left {
+            right: unset !important;
+            left: 40px !important;
+        }
+
+        &.right {
+            right: 40px !important;
+            left: unset !important;
+        }
+
+        &.center {
+            right: unset !important;
+            left: calc(50% - var(--widthHalf)) !important;
+        }
+
+        .popup-header {
+            @include flex(row, space-between, center);
+            width: 100%;
+            padding: 0 8px;
+            background-color: #ddd;
+
+            > h3 {
+                flex: 1;
+            }
+
+            > span {
+                cursor: pointer;
+                margin-left: 8px;
+                color: rgba(0, 0, 0, 0.6);
+                font-size: 20px;
+                transform: translateZ(1px);
+            }
+        }
+
+        .popup-close {
+            @include absolute($top: 0, $right: 0);
+            @include size(40px, 34px);
+            cursor: pointer;
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 20px;
+            transform: translateZ(1px);
+            z-index: 2;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .popup-body {
+            @include size(100%, inherit);
+            flex: 1;
+            position: relative;
+            z-index: 1;
+
+            .layer-content-mask {
+                @include absolute(0, 0, 0, 0);
+            }
+
+            .popup-pic {
+                width: 100%;
+            }
+
+            .popup-iframe {
+                @include size;
+                border: none;
+            }
+        }
+    }
+}

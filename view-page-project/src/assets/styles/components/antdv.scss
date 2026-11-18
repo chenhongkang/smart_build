@@ -1,0 +1,741 @@
+/* --------------------------------------------
+1、Menu 导航菜单样式处理
+---------------------------------------------*/
+.ant-menu {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 18px;
+    background: none;
+    color: #ffffff;
+}
+
+.ant-menu-submenu > .ant-menu {
+    min-width: auto;
+    background: #121b32;
+}
+
+.ant-menu-submenu-popup {
+    .ant-menu-item-group-title {
+        display: none;
+    }
+    .ant-menu:not(.ant-menu-horizontal) {
+        .ant-menu-item {
+            font-weight: 400;
+            font-size: 18px;
+            color: #ffffff;
+            padding: 0px 33.5px;
+            border: none;
+            background: none;
+            margin: 0;
+        }
+
+        .ant-menu-item-active,
+        .ant-menu-item-selected {
+            font-size: 18px;
+            font-weight: 500;
+            color: #0086ff;
+        }
+    }
+}
+
+.ant-menu-horizontal {
+    line-height: 57px;
+    border: none;
+
+    .menuitem-overflowed,
+    .ant-menu-item {
+        padding: 0 26px;
+        border-bottom: 3px solid transparent;
+        background: none;
+    }
+
+    .ant-menu-submenu:hover,
+    .ant-menu-submenu-active,
+    .ant-menu-submenu-selected,
+    .ant-menu-item:hover,
+    .ant-menu-item-active,
+    .ant-menu-item-selected {
+        font-weight: 500;
+        color: #40a3ff;
+        border-bottom: 3px solid #40a3ff;
+        background: linear-gradient(0deg, #414864, rgba(65, 72, 100, 0));
+    }
+}
+
+/* --------------------------------------------
+2、Input 输入框
+---------------------------------------------*/
+.ant-input-search {
+    height: 40px;
+    line-height: 40px;
+
+    .ant-input {
+        height: 40px;
+        line-height: 40px;
+        font-size: 16px;
+        padding-left: 25px;
+        background: linear-gradient(153deg, #303750 0%, #222941 68%, #131930 100%);
+        box-shadow: 0px 0px 10px 4px rgba(0, 0, 0, 0.25);
+        // border: 1px solid #536a9c;
+        border: none;
+        border-radius: 28px;
+        color: #fff;
+    }
+
+    .ant-input-suffix {
+        > .anticon {
+            color: #a3b2d1;
+        }
+    }
+}
+
+.ant-input-group-addon {
+    background: none;
+
+    > .ant-btn {
+        height: 40px;
+        line-height: 40px;
+        padding: 0 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 28px;
+        border: none;
+        background: linear-gradient(180deg, rgba(0, 183, 255, 0.6), rgba(60, 117, 227, 0.6));
+    }
+}
+
+/* --------------------------------------------
+3、Popover 气泡卡片
+---------------------------------------------*/
+
+.ant-popover {
+    .ant-popover-inner {
+        border-radius: 6px;
+        background: #2a314a;
+        box-shadow: 0px 2px 18px 1px rgba(0, 0, 0, 0.45);
+        border: 1px solid transparent;
+
+        .ant-popover-message {
+            max-width: 250px;
+        }
+
+        .function {
+            cursor: pointer;
+            line-height: 28px;
+            color: #fff;
+
+            &:active {
+                color: #0086ff;
+            }
+        }
+
+        .explain {
+            width: 200px;
+            font-size: 14px;
+            color: #d7e6ff;
+            line-height: 20px;
+
+            &:first-child {
+                margin-bottom: 10px;
+            }
+
+            .title {
+                color: #fff;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .ant-popover-arrow {
+        background: #2a314a;
+        // box-shadow: 0px 2px 6px 0px rgba(7, 24, 47, 0.5);
+        border: 1px solid #2a314a;
+        border-color: #2a314a !important;
+    }
+
+    &.create-popconfirm {
+        .ant-popover-inner {
+            background: #282c34;
+            box-shadow: 0 4px 12px rgba($color: #000, $alpha: 0.8);
+        }
+
+        .ant-popover-arrow {
+            background: #282c34;
+            border: 1px solid;
+            border-color: #282c34 !important;
+        }
+    }
+}
+
+.ant-popover-message {
+    color: #fff;
+}
+
+/* --------------------------------------------
+4、Pagination 分页
+---------------------------------------------*/
+.ant-pagination {
+    color: #fff;
+
+    .ant-pagination-item {
+        background: rgba(105, 129, 238, 0.2);
+        border: 1px solid rgba(105, 129, 238, 0.5);
+
+        a {
+            color: #fff;
+        }
+    }
+
+    .ant-pagination-item-active {
+        background: #40a3ff;
+    }
+
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next {
+        .ant-pagination-item-link-icon {
+            color: #40a3ff;
+        }
+
+        .ant-pagination-item-ellipsis {
+            color: #fff;
+        }
+    }
+
+    .ant-pagination-prev,
+    .ant-pagination-next {
+        a {
+            color: #fff;
+        }
+
+        .ant-pagination-item-link {
+            background: rgba(105, 129, 238, 0.2);
+            border: 1px solid rgba(105, 129, 238, 0.5);
+        }
+    }
+
+    .ant-pagination-options {
+        .ant-select {
+            color: #fff;
+
+            .ant-select-selection {
+                background: rgba(105, 129, 238, 0.2);
+                border: 1px solid rgba(105, 129, 238, 0.5);
+            }
+
+            .ant-select-arrow {
+                color: #fff;
+            }
+        }
+
+        .ant-pagination-options-quick-jumper {
+            input {
+                background: rgba(105, 129, 238, 0.2);
+                border: 1px solid rgba(105, 129, 238, 0.5);
+                color: #fff;
+            }
+        }
+
+        .ant-select-dropdown {
+            background: rgba(105, 129, 238, 0.2);
+            border: 1px solid rgba(105, 129, 238, 0.5);
+
+            .ant-select-dropdown-menu-item {
+                color: #fff;
+            }
+
+            .ant-select-dropdown-menu-item-active,
+            .ant-select-dropdown-menu-item-selected {
+                background: #40a3ff;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+5、Tooltip 简单的文字提示气泡框
+---------------------------------------------*/
+.ant-tooltip {
+    .ant-tooltip-inner {
+        // background: rgba(68, 220, 255, 0.8);
+        // box-shadow: inset 0px 0px 4px 0px rgba(68, 184, 255, 0.9), 0px 0px 6px 0px rgba(68, 220, 255, 0.8);
+    }
+}
+
+/* --------------------------------------------
+6、modal 对话框
+---------------------------------------------*/
+.ant-modal {
+    color: #fff;
+
+    .ant-modal-content {
+        background: linear-gradient(180deg, #303750 0%, #131930);
+    }
+
+    .ant-modal-close-x {
+        @include size(36px, 36px);
+        @include flex(row, center, center);
+        color: #d9e8ff;
+    }
+
+    .ant-modal-header {
+        padding: 8px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px 6px 0px 0px;
+        border-bottom: none;
+
+        .ant-modal-title {
+            color: #fff;
+            font-weight: 600;
+        }
+    }
+
+    .ant-modal-body,
+    .ant-modal-footer {
+        border: none;
+        border-radius: 0 0 6px 6px;
+    }
+
+    .ant-modal-body {
+        border: none;
+    }
+
+    .ant-modal-footer {
+        padding-bottom: 20px;
+    }
+}
+
+/* --------------------------------------------
+7、input 输入框//下拉框
+---------------------------------------------*/
+.ant-input,
+.ant-input[disabled],
+.ant-select-selection {
+    border: 1px solid #5e77b8;
+    background-color: transparent;
+    color: #fff;
+
+    .ant-select-selection__clear {
+        .anticon {
+            color: black;
+        }
+    }
+
+    .ant-select-arrow {
+        color: #fff;
+    }
+
+    &:hover {
+        background-color: transparent;
+    }
+}
+
+.ant-select-dropdown,
+.ant-cascader-menus {
+    background-color: #24304e;
+
+    .ant-select-dropdown-menu {
+        .ant-select-dropdown-menu-item-active {
+            background-color: rgba(20, 35, 73, 0.8);
+        }
+    }
+
+    .ant-select-dropdown-menu-item-selected {
+        background-color: #142349;
+    }
+
+    .ant-select-dropdown-menu-item {
+        color: #fff;
+
+        &:hover {
+            background-color: rgba(20, 35, 73, 0.8);
+        }
+    }
+}
+
+.ant-cascader-menu-item:hover {
+    background-color: #3a508a;
+}
+
+.ant-cascader-menu-item-active:not(.ant-cascader-menu-item-disabled),
+.ant-cascader-menu-item-active:not(.ant-cascader-menu-item-disabled):hover {
+    background-color: #24304e;
+}
+
+/* --------------------------------------------
+8、btn 按钮
+---------------------------------------------*/
+.ant-btn {
+    font-size: 14px;
+    font-weight: 600;
+    background: #303750;
+    color: #fff;
+    border-radius: 2px;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.25);
+    border: none;
+
+    &:hover,
+    &:active,
+    &:focus,
+    &.active {
+        background: #303750;
+        color: #fff;
+    }
+}
+
+.ant-btn-primary {
+    background: linear-gradient(180deg, rgba(0, 183, 255, 0.8), rgba(60, 117, 227, 0.8));
+
+    &:hover,
+    &:focus {
+        background: linear-gradient(180deg, rgba(0, 183, 255, 0.8), rgba(60, 117, 227, 0.8));
+        color: #fff;
+    }
+}
+
+// 级联框
+.ant-cascader-picker {
+    // border: 1px solid #5e77b8;
+    background-color: transparent;
+    color: #fff;
+}
+
+/* --------------------------------------------
+9、ant-tree
+---------------------------------------------*/
+.ant-tree {
+    font-size: 16px;
+    color: #fff;
+
+    li {
+        // padding: 0;
+
+        .ant-tree-switcher {
+            > .anticon {
+                font-size: 16px !important;
+                color: #b4dbff;
+            }
+        }
+
+        .ant-tree-node-content-wrapper {
+            font-size: 16px;
+            color: #fff;
+
+            &:hover,
+            &.ant-tree-node-selected {
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+10、ant-calendar-picker
+---------------------------------------------*/
+.ant-calendar-picker {
+    .ant-calendar-picker-input {
+        > .anticon {
+            &.ant-calendar-picker-clear,
+            &.ant-calendar-picker-icon {
+                color: #a3b2d1;
+                background-color: transparent;
+            }
+        }
+    }
+}
+
+.ant-calendar-picker-container {
+    color: rgba(255, 255, 255, 0.8);
+
+    .ant-calendar {
+        border: 1px solid rgba(24, 144, 255, 0.4);
+        background-color: rgba(5, 47, 86, 0.98);
+
+        .ant-calendar-disabled-cell .ant-calendar-date {
+            background-color: #1319304a;
+            &:hover {
+                background-color: #1319304a;
+            }
+        }
+
+        .ant-calendar-time-picker,
+        .ant-calendar-time-picker-inner,
+        .ant-calendar-time-picker-select-option-selected {
+            background-color: rgba(5, 47, 86, 0.98);
+        }
+
+        .ant-calendar-input {
+            background-color: rgba(5, 47, 86, 0.98);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .ant-calendar-my-select a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .ant-calendar-date {
+            color: rgba(255, 255, 255, 0.8);
+
+            &:hover {
+                background: rgba(0, 157, 255, 1);
+            }
+        }
+
+        .ant-calendar-selected-date div {
+            background: rgba(0, 157, 255, 1);
+        }
+
+        .ant-calendar-input-wrap,
+        .ant-calendar-header,
+        .ant-calendar-month-panel-header {
+            border-bottom: 1px solid rgba(24, 144, 255, 0.4);
+
+            div {
+                background-color: rgba(5, 47, 86, 0.98);
+
+                a {
+                    color: rgba(255, 255, 255, 0.8);
+                }
+            }
+        }
+
+        .ant-calendar-footer {
+            border-top: 1px solid rgba(24, 144, 255, 0.4);
+
+            a {
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .ant-calendar-footer-btn {
+                .ant-calendar-footer-extra.ant-calendar-range-quick-selector {
+                    display: flex;
+                    flex-flow: column;
+
+                    position: absolute;
+                    top: 0;
+                    left: -80px;
+
+                    width: 80px;
+                    height: 100%;
+                    padding: 8px;
+                    border: 1px solid rgba(24, 144, 255, 0.4);
+                    background-color: rgba(5, 47, 86, 0.98);
+
+                    .ant-tag.ant-tag-blue {
+                        margin: 0 0 8px 0;
+                        background-color: transparent;
+                        border: none;
+
+                        color: #fff;
+                        font-size: 14px;
+
+                        cursor: pointer;
+
+                        &:hover {
+                            color: #009dff;
+                        }
+                    }
+                }
+                .ant-calendar-ok-btn-disabled {
+                    background-color: rgba(255, 255, 255, 0.3);
+                    border-color: rgba(255, 255, 255, 0.3);
+                }
+            }
+        }
+
+        .ant-calendar-time-picker-select {
+            border-right: 1px solid rgba(24, 144, 255, 0.4);
+            background-color: rgba(5, 47, 86, 0.98);
+
+            li {
+                background-color: rgba(5, 47, 86, 0.98);
+            }
+
+            li:hover {
+                background: rgba(0, 157, 255, 1);
+            }
+        }
+
+        .ant-calendar-month-panel-month:hover,
+        .ant-calendar-in-range-cell::before {
+            background: rgba(0, 157, 255, 1);
+        }
+
+        .ant-calendar-body tr:hover,
+        .ant-calendar-active-week {
+            background: transparent;
+        }
+    }
+}
+
+/* --------------------------------------------
+11、modal 对话框之confirm
+---------------------------------------------*/
+.ant-modal-confirm {
+    .ant-modal {
+        .ant-modal-content {
+            .ant-modal-body {
+                .ant-modal-confirm-body-wrapper {
+                    .ant-modal-confirm-body {
+                        .ant-modal-confirm-title {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: #ffffff;
+                        }
+
+                        .ant-modal-confirm-content {
+                            color: #ffffff;
+                        }
+                    }
+
+                    .ant-modal-confirm-btns {
+                        .ant-btn.ant-btn-danger {
+                            background-color: #d81e06;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+12、Table 表格
+---------------------------------------------*/
+.ant-table-wrapper {
+    .ant-table {
+        font-size: 16px;
+        color: #fff;
+
+        .ant-table-content {
+            .ant-table-body {
+                .ant-table-thead > tr > th {
+                    height: 40px;
+                    line-height: 40px;
+                    color: rgba(255, 255, 255, 0.8);
+                    padding: 0 0 0 20px;
+                    background: #2d2e38;
+                    border: none;
+                }
+
+                .ant-table-tbody > tr > td {
+                    height: 50px;
+                    line-height: 50px;
+                    padding: 0 0 0 20px;
+                    background: none;
+                    border: none;
+                }
+            }
+
+            .ant-table-placeholder {
+                background: none;
+                border: 1px solid #2d2e38;
+
+                > .ant-empty-normal {
+                    font-size: 16px;
+                    color: #fff;
+                }
+            }
+
+            .ant-table-scroll {
+                > .ant-table-header {
+                    background: none;
+
+                    .ant-table-thead > tr > th {
+                        font-size: 14px;
+                        color: rgba(255, 255, 255, 0.6);
+                        background: none;
+                        border-bottom: 1px solid #363e59;
+                    }
+
+                    &::-webkit-scrollbar {
+                        border: none;
+                    }
+                }
+
+                > .ant-table-body {
+                    background: none;
+                }
+            }
+        }
+    }
+
+    .ant-table-bordered {
+        table {
+            border: 1px solid #2d2e38;
+            border-right: 0;
+            border-bottom: 0;
+        }
+
+        .ant-table-thead > tr > th,
+        .ant-table-tbody > tr > td {
+            border-right: 1px solid #2d2e38;
+            border-bottom: 1px solid #2d2e38;
+        }
+    }
+}
+
+/* --------------------------------------------
+13、Drawer 抽屉
+---------------------------------------------*/
+.ant-drawer {
+    .ant-drawer-mask {
+        backdrop-filter: blur(5px);
+    }
+
+    .ant-drawer-content-wrapper {
+        .ant-drawer-content {
+            overflow: hidden;
+            background: linear-gradient(180deg, #303750 0%, #131930);
+
+            .ant-drawer-body {
+                padding: 0;
+                height: 100%;
+            }
+        }
+    }
+}
+
+/* --------------------------------------------
+14、InputNumber 数字输入框
+---------------------------------------------*/
+.ant-input-number {
+    background-color: transparent;
+    border: 1px solid #5e77b8;
+    color: #fff;
+
+    .ant-input-number-handler-wrap {
+        background-color: transparent;
+        border-left: 1px solid transparent;
+
+        .ant-input-number-handler {
+            .anticon {
+                color: #40a9ff;
+            }
+        }
+
+        .ant-input-number-handler-down {
+            border-top: 1px solid transparent;
+        }
+    }
+}
+
+/* --------------------------------------------
+15、Checkbox 多选框
+---------------------------------------------*/
+.ant-checkbox-wrapper {
+    color: #fff;
+    line-height: 20px;
+    margin-bottom: 8px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* --------------------------------------------
+16、Message 全局提示
+---------------------------------------------*/
+.ant-message {
+    z-index: 1110;
+}

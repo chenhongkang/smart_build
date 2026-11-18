@@ -1,0 +1,262 @@
+{
+    "name": "events",
+    "displayName": "交互事件列表",
+    "type": "array",
+    "value": [],
+    "template": [
+        {
+            "name": "itemInfo",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "action",
+                    "displayName": "",
+                    "value": "map",
+                    "className": "w100",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "地图",
+                            "value": "map"
+                        }
+                    ]
+                },
+                {
+                    "name": "eventNameLabel",
+                    "displayName": "交互名称",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "eventName",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-input"
+                }
+            ]
+        },
+        {
+            "name": "itemEvents",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "eventLabel",
+                    "displayName": "触发事件",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "event",
+                    "displayName": "",
+                    "value": "click",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "单击",
+                            "value": "click"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "itemMap",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "map"
+                ]
+            },
+            "value": [
+                {
+                    "name": "layerDownstreamTypeLabel",
+                    "displayName": "下游类型",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "layerDownstreamType",
+                    "displayName": "",
+                    "value": "infoWindow",
+                    "className": "w70",
+                    "type": "w-select",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "信息框",
+                            "value": "infoWindow"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "itemInfoWindow",
+            "displayName": "",
+            "warp": "w-item",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "relation": {
+                "$&&": [
+                    "infoWindow",
+                    "map"
+                ]
+            },
+            "value": [
+                {
+                    "name": "infoWindowStyle",
+                    "displayName": "信息框样式",
+                    "value": "",
+                    "type": "w-info-window-style",
+                    "config": {
+                        "component": null,
+                        "componentName": "",
+                        "style": null
+                    }
+                },
+                {
+                    "name": "inforwindowOffsetLabel",
+                    "displayName": "偏移位置",
+                    "type": "w-label"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "X",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -1000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "Y",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -1000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "点击自动定位",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "parameter",
+            "displayName": "数据映射",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "mappingEnable",
+                    "displayName": "",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "mapping",
+                    "displayName": "数据映射",
+                    "language": "json",
+                    "value": "",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "converter",
+            "displayName": "参数转换器",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "converterEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "converterContent",
+                    "displayName": "参数转换器",
+                    "language": "javascript",
+                    "value": "function converter(data) { \nreturn data; \n}",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "logic",
+            "displayName": "逻辑处理",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "logicEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "logicContent",
+                    "displayName": "逻辑处理",
+                    "language": "javascript",
+                    "value": "",
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "100px"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

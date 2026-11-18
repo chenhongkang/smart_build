@@ -1,0 +1,346 @@
+{
+    "base": {
+        "moduleName": "LineAmap",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "高德线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "线",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "general",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "可见层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "最小可见级别",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "最大可见级别",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "线样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "lineStyleLabel",
+                    "displayName": "样式",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "strokeStyle",
+                    "displayName": "样式",
+                    "value": "solid",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "——————————————",
+                            "value": "solid"
+                        },
+                        {
+                            "name": "————\u00a0\u00a0\u00a0\u00a0————\u00a0\u00a0\u00a0\u00a0————",
+                            "value": "dash"
+                        }
+                    ]
+                },
+                {
+                    "name": "widthLabel",
+                    "displayName": "宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "线粗细值",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "lineStyleTypeLabel",
+                    "displayName": "颜色类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineStyleType",
+                    "displayName": "lineStyleType",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "统一颜色",
+                            "value": "default"
+                        },
+                        {
+                            "name": "条件分色",
+                            "value": "condition"
+                        }
+                    ]
+                },
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionFieldLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionField",
+                    "displayName": "conditionField",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionStyles",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "valueLabel",
+                                    "displayName": "参数值",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "value",
+                                    "displayName": "value",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "lineConditionColorLabel",
+                                    "displayName": "线条颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "lineConditionColor",
+                                    "displayName": "lineConditionColor",
+                                    "value": "#00CFFF59",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    }
+                                },
+                                {
+                                    "name": "lineConditionSelectColorLabel",
+                                    "displayName": "选中颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "lineConditionSelectColor",
+                                    "displayName": "lineConditionSelectColor",
+                                    "value": "#00CFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "showArrowLabel",
+                    "displayName": "显示箭头",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "showArrow",
+                    "displayName": "显示箭头",
+                    "value": "false",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "show",
+                            "text": "显示",
+                            "value": "true"
+                        },
+                        {
+                            "name": "hide",
+                            "text": "不显示",
+                            "value": "false"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "selectedStyle",
+            "displayName": "选中效果",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "selectedLineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "selectedLineColor",
+                    "displayName": "颜色",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ],
+            "relation": {
+                "$&&": [
+                    "default"
+                ]
+            }
+        },
+        {
+            "name": "other",
+            "displayName": "高级配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "config",
+                    "displayName": "其他参数",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

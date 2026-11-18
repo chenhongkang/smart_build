@@ -1,0 +1,360 @@
+{
+    "base": {
+        "moduleName": "PoiSearchXZ2d",
+        "version": "v0.0.1",
+        "developer": "耿振坤",
+        "moduleText": "玄藏地图兴趣点搜索"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "兴趣点搜索",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "base",
+            "displayName": "基础配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "relativePosLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "relativePos",
+                    "displayName": "relativePos",
+                    "value": "rightTop",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "左上角",
+                            "value": "leftTop"
+                        },
+                        {
+                            "name": "右上角",
+                            "value": "rightTop"
+                        },
+                        {
+                            "name": "左下角",
+                            "value": "leftBottom"
+                        },
+                        {
+                            "name": "右下角",
+                            "value": "rightBottom"
+                        }
+                    ]
+                },
+                {
+                    "name": "panelsizeLabel",
+                    "displayName": "尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "panelsize",
+                    "displayName": "panelsize",
+                    "value": "normal",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "标准",
+                            "value": "normal"
+                        },
+                        {
+                            "name": "小",
+                            "value": "mini"
+                        }
+                    ]
+                },                
+                {
+                    "name": "backgroundColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "backgroundColor",
+                    "displayName": "",
+                    "value": "#FFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },                
+                {
+                    "name": "fontColorLabel",
+                    "displayName": "字体颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fontColor",
+                    "displayName": "",
+                    "value": "#235",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "positionLabel",
+                    "displayName": "坐标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w20 mtop20"
+                },
+                {
+                    "name": "xoffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "yoffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "sizeLabel",
+                    "displayName": "最大高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "maxHeight",
+                    "displayName": "",
+                    "value": 728,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 200,
+                        "max": 1000,
+                        "suffix": "px"
+                    }
+                },
+                {
+                    "name": "limitCountLable",
+                    "displayName": "每页数量",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "limitCount",
+                    "displayName": "",
+                    "value": 6,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 2,
+                        "max": 20
+                    }
+                },
+                {
+                    "name": "showPopLabel",
+                    "displayName": "展示弹框",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "showPop",
+                    "displayName": "showPop",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "poiResultConfig",
+            "displayName": "搜索结果展示配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "resultTagLabel",
+                    "displayName": "标签配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "resultTagEnable",
+                    "displayName": "resultTagEnable",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "resultTagFieldLabel",
+                    "displayName": "匹配字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "resultTagField",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "resultTagTextSizeLabel",
+                    "displayName": "字体大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "resultTagTextSize",
+                    "displayName": "",
+                    "value": 12,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 40
+                    }
+                },
+                {
+                    "name": "resultTagTextColorLabel",
+                    "displayName": "字体颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "resultTagTextColor",
+                    "displayName": "",
+                    "value": "#FFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "resultTagBgColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "resultTagBgColor",
+                    "displayName": "",
+                    "value": "#0CC2F9",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "poiTypeConfig",
+            "displayName": "兴趣点配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "clickResultsClosePanelEnable",
+                    "displayName": "点击查询结果关闭面板",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "autoFoldEnable",
+                    "displayName": "搜索栏自动收起",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "customScheme",
+                    "displayName": "",
+                    "value": [],
+                    "type": "w-poi-config-table"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "dataSourceType": 1,
+                        "concateAddressName": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

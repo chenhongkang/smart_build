@@ -1,0 +1,389 @@
+{
+    "base": {
+        "moduleName": "MaskLayerXZ2d",
+        "version": "0.0.1",
+        "developer": "qiujin",
+        "moduleText": "遮罩图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "遮罩图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "dataWayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "dataWay",
+                    "displayName": "",
+                    "value": "panel",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "usage",
+                            "text": "图层用途",
+                            "value": "usage"
+                        },
+                        {
+                            "name": "panel",
+                            "text": "数据面板",
+                            "value": "panel"
+                        }
+                    ],
+                    "needRelation": true
+                },
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "usage"
+                        ]
+                    }
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "options": [],
+                    "relation": {
+                        "$&&": [
+                            "usage"
+                        ]
+                    }
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "zoomParamsTypeLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "缩放参数",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomParamsType",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "styleType",
+                    "value": "auto",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "自动计算",
+                            "value": "auto"
+                        },
+                        {
+                            "name": "手动设定",
+                            "value": "manual"
+                        }
+                    ]
+                },
+                {
+                    "name": "zoomLevelLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "缩放层级",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w44",
+                    "relation": {
+                        "$&&": [
+                            "manual"
+                        ]
+                    }
+                },
+                {
+                    "name": "zoomLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 12,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    },
+                    "relation": {
+                        "$&&": [
+                            "manual"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "defaultStyle",
+            "displayName": "默认样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "expandLabel",
+                    "displayName": "遮罩范围",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "expand",
+                    "displayName": "",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "gridStyleLabel",
+                    "displayName": "遮罩样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "isFillLabel",
+                    "displayName": "有无填充",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "isFill",
+                    "displayName": "isFill",
+                    "value": "1",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "有",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "无",
+                            "value": "0"
+                        }
+                    ]
+                },
+                {
+                    "name": "gridFillStyleLabel",
+                    "displayName": "填充类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "gridFillStyle",
+                    "displayName": "填充类型",
+                    "value": "solid",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "纯色填充",
+                            "displayName": "纯色填充",
+                            "value": "solid"
+                        },
+                        {
+                            "name": "网格",
+                            "displayName": "网格",
+                            "value": "cross"
+                        },
+                        {
+                            "name": "斜网格",
+                            "displayName": "斜网格",
+                            "value": "diagonal-cross"
+                        },
+                        {
+                            "name": "左斜线",
+                            "displayName": "左斜线",
+                            "value": "backward-diagonal"
+                        },
+                        {
+                            "name": "右斜线",
+                            "displayName": "右斜线",
+                            "value": "forward-diagonal"
+                        },
+                        {
+                            "name": "竖线",
+                            "displayName": "竖线",
+                            "value": "vertical"
+                        },
+                        {
+                            "name": "横线",
+                            "displayName": "横线",
+                            "value": "horizontal"
+                        }
+                    ]
+                },
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "填充颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "",
+                    "value": "#ffffffff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "outlineStyleLabel",
+                    "displayName": "边框类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineStyle",
+                    "displayName": "边框类型",
+                    "value": "solid",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "——————————————",
+                            "value": "solid"
+                        },
+                        {
+                            "name": "————    ————    ————",
+                            "value": "dash"
+                        },
+                        {
+                            "name": "——    .    ——    .    ——",
+                            "value": "dash-dot"
+                        },
+                        {
+                            "name": ".    .    .    .    .    .    .    .    .    .    .    .",
+                            "value": "dot"
+                        },
+                        {
+                            "name": "——————    ——————",
+                            "value": "long-dash"
+                        },
+                        {
+                            "name": "——————    .    ——————    .",
+                            "value": "long-dash-dot"
+                        },
+                        {
+                            "name": "——————    .    .    ——————    .    .",
+                            "value": "long-dash-dot-dot"
+                        },
+                        {
+                            "name": "——  ——  ——  ——  ——  ——  ——",
+                            "value": "short-dash"
+                        },
+                        {
+                            "name": "——  .  ——  .  ——  .  ——  .  ——  .",
+                            "value": "short-dash-dot"
+                        },
+                        {
+                            "name": "——  .  .  ——  .  .  ——  .  .  ——  .  .",
+                            "value": "short-dash-dot-dot"
+                        },
+                        {
+                            "name": ".  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .",
+                            "value": "short-dot"
+                        }
+                    ]
+                },
+                {
+                    "name": "strokeLabel",
+                    "displayName": "边框颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "strokeColor",
+                    "displayName": "",
+                    "value": "#50d3e3ff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "outlineWidthLabel",
+                    "displayName": "边框宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineWidth",
+                    "displayName": "边框宽度",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "高级配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "config",
+                    "displayName": "其他参数",
+                    "language": "json",
+                    "value": {
+                        "preMark": true,
+                        "keyField": "",
+                        "ids": "",
+                        "where": []
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

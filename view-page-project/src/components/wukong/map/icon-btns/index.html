@@ -1,0 +1,10 @@
+<div class="wukong-icon-btns" :class="data.config?.align">
+    <template v-if="data"></template>
+    <div :class="['icon-btn', {'active': data.value === item.value}]" v-for="(item, index) in data?.options"
+        :key="`${item.name}-${index}`" v-show-tootip="data.isShowTitle?item.name:''" @click="onClick(item)">
+        <em :class="['iconfont', item.value, data.config?.size]"></em>
+        <span v-if="data.isShowName">{{item.displayName}}</span>
+    </div>
+    <slot class="icon-content"></slot>
+    </template>
+</div>

@@ -1,0 +1,39 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "strict": true,
+        "jsx": "preserve",
+        "importHelpers": true,
+        "moduleResolution": "node",
+        "experimentalDecorators": true,
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "resolveJsonModule": true,
+        "sourceMap": true,
+        "baseUrl": ".",
+        "types": ["webpack-env"],
+        "paths": {
+            "*": ["@types/*"],
+            "@/*": ["src/*"]
+        },
+        "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
+    },
+    "include": [
+        "@types/*.ts",
+        "src/main.ts",
+        "src/router/**/*.ts",
+        "src/views/view/**/*.ts",
+        "src/views/login2/**/*.ts",
+        "src/common/**/*.ts",
+        "src/store/**/*.ts",
+        "src/components/ai-container/**/*.ts",
+        "src/components/check/**/*.ts",
+        "src/components/drag-resize-group/**/*.ts",
+        "src/components/popup/**/*.ts",
+        "src/assets/**/*.ts",
+        "src/**/*.d.ts"
+    ],
+    "exclude": ["node_modules"]
+}

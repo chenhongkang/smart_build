@@ -1,0 +1,17 @@
+<div class="heat-map-legend" :style="{left: `${offsetX || 0}px`,top: `${offsetY || 0}px`}">
+    <div class="text">热力值</div>
+    <div class="color-legend" :style="style">
+        <div class="low" :style="{color:color}">
+            <div class="tri" :style="{borderTop: `10px solid ${color}`}"></div>
+            <span>低</span>
+        </div>
+        <div class="mid" :style="{color:colorMid}">
+            <div class="tri" :style="{borderTop: `10px solid ${colorMid}`}"></div>
+            <span>中</span>
+        </div>
+        <div class="high" :style="{color:colorEnd}">
+            <div class="tri" :style="{borderTop: `10px solid ${colorEnd}`}"></div>
+            <span>高</span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 12" class="design-iconfont">
+  <defs>
+    <linearGradient x1="50%" y1="0%" x2="50%" y2="99.8987585%" id="gqnb4szqr__h6sqlng6za">
+      <stop stop-color="#FFF" offset="0%"/>
+      <stop stop-color="#7D7D7D" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <path transform="matrix(1 0 0 -1 -1020 91)" d="M1030 79L1040 91 1020 91z" fill="url(#gqnb4szqr__h6sqlng6za)" fill-rule="evenodd"/>
+</svg>

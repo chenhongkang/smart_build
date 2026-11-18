@@ -1,0 +1,56 @@
+{
+    "base": {
+        "moduleName": "PathPlanning",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "webgl路径规划"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "路径规划",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "startPoint": {
+                            "lon": 114.302467,
+                            "lat": 30.544649
+                        },
+                        "endPoint": {
+                            "lon": 114.341548,
+                            "lat": 30.546134
+                        },
+                        "pathType": "riding",
+                        "primitiveSetting": {
+                            "lineWidth": 4,
+                            "lineColorString": "rgb(0,252,130)",
+                            "heightOffset": 6
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

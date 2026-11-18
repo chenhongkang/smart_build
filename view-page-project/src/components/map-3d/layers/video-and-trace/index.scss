@@ -1,0 +1,18 @@
+.xk-trace-video {
+    position: absolute;
+    z-index: 12;
+
+    .xk-trace-mask {
+        @include flex(row, center, center);
+        @include absolute(0, 0, 0, 0);
+        @include size;
+        z-index: 130;
+        background-color: rgba($color: #000000, $alpha: 0.8);
+
+        .custom-img {
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+    }
+}

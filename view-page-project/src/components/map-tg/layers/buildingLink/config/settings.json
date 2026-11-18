@@ -1,0 +1,53 @@
+{
+    "base": {
+        "moduleName": "WayPoint3D",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "指点飞行图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "指点飞行图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "serverUrl": "http://127.0.0.1:8080/cloudapi",
+                        "tokenOpt": {
+                            "url": "http://127.0.0.1:8080",
+                            "username": "adminxk",
+                            "password": ""
+                        },
+                        "pathOpt": {
+                            "color": "rgb(255,255,0)",
+                            "width": 1,
+                            "dashLength": 5
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,314 @@
+{
+    "base": {
+        "moduleName": "GraphicPlayerXZ2d",
+        "version": "v0.0.1",
+        "developer": "qyf",
+        "moduleText": "案卷点播放图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "案卷点播放图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "textStyle",
+            "displayName": "点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "styleList",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "playTagLabel",
+                                    "displayName": "点状态",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "playTag",
+                                    "displayName": "playTag",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "styleTypeLabel",
+                                    "displayName": "样式类型",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "styleType",
+                                    "displayName": "styleType",
+                                    "value": "color",
+                                    "type": "w-slider-buttons",
+                                    "className": "w70",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "颜色",
+                                            "value": "color"
+                                        },
+                                        {
+                                            "name": "图标",
+                                            "value": "image"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "symbolLabel",
+                                    "displayName": "点位样式",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "image"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "symbolUrl",
+                                    "displayName": "symbolUrl",
+                                    "value": "",
+                                    "type": "w-image-compositing",
+                                    "className": "w70",
+                                    "config": {
+                                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                                        "iconConfig": {
+                                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                                            "icon": "senior senior-yishangbao",
+                                            "iconColor": "#00FFFF",
+                                            "iconFamily": "senior",
+                                            "iconFontSize": "46",
+                                            "x": 65,
+                                            "y": 108
+                                        }
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "image"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "scaleLabel",
+                                    "displayName": "显示比例",
+                                    "type": "w-label",
+                                    "className": "w30 mtop20",
+                                    "relation": {
+                                        "$&&": [
+                                            "image"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "scale",
+                                    "displayName": "scale",
+                                    "value": 1,
+                                    "type": "w-input-number",
+                                    "className": "w70 mtop20",
+                                    "config": {
+                                        "min": 0.01,
+                                        "max": 1000,
+                                        "suffix": "倍"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "image"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "fillColorLabel",
+                                    "displayName": "颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "fillColor",
+                                    "displayName": "fillColor",
+                                    "value": "#00ff00ff",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "outlineColorLabel",
+                                    "displayName": "边框颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "outlineColor",
+                                    "displayName": "outlineColor",
+                                    "value": "#00ff00ff",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "outlineWidthLabel",
+                                    "displayName": "边框宽度",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "outlineWidth",
+                                    "displayName": "outlineWidth",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "max": 100
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "pointSizeLabel",
+                                    "displayName": "点大小",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "pointSize",
+                                    "displayName": "",
+                                    "value": 8,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 1,
+                                        "max": 100
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "color"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "开启时视角自动聚焦到该图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "keyIdFiled": "OBJECTID",
+                        "zoom": 1.5,
+                        "layerLoadingEnable": true,
+                        "statusDescribe": {
+                            "report": {
+                                "status": "report",
+                                "timeFields": "createTime",
+                                "nextTimeFields": "archiveTime"
+                            },
+                            "archive": {
+                                "status": "archive",
+                                "timeFields": "archiveTime"
+                            },
+                            "all": {
+                                "status": "report,archive",
+                                "timeFields": "createTime,archiveTime"
+                            }
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

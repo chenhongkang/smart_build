@@ -1,0 +1,140 @@
+{
+    "base": {
+        "moduleName": "WallAmap",
+        "version": "v0.0.1",
+        "developer": "杨忠",
+        "moduleText": "电子围栏图层",
+        "updateContent": ""
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "电子围栏图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "wallStyle",
+            "displayName": "样式配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，打开图层时缩放到全局视角",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "wallHeightLabel",
+                    "displayName": "围栏高度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "wallHeight",
+                    "displayName": "",
+                    "value": 500,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.01,
+                        "max": 100000,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "bottomColorLabel",
+                    "displayName": "围栏底部颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bottomColor",
+                    "displayName": "bottomColor",
+                    "value": "#00C6DA",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "topColorLabel",
+                    "displayName": "围栏顶部颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "topColor",
+                    "displayName": "topColor",
+                    "value": "#00FFFF00",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+<article class="layer-menu-3-legend" v-if="showFlag">
+    <section class="legend-title">{{currentData.name}}图例</section>
+    <section class="legend-container">
+        <section class="legend-item" v-for="item in currentData.data">
+            <div class="legend-icon">
+                <img :src="item.img" alt="">
+            </div>
+            <div class="legend-name">{{item.name}}</div>
+        </section>
+    </section>
+</article>

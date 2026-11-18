@@ -1,0 +1,83 @@
+{
+    "base": {
+        "moduleName": "MigrationLineWebGL",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "webgl迁徙线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "迁徙线图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo rowH",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "clear": true,
+                        "options": {
+                            "flowPeriod": 10,
+                            "showAnnotation": false,
+                            "intensity": 1.0,
+                            "glowPower": 0,
+                            "flowDifferentTime":false,
+                            "isBezierCurve":true
+                        },
+                        "infoOpts":{"default":{
+                            "lineImage": "e.png",
+                            "disableCircleEffect": false,
+                            "startCircleShow": true,
+                            "endCircleShow": true,
+                            "startCircleRadius": 40,
+                            "endCircleRadius": 40,
+                            "startCircleColor": "rgb(1, 222, 241)",
+                            "endCircleColor": "rgb(225, 225, 0)",
+                            "lineBloom": true,
+                            "bloomIntensity": 3,
+                            "bloomBlendMode": "mix",
+                            "flowPeriod": 5,
+                            "lineWidth": 10,
+                            "lineHeight": 0.15
+                            
+                        }}
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

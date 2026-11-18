@@ -1,0 +1,83 @@
+<a-modal :visible="visible" class="infowindow-config" :width="1100" title="信息框内容" :footer="null" @ok="handleOk"
+    @cancel="handleCancel">
+    <div :class="moduleInfo?.infoWindowData ? 'response' : 'response-old'">
+        <DataSetting v-if="moduleInfo?.infoWindowData" :isShow="visible" :moduleInfo="moduleInfo"
+            :response="responseResult" />
+        <template v-else>
+            <p>当前数据源返回结果</p>
+            <w-editor :info="jsonInfo" />
+        </template>
+    </div>
+    <div class="config" ref="infoConfig">
+        <p>展示内容配置</p>
+        <w-table class="infowindow-config-table" style="border: 1px solid #393f4e;" :columns="columns" :data="cloneData"
+            :maxHeight="540">
+            <template slot-scope="{ row, column, index }" slot="text">
+                <w-input class="input" placeholder="请输入..." :info="inputData(row.text)" :isHandleInputEmit="true"
+                    @change="(item) => onTextInputChange(item,row)" />
+            </template>
+            <template slot-scope="{ row, column, index }" slot="value">
+                <w-input v-if="row.name !== 'button' " class="input" placeholder="请输入..." :info="inputData(row.value)"
+                    :isHandleInputEmit="true" @change="(item) => onValueInputChange(item,row)" />
+            </template>
+            <template slot-scope="{ row, column, index }" slot="style">
+                <p class="p-css-config">
+                    <a-tooltip placement="bottom" :destroyTooltipOnHide="true">
+                        <template slot="title">
+                            <span v-if="['title', 'image'].includes(row?.name)">该字段不支持该功能</span>
+                            <pre v-else-if="row.style"><code>{{getJsonStr(row.style)}}</code></pre>
+                        </template>
+                        <span class="btn-css-config"
+                            @click.stop="onCssConfig(row, index, ['title', 'image'].includes(row?.name))">
+                            点击配置
+                        </span>
+                    </a-tooltip>
+                </p>
+                <w-editor v-if="curRowName === row.name && curRowIdx === index && styleShow" class="editor"
+                    :isClose="true" @close="(item)=>onEditorClosse(item,row)" :full="true"
+                    :info="customStyle(row.style)" @change="(item)=>onEditorChange(item,row)" />
+            </template>
+            <template slot-scope="{ row, column, index }" slot="styleFn">
+                <p class="p-css-config">
+                    <a-tooltip placement="bottom" :destroyTooltipOnHide="true">
+                        <template slot="title">
+                            <span v-if="['title', 'image'].includes(row?.name)">该字段不支持该功能</span>
+                            <pre v-else-if="row.styleFn"><code>{{getJsonStr(row.styleFn)}}</code></pre>
+                        </template>
+                        <span class="btn-css-config"
+                            @click.stop="onCssFnConfig(row, index, ['title', 'image'].includes(row?.name))">
+                            点击配置
+                        </span>
+                    </a-tooltip>
+                </p>
+                <w-editor v-if="curRowName === row.name && curRowIdx === index && styleFnShow" class="editor"
+                    :isClose="true" @close="(item)=>onEditorFnClosse(item,row)" :full="true"
+                    :info="customFnStyle(row.styleFn)" @change="(item)=>onEditorFnChange(item,row)" />
+            </template>
+            <template slot-scope="{ row, column, index }" slot="type">
+                <w-select class="select" :info="selectTypeData(row.type)"
+                    @change="(item)=>onSelectTypeChange(item,row)" />
+            </template>
+            <template slot-scope="{ row, column, index }" slot="action">
+                <ul class="action">
+                    <li :class="action.name" v-for="(action,idx) in tableAction(row)"
+                        @click.stop="handleAction(row,index,action.name)" :key="`${row.name}-${action.name}-${idx}`">
+                        {{action.text}}
+                    </li>
+                </ul>
+                <InteractionSetting v-if="curRowName === row.name && curRowIdx === index" v-model="drawerVisible"
+                    :interactionList="row.config?.interaction?.value" :pageType="pageType"
+                    :pageProjectInfo="pageProjectInfo" :moduleInfo="moduleInfo" :layers="layers" :modules="modules"
+                    :mapBase="mapBase" :groupId="groupId" @interaction-change="(para) => onInteractionChange(para,row)"
+                    :getCurInteraction="getCurInteraction" :curInfoWindowId="row.id || curRowIdx"
+                    :infoWindowName="infoWindowName" :eventName="eventName" />
+            </template>
+        </w-table>
+    </div>
+    <div class="buttons">
+        <a-button @click="handleCancel">取消</a-button>
+        <a-button type="primary" @click="handleOk">确定</a-button>
+    </div>
+    <Templates class="infowindow-popup-template" :eventName="eventName" :info="{ isView: false }"
+        v-if="isShowPopupTemplate" />
+</a-modal>

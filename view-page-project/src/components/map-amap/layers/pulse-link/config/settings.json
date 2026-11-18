@@ -1,0 +1,472 @@
+{
+    "base": {
+        "moduleName": "PulseLinkAMap",
+        "version": "v0.0.1",
+        "moduleText": "高德连接飞线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "连接飞线",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "commonSettings",
+            "displayName": "基础配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "opacityLabel",
+                    "displayName": "透明度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "opacity",
+                    "displayName": "opacity",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "step": 0.1,
+                        "min": 0,
+                        "max": 1
+                    }
+                },
+                {
+                    "name": "depth",
+                    "displayName": "深度检测",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "maxHeightScaleLabel",
+                    "displayName": "最大高度比例",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "maxHeightScale",
+                    "displayName": "altitude",
+                    "value": 0.5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "step": 0.1,
+                        "min": 0.01,
+                        "max": 1
+                    }
+                },
+                {
+                    "name": "smoothStepsLabel",
+                    "displayName": "平滑步数",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "smoothSteps",
+                    "displayName": "smoothSteps",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "step": 1,
+                        "min": 1,
+                        "max": 1000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "样式配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "startWidthLabel",
+                    "displayName": "起点宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "startWidth",
+                    "displayName": "endWidth",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "endWidthLabel",
+                    "displayName": "终点宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "endWidth",
+                    "displayName": "endWidth",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "heightKeyLabel",
+                    "displayName": "高度字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "heightKey",
+                    "displayName": "heightKey",
+                    "value": "height",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "lineStyleTypeLabel",
+                    "displayName": "颜色类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineStyleType",
+                    "displayName": "lineStyleType",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "渐变颜色",
+                            "value": "default"
+                        },
+                        {
+                            "name": "条件分色",
+                            "value": "condition"
+                        }
+                    ]
+                },
+                {
+                    "name": "customScheme",
+                    "displayName": "",
+                    "value": [
+                        {
+                            "name": 1,
+                            "lineColor": "#F5A623"
+                        }
+                    ],
+                    "type": "w-custom-color",
+                    "props": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "序号",
+                                "width": 40
+                            },
+                            {
+                                "key": "lineColor",
+                                "title": "颜色",
+                                "slot": "color",
+                                "slotIndex": [],
+                                "width": 100
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": [],
+                                "width": 40
+                            }
+                        ]
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "styleKeyLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "styleKey",
+                    "displayName": "styleKey",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionStyles",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "valueLabel",
+                                    "displayName": "参数值",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "value",
+                                    "displayName": "value",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "conditionCustomScheme",
+                                    "displayName": "",
+                                    "value": [
+                                        {
+                                            "name": 1,
+                                            "lineColor": "#F5A623"
+                                        }
+                                    ],
+                                    "type": "w-custom-color",
+                                    "props": {
+                                        "column": [
+                                            {
+                                                "key": "name",
+                                                "title": "序号",
+                                                "width": 40
+                                            },
+                                            {
+                                                "key": "lineColor",
+                                                "title": "颜色",
+                                                "slot": "color",
+                                                "slotIndex": [],
+                                                "width": 100
+                                            },
+                                            {
+                                                "key": "action",
+                                                "title": "操作",
+                                                "slot": "action",
+                                                "slotIndex": [],
+                                                "width": 40
+                                            }
+                                        ]
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "default"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "pulseSetting",
+            "displayName": "脉冲动画",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableAnimation",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "speedLabel",
+                    "displayName": "脉冲速度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "speed",
+                    "displayName": "speed",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 10,
+                        "max": 300000
+                    }
+                },
+                {
+                    "name": "headColorLabel",
+                    "displayName": "头部颜色",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w30"
+                },
+                {
+                    "name": "headColor",
+                    "displayName": "headColor",
+                    "value": "#f8e71cff",
+                    "type": "w-color-picker",
+                    "className": "w44",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "trailColorLabel",
+                    "displayName": "尾部颜色",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w30"
+                },
+                {
+                    "name": "trailColor",
+                    "displayName": "trailColor",
+                    "value": "#000000ff",
+                    "type": "w-color-picker",
+                    "className": "w44",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "flowLengthLabel",
+                    "displayName": "脉冲长度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "flowLength",
+                    "displayName": "flowLength",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 10,
+                        "max": 300000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其他配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "最大层级",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "maxZoom",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "最小层级",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "minZoom",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 30
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

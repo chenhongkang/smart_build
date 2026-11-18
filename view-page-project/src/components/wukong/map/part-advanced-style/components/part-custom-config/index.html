@@ -1,0 +1,28 @@
+<div class="part-custom-config">
+    <div class="part-tree">
+        <div class="part-tree-content">
+            <PartsTree :getResponse="getResponse" :customPartsConfig="customPartsConfig" :mapId="mapId"
+                @select="onSelectPart" ref="partsTree" />
+        </div>
+    </div>
+    <div class="config-content">
+        <div class="wukong-part-default-config">
+            <ModuleStyleSettings v-if="part.subUniqueCode" :info="partsConfig[part.subUniqueCode]"
+                :showOperationBtns="false" @change="onPartConfigChange" :key="part.subUniqueCode" />
+        </div>
+        <div class="point-img-preview" v-if="part.geomType === 1">
+            <img alt="点部件图标" :src="pointImg" :style="imgStyle" />
+        </div>
+        <div v-if="part.subUniqueCode" class="reset">
+            <template v-if="isConfigChanged">
+                <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消" @confirm="onResetConfig()">
+                    <div :class="['reset-btn',{'active':isConfigChanged, 'disabled':!part.subUniqueCode}]"><em
+                            class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+                </a-popconfirm>
+            </template>
+            <template v-else>
+                <div class="reset-btn"><span class="iconfont icon-chongzhi"></span><span>恢复默认样式</span></div>
+            </template>
+        </div>
+    </div>
+</div>

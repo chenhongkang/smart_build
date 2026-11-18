@@ -1,0 +1,8 @@
+.layer-menu-4-multiple-selection-bg {
+    @include absolute;
+    @include size;
+    background: rgba(29, 35, 36, 0.89);
+    border: 0 solid #e0e0e0;
+    box-shadow: 0 0 5px 0 rgba(51, 218, 255, 0.93);
+    z-index: -1;
+}

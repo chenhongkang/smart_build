@@ -1,0 +1,125 @@
+{
+    "base": {
+        "moduleName": "TimeSettingTG",
+        "version": "v0.0.1",
+        "developer": "耿振坤",
+        "moduleText": "光影时间设置图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "光影时间设置",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "backGroundColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "backGroundColor",
+                    "displayName": "填充色",
+                    "value": "#1D1B1B99",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "timeSettingLabel",
+                    "displayName": "时间面板位置",
+                    "type": "w-label",
+                    "className": "w44",
+                    "relation": {
+                        "$&&": ["show"]
+                    }
+                },
+                {
+                    "name": "timePanelX",
+                    "displayName": "timePanelX",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "X"
+                    },
+                    "relation": {
+                        "$&&": ["show"]
+                    }
+                },
+                {
+                    "name": "timePanelY",
+                    "displayName": "timePanelY",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "Y"
+                    },
+                    "relation": {
+                        "$&&": ["show"]
+                    }
+                },
+                {
+                    "name": "durationLabel",
+                    "displayName": "切换时间",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "duration",
+                    "displayName": "duration",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "s"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

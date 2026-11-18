@@ -1,0 +1,520 @@
+%wk-animation-custom-base {
+    animation-duration: var(--animate-duration, 1s);
+    animation-fill-mode: both;
+    animation-iteration-count: 1;
+}
+
+.wk-animation-custom {
+    @extend %wk-animation-custom-base;
+}
+
+.wk-animation-wipe-in,
+.wk-animation-wipe-out,
+.wk-animation-blinds-in,
+.wk-animation-blinds-out,
+.wk-animation-ripple-in,
+.wk-animation-ripple-out,
+.wk-animation-dissolve-in,
+.wk-animation-dissolve-out,
+.wk-animation-cross-in,
+.wk-animation-cross-out,
+.wk-animation-lines-in,
+.wk-animation-lines-out {
+    @extend %wk-animation-custom-base;
+    will-change: clip-path, opacity, transform, mask-position, -webkit-mask-position, filter;
+}
+
+.view-item-layers.wk-animation-suspended {
+    animation: none !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    -webkit-mask-size: initial !important;
+    mask-size: initial !important;
+    -webkit-mask-position: initial !important;
+    mask-position: initial !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+.wk-animation-wipe-in {
+    animation-name: wk-wipe-in;
+}
+
+.wk-animation-wipe-out {
+    animation-name: wk-wipe-out;
+}
+
+.wk-animation-blinds-in {
+    animation-name: wk-blinds-in-fallback;
+}
+
+.wk-animation-blinds-out {
+    animation-name: wk-blinds-out-fallback;
+}
+
+.wk-animation-ripple-in {
+    animation-name: wk-ripple-in;
+}
+
+.wk-animation-ripple-out {
+    animation-name: wk-ripple-out;
+}
+
+.wk-animation-dissolve-in {
+    animation-name: wk-dissolve-in-fallback;
+}
+
+.wk-animation-dissolve-out {
+    animation-name: wk-dissolve-out-fallback;
+}
+
+.wk-animation-cross-in {
+    animation-name: wk-cross-in;
+}
+
+.wk-animation-cross-out {
+    animation-name: wk-cross-out;
+}
+
+.wk-animation-lines-in {
+    animation-name: wk-lines-in-fallback;
+}
+
+.wk-animation-lines-out {
+    animation-name: wk-lines-out-fallback;
+}
+
+.animate__rotateIn,
+.wk-animation-fan-in {
+    animation-name: wk-fan-in !important;
+}
+
+.animate__rotateOut,
+.wk-animation-fan-out {
+    animation-name: wk-fan-out !important;
+}
+
+.animate__zoomIn,
+.animate__zoomOut,
+.wk-animation-box-in,
+.wk-animation-box-out {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    will-change: clip-path, opacity, transform;
+}
+
+.animate__zoomIn,
+.wk-animation-box-in {
+    animation-name: wk-box-in-proxy !important;
+    clip-path: inset(0 0 0 0);
+}
+
+.animate__zoomOut,
+.wk-animation-box-out {
+    animation-name: wk-box-out-proxy !important;
+    clip-path: inset(0 0 0 0);
+}
+
+.animate__zoomIn::before,
+.animate__zoomOut::before,
+.wk-animation-box-in::before,
+.wk-animation-box-out::before {
+    content: none;
+}
+
+.animate__zoomIn::before,
+.wk-animation-box-in::before {
+    animation: wk-box-overlay-in var(--animate-duration, 1s) both;
+}
+
+.animate__zoomOut::before,
+.wk-animation-box-out::before {
+    animation: wk-box-overlay-out var(--animate-duration, 1s) both;
+}
+
+@keyframes wk-box-in-proxy {
+    0%   {
+        clip-path: inset(50% round 10% 50%);
+    }
+    100% {
+        clip-path: inset(0% round 0);
+    }
+}
+
+@keyframes wk-box-out-proxy {
+    0%   {
+        clip-path: inset(0% round 0);
+    }
+    100% {
+        clip-path: inset(50% round 10% 50%);
+    }
+}
+
+@keyframes wk-box-overlay-in {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    18% {
+        opacity: 1;
+        transform: scale(0.94);
+    }
+    36% {
+        opacity: 1;
+        transform: scale(0.8);
+    }
+    54% {
+        opacity: 1;
+        transform: scale(0.58);
+    }
+    72% {
+        opacity: 1;
+        transform: scale(0.34);
+    }
+    86% {
+        opacity: 0.98;
+        transform: scale(0.18);
+    }
+    94% {
+        opacity: 0.72;
+        transform: scale(0.08);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.03);
+    }
+}
+
+@keyframes wk-box-overlay-out {
+    from {
+        opacity: 0;
+        transform: scale(0.03);
+    }
+    6% {
+        opacity: 0.72;
+        transform: scale(0.08);
+    }
+    16% {
+        opacity: 0.98;
+        transform: scale(0.18);
+    }
+    32% {
+        opacity: 1;
+        transform: scale(0.34);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(0.58);
+    }
+    68% {
+        opacity: 1;
+        transform: scale(0.8);
+    }
+    84% {
+        opacity: 1;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes wk-fan-in {
+    0%   {
+        clip-path: polygon(50% 100%, 50% 0%, 0% 0%, 100% 0%, 50% 0%);
+    }
+    50% {
+        clip-path: polygon(50% 100%, 0% 0%, 0% 0%, 100% 0%, 100% 0%);
+    }
+    100% {
+        clip-path: polygon(50% 100%, 0% 100%, 0% 0%, 100% 0%, 100% 100%);
+    }
+}
+
+@keyframes wk-fan-out {
+    0%   {
+        clip-path: polygon(50% 100%, 0% 100%, 0% 0%, 100% 0%, 100% 100%);
+    }
+    50% {
+        clip-path: polygon(50% 100%, 0% 0%, 0% 0%, 100% 0%, 100% 0%);
+    }
+    100% {
+        clip-path: polygon(50% 100%, 50% 0%, 0% 0%, 100% 0%, 50% 0%);
+    }
+}
+
+@keyframes wk-wipe-in {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes wk-wipe-out {
+    from {
+        clip-path: inset(0 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 100%);
+    }
+}
+
+@keyframes wk-blinds-in-fallback {
+    from {
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 20%, 100% 20%, 100% 20%, 0 20%, 0 40%, 100% 40%, 100% 40%, 0 40%, 0 60%, 100% 60%, 100% 60%, 0 60%, 0 80%, 100% 80%, 100% 80%, 0 80%);
+    }
+    25% {
+        clip-path: polygon(0 0, 100% 0, 100% 14%, 0 14%, 0 20%, 100% 20%, 100% 34%, 0 34%, 0 40%, 100% 40%, 100% 54%, 0 54%, 0 60%, 100% 60%, 100% 74%, 0 74%, 0 80%, 100% 80%, 100% 94%, 0 94%);
+    }
+    55% {
+        clip-path: polygon(0 0, 100% 0, 100% 18.5%, 0 18.5%, 0 20%, 100% 20%, 100% 38.5%, 0 38.5%, 0 40%, 100% 40%, 100% 58.5%, 0 58.5%, 0 60%, 100% 60%, 100% 78.5%, 0 78.5%, 0 80%, 100% 80%, 100% 98.5%, 0 98.5%);
+    }
+    85% {
+        clip-path: polygon(0 0, 100% 0, 100% 19.6%, 0 19.6%, 0 20%, 100% 20%, 100% 39.6%, 0 39.6%, 0 40%, 100% 40%, 100% 59.6%, 0 59.6%, 0 60%, 100% 60%, 100% 79.6%, 0 79.6%, 0 80%, 100% 80%, 100% 99.6%, 0 99.6%);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%, 0 20%, 100% 20%, 100% 40%, 0 40%, 0 40%, 100% 40%, 100% 60%, 0 60%, 0 60%, 100% 60%, 100% 80%, 0 80%, 0 80%, 100% 80%, 100% 100%, 0 100%);
+    }
+}
+
+@keyframes wk-blinds-out-fallback {
+    from {
+        clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%, 0 20%, 100% 20%, 100% 40%, 0 40%, 0 40%, 100% 40%, 100% 60%, 0 60%, 0 60%, 100% 60%, 100% 80%, 0 80%, 0 80%, 100% 80%, 100% 100%, 0 100%);
+    }
+    25% {
+        clip-path: polygon(0 0, 100% 0, 100% 19.6%, 0 19.6%, 0 20%, 100% 20%, 100% 39.6%, 0 39.6%, 0 40%, 100% 40%, 100% 59.6%, 0 59.6%, 0 60%, 100% 60%, 100% 79.6%, 0 79.6%, 0 80%, 100% 80%, 100% 99.6%, 0 99.6%);
+    }
+    55% {
+        clip-path: polygon(0 0, 100% 0, 100% 18.5%, 0 18.5%, 0 20%, 100% 20%, 100% 38.5%, 0 38.5%, 0 40%, 100% 40%, 100% 58.5%, 0 58.5%, 0 60%, 100% 60%, 100% 78.5%, 0 78.5%, 0 80%, 100% 80%, 100% 98.5%, 0 98.5%);
+    }
+    85% {
+        clip-path: polygon(0 0, 100% 0, 100% 14%, 0 14%, 0 20%, 100% 20%, 100% 34%, 0 34%, 0 40%, 100% 40%, 100% 54%, 0 54%, 0 60%, 100% 60%, 100% 74%, 0 74%, 0 80%, 100% 80%, 100% 94%, 0 94%);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0, 0 20%, 100% 20%, 100% 20%, 0 20%, 0 40%, 100% 40%, 100% 40%, 0 40%, 0 60%, 100% 60%, 100% 60%, 0 60%, 0 80%, 100% 80%, 100% 80%, 0 80%);
+    }
+}
+
+@keyframes wk-ripple-in {
+    from {
+        clip-path: circle(0 at 50% 50%);
+    }
+    to {
+        clip-path: circle(150% at 50% 50%);
+    }
+}
+
+@keyframes wk-ripple-out {
+    from {
+        clip-path: circle(150% at 50% 50%);
+    }
+    to {
+        clip-path: circle(0 at 50% 50%);
+    }
+}
+
+@keyframes wk-cross-in {
+    0% {
+        clip-path: polygon(50% 20%, 50% 50%, 20% 50%, 50% 50%, 50% 80%, 50% 50%, 80% 50%, 50% 50%);
+    }
+    100% {
+        clip-path: polygon(50% 0%, 0% 0%, 0% 50%, 0% 100%, 50% 100%, 100% 100%, 100% 50%, 100% 0%);
+    }
+}
+
+@keyframes wk-cross-out {
+    0% {
+        clip-path: polygon(50% 0%, 0% 0%, 0% 50%, 0% 100%, 50% 100%, 100% 100%, 100% 50%, 100% 0%);
+    }
+    100% {
+        clip-path: polygon(50% 20%, 50% 50%, 20% 50%, 50% 50%, 50% 80%, 50% 50%, 80% 50%, 50% 50%);
+    }
+}
+
+@keyframes wk-dissolve-in-fallback {
+    from {
+        opacity: 0;
+        clip-path: inset(12% 12% 12% 12%);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        filter: blur(0);
+    }
+}
+
+@keyframes wk-dissolve-out-fallback {
+    from {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        filter: blur(0);
+    }
+    to {
+        opacity: 0;
+        clip-path: inset(12% 12% 12% 12%);
+        filter: blur(10px);
+    }
+}
+
+@keyframes wk-lines-in-fallback {
+    from {
+        opacity: 0;
+        clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 16%, 0 16%, 0 16%, 0 16%, 0 32%, 0 32%, 0 32%, 0 32%, 0 48%, 0 48%, 0 48%, 0 48%, 0 64%, 0 64%, 0 64%, 0 64%, 0 80%, 0 80%, 0 80%, 0 80%);
+    }
+    28% {
+        opacity: 0.68;
+        clip-path: polygon(0 0, 38% 0, 30% 16%, 0 16%, 0 16%, 52% 16%, 44% 32%, 0 32%, 0 32%, 66% 32%, 58% 48%, 0 48%, 0 48%, 80% 48%, 72% 64%, 0 64%, 0 64%, 94% 64%, 86% 80%, 0 80%, 0 80%, 100% 80%, 92% 96%, 0 96%);
+    }
+    62% {
+        opacity: 0.92;
+        clip-path: polygon(0 0, 76% 0, 68% 16%, 0 16%, 0 16%, 90% 16%, 82% 32%, 0 32%, 0 32%, 100% 32%, 96% 48%, 0 48%, 0 48%, 100% 48%, 100% 64%, 0 64%, 0 64%, 100% 64%, 100% 80%, 0 80%, 0 80%, 100% 80%, 100% 96%, 0 96%);
+    }
+    to {
+        opacity: 1;
+        clip-path: polygon(0 0, 100% 0, 92% 16%, 0 16%, 0 16%, 100% 16%, 92% 32%, 0 32%, 0 32%, 100% 32%, 92% 48%, 0 48%, 0 48%, 100% 48%, 92% 64%, 0 64%, 0 64%, 100% 64%, 92% 80%, 0 80%, 0 80%, 100% 80%, 92% 96%, 0 96%);
+    }
+}
+
+@keyframes wk-lines-out-fallback {
+    from {
+        opacity: 1;
+        clip-path: polygon(0 0, 100% 0, 92% 16%, 0 16%, 0 16%, 100% 16%, 92% 32%, 0 32%, 0 32%, 100% 32%, 92% 48%, 0 48%, 0 48%, 100% 48%, 92% 64%, 0 64%, 0 64%, 100% 64%, 92% 80%, 0 80%, 0 80%, 100% 80%, 92% 96%, 0 96%);
+    }
+    38% {
+        opacity: 0.9;
+        clip-path: polygon(0 0, 72% 0, 64% 16%, 0 16%, 0 16%, 86% 16%, 78% 32%, 0 32%, 0 32%, 100% 32%, 92% 48%, 0 48%, 0 48%, 100% 48%, 92% 64%, 0 64%, 0 64%, 100% 64%, 92% 80%, 0 80%, 0 80%, 100% 80%, 92% 96%, 0 96%);
+    }
+    72% {
+        opacity: 0.56;
+        clip-path: polygon(0 0, 34% 0, 26% 16%, 0 16%, 0 16%, 48% 16%, 40% 32%, 0 32%, 0 32%, 62% 32%, 54% 48%, 0 48%, 0 48%, 76% 48%, 68% 64%, 0 64%, 0 64%, 90% 64%, 82% 80%, 0 80%, 0 80%, 100% 80%, 92% 96%, 0 96%);
+    }
+    to {
+        opacity: 0;
+        clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 16%, 0 16%, 0 16%, 0 16%, 0 32%, 0 32%, 0 32%, 0 32%, 0 48%, 0 48%, 0 48%, 0 48%, 0 64%, 0 64%, 0 64%, 0 64%, 0 80%, 0 80%, 0 80%, 0 80%);
+    }
+}
+
+@supports ((-webkit-mask-image: linear-gradient(#000, #000)) or (mask-image: linear-gradient(#000, #000))) {
+    .wk-animation-dissolve-in,
+    .wk-animation-dissolve-out,
+    .wk-animation-lines-in,
+    .wk-animation-lines-out {
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+    }
+
+    .wk-animation-dissolve-in {
+        animation-name: wk-dissolve-in;
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.2) 72%, transparent 100%);
+        mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.2) 72%, transparent 100%);
+    }
+
+    .wk-animation-dissolve-out {
+        animation-name: wk-dissolve-out;
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.2) 72%, transparent 100%);
+        mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0.2) 72%, transparent 100%);
+    }
+
+    .wk-animation-lines-in {
+        animation-name: wk-lines-in;
+        -webkit-mask-image: repeating-linear-gradient(115deg, #000 0 18px, transparent 18px 36px);
+        mask-image: repeating-linear-gradient(115deg, #000 0 18px, transparent 18px 36px);
+        -webkit-mask-size: 180% 180%;
+        mask-size: 180% 180%;
+    }
+
+    .wk-animation-lines-out {
+        animation-name: wk-lines-out;
+        -webkit-mask-image: repeating-linear-gradient(115deg, #000 0 18px, transparent 18px 36px);
+        mask-image: repeating-linear-gradient(115deg, #000 0 18px, transparent 18px 36px);
+        -webkit-mask-size: 180% 180%;
+        mask-size: 180% 180%;
+    }
+
+}
+
+@keyframes wk-dissolve-in {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+@keyframes wk-dissolve-out {
+    from {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes wk-lines-in {
+    from {
+        opacity: 0;
+        -webkit-mask-position: 110% 110%;
+        mask-position: 110% 110%;
+    }
+    38% {
+        opacity: 0.76;
+        -webkit-mask-position: 58% 58%;
+        mask-position: 58% 58%;
+    }
+    72% {
+        opacity: 0.94;
+        -webkit-mask-position: 18% 18%;
+        mask-position: 18% 18%;
+    }
+    to {
+        opacity: 1;
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+@keyframes wk-lines-out {
+    from {
+        opacity: 1;
+        -webkit-mask-position: 0% 0%;
+        mask-position: 0% 0%;
+    }
+    32% {
+        opacity: 0.94;
+        -webkit-mask-position: -18% -18%;
+        mask-position: -18% -18%;
+    }
+    68% {
+        opacity: 0.72;
+        -webkit-mask-position: -58% -58%;
+        mask-position: -58% -58%;
+    }
+    to {
+        opacity: 0;
+        -webkit-mask-position: -110% -110%;
+        mask-position: -110% -110%;
+    }
+}
+

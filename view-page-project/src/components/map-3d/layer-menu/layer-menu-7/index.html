@@ -1,0 +1,11 @@
+<LayerMenuBase class="layer-menu-7" :menus="menus" :mapLoad="mapLoad" :interaction="interaction" :subMenuTriggerMode="subMenuTriggerMode" :passiveTriggerData="passiveTriggerData">
+    <template #multiSelectBgImg="{multiSelectStatus}">
+        <MultipleSelectionBg :status="multiSelectStatus" />
+    </template>
+    <template #extraContentInMenu="{menu}">
+        <div class="custom-item">
+            <div class="menu-select"></div>
+            <p class="menu-text">{{menu.name}}</p>
+        </div>
+    </template>
+</LayerMenuBase>

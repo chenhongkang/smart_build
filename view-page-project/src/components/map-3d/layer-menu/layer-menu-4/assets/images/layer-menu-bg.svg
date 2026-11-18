@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 69 69" class="design-iconfont">
+  <defs>
+    <filter x="-13.2%" y="-13.2%" width="126.4%" height="126.4%" filterUnits="objectBoundingBox" id="4a421xlmsa">
+      <feMorphology radius=".3" operator="dilate" in="SourceAlpha" result="shadowSpreadOuter1"/>
+      <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="2.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.199980945 0 0 0 0 0.853274477 0 0 0 0 1 0 0 0 0.927748033 0" in="shadowBlurOuter1"/>
+    </filter>
+    <rect id="41gb53yi4b" x="129" y="35" width="59" height="59" rx="4.68292683"/>
+  </defs>
+  <g transform="translate(-124 -30)" fill="none" fill-rule="evenodd">
+    <use fill="#000" filter="url(#4a421xlmsa)" xlink:href="#41gb53yi4b"/>
+    <use stroke="#E0E0E0" stroke-width=".6" fill-opacity=".89048842" fill="#1D2324" xlink:href="#41gb53yi4b"/>
+  </g>
+</svg>

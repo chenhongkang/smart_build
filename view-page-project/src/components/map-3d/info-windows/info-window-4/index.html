@@ -1,0 +1,22 @@
+<InfoWindow4Border :borderStyle="borderStyle" :themeStyle="themeStyle">
+    <div class="info-window-4" ref="info" :style="exteriorStyle">
+        <span class=" info-window-4-close" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <p class="info-window-4-title" ref="title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>
+        </p>
+        <div ref="content" class="info-window-4-content">
+            <img class="image" v-if="imageData" :style="imageStyle" @click="viewPic" :src="imageData?.value || '.'"
+                :onerror="defaultImg" alt="" />
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`"
+                    @click="handleClick(field)">
+                    <span ref="fieldKey" class="field-key" :style="propertyStyle">{{field?.text}}</span>
+                    <span :style="valueStyle(field.style)">{{field?.value}}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</InfoWindow4Border>

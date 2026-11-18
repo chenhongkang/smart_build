@@ -1,0 +1,2052 @@
+{
+    "base": {
+        "moduleName": "BarThree",
+        "version": "v0.0.1",
+        "developer": "chenhongkang",
+        "moduleText": "柱状图图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "柱状图",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "font",
+            "displayName": "柱体信息",
+            "warp": "w-collapse",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "show",
+                    "displayName": "",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "",
+                    "displayName": "背景样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "",
+                    "displayName": "背景高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bgHeight",
+                    "displayName": "",
+                    "value": 53,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "suffix": "px"
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "背景留白",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "paddingTop",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "T"
+                    }
+                },
+                {
+                    "name": "paddingBottom",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "B"
+                    }
+                },
+                {
+                    "name": "paddingLeft",
+                    "displayName": "",
+                    "value": 18,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "L"
+                    }
+                },
+                {
+                    "name": "paddingRight",
+                    "displayName": "",
+                    "value": 18,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "R"
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "圆角大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "borderRadioLT",
+                    "displayName": "",
+                    "value": 30,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "LT"
+                    }
+                },
+                {
+                    "name": "borderRadioRT",
+                    "displayName": "",
+                    "value": 30,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "RT"
+                    }
+                },
+                {
+                    "name": "borderRadioLB",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "LB"
+                    }
+                },
+                {
+                    "name": "borderRadioRB",
+                    "displayName": "",
+                    "value": 30,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "RB"
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "偏移距离",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "X轴偏移",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "%"
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "Y轴偏移",
+                    "value": -40,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "%"
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bgColor",
+                    "displayName": "",
+                    "value": "rgba(0, 0, 0, 0.4)",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-line",
+                    "className": "w100"
+                },
+                {
+                    "name": "",
+                    "displayName": "字体样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "styleTab",
+                    "displayName": "样式Tab",
+                    "type": "w-style-tab",
+                    "value": [],
+                    "template": [
+                        {
+                            "name": "column1",
+                            "displayName": "第1列",
+                            "warp": "w-item",
+                            "className": "rowTwo",
+                            "value": [
+                                {
+                                    "name": "label",
+                                    "displayName": "字段名称",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "name",
+                                    "displayName": "",
+                                    "value": "name",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "fontWeightLabel",
+                                    "displayName": "字体粗细",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w24"
+                                },
+                                {
+                                    "name": "fontWeight",
+                                    "displayName": "字体粗细",
+                                    "value": "bolder",
+                                    "type": "w-select",
+                                    "className": "w32",
+                                    "options": [
+                                        {
+                                            "name": "常规体",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "粗体",
+                                            "value": "bolder"
+                                        },
+                                        {
+                                            "name": "细体",
+                                            "value": "lighter"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fontSize",
+                                    "displayName": "字号",
+                                    "value": 16,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "props": {
+                                        "min": 1
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "颜色类型",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "colorType",
+                                    "displayName": "",
+                                    "value": "normal",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "纯色",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "渐变色",
+                                            "value": "gradient"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "displayName": "字号/颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "color",
+                                    "displayName": "颜色",
+                                    "value": "#ffffffff",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStartLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStart",
+                                    "displayName": "起始颜色",
+                                    "value": "#FFFFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEnd",
+                                    "displayName": "结束颜色",
+                                    "value": "#09E5F6",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientType",
+                                    "displayName": "渐变方式",
+                                    "value": "bottom",
+                                    "type": "w-select",
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "从上往下渐变",
+                                            "value": "bottom"
+                                        },
+                                        {
+                                            "name": "从下往上渐变",
+                                            "value": "top"
+                                        },
+                                        {
+                                            "name": "从左往右渐变",
+                                            "value": "right"
+                                        },
+                                        {
+                                            "name": "从右往左渐变",
+                                            "value": "left"
+                                        },
+                                        {
+                                            "name": "径向渐变",
+                                            "value": "radial"
+                                        }
+                                    ],
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowLabel",
+                                    "displayName": "阴影效果",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "shadowRadio",
+                                    "className": "w70",
+                                    "value": "shadowNoOpen",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "开启",
+                                            "value": "shadowOpen"
+                                        },
+                                        {
+                                            "name": "不开启",
+                                            "value": "shadowNoOpen"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "shadowColorLabel",
+                                    "displayName": "阴影颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowColor",
+                                    "displayName": "阴影颜色",
+                                    "value": "#000000B3",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "RadiusLabel",
+                                    "displayName": "模糊距离",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowBlurRadius",
+                                    "displayName": "模糊距离",
+                                    "value": 4,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "suffix": "B"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetXLabel",
+                                    "displayName": "X轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetX",
+                                    "displayName": "X轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "X"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetYLabel",
+                                    "displayName": "Y轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetY",
+                                    "displayName": "Y轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "Y"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "位置偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "offsetX",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "X"
+                                    }
+                                },
+                                {
+                                    "name": "offsetY",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "Y"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "column2",
+                            "displayName": "第2列",
+                            "warp": "w-item",
+                            "className": "rowTwo",
+                            "value": [
+                                {
+                                    "name": "label",
+                                    "displayName": "字段名称",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "name",
+                                    "displayName": "",
+                                    "value": "unit",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "fontWeightLabel",
+                                    "displayName": "字体粗细",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w24"
+                                },
+                                {
+                                    "name": "fontWeight",
+                                    "displayName": "字体粗细",
+                                    "value": "normal",
+                                    "type": "w-select",
+                                    "className": "w32",
+                                    "options": [
+                                        {
+                                            "name": "常规体",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "粗体",
+                                            "value": "bolder"
+                                        },
+                                        {
+                                            "name": "细体",
+                                            "value": "lighter"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fontSize",
+                                    "displayName": "字号",
+                                    "value": 12,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "props": {
+                                        "min": 1
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "颜色类型",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "colorType",
+                                    "displayName": "",
+                                    "value": "normal",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "纯色",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "渐变色",
+                                            "value": "gradient"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "displayName": "字号/颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "color",
+                                    "displayName": "颜色",
+                                    "value": "#ffffff80",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStartLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStart",
+                                    "displayName": "起始颜色",
+                                    "value": "#FFFFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEnd",
+                                    "displayName": "结束颜色",
+                                    "value": "#09E5F6",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientType",
+                                    "displayName": "渐变方式",
+                                    "value": "bottom",
+                                    "type": "w-select",
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "从上往下渐变",
+                                            "value": "bottom"
+                                        },
+                                        {
+                                            "name": "从下往上渐变",
+                                            "value": "top"
+                                        },
+                                        {
+                                            "name": "从左往右渐变",
+                                            "value": "right"
+                                        },
+                                        {
+                                            "name": "从右往左渐变",
+                                            "value": "left"
+                                        },
+                                        {
+                                            "name": "径向渐变",
+                                            "value": "radial"
+                                        }
+                                    ],
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowLabel",
+                                    "displayName": "阴影效果",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "shadowRadio",
+                                    "className": "w70",
+                                    "value": "shadowNoOpen",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "开启",
+                                            "value": "shadowOpen"
+                                        },
+                                        {
+                                            "name": "不开启",
+                                            "value": "shadowNoOpen"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "shadowColorLabel",
+                                    "displayName": "阴影颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowColor",
+                                    "displayName": "阴影颜色",
+                                    "value": "#000000B3",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "RadiusLabel",
+                                    "displayName": "模糊距离",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowBlurRadius",
+                                    "displayName": "模糊距离",
+                                    "value": 4,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "suffix": "B"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetXLabel",
+                                    "displayName": "X轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetX",
+                                    "displayName": "X轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "X"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetYLabel",
+                                    "displayName": "Y轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetY",
+                                    "displayName": "Y轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "Y"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "位置偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "offsetX",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "X"
+                                    }
+                                },
+                                {
+                                    "name": "offsetY",
+                                    "displayName": "",
+                                    "value": 3,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "Y"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "column3",
+                            "displayName": "第3列",
+                            "warp": "w-item",
+                            "className": "rowTwo",
+                            "value": [
+                                {
+                                    "name": "label",
+                                    "displayName": "字段名称",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "name",
+                                    "displayName": "",
+                                    "value": "value",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "fontWeightLabel",
+                                    "displayName": "字体粗细",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w24"
+                                },
+                                {
+                                    "name": "fontWeight",
+                                    "displayName": "字体粗细",
+                                    "value": "bolder",
+                                    "type": "w-select",
+                                    "className": "w32",
+                                    "options": [
+                                        {
+                                            "name": "常规体",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "粗体",
+                                            "value": "bolder"
+                                        },
+                                        {
+                                            "name": "细体",
+                                            "value": "lighter"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fontSize",
+                                    "displayName": "字号",
+                                    "value": 16,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "props": {
+                                        "min": 1
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "颜色类型",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "colorType",
+                                    "displayName": "",
+                                    "value": "normal",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "纯色",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "渐变色",
+                                            "value": "gradient"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "displayName": "字号/颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "color",
+                                    "displayName": "颜色",
+                                    "value": "#09E5F6",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStartLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStart",
+                                    "displayName": "起始颜色",
+                                    "value": "#FFFFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEnd",
+                                    "displayName": "结束颜色",
+                                    "value": "#09E5F6",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientType",
+                                    "displayName": "渐变方式",
+                                    "value": "bottom",
+                                    "type": "w-select",
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "从上往下渐变",
+                                            "value": "bottom"
+                                        },
+                                        {
+                                            "name": "从下往上渐变",
+                                            "value": "top"
+                                        },
+                                        {
+                                            "name": "从左往右渐变",
+                                            "value": "right"
+                                        },
+                                        {
+                                            "name": "从右往左渐变",
+                                            "value": "left"
+                                        },
+                                        {
+                                            "name": "径向渐变",
+                                            "value": "radial"
+                                        }
+                                    ],
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowLabel",
+                                    "displayName": "阴影效果",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "shadowRadio",
+                                    "className": "w70",
+                                    "value": "shadowNoOpen",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "开启",
+                                            "value": "shadowOpen"
+                                        },
+                                        {
+                                            "name": "不开启",
+                                            "value": "shadowNoOpen"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "shadowColorLabel",
+                                    "displayName": "阴影颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowColor",
+                                    "displayName": "阴影颜色",
+                                    "value": "#000000B3",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "RadiusLabel",
+                                    "displayName": "模糊距离",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowBlurRadius",
+                                    "displayName": "模糊距离",
+                                    "value": 4,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "suffix": "B"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetXLabel",
+                                    "displayName": "X轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetX",
+                                    "displayName": "X轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "X"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetYLabel",
+                                    "displayName": "Y轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetY",
+                                    "displayName": "Y轴偏移",
+                                    "value": 2,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "Y"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "位置偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "offsetX",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "X"
+                                    }
+                                },
+                                {
+                                    "name": "offsetY",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "Y"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "column4",
+                            "displayName": "第4列",
+                            "warp": "w-item",
+                            "className": "rowTwo",
+                            "value": [
+                                {
+                                    "name": "label",
+                                    "displayName": "字段名称",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "name",
+                                    "displayName": "",
+                                    "value": "order",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "fontWeightLabel",
+                                    "displayName": "字体粗细",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w24"
+                                },
+                                {
+                                    "name": "fontWeight",
+                                    "displayName": "字体粗细",
+                                    "value": "bolder",
+                                    "type": "w-select",
+                                    "className": "w32",
+                                    "options": [
+                                        {
+                                            "name": "常规体",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "粗体",
+                                            "value": "bolder"
+                                        },
+                                        {
+                                            "name": "细体",
+                                            "value": "lighter"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "fontSize",
+                                    "displayName": "字号",
+                                    "value": 30,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "props": {
+                                        "min": 1
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "颜色类型",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "colorType",
+                                    "displayName": "",
+                                    "value": "normal",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "纯色",
+                                            "value": "normal"
+                                        },
+                                        {
+                                            "name": "渐变色",
+                                            "value": "gradient"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "displayName": "字号/颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "color",
+                                    "displayName": "颜色",
+                                    "value": "#7efbf6ff",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "normal"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStartLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientStart",
+                                    "displayName": "起始颜色",
+                                    "value": "#FFFFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEnd",
+                                    "displayName": "结束颜色",
+                                    "value": "#09E5F6",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientEndLabel",
+                                    "displayName": "",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30",
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "gradientType",
+                                    "displayName": "渐变方式",
+                                    "value": "bottom",
+                                    "type": "w-select",
+                                    "className": "w70",
+                                    "options": [
+                                        {
+                                            "name": "从上往下渐变",
+                                            "value": "bottom"
+                                        },
+                                        {
+                                            "name": "从下往上渐变",
+                                            "value": "top"
+                                        },
+                                        {
+                                            "name": "从左往右渐变",
+                                            "value": "right"
+                                        },
+                                        {
+                                            "name": "从右往左渐变",
+                                            "value": "left"
+                                        },
+                                        {
+                                            "name": "径向渐变",
+                                            "value": "radial"
+                                        }
+                                    ],
+                                    "relation": {
+                                        "$&&": [
+                                            "gradient"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowLabel",
+                                    "displayName": "阴影效果",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "shadowRadio",
+                                    "className": "w70",
+                                    "value": "shadowOpen",
+                                    "type": "w-slider-buttons",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "开启",
+                                            "value": "shadowOpen"
+                                        },
+                                        {
+                                            "name": "不开启",
+                                            "value": "shadowNoOpen"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "shadowColorLabel",
+                                    "displayName": "阴影颜色",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowColor",
+                                    "displayName": "阴影颜色",
+                                    "value": "#7efbf6ff",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "RadiusLabel",
+                                    "displayName": "模糊距离",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowBlurRadius",
+                                    "displayName": "模糊距离",
+                                    "value": 4,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "min": 0,
+                                        "suffix": "B"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetXLabel",
+                                    "displayName": "X轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetX",
+                                    "displayName": "X轴偏移",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "X"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "offsetYLabel",
+                                    "displayName": "Y轴偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "shadowOffsetY",
+                                    "displayName": "Y轴偏移",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w70",
+                                    "config": {
+                                        "suffix": "Y"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "shadowOpen"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "label",
+                                    "displayName": "位置偏移",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "offsetX",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "X"
+                                    }
+                                },
+                                {
+                                    "name": "offsetY",
+                                    "displayName": "",
+                                    "value": 0,
+                                    "type": "w-input-number",
+                                    "className": "w32",
+                                    "config": {
+                                        "suffix": "Y"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "柱状图样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "",
+                    "displayName": "柱体宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 0.03,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "柱体高度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "height",
+                    "displayName": "",
+                    "value": 2.8,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "z轴偏移",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "depth",
+                    "displayName": "",
+                    "value": 0.5,
+                    "type": "w-input-number",
+                    "className": "w70"
+                },
+                {
+                    "name": "",
+                    "displayName": "颜色类型",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "colorType",
+                    "displayName": "单选",
+                    "value": "colorSingle",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "统一颜色",
+                            "value": "colorSingle"
+                        },
+                        {
+                            "name": "自定义",
+                            "value": "colorCustom"
+                        }
+                    ]
+                },
+                {
+                    "name": "",
+                    "displayName": "顶部颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "colorSingle"
+                        ]
+                    }
+                },
+                {
+                    "name": "topBarColor",
+                    "displayName": "",
+                    "value": "#ffffff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "colorSingle"
+                        ]
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "底部颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "colorSingle"
+                        ]
+                    }
+                },
+                {
+                    "name": "bottomBarColor",
+                    "displayName": "",
+                    "value": "#2a6f72",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "colorSingle"
+                        ]
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "匹配字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "colorCustom"
+                        ]
+                    }
+                },
+                {
+                    "name": "colorStatusKey",
+                    "displayName": "",
+                    "value": "value",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "colorCustom"
+                        ]
+                    }
+                },
+                {
+                    "name": "colorStatusMap",
+                    "displayName": "",
+                    "value": [
+                        {
+                            "name": 1,
+                            "topBarColor": "#fffef4",
+                            "bottomBarColor": "#fbdf88",
+                            "result": "> 35"
+                        },
+                        {
+                            "name": 2,
+                            "topBarColor": "#77fbf5",
+                            "bottomBarColor": "#50bbfe",
+                            "result": "[0, 35]"
+                        }
+                    ],
+                    "type": "w-custom-color",
+                    "props": {
+                        "column": [
+                            {
+                                "key": "result",
+                                "title": "返回值",
+                                "slot": "icon",
+                                "slotIndex": [],
+                                "width": 30
+                            },
+                            {
+                                "key": "topBarColor",
+                                "title": "顶部颜色",
+                                "slot": "color",
+                                "slotIndex": [],
+                                "width": 25
+                            },
+                            {
+                                "key": "bottomBarColor",
+                                "title": "底部颜色",
+                                "slot": "color",
+                                "slotIndex": [],
+                                "width": 25
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": [],
+                                "width": 20
+                            }
+                        ]
+                    },
+                    "relation": {
+                        "$&&": [
+                            "colorCustom"
+                        ]
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "辉光颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lightColor",
+                    "displayName": "",
+                    "value": "#ffffff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "circleStyle",
+            "displayName": "底部光圈",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "show",
+                    "displayName": "",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "",
+                    "displayName": "光圈直径",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "",
+                    "displayName": "光圈直径和柱体宽度为10 : 1最佳",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "color",
+                    "displayName": "",
+                    "value": "#ffffff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其他配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "awakenLabel",
+                    "displayName": "被动唤醒",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "awaken",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "awakenTipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awakenTip",
+                    "displayName": "开启后，图层关闭时也可以被交互",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                }
+            ]
+        }
+    ]
+}

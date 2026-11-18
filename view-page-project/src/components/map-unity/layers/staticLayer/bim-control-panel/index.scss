@@ -1,0 +1,73 @@
+.bim-control-panel {
+    // @include size(300px, 200px);
+    @include flex(column, center, center);
+
+    .floor-area {
+        @include flex(column, space-between, center);
+        @include bg-img("./assets/images/bim-control-panel-bg.png", $size: 100% 100%);
+
+        width: 60px;
+        max-height: 70vh;
+        margin-top: 20px;
+        overflow: hidden;
+
+        .navImg {
+            width: 36px;
+            height: 36px;
+            filter: invert(72%) sepia(96%) saturate(459%) hue-rotate(152deg) brightness(106%) contrast(106%);
+        }
+
+        .floor {
+            cursor: pointer;
+            position: relative;
+            width: 100%;
+
+            .name {
+                display: inline-block;
+                width: 100%;
+                text-align: center;
+                padding: 2px;
+                font-size: 22px;
+                color: #ffffff;
+                letter-spacing: 1.6px;
+            }
+
+            &.actived,
+            &:hover {
+                background-image: linear-gradient(90deg, rgba(118, 254, 255, 0) 0%, #00e2e5 50%, rgba(65, 252, 255, 0) 100%);
+
+                &::before {
+                    @include size(2px, 100%);
+                    @include center;
+                    position: absolute;
+                    content: "";
+
+                    z-index: 0;
+                    left: 2px;
+
+                    width: 4px;
+                    height: 38px;
+                    background: #41fcff;
+                    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.5);
+                    border-radius: 0 16px 16px 0;
+                }
+
+                &::after {
+                    @include size(2px, 100%);
+                    @include center;
+                    position: absolute;
+                    content: "";
+                    z-index: 0;
+                    left: unset;
+                    right: 0px;
+
+                    width: 4px;
+                    height: 38px;
+                    background: #41fcff;
+                    box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.5);
+                    border-radius: 16px 0 0 16px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+<div class="part-info-window-config">
+    <div class="config-tab">
+        <ul>
+            <template v-for="(tabItem,index) in tabs">
+                <li :class="{'select-style':currentTab?.id == tabItem?.id}"
+                    :key="`parts-infowindow-config-${tabItem?.id}`" @click="tabClick(tabItem)">
+                    <span>{{ tabItem.text }}</span>
+                    <div class="bottom"></div>
+                </li>
+            </template>
+        </ul>
+    </div>
+    <!-- 面板样式 -->
+    <div class="info-window-panel-config" v-if="currentTab?.id == 1">
+        <div class="info-window-content">
+            <InfoWindow4 :info="infoWindowStyle" :close="()=>{}"></InfoWindow4>
+        </div>
+        <article v-if="setting">
+            <div class="left-panel config-panel">
+                <ModuleStyleSettings v-if="fonts.length > 1" :info="leftPanelConfig" :showOperationBtns="false"
+                    :fonts="fonts" @change="(style)=>{onItemStyleChange(style,'leftPanel')} " />
+            </div>
+            <div class="right-panel config-panel">
+                <ModuleStyleSettings :info="rightPanelConfig" :showOperationBtns="false"
+                    @change="(style)=>{onItemStyleChange(style,'rightPanel')} " />
+            </div>
+            <div class="reset">
+                <template v-if="isConfigChanged">
+                    <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消" @confirm="onResetConfig()">
+                        <div :class="['reset-btn',{'active':isConfigChanged}]">
+                            <span title="恢复默认样式" class="iconfont icon-chongzhi"></span><span>恢复默认样式</span>
+                        </div>
+                    </a-popconfirm>
+                </template>
+                <template v-else>
+                    <div class="reset-btn" title="恢复默认样式"><em class="iconfont icon-chongzhi"></em><span>恢复默认样式</span>
+                    </div>
+                </template>
+            </div>
+        </article>
+    </div>
+</div>

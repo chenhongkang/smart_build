@@ -1,0 +1,44 @@
+<div class="view-popup" :style="{...style, width: '100%',height: '100%'}">
+    <div class="view-box" v-if="pageInfo.pageCards?.length" ref="viewBox" :style="{...style }">
+        <template v-for="item in pageCardsUse">
+            <view-group :info="item" v-bind="getPara(item)" :getPara="getPara">
+                <template #default="{ info, parentInfo }">
+                    <ai-container
+                        :commandMap="commandMap"
+                        :cardInfo="info"
+                        :beHidden="parentInfo?.beHidden || info.beHidden"
+                        :onInteraction="info.wukong_on_interaction"
+                        v-slot="{ compHide, handleEventBus, reInitEventBus, registerChild }"
+                    >
+                        <component
+                            v-if="needUpdate(info?.moduleData)"
+                            class="view-item"
+                            :class="info.base?.categoryCode"
+                            :key="info.id"
+                            :beHidden="parentInfo?.beHidden || info.beHidden"
+                            :is="getCode(info)"
+                            :data-name="info.customModuleName"
+                            :data-module="info.id"
+                            :id="info.id"
+                            :data="dataType ? {...info.data, type: dataType} : info.data"
+                            :config="info.style"
+                            :interaction="{...info.wukong_emit_interaction, moduleData: info?.moduleData}"
+                            :ref="info.id"
+                            :popupPara="para"
+                            :popupId="popupId"
+                            :onInteraction="info.wukong_on_interaction"
+                            :packagesPath="packagesPath(info)"
+                            :scripts="info.scripts"
+                            :globalScriptJson="hook?.globalScriptJson"
+                            :compHide="compHide"
+                            :handleEventBus="handleEventBus"
+                            :reInitEventBus="reInitEventBus"
+                            @hook:mounted="registerChild($refs[info.id])"
+                            @hook:beforeDestroy="registerChild(null)"
+                        />
+                    </ai-container>
+                </template>
+            </view-group>
+        </template>
+    </div>
+</div>

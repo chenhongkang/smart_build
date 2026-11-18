@@ -1,0 +1,278 @@
+{
+    "leftPanel": [
+        {
+            "name": "enableLabel",
+            "displayName": "尺寸类型:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "enable",
+                    "displayName": "enable",
+                    "value": "true",
+                    "type": "w-custom-radio",
+                    "valuePath": "exteriorConf.enable",
+                    "options": [
+                        {
+                            "name": "内容撑开",
+                            "text": "内容撑开",
+                            "value": "false"
+                        },
+                        {
+                            "name": "固定宽高",
+                            "text": "固定宽高",
+                            "value": "true"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "themeColorLabel",
+            "displayName": "主题颜色:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "themeColor",
+                    "displayName": "themeColor",
+                    "value": "#00FFFF",
+                    "type": "w-color-picker",
+                    "valuePath": "exteriorConf.style.color",
+                    "className": "w40",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "titleFontLabel",
+            "displayName": "标题字体:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "fontFamily",
+                    "displayName": "propertyFontFamily",
+                    "value": "优设标题黑",
+                    "className": "w65 mr5",
+                    "type": "w-select",
+                    "valuePath": "titleConf.fontStyle.fontFamily",
+                    "$interface": true,
+                    "options": []
+                },
+                {
+                    "name": "fontWeight",
+                    "displayName": "字体粗细",
+                    "value": "normal",
+                    "className": "w33",
+                    "type": "w-select",
+                    "valuePath": "titleConf.fontStyle.fontWeight",
+                    "options": [
+                        {
+                            "name": "常规体",
+                            "value": "normal"
+                        },
+                        {
+                            "name": "粗体",
+                            "value": "bolder"
+                        },
+                        {
+                            "name": "细体",
+                            "value": "lighter"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "propertyFontSizeColorLabel",
+            "displayName": "字段色/大小:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "color",
+                    "displayName": "字段颜色",
+                    "value": "#3AC4FF",
+                    "type": "w-color-picker",
+                    "valuePath": "contentConf.propertyStyle.color",
+                    "className": "w65 mr5",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "fontSize",
+                    "className": "w30",
+                    "displayName": "字段大小",
+                    "value": 14,
+                    "type": "w-input-number",
+                    "valuePath": "contentConf.propertyStyle.fontSize"
+                }
+            ]
+        },
+        {
+            "name": "rowCountLabel",
+            "displayName": "字段行数:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "rowLimit",
+                    "displayName": "行数限制",
+                    "value": "true",
+                    "className": "w65 mr5",
+                    "type": "w-select",
+                    "valuePath": "contentConf.valueStyle.rowLimit",
+                    "options": [
+                        {
+                            "name": "有限制",
+                            "value": "true"
+                        },
+                        {
+                            "name": "无限制",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "rowCount",
+                    "className": "w30",
+                    "displayName": "propertyLimitCount",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "valuePath": "contentConf.valueStyle.rowCount",
+                    "config": {
+                        "readonly": false
+                    }
+                }
+            ]
+        }
+    ],
+    "rightPanel": [
+        {
+            "name": "widthAndHeightLabel",
+            "displayName": "固定宽高:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "width",
+                    "displayName": "宽度",
+                    "value": 380,
+                    "type": "w-input-number",
+                    "valuePath": "exteriorConf.style.width",
+                    "className": "w48 mr5",
+                    "config": {
+                        "suffix": "W",
+                        "readonly": false
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度",
+                    "value": 220,
+                    "type": "w-input-number",
+                    "valuePath": "exteriorConf.style.height",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "H",
+                        "readonly": false
+                    }
+                }
+            ]
+        },
+        {
+            "name": "bgColorLabel",
+            "displayName": "背景颜色:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "bgColor",
+                    "displayName": "bgColor",
+                    "value": "#122236",
+                    "type": "w-color-picker",
+                    "valuePath": "exteriorConf.style.backgroundColor",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "titleFontSizeColorLabel",
+            "displayName": "标题色/大小:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "color",
+                    "displayName": "titleColor",
+                    "value": "#fff",
+                    "type": "w-color-picker",
+                    "valuePath": "titleConf.fontStyle.color",
+                    "className": "w65 mr5",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "fontSize",
+                    "className": "w30",
+                    "displayName": "titleFontSize",
+                    "value": 22,
+                    "type": "w-input-number",
+                    "valuePath": "titleConf.fontStyle.fontSize"
+                }
+            ]
+        },
+        {
+            "name": "valueFontSizeColorLabel",
+            "displayName": "内容色/大小:",
+            "warp": "w-item",
+            "config": {
+                "align": "horizon"
+            },
+            "value": [
+                {
+                    "name": "color",
+                    "displayName": "内容颜色",
+                    "value": "#fff",
+                    "type": "w-color-picker",
+                    "valuePath": "contentConf.valueStyle.color",
+                    "className": "w65 mr5",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "fontSize",
+                    "className": "w30",
+                    "displayName": "内容字体大小",
+                    "value": 14,
+                    "type": "w-input-number",
+                    "valuePath": "contentConf.valueStyle.fontSize"
+                }
+            ]
+        }
+    ]
+}

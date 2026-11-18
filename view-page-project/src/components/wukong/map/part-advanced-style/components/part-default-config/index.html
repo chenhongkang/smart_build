@@ -1,0 +1,53 @@
+<div class="wukong-part-default-config">
+    <div class="title">
+        <span>点部件</span>
+        <div class="reset">
+            <template v-if="isPtConfigChanged">
+                <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消"
+                    @confirm="(e) => onResetConfig(e, 'pointConfig')">
+                    <div :class="['reset-btn-label',{'active':isPtConfigChanged}]"><em
+                            class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+                </a-popconfirm>
+            </template>
+            <template v-else>
+                <div class="reset-btn-label"><em class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+            </template>
+        </div>
+        <ModuleStyleSettings v-if="pointConfig" :info="pointConfig"
+            @change="(newVal)=>onItemStyleChange(newVal,'pointConfig')" :showOperationBtns="false" />
+    </div>
+    <div class="title">
+        <span>线部件</span>
+        <div class="reset">
+            <template v-if="isPlConfigChanged">
+                <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消"
+                    @confirm="(e) => onResetConfig(e, 'polylineConfig')">
+                    <div :class="['reset-btn-label',{'active':isPlConfigChanged}]"><em
+                            class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+                </a-popconfirm>
+            </template>
+            <template v-else>
+                <div class="reset-btn-label"><em class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+            </template>
+        </div>
+        <ModuleStyleSettings v-if="polylineConfig" :info="polylineConfig"
+            @change="(newVal)=>onItemStyleChange(newVal,'polylineConfig')" :showOperationBtns="false" />
+    </div>
+    <div class="title">
+        <span>面部件</span>
+        <div class="reset">
+            <template v-if="isPgConfigChanged">
+                <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消"
+                    @confirm="(e) => onResetConfig(e, 'polygonConfig')">
+                    <div :class="['reset-btn-label',{'active':isPgConfigChanged}]"><em
+                            class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+                </a-popconfirm>
+            </template>
+            <template v-else>
+                <div class="reset-btn-label"><em class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+            </template>
+        </div>
+        <ModuleStyleSettings v-if="polygonConfig" :info="polygonConfig"
+            @change="(newVal)=>onItemStyleChange(newVal,'polygonConfig')" :showOperationBtns="false" />
+    </div>
+</div>

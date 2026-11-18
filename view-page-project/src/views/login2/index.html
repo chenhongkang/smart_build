@@ -1,0 +1,71 @@
+<div class="v-login" :style="loginPageStyle" @keydown.enter="onLogin">
+    <div class="content">
+        <div>
+            <div class="logo" :style="loginLogoStyle" />
+            <p>{{loginTitle || '欢迎使用悟空平台'}}</p>
+        </div>
+        <div class="tab" v-if="showTab">
+            <div :class="['tab-item', curTab.type === item.type && 'active']" v-for="item in tabList" :key="item.type" @click="changeTab(item)">{{item.text}}</div>
+        </div>
+        <a-form-model ref="pwdLoginForm" :model="pwdForm" :rules="pwdRules" v-show="openPwdLogin">
+            <a-form-model-item prop="username">
+                <a-input spellcheck="false" v-model.trim="pwdForm.username" :placeholder="`请输入${pwdPlaceholder}`" />
+            </a-form-model-item>
+            <a-form-model-item prop="p">
+                <a-input :type="pwdTypeText" v-model.trim="pwdForm.p" autocomplete="off" placeholder="密码">
+                    <a-icon slot="suffix" :type="pwdIcon" @click="triggerPwdType" />
+                </a-input>
+            </a-form-model-item>
+            <a-form-model-item prop="verifyCode" v-if="verifyType === 'captcha'">
+                <a-input class="verify-code" v-model.trim="pwdForm.verifyCode" placeholder="请输入验证码">
+                    <img slot="suffix" class="verify-img" :src="verifyData?.imageUri" alt="验证码" @click="getSimpleCode" />
+                </a-input>
+            </a-form-model-item>
+            <span class="reset" @click="resetPassword()">重置密码</span>
+            <a-form-model-item>
+                <a-button @click="onLogin" class="login-btn" :loading="isLoginVerifying">登 录</a-button>
+            </a-form-model-item>
+        </a-form-model>
+        <a-form-model ref="phoneLoginForm" :model="phoneForm" :rules="phoneRules" v-show="openPhoneLogin">
+            <a-form-model-item prop="phone">
+                <a-input spellcheck="false" v-model.trim="phoneForm.phone" placeholder="请输入手机号" />
+            </a-form-model-item>
+            <a-form-model-item prop="phoneVerify">
+                <a-input v-model.trim="phoneForm.phoneVerify" autocomplete="off" placeholder="请输入短信验证码">
+                    <div class="gray-btn" slot="suffix" @click="getPhoneVerifyCode">{{verifyCodeText}}</div>
+                </a-input>
+            </a-form-model-item>
+            <span class="reset" @click="resetPassword()">重置密码</span>
+            <a-form-model-item>
+                <a-button @click="onLogin" class="login-btn" :loading="isLoginVerifying">登 录</a-button>
+            </a-form-model-item>
+        </a-form-model>
+        <a-button @click="onLogin" class="login-btn ukey" v-show="openUkeyLogin" :loading="isLoginVerifying">ukey 登 录</a-button>
+    </div>
+
+    <div class="puzzle-verify" v-if="showSlideCode" @mousemove="onRangeMouseMove" @mouseup="onRangeMouseUp">
+        <div class="puzzle-verify-content">
+            <div class="verify-content-box">
+                <img class="verify-img-bg" :src="verifyData?.imgBg" ref="sliderBox" @load="onLoad('sliderBox')" />
+                <img class="verify-img-btn" :style="{'transform':`translateX(${imgBtnLeft}px)`}" :src="verifyData?.imgBtn" ref="sliderBtn" @load="onLoad('sliderBtn')" />
+                <div :class="['verify-info', { show: infoShow }, { fail: infoFail }]">
+                    {{ infoFail ? "验证失败，请重试！" : "验证通过！" }}
+                </div>
+                <div class="refresh" @click="onReset"><span class="iconfont icon-shuaxin"></span></div>
+            </div>
+
+            <div class="range-box" :style="`height:${sliderBtnW}px`">
+                <div class="range-text">拖动滑块完成拼图</div>
+                <div class="range-slider" ref="range-slider" :style="`width:${styleWidth}px`">
+                    <div :class="['range-btn', { isDown: mouseDown }]" :style="`width:${sliderBtnW}px`" @mousedown="onRangeMouseDown($event)">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ResetPassword :visible.sync="showReset"></ResetPassword>
+</div>

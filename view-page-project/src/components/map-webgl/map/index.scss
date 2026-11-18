@@ -1,0 +1,16 @@
+.map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    #webgl-next-map {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .com {
+        @include absolute();
+    }
+}

@@ -1,0 +1,22 @@
+<article class="tick-marks">
+    <div class="title">{{title}}<span class="unit">({{unitType}})</span></div>
+    <div class="main">
+        <!-- 上箭头 -->
+        <div class="upper-icon"></div>
+        <!-- 中部主容器 -->
+        <div class="tick-container">
+            <div class="tick-view">
+                <div class="tick-scroll-box" ref="tickVal" :style="{bottom:`${bottom}px` }">
+                    <span class="tick" v-for="(ele, idx) in tickArr">{{ele.val}}</span>
+                </div>
+            </div>
+        </div>
+        <!-- 下箭头 -->
+        <div class="lower-icon"></div>
+        <!-- 侧边突出显示数字 -->
+        <div class="side-view" :style="sideViewStyle">
+            <div class="arrow" :style="{'transform':`rotate(${arrowRotateDeg})`}"></div>
+            <div class="cur-val">{{Math.max(0, curVal)}}</div>
+        </div>
+    </div>
+</article>

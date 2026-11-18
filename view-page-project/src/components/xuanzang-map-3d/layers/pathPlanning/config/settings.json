@@ -1,0 +1,190 @@
+{
+    "base": {
+        "moduleName": "PathPlanningXZ3d",
+        "version": "v0.0.1",
+        "developer": "qiujin",
+        "moduleText": "路径规划"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "PathPlanningXZ3d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "路径规划",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "general",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "pathTypeLabel",
+                    "displayName": "路径规划类型",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pathType",
+                    "displayName": "线填充类型",
+                    "value": "riding",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "骑行",
+                            "value": "riding"
+                        },
+                        {
+                            "name": "步行",
+                            "value": "walking"
+                        },
+                        {
+                            "name": "驾车",
+                            "value": "driving"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "样式配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "widthLabel",
+                    "displayName": "线宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineWidth",
+                    "displayName": "线粗细值",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "线颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#4DDC26FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "heightOffsetLabel",
+                    "displayName": "高度偏移",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "heightOffset",
+                    "displayName": "高度偏移",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "图标比例",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.1,
+                        "max": 1000,
+                        "step": 0.1
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "startPoint": {
+                            "lon": 114.302467,
+                            "lat": 30.544649
+                        },
+                        "endPoint": {
+                            "lon": 114.341548,
+                            "lat": 30.546134
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

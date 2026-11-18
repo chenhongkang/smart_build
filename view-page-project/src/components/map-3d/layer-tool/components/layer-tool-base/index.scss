@@ -1,0 +1,64 @@
+@charset 'UTF-8';
+
+.layer-tool-base {
+    @include size;
+    font-size: 14px;
+    z-index: 10;
+    position: relative;
+
+    > .content {
+        @include size;
+
+        > .btn {
+            @include absolute;
+            @include size(40%, 40%);
+            @include bg-img("~@/assets/images/map/pop-nav-btn.svg");
+            transition: all 0.5s 0.5s;
+            z-index: 12;
+        }
+
+        .content-bg {
+            @include absolute($left: 0, $right: 0);
+            margin: auto;
+            z-index: 0;
+            transform: scale(0);
+            transition: transform 1s 0.2s, z-index 0s 0.5s;
+        }
+
+        & > .tool-list {
+            @include absolute($top: 0, $left: 0);
+            z-index: 11;
+
+            .tool {
+                transform: rotate(0deg);
+                transition: all 1s 0.2s;
+                position: absolute;
+
+                & > .icon {
+                    @include size(1.2em, 1.2em);
+                    @include absolute;
+                    font-size: 1.2em;
+                    line-height: 1.2em;
+                    color: #fff;
+                    text-align: center;
+                    cursor: pointer;
+                }
+            }
+        }
+
+        &:hover {
+            .content-bg {
+                transform: scale(1);
+                z-index: 10;
+                transition: transform 0.4s 0.08s, z-index 0s 0.5s;
+            }
+
+            & > .tool-list {
+                .tool {
+                    transform: rotate(360deg);
+                    transition: all 0.4s 0.08s;
+                }
+            }
+        }
+    }
+}

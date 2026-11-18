@@ -1,0 +1,43 @@
+{
+    "data": [
+        {
+            "layerName": "buildingLayer1",
+            "dataSettings": {
+                "data": {
+                    "url": "http://127.0.0.1:8087/u3d/wuhan/cache/baimo/tileset.json"
+                },
+                "dataType": "building",
+                "idKey": "buildingID"
+            },
+            "environmentMapSettings": {
+                "mipmapLevels": 7,
+                "maximumSecondsDifference": 3600,
+                "maximumPositionEpsilon": 1000,
+                "atmosphereScatteringIntensity": 3.5,
+                "gamma": 1,
+                "brightness": 1.5,
+                "saturation": 1,
+                "groundColor": "rgb(50, 43, 12)",
+                "groundAlbedo": 0.31
+            },
+            "advSettings": {
+                "enabledSilhouettePick": false,
+                "enabledCustomShader": true,
+                "enabledDynamicEnvironmentMap": true,
+                "maximumScreenSpaceError": 32
+            },
+            "tileStyle": {},
+            "styleSettings": {
+                "focusStyle": {
+                    "color": "rgb(255, 115, 0)",
+                    "alpha": 1.0
+                },
+                "peripheralStyle": {
+                    "enabled": true,
+                    "color": "rgb(255, 255, 255)",
+                    "alpha": 0.4
+                }
+            }
+        }
+    ]
+}

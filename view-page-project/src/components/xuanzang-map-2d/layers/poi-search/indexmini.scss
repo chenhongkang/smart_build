@@ -1,0 +1,131 @@
+.poi-search {
+    .poi-search-mini {
+        width: 220px;
+        font-size: 12px;
+
+        .search-header {
+            &-contain {
+                display: flex;
+                height: 28px;
+
+                .poi-type {
+                    @include size(80px, 100%);
+
+                    background: #f5f7fa;
+                    // border: 1px solid #e9ecf2;
+                    border-radius: 4px 0 0 4px;
+                    user-select: none;
+
+                    .poi-type-text {
+                        @include size(36px, 16px);
+                        @include multiellipsis(1);
+
+                        margin-left: 4px;
+                        line-height: 16px;
+                    }
+
+                    .dropdown {
+                        @include size(16px, 16px);
+
+                        margin-left: 4px;
+                        line-height: 16px;
+                    }
+
+                    .icon-putongdianwei{
+                        margin-left: 3px;
+                    }
+                }
+
+                .search-button {
+                    @include size(40px, 28px);
+
+                    line-height: 24px;
+                }
+
+                .width-calc {
+                    width: calc(100% - 80px);
+                }
+
+                .width-100 {
+                    width: calc(100% - 40px);
+                }
+
+                .poi-key {
+                    height: 100%;
+                    background: #f5f7fa;
+
+                    .search-loading {
+                        animation: infinite-rotate 2s linear infinite;
+                    }
+
+                    .icon-search  {
+                        cursor: pointer;
+                        margin-left: 3px;
+                    }
+
+                    .icon-search:hover {
+                        color: #38f;
+                    }
+                    
+                    >input {
+                        // color: $xz-common-text-color;
+                        border: none;
+                        height:100%;
+                    }
+                }
+            }
+        }
+
+        .search-result {
+            width: 100%;
+            .result-content {
+                .result-bar {
+                    display: flex;
+                    padding: 2px 0;
+
+                    .common-text {
+                        @include multiellipsis(2);
+                    }
+                }
+            }
+        }
+
+        .search-foot {
+            display: flex;
+            margin-bottom: 4px;
+            width: 100%;
+
+            .pagination {
+                display: flex;
+
+                .pagination-item {
+                    min-width: 24px;
+                    height: 24px;
+                    line-height: 24px;
+                }
+
+                .margin-l-0 {
+                    margin-left: 0;
+                }
+
+                .icon-youjiantou {
+                    margin-left: 8px;
+                }
+            }
+        }
+    }
+
+    .search-button-mini {
+        @include size(28px, 28px);
+    }
+
+    .search-header {
+        .ant-input-affix-wrapper:focus,
+        .ant-input-affix-wrapper-focused {
+            box-shadow: unset;
+        }
+        .ant-input{
+            color:unset
+        }
+    }
+}

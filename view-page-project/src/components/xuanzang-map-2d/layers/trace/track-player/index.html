@@ -1,0 +1,89 @@
+
+<div class="track-player-xz-2d" :style="style">
+    <vue-draggable-resizable
+    class="track-player-drag-panel"
+    :x="0"          
+    :y="0" 
+    :w="296"
+    :height="330"
+    :draggable="true" 
+    :resizable="false"
+    :bounds="true"
+    @dragstop="(x, y) => { panelX = x; panelY = y }"
+  >
+    <div ref="trackPlayerRef" class="trace-bar">
+        <div class="header-info">
+            <div class="header-info-speed">
+                <div v-if="getTextLength(panelData.personName) >= 11" class="person">
+                    <a-tooltip :title="panelData.personName" placement="bottom" :destroyTooltipOnHide="true">
+                        <span class="name">{{ showText(panelData.personName, 11, 0) }}</span>
+                    </a-tooltip>
+                </div>
+                <div v-else class="person">
+                    <span class="name">{{ panelData.personName }}</span>
+                </div>
+                <div class="speed">
+                    <span class="speed-font speed-slow">慢</span>
+                    <div class="speed-bar"></div>
+                    <span class="speed-font speed-fast">快</span>
+                </div>
+                <div class="cancel-plus iconfont icon-jichuguanbi" @click="closeTracePanel">
+                </div>
+            </div>
+            <div class="header-info-animation">
+                <span class="animaiton-label">播放时长</span>
+                <a-select v-model:value="animationTime" class="animation-time-content" :options="animationTimeOptions"></a-select>
+                <a-button type="link" class="trace-button" :disabled="mapLoading || (disableControls && !animationPlaying)" @click="animationPlaying ? pauseTraceAnimation() : playTraceAnimation()">{{ animationPlaying ? '暂停轨迹' : animationPaused ? '继续轨迹' : '播放轨迹' }}</a-button>
+            </div>
+            <div class="header-info-controls">
+                <div>轨迹点<a-switch v-model:checked="showPoint" :disabled="disableControls || mapLoading" @change="showTracePoint"></a-switch></div>
+                <div>热力图<a-switch v-model:checked="showHeatPoint" :disabled="disableControls || mapLoading" @change="showHeatMapFunc"></a-switch></div>
+            </div>
+            <a-slider v-if="progressEnabled" class="trace-progress" :value="progressIndex" :min="0" :max="Math.max(traceData.length - 1, 1)" :step="1" :tip-formatter="progressTip" :disabled="mapLoading || (disableControls && !animationPlaying)" @change="progressIndex = $event" @afterChange="seekTrace" />
+        </div>
+        <div v-if="panelData.visible"class="start-end-posiiton">
+            <div v-for="(item, index) in panelData.addressInfo" :key="index">
+                <div class="position-information">
+                    <img class="image position-icon" :src="item.iconUrl" alt="" />
+                    <div class="position-text">
+                        <a-tooltip v-if="item.showToolTip" palcement="rightTop">
+                            <template #title>
+                                <span>{{ item.address }}</span>
+                            </template>
+                            <span class="position-text-base position-address"> {{ item.address }}</span>
+                        </a-tooltip>
+                        <span v-else class="position-text-base position-address"> {{ item.address }}</span>
+                        <span class="position-text-base position-time">{{ item.time }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <transition name="bounce">
+            <div v-if="showDataPanel" class="position-data">
+                <div v-for="(item, index) in positionData" :key="index">
+                    <div class="position-data-panel">
+                        <div>
+                            <span
+                                class="panel-data"
+                                :class="!animationPlaying && showKeyPointList && item.type === 'keyPointNum' ? 'text-under-line' : ''"
+                                @click="showKeyPointPanel(item.type, true)"
+                                >{{ item.value }}</span
+                            >
+                            <span class="panel-nuit"> {{ item.unit }}</span>
+                        </div>
+                        <span class="panel-description">{{ item.name }}</span>
+                    </div>
+                </div>
+            </div>
+        </transition>
+    </div>
+    <KeyPointList
+        v-if="keyPointDataPanel"
+        :keyStyle="keyStyle"
+        :data="keyPointData"
+        @close="showKeyPointPanel('keyPointNum', false)"
+    ></KeyPointList>
+    </vue-draggable-resizable>
+</div>
+
+

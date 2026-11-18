@@ -1,0 +1,176 @@
+{
+    "base": {
+        "moduleName": "ModelUnity",
+        "version": "v0.0.1",
+        "developer": "xuyangbo",
+        "moduleText": "晶石模型图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "模型图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "缩放到图层",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "beginLevelLabel",
+                    "displayName": "可见层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "beginLevel",
+                    "displayName": "最小可见级别",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 26
+                    }
+                },
+                {
+                    "name": "endLevelLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "endLevel",
+                    "displayName": "最大可见级别",
+                    "value": 26,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 26
+                    }
+                },
+                {
+                    "name": "heightLabel",
+                    "displayName": "高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "modelStyle",
+            "displayName": "模型样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "modelTypeLabel",
+                    "displayName": "模型类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "modelType",
+                    "displayName": "模型类型",
+                    "value": "010512002",
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "瓶装气企业",
+                            "value": "090501001"
+                        },
+                        {
+                            "name": "瓶装气储配站",
+                            "value": "090502001"
+                        },
+                        {
+                            "name": "瓶装气供应站",
+                            "value": "090503001"
+                        },
+                        {
+                            "name": "液化气钢瓶",
+                            "value": "090504001"
+                        }
+                    ]
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "模型缩放比例",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "模型缩放比例",
+                    "value": "1",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

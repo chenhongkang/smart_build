@@ -1,0 +1,9 @@
+    <div v-if="isShow" class="scale-bar" :style="style">
+        <div class="zoom zoom-in" :class="{ disabled: curZoom === zoomInfo.maxZoom }" :style="itemStyle" @click.stop="zoomIn">
+            <em class="base base-jia_sekuai" :style="{ fontSize: itemStyle.fontSize }"></em>
+        </div>
+        <div class="separator"></div>
+        <div class="zoom zoom-out" :class="{ disabled: curZoom === zoomInfo.minZoom }" :style="itemStyle" @click.stop="zoomOut">
+            <em class="base base-jian_sekuai" :style="{ fontSize: itemStyle.fontSize }"></em>
+        </div>
+    </div>

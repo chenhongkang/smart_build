@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="164px" height="133px" viewBox="0 0 164 133" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 20</title>
+    <defs>
+        <filter x="-26.5%" y="-29.0%" width="152.9%" height="158.1%" filterUnits="objectBoundingBox" id="filter-1">
+            <feOffset dx="2" dy="3" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="5.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1" result="shadowMatrixOuter1"></feColorMatrix>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+        </filter>
+        <linearGradient x1="50%" y1="22.1074488%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#56CFF4" offset="0%"></stop>
+            <stop stop-color="#026CB8" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="39.3336321%" y1="27.6313105%" x2="60.2492207%" y2="65.3031961%" id="linearGradient-3">
+            <stop stop-color="#098BC0" offset="0%"></stop>
+            <stop stop-color="#033B63" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="19.4578436%" y1="50.5265231%" x2="81.6855941%" y2="50%" id="linearGradient-4">
+            <stop stop-color="#30CBFB" offset="0%"></stop>
+            <stop stop-color="#065F9E" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="19.2852519%" y1="51.8374003%" x2="58.8277295%" y2="37.1509641%" id="linearGradient-5">
+            <stop stop-color="#7EDBE9" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="组件管理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="组件管理-上传组件" transform="translate(-1204.000000, -340.000000)" fill-rule="nonzero">
+            <g id="编组-20" transform="translate(1204.000000, 360.000000)">
+                <path d="M1.10844667e-12,84.2124207 C1.10844667e-12,93.8782532 36.6734868,101.713228 81.911172,101.713228 C127.148857,101.713228 163.820741,93.8782092 163.820741,84.2140345 C163.820741,74.548202 127.148857,66.7132276 81.911172,66.7132276 C36.6717386,66.7132276 1.10844667e-12,74.548246 1.10844667e-12,84.2124207 Z" id="路径备份" fill-opacity="0.379999995" fill="#D5D5D5"></path>
+                <g id="编组-15" filter="url(#filter-1)" transform="translate(30.910371, 0.000000)">
+                    <polygon id="路径" fill="url(#linearGradient-2)" points="5.62749847e-13 75.3667373 5.62749847e-13 19.6128173 59.7801496 31.1817773 59.7801496 92.0160173"></polygon>
+                    <polygon id="路径" fill="url(#linearGradient-3)" points="59.7801496 31.1817773 59.7801496 92.0160173 101.62367 65.3400173 101.62367 9.04609728"></polygon>
+                    <polygon id="路径" fill="url(#linearGradient-4)" points="101.62367 9.04609728 59.7801496 31.1817773 -9.20863386e-14 19.6128173 49.2091096 -2.55795385e-14"></polygon>
+                    <polygon id="路径" fill="#FFFFFF" opacity="0.727771577" points="19.3449928 23.3539373 19.3449928 43.1179373 32.9140696 46.0080173 32.9140696 25.9804973"></polygon>
+                    <polygon id="路径" fill="url(#linearGradient-5)" opacity="0.731141" points="32.9140696 25.9804973 77.6087896 4.90321728 63.7761496 2.51424432 19.3449928 23.3539373"></polygon>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

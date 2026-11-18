@@ -1,9 +1,12 @@
 """悟空后端接口适配层。"""
 
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
+import shutil
+from urllib.parse import quote, unquote
 import zipfile
 
 import httpx
@@ -11,12 +14,14 @@ import httpx
 
 BASE_URL = "http://wk.egova.com.cn:8042/wukong-backend/"
 MAX_COMPONENT_JS_BYTES = 32 * 1024 * 1024
+MAX_COMPONENT_IMAGES = 256
+MAX_COMPONENT_IMAGE_BYTES = 64 * 1024 * 1024  # 单次组件下载的图片总量。
+IMAGE_REFERENCE = re.compile(r"""(?P<quote>['"`])(?:\./)?static/img/(?P<path>[^'"`\r\n]+)(?P=quote)""")
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bmp", ".avif", ".apng", ".tif", ".tiff"}
 COMPONENT_REQUEST = {
     "beGroup": False,
     "beTemplate": True,
-    "templateId": "715f72d9-de2c-4ea9-9dd7-4b0eca6f825d",
     "pageId": "e2265940-076a-4159-a7ea-036229f2a9ea",
-    "cardId": "1b703d8e-da7a-436f-bbd1-22565ad3692b",
 }
 
 
@@ -115,15 +120,78 @@ async def list_component_style_templates(
             "pageSize": page_size, "pageIndex": page_index}
 
 
-async def download_component_js(token: str) -> dict[str, object]:
-    """按固定页面组件参数下载编译后的 JS，不创建组件 ZIP。"""
+def validate_folder_name(name: str) -> None:
+    """限定为当前操作系统上安全的单级目录名。"""
+    if (not isinstance(name, str) or not name.strip() or name != name.strip()
+            or len(name) > 120 or name in (".", "..") or name.endswith((".", " "))
+            or any(char in name for char in '/\\:*?"<>|')
+            or any(ord(char) < 32 for char in name)
+            or name.split(".")[0].upper() in {"CON", "PRN", "AUX", "NUL",
+                                            *(f"COM{i}" for i in range(1, 10)),
+                                            *(f"LPT{i}" for i in range(1, 10))}):
+        raise ValueError("文件夹名称必须是安全的单级目录名")
+
+
+def component_image_paths(script_path: Path) -> list[str]:
+    """从构建产物中提取带引号的静态图片相对路径，不执行脚本。"""
+    paths: dict[str, None] = {}
+    for match in IMAGE_REFERENCE.finditer(script_path.read_text(encoding="utf-8-sig")):
+        raw = re.split(r"[?#]", match["path"], maxsplit=1)[0]
+        if match["quote"] == "`" and "${" in raw:
+            continue
+        parts = [unquote(part, errors="strict") for part in raw.split("/")]
+        if Path(parts[-1]).suffix.lower() not in IMAGE_SUFFIXES:
+            continue
+        for part in parts:
+            validate_folder_name(part)
+            if "%" in part:
+                raise ValueError("悟空组件图片路径包含不支持的百分号编码")
+        paths["/".join(parts)] = None
+        if len(paths) > MAX_COMPONENT_IMAGES:
+            raise ValueError("悟空组件图片数量超出限制")
+    return list(paths)
+
+
+async def download_component_images(
+    client: httpx.AsyncClient, package_url: str, folder: Path, script_path: Path, token: str,
+) -> None:
+    total_size = 0
+    for relative in component_image_paths(script_path):
+        url = endpoint(f"{package_url}/static/img/{quote(relative, safe='/')}")
+        target = folder / "static" / "img" / relative
+        async with client.stream("GET", url, headers={"Authorization": f"Bearer {token}"}) as response:
+            check_response(response)
+            mime = response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
+            if not (mime.startswith("image/") or mime == "application/octet-stream"):
+                raise ValueError("悟空组件图片下载返回非图片内容")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            size = 0
+            with target.open("xb") as stream:
+                async for chunk in response.aiter_bytes():
+                    size += len(chunk)
+                    total_size += len(chunk)
+                    if total_size > MAX_COMPONENT_IMAGE_BYTES:
+                        raise ValueError("悟空组件图片超出下载总量限制")
+                    stream.write(chunk)
+            if not size:
+                raise ValueError("悟空组件图片内容为空")
+
+
+async def download_component_js(
+    token: str, template_id: str, card_id: str, folder_name: str,
+) -> dict[str, object]:
+    """下载组件 JS、样式、卡片数据和 JS 引用的图片，保存至全新目录。"""
     if not token or token.strip() != token or any(char.isspace() for char in token):
         raise ValueError("缺少有效的 Bearer Token")
+    if any(not isinstance(value, str) or not value.strip() for value in (template_id, card_id)):
+        raise ValueError("组件模板 ID 和卡片 ID 均不能为空")
+    validate_folder_name(folder_name)
+    body = {**COMPONENT_REQUEST, "templateId": template_id, "cardId": card_id}
     try:
         async with httpx.AsyncClient(timeout=15, follow_redirects=False) as client:
             response = await client.post(
                 endpoint("unity/page-card"),
-                json=COMPONENT_REQUEST,
+                json=body,
                 headers={"Authorization": f"Bearer {token}"},
             )
     except httpx.RequestError:
@@ -143,13 +211,26 @@ async def download_component_js(token: str) -> dict[str, object]:
             or not isinstance(version, str) or not re.fullmatch(r"v\d+\.\d+\.\d+", version)
             or package_url != f"/files/card/{code}/{version}"):
         raise ValueError("悟空组件下载路径无效")
-    reject_credentials({"code": code, "version": version, "packageUrl": package_url}, token)
-    folder = Path(os.getenv("WUKONG_COMPONENT_DOWNLOAD_DIR", "mcp/downloads")).resolve()
-    path = folder / f"{code}-{version}.umd.min.js"
-    if path.exists():
-        raise FileExistsError("组件 JS 文件已存在，拒绝覆盖")
+    style = result.get("style")
+    if not isinstance(style, dict):
+        raise ValueError("悟空组件样式配置格式无效")
+    card = result.get("data")
+    if not isinstance(card, dict) or "cardData" not in card:
+        raise ValueError("悟空组件响应缺少 result.data.cardData")
+    card_data = card["cardData"]
+    reject_credentials({"code": code, "version": version, "packageUrl": package_url,
+                        "style": style, "cardData": card_data}, token)
+    parent = Path(os.getenv("WUKONG_COMPONENT_DOWNLOAD_DIR", "mcp/downloads")).resolve()
+    folder = parent / folder_name
+    path = folder / f"{code}.umd.min.js"
+    style_path = folder / "style.json"
+    data_path = folder / "data.json"
     url = endpoint(f"{package_url.lstrip('/')}/{code}.umd.min.js")
+    created = False
     try:
+        parent.mkdir(parents=True, exist_ok=True)
+        folder.mkdir()
+        created = True
         async with httpx.AsyncClient(timeout=httpx.Timeout(5, read=60), follow_redirects=False) as client:
             async with client.stream("GET", url, headers={"Authorization": f"Bearer {token}"}) as response:
                 check_response(response)
@@ -158,31 +239,35 @@ async def download_component_js(token: str) -> dict[str, object]:
                 digest = hashlib.sha256()
                 size = 0
                 prefix = b""
-                folder.mkdir(parents=True, exist_ok=True)
-                created = False
-                try:
-                    with path.open("xb") as stream:
-                        created = True
-                        async for chunk in response.aiter_bytes():
-                            size += len(chunk)
-                            if size > MAX_COMPONENT_JS_BYTES:
-                                raise ValueError("悟空组件 JS 超出下载大小限制")
-                            prefix = (prefix + chunk)[:256]
-                            stream.write(chunk)
-                            digest.update(chunk)
-                        if size == 0:
-                            raise ValueError("悟空组件 JS 内容为空")
-                        if prefix.lstrip().lower().startswith((b"<!doctype html", b"<html", b"{\"haserror\"")):
-                            raise ValueError("悟空组件下载返回非 JS 内容，未保存")
-                except BaseException:
-                    if created:
-                        path.unlink(missing_ok=True)
-                    raise
-    except httpx.RequestError:
-        raise ValueError("悟空组件 JS 下载网络不可用") from None
-    except OSError:
-        raise ValueError("悟空组件 JS 无法保存") from None
-    return {"file_path": str(path), "size": size, "sha256": digest.hexdigest(),
+                with path.open("xb") as stream:
+                    async for chunk in response.aiter_bytes():
+                        size += len(chunk)
+                        if size > MAX_COMPONENT_JS_BYTES:
+                            raise ValueError("悟空组件 JS 超出下载大小限制")
+                        prefix = (prefix + chunk)[:256]
+                        stream.write(chunk)
+                        digest.update(chunk)
+                    if size == 0:
+                        raise ValueError("悟空组件 JS 内容为空")
+                    if prefix.lstrip().lower().startswith((b"<!doctype html", b"<html", b"{\"haserror\"")):
+                        raise ValueError("悟空组件下载返回非 JS 内容，未保存")
+            await download_component_images(client, package_url, folder, path, token)
+        for json_path, content in ((style_path, style), (data_path, card_data)):
+            with json_path.open("x", encoding="utf-8") as stream:
+                json.dump(content, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+    except BaseException as exc:
+        if created:
+            shutil.rmtree(folder)
+        if isinstance(exc, httpx.RequestError):
+            raise ValueError("悟空组件文件下载网络不可用") from None
+        if isinstance(exc, OSError) and not isinstance(exc, FileExistsError):
+            raise ValueError("悟空组件文件无法保存") from None
+        if isinstance(exc, FileExistsError):
+            raise FileExistsError("目标文件夹已存在，拒绝覆盖") from None
+        raise
+    return {"folder_path": str(folder), "file_path": str(path), "style_path": str(style_path),
+            "data_path": str(data_path), "size": size, "sha256": digest.hexdigest(),
             "code": code, "version": version}
 
 

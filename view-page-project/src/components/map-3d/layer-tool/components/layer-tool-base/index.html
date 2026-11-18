@@ -1,0 +1,40 @@
+<article class="layer-tool-base">
+    <section class="content" @mouseout="onmouseout" @mouseover="onmouseover">
+        <div class="btn" ref="btn" :style="btnPosition"></div>
+        <ToolBG
+            class="content-bg"
+            :style="bgStyle"
+            :fillStyle="bgFillColor"
+            :toolCount="toolCount"
+            @get-btn-position="getBtnPosition"
+            @get-tool-start-position="getToolStartPosition"
+            @get-tool-end-position="getToolEndPosition"
+        />
+        <ul class="tool-list">
+            <li class="tool" ref="tool" :style="toolPosition[index]" v-for="(tool,index) in toolList" :key="index">
+                <a-tooltip placement="right" :title="tool.text" :destroyTooltipOnHide="true">
+                    <em ref="icon" :class="['icon', getToolIcon(tool)]" :style="iconStyle" @click="onLayerToolClick(tool)"></em>
+                </a-tooltip>
+            </li>
+        </ul>
+    </section>
+    <EarthTranslucentControl v-show="showTranslucentPanel" :styleType="translucentPanelStyleType" :customeStyle="customeStyle" :emap="emap" @closeTranslucentPanel="closeTranslucentPanel">
+    </EarthTranslucentControl>
+    <SliderPanelControl
+        v-show="sliderPanelState"
+        :slideArgFn="slideArgFn"
+        :emap="emap"
+        :sliderFn="sliderFn"
+        :sliderMin="sliderMin"
+        :sliderMax="sliderMax"
+        :sliderSuffix="sliderSuffix"
+        :sliceCloseArg="sliceCloseArg"
+        :slideCloseFn="slideCloseFn"
+        :isVertical="isVertical"
+        :panelTitle="panelTitle"
+        :sliderStep="sliderStep"
+        @closeSliderPanel="closeSliderPanel"
+    >
+    </SliderPanelControl>
+    <WeatherSimulation v-show="weatherSimulationState" :emap="emap" :state="weatherSimulationState" @closeWeatherSimulation="closeWeatherSimulation"></WeatherSimulation>
+</article>

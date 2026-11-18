@@ -1,0 +1,44 @@
+<div class="part-tree-config">
+    <div class="part-tree-content">
+        <!-- 图层树基本配置 -->
+        <div class="base-info">
+            <div class="title theme-colors">
+                <span>主题颜色</span>
+                <ModuleStyleSettings v-if="themeColorConfigs" :info="themeColorConfigs" :showOperationBtns="false"
+                    @change="(nv) => onConfigChange(nv, 'themeColorConfigs')" />
+            </div>
+            <div class="title fonts">
+                <span>字体颜色/大小</span>
+                <ModuleStyleSettings v-if="fontConfigs" :info="fontConfigs" :showOperationBtns="false"
+                    @change="(nv) => onConfigChange(nv, 'fontConfigs')" />
+            </div>
+            <div class="title close-btn">
+                <span>关闭按钮</span>
+                <ModuleStyleSettings v-if="closeBtnConfigs" :info="closeBtnConfigs" :showOperationBtns="false"
+                    @change="(nv) => onConfigChange(nv, 'closeBtnConfigs')" />
+            </div>
+            <div class="title search-bar">
+                <span>搜索框</span>
+                <ModuleStyleSettings v-if="searchConfig" :info="searchConfig" :showOperationBtns="false"
+                    @change="(nv) => onConfigChange(nv, 'searchConfig')" />
+            </div>
+            <div class="title layer-selection-bar">
+                <span>图层类型切换</span>
+                <ModuleStyleSettings v-if="layerSelectConfig" :info="layerSelectConfig" :showOperationBtns="false"
+                    @change="(nv) => onConfigChange(nv, 'layerSelectConfig')" />
+            </div>
+            <div class="reset">
+                <a-popconfirm :title="'确定恢复默认样式' " ok-text="确认" cancel-text="取消" @confirm="onResetConfig()">
+                    <div class="reset-class" :class="['reset-btn','active']"><em
+                            class="iconfont icon-chongzhi"></em><span>恢复默认样式</span></div>
+                </a-popconfirm>
+            </div>
+        </div>
+        <!-- 图层树预览 -->
+        <div class="part-tree-preview">
+            <w-parts-panel :panelStyle="partsPanelStyle" :developerSetting="developerSetting" :ismock="true" />
+            <div class="part-tree-panel-mask" />
+        </div>
+    </div>
+
+</div>

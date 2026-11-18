@@ -1,0 +1,106 @@
+.info-window-8 {
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 0 20px 20px;
+}
+
+.info-window-8 .info-window-8-close {
+    position: absolute;
+    color: var(--theme-color);
+}
+
+.info-window-8 .info-window-8-close > .icon {
+    font-size: var(--icon-fontSize);
+    cursor: pointer;
+}
+
+.info-window-8 .info-window-8-title {
+    text-align: center;
+    line-height: 2;
+    // margin: 0 22px 20px;
+    white-space: nowrap;
+    -webkit-text-stroke: var(--stroke-width) var(--stroke-color);
+}
+
+.info-window-8 .info-window-8-title .header-bg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+.info-window-8 .info-window-8-content {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    width: 100%;
+    flex: 1;
+}
+
+.info-window-8 .info-window-8-content .image {
+    margin-right: 20px;
+}
+
+.info-window-8 .info-window-8-content .field-list.double-column {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info-window-8 .info-window-8-content .field-list.double-column .field {
+    width: 50%;
+    overflow: hidden;
+    -ms-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.info-window-8 .info-window-8-content .field-list .field span {
+    word-break: break-all;
+}
+
+.info-window-8 .info-window-8-content .field-list .field:last-child {
+    margin: 0;
+}
+
+.info-window-8 .info-window-8-btn-groups {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-window-8 .info-window-8-btn-groups .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    text-align: center;
+    margin-right: 26px;
+
+    background: rgba(9, 229, 246, 0.6);
+    border-radius: 2px;
+    box-shadow: 0px 0px 11px 2px var(--theme-color) inset;
+
+    cursor: pointer;
+}
+
+.info-window-8 .info-window-8-btn-groups .button .btn-icon {
+    margin-right: 5px;
+}
+
+.info-window-8 .info-window-8-btn-groups .button:last-child {
+    margin: 0;
+}
+
+.info-window-8 .arrow-container {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: -1;
+}

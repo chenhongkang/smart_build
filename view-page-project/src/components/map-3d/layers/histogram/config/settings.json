@@ -1,0 +1,400 @@
+{
+    "base": {
+        "moduleName": "Histogram3D",
+        "version": "v0.0.1",
+        "developer": "耿振坤",
+        "moduleText": "三维柱状图图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "柱状图",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "style",
+            "displayName": "柱状图样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "typeLabel",
+                    "displayName": "类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "type",
+                    "displayName": "type",
+                    "value": "cylinder",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "圆柱",
+                            "value": "cylinder"
+                        },
+                        {
+                            "name": "方柱",
+                            "value": "square"
+                        }
+                    ]
+                },
+                {
+                    "name": "nameEnableLabel",
+                    "displayName": "是否显示标签",
+                    "type": "w-label",
+                    "className": "w75"
+                },
+                {
+                    "name": "nameEnable",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "className": "w25",
+                    "needRelation":true
+                },
+                {
+                    "name": "nameSizeLabel",
+                    "displayName": "文字大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },
+                {
+                    "name": "nameSize",
+                    "displayName": "文字大小",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    },
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },
+                {
+                    "name": "nameColorLabel",
+                    "displayName": "文字颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },
+                {
+                    "name": "nameColor",
+                    "displayName": "文字颜色",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    },
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },
+                {
+                    "name": "nameBackgroundColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },
+                {
+                    "name": "nameBackgroundColor",
+                    "displayName": "mouseOverColor",
+                    "value": "#16171899",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [true]
+                    }
+                },                
+                {
+                    "name": "radiusLabel",
+                    "displayName": "半径",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "radius",
+                    "displayName": "半径",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 1000
+                    }
+                },
+                {
+                    "name": "alphaLabel",
+                    "displayName": "透明度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "alpha",
+                    "displayName": "透明度",
+                    "value": 0.6,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 1
+                    }
+                },
+                {
+                    "name": "unitLable",
+                    "displayName": "单位",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "unit",
+                    "displayName": "单位",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w30"
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "比例",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1.0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "colorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "color",
+                    "displayName": "mouseOverColor",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "clearLabel",
+                    "displayName": "是否清除",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clear",
+                    "displayName": "是否清除",
+                    "value": "clear",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "clear"
+                        },
+                        {
+                            "name": "否",
+                            "value": "no"
+                        }
+                    ]
+                },                
+                {
+                    "name": "clickEnableLabel",
+                    "displayName": "开启点击",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickEnable",
+                    "displayName": "开启点击",
+                    "value": "clear",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation":true,
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "click"
+                        },
+                        {
+                            "name": "否",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "clickColorLabel",
+                    "displayName": "点击颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["click"]
+                    }
+                },
+                {
+                    "name": "clickColor",
+                    "displayName": "clickColor",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["click"]
+                    }
+                },                
+                {
+                    "name": "mouseOverEnableLabel",
+                    "displayName": "鼠标移入",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mouseOverEnable",
+                    "displayName": "鼠标移入",
+                    "value": "mouseOver",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation":true,
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "mouseOver"
+                        },
+                        {
+                            "name": "否",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "mouseOverColorLabel",
+                    "displayName": "移入颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["mouseOver"]
+                    }
+                },
+                {
+                    "name": "mouseOverColor",
+                    "displayName": "mouseOverColor",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["mouseOver"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "colorSetting": [],
+                        "keySetting": [
+                            "本月",
+                            "本年累计",
+                            "去年同期"
+                        ]
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

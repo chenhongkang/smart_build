@@ -1,0 +1,256 @@
+@charset 'UTF-8';
+
+.v-login {
+    @include size;
+    @include bg-img("~@/assets/images/login/login-bg.png");
+    background-size: cover;
+    position: relative;
+    .content {
+        @include absolute($top: 50%, $right: 191px);
+        @include flex(column, center, center);
+        transform: translateY(-50%);
+    }
+    .logo {
+        @include size(168px, 72px);
+        @include bg-img("~@/assets/images/login/logo.png");
+        margin-bottom: 36px;
+        & + p {
+            margin-bottom: 32px;
+            font-family: PingFangSC-Regular, sans-serif;
+            font-weight: 400;
+            font-size: 20px;
+            color: #ffffff;
+            letter-spacing: 4px;
+            text-align: center;
+        }
+    }
+    .header > p {
+        font-family: PingFangSC-Regular, sans-serif;
+        font-weight: 400;
+        font-size: 19px;
+        color: #ffffff;
+    }
+    .tab {
+        @include size(380px, 36px);
+        @include flex(row);
+        margin-bottom: 20px;
+        .tab-item {
+            @include size(190px, 36px);
+            position: relative;
+            background-color: #000000;
+            line-height: 36px;
+            text-align: center;
+            color: #ffffff;
+            cursor: pointer;
+            &.active::after {
+                content: "";
+                @include absolute(1px, 1px, 1px, 1px);
+                border-radius: 4px;
+                background-color: #ffffff33;
+            }
+            &:first-child {
+                border-top-left-radius: 4px;
+                border-bottom-left-radius: 4px;
+            }
+            &:last-child {
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 4px;
+            }
+        }
+    }
+    .ant-form {
+        position: relative;
+        .ant-row:last-child {
+            margin: 50px 0 0 0;
+        }
+        .ant-form-item-control {
+            width: 380px;
+        }
+        .ant-input {
+            width: 380px;
+            // 处理浏览器的填充样式
+            background-clip: text;
+            -webkit-text-fill-color: white;
+            border: none;
+            border-bottom: 1px solid #ffffff33;
+            outline: none;
+            &::placeholder {
+                -webkit-text-fill-color: rgb(182, 182, 186);
+            }
+            &:focus {
+                box-shadow: none;
+            }
+        }
+        .anticon {
+            color: #ffffff;
+            cursor: pointer;
+        }
+        &-explain {
+            margin-left: 11px;
+        }
+    }
+    .gray-btn {
+        @include size(112px, 30px);
+        margin-bottom: 12px;
+        border-radius: 4px;
+        text-align: center;
+        line-height: 30px !important;
+        color: #ffffff;
+        background: #ffffff33;
+        cursor: pointer;
+    }
+    .reset {
+        @include absolute($bottom: 60px, $right: 8px);
+        cursor: pointer;
+        color: #ffffff;
+    }
+    .login-btn {
+        @include size(380px, 48px);
+        border-radius: 24px;
+        margin: 0;
+        background: #2167d9;
+        &.ukey {
+            margin-top: 30px;
+        }
+    }
+    .puzzle-verify {
+        @include absolute(0, 0, 0, 0);
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        transition: all 200ms;
+
+        .puzzle-verify-content {
+            @include absolute($top: 40%, $left: 50%);
+            transform: translate(-50%, -50%);
+            padding: 20px;
+            background-color: #fff;
+            user-select: none;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+            .verify-content-box {
+                position: relative;
+                overflow: hidden;
+                border-radius: 3px;
+
+                .verify-img-btn {
+                    @include absolute($top: 0, $left: 0);
+                    z-index: 2;
+                }
+
+                .verify-info {
+                    @include absolute($bottom: 0, $left: 0);
+                    @include size(100%, 24px);
+                    line-height: 24px;
+                    text-align: center;
+                    overflow: hidden;
+                    font-size: 13px;
+                    background-color: #83ce3f;
+                    opacity: 0;
+                    transform: translateY(24px);
+                    transition: all 200ms;
+                    color: #fff;
+                    z-index: 10;
+
+                    &.show {
+                        opacity: 0.95;
+                        transform: translateY(0);
+                    }
+
+                    &.fail {
+                        background-color: #ce594b;
+                    }
+                }
+
+                .refresh {
+                    @include absolute($top: 10px, $right: 10px);
+                    @include size(30px, 30px);
+                    position: absolute;
+                    text-align: center;
+                    cursor: pointer;
+
+                    .icon-shuaxin {
+                        font-size: 30px;
+                        line-height: 1;
+                    }
+                }
+            }
+
+            .range-box {
+                @include size(100%, 50px);
+                position: relative;
+                background-color: #eef1f8;
+                margin-top: 16px;
+                border-radius: 3px;
+                box-shadow: 0 0 8px rgba(240, 240, 240, 0.6) inset;
+
+                .range-text {
+                    @include absolute($top: 50%, $left: 50%);
+                    transform: translate(-50%, -50%);
+                    font-size: 14px;
+                    color: #b7bcd1;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    text-align: center;
+                    width: 100%;
+                }
+
+                .range-slider {
+                    position: absolute;
+                    @include size(50px, 100%);
+                    background-color: rgba(106, 160, 255, 0.8);
+                    border-radius: 3px;
+
+                    .range-btn {
+                        @include size(50px, 100%);
+                        @include flex(row, center, center);
+                        position: absolute;
+                        right: 0;
+                        background-color: #fff;
+                        border-radius: 3px;
+                        box-shadow: 0 0 4px #ccc;
+                        cursor: pointer;
+
+                        & > div {
+                            width: 0;
+                            height: 40%;
+
+                            transition: all 200ms;
+
+                            &:nth-child(2) {
+                                margin: 0 4px;
+                            }
+
+                            border: solid 1px #6aa0ff;
+                        }
+
+                        &:hover,
+                        &.isDown {
+                            & > div:first-child {
+                                border: solid 4px transparent;
+                                height: 0;
+                                border-right-color: #6aa0ff;
+                            }
+
+                            & > div:nth-child(2) {
+                                border-width: 3px;
+                                height: 0;
+                                border-radius: 3px;
+                                margin: 0 6px;
+                                border-right-color: #6aa0ff;
+                            }
+
+                            & > div:nth-child(3) {
+                                border: solid 4px transparent;
+                                height: 0;
+                                border-left-color: #6aa0ff;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+    .time-panel {
+        @include size($width: 450px, $height: 260px);
+        position: absolute;
+        padding-left: 20px;
+        padding-right: 20px;
+        z-index: 999;
+
+        .time-title{
+            position: relative;
+            font-size: 20px;
+            margin-top: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba($color: #d4cfcf, $alpha: 0.5);
+        }
+
+        .time-content{
+            font-size: 20px;
+            margin-top: 30px;
+            margin-left: 25px;
+
+
+            .time-current{
+                display: inline-block;
+                margin-right:20px;
+                float: right;
+
+                .time-current-switch{
+                    border: 2px solid rgba(24,144,255);
+                    margin-bottom: 6px;
+                }
+            }
+
+        }
+
+        .time-slider{
+            margin-left: 25px;
+            margin-top: 20px;
+
+            .slider{
+                width:355px;
+            }
+        }
+    }
+
+

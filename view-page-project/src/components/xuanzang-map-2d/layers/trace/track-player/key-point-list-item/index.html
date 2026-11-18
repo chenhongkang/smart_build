@@ -1,0 +1,5 @@
+<div class="list-item" :style="{ background: 'linear-gradient(' + pointData.backgroundColor + ')' }" @click="show(pointData.index)">
+    <img class="image logo" :src="pointData.img" alt="" />
+    <span class="title">{{ pointData.label }}</span>
+    <span class="time">{{ pointData.time }}</span>
+</div>

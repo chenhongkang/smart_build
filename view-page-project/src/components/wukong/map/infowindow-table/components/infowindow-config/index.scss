@@ -1,0 +1,236 @@
+.infowindow-config {
+    position: relative;
+
+    .ant-modal-wrap {
+        overflow: hidden;
+    }
+
+    .module-interface-settings {
+        width: 320px;
+        right: 0;
+        left: -320px;
+        border-top: 0;
+
+        >.title {
+            border-bottom: 2px solid #000;
+        }
+
+        >.config-data-settings {
+            >.wukong-item {
+                padding: 0 16px;
+            }
+
+            .wukong-item-content,
+            .wk-collapse-content {
+                @include flex(row, space-between, flex-start, wrap);
+            }
+
+            .wukong-item-content,
+            .wk-collapse-content,
+            .wk-collapse-header-content {
+                .w32 {
+                    width: 32%;
+                }
+
+                .w70 {
+                    width: 70%;
+                }
+            }
+        }
+    }
+
+    .ant-modal-header {
+        border: none;
+        border-radius: 6px 6px 0 0;
+        background: #2d2e38;
+        box-shadow: 0px 1px 0px 0px rgba(0, 0, 0, 0.5);
+    }
+
+    .ant-modal-body {
+        @include flex(row, space-between, center);
+        height: 750px;
+        border: none;
+        border-top: 2px solid #000;
+        border-radius: 0 0 6px 6px;
+        background: #22242b;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+
+        >.response,
+        >.response-old,
+        >.config {
+            height: 100%;
+
+            >p {
+                @include font(18px, 600);
+                @include size($height: 26px);
+                color: #fff;
+                line-height: 26px;
+                margin-bottom: 10px;
+            }
+
+            .infowindow-config-table {
+                .wk-table-body {
+                    table {
+                        overflow: hidden;
+                    }
+
+                    tbody {
+                        tr:last-child {
+                            td {
+                                border-bottom: 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        >.response-old {
+            width: 310px;
+
+            >.wukong-editor {
+                height: calc(100% - 36px);
+            }
+        }
+
+        >.response {
+            width: 310px;
+            position: relative;
+            margin-right: 10px;
+            padding-bottom: 40px;
+
+            .data-settings {
+                .operation-btns {
+                    @include absolute($left: 0, $bottom: 0);
+                    background: var(--background-color);
+                    padding: 10px 30px;
+                    width: 290px;
+                    z-index: 3;
+                    transform: translateZ(1px);
+                    margin: 0;
+                }
+            }
+        }
+
+        >.config {
+            width: 740px;
+
+            .input {
+                >.wk-input {
+                    height: 32px;
+                    line-height: 32px;
+                    margin: 0;
+                    border-color: #22242b;
+                    border-radius: 0;
+
+                    &:hover {
+                        border-color: #3388ff;
+                    }
+                }
+            }
+
+            .p-css-config {
+                @include size(100%, 32px);
+                line-height: 34px;
+                text-align: center;
+                background: #22242b;
+
+                .btn-css-config {
+                    @include font(14px);
+                    color: #0086ff;
+                    cursor: pointer;
+                }
+            }
+
+            .editor {
+                height: 32px;
+                line-height: 32px;
+                margin: 0;
+            }
+
+            .select {
+                margin: 0;
+
+                >.wk-select {
+                    height: 32px;
+                    line-height: 32px;
+                    border-color: #22242b;
+                    border-radius: 0;
+
+                    >.wk-select-header {
+                        >.wk-select-value {
+                            height: 32px;
+                            line-height: 32px;
+                        }
+
+                        >.iconfont {
+                            color: #fff;
+                        }
+                    }
+
+                    &:hover {
+                        border-color: #3388ff;
+                    }
+                }
+            }
+
+            .action {
+                @include flex(row, flex-start, center);
+                @include font(14px);
+                padding-left: 18px;
+                color: #0086ff;
+                cursor: default;
+
+                .reset {
+                    color: #ff0000;
+                }
+
+                .reset,
+                .move-up,
+                .move-down,
+                .inter-config {
+                    cursor: pointer;
+                }
+
+                .delimiter {
+                    margin: 0 8px;
+                    color: #e4e4e4;
+                }
+            }
+        }
+
+        .buttons {
+            @include absolute($right: 20px, $bottom: 20px);
+
+            .ant-btn {
+                @include size(120px, 30px);
+                @include font(14px);
+                line-height: 30px;
+                border-radius: 2px;
+
+                &:first-child {
+                    margin-right: 10px;
+                    background: none;
+                }
+
+                &:last-child {
+                    background: linear-gradient(180deg, #00b7ff, #3c75e3);
+                }
+            }
+        }
+    }
+
+    .infowindow-popup-template {
+        top: 0;
+
+        ul.template-list {
+            max-height: 562px;
+        }
+    }
+
+    .checkbox-search-detail-mask .checkbox-search-popup {
+        top: calc(50% - 369px);
+    }
+}

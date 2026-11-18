@@ -1,0 +1,120 @@
+{
+    "base": {
+        "moduleName": "MaskLayerAmap",
+        "version": "v0.0.1",
+        "developer": "耿振坤",
+        "moduleText": "高德遮罩图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "遮罩",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "style",
+            "displayName": "遮罩样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "strokeWidthLabel",
+                    "displayName": "边线宽度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "strokeWidth",
+                    "displayName": "边线宽度",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },                
+                {
+                    "name": "strokeColorLabel",
+                    "displayName": "边线颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "strokeColor",
+                    "displayName": "fillColor",
+                    "value": "#424644e6",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },                
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "填充颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "fillColor",
+                    "value": "#979aaaff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "opacityLabel",
+                    "displayName": "透明度",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "opacity",
+                    "displayName": "透明度",
+                    "value": 0.5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "step":0.1,
+                        "min": 0,
+                        "max": 1
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+
+    ]
+}

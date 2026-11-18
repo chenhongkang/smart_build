@@ -1,0 +1,170 @@
+{
+    "base": {
+        "moduleName": "MeasureDistanceXZ3d",
+        "version": "v0.0.1",
+        "moduleText": "三维测距"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": { "align": "vertical" },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "MeasureDistanceXZ3d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": { "readonly": true }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": { "align": "vertical" },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "三维测距",
+                    "type": "w-input"
+                }
+            ]
+        },
+        {
+            "name": "functionSetting",
+            "displayName": "功能配置",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "enabled",
+                    "displayName": "启用测距",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "keepResult",
+                    "displayName": "保留历史测量",
+                    "value": true,
+                    "type": "w-switch",
+                    "className": "w100"
+                },
+                {
+                    "name": "maxHistory",
+                    "displayName": "最大保留测量数",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w100"
+                },
+                {
+                    "name": "maxPoints",
+                    "displayName": "单次最大点数",
+                    "value": 500,
+                    "type": "w-input-number",
+                    "className": "w100"
+                },
+                {
+                    "name": "tip",
+                    "displayName": "单击加点，双击结束，右键撤销末点",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                }
+            ]
+        },
+        {
+            "name": "pointStyle",
+            "displayName": "关键点样式",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                { "name": "startColor", "displayName": "起点颜色", "value": "#32E875", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "middleColor", "displayName": "中间点颜色", "value": "#18D8FF", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "endColor", "displayName": "终点颜色", "value": "#FF4D4F", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "pixelSize", "displayName": "点大小", "value": 10, "type": "w-input-number", "className": "w100" },
+                { "name": "outlineColor", "displayName": "描边颜色", "value": "#FFFFFF", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "outlineWidth", "displayName": "描边宽度", "value": 2, "type": "w-input-number", "className": "w100" }
+            ]
+        },
+        {
+            "name": "lineStyle",
+            "displayName": "线段样式",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                { "name": "color", "displayName": "线段颜色", "value": "#18D8FF", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "width", "displayName": "线宽", "value": 2, "type": "w-input-number", "className": "w100" },
+                { "name": "heightOffset", "displayName": "高度偏移", "value": 0.5, "type": "w-input-number", "className": "w100" }
+            ]
+        },
+        {
+            "name": "labelContent",
+            "displayName": "说明框内容",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                { "name": "showSegment", "displayName": "显示折点累计距离", "value": true, "type": "w-switch", "className": "w100" },
+                { "name": "showTotal", "displayName": "显示总距离", "value": true, "type": "w-switch", "className": "w100" },
+                { "name": "showActions", "displayName": "显示操作按钮", "value": true, "type": "w-switch", "className": "w100" },
+                { "name": "segmentPrefix", "displayName": "累计距离前缀", "value": "", "type": "w-input", "className": "w100" },
+                { "name": "totalPrefix", "displayName": "总距前缀", "value": "共", "type": "w-input", "className": "w100" },
+                { "name": "precision", "displayName": "小数位数", "value": 2, "type": "w-input-number", "className": "w100" },
+                {
+                    "name": "unitMode",
+                    "displayName": "单位",
+                    "value": "auto",
+                    "type": "w-select",
+                    "className": "w100",
+                    "options": [
+                        { "name": "自动", "value": "auto" },
+                        { "name": "米", "value": "m" },
+                        { "name": "千米", "value": "km" }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "labelTextStyle",
+            "displayName": "文字样式",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                { "name": "fontFamily", "displayName": "字体", "value": "Microsoft YaHei", "type": "w-input", "className": "w100" },
+                { "name": "fontSize", "displayName": "字号", "value": 14, "type": "w-input-number", "className": "w100" },
+                {
+                    "name": "fontWeight",
+                    "displayName": "字重",
+                    "value": "normal",
+                    "type": "w-select",
+                    "className": "w100",
+                    "options": [
+                        { "name": "常规", "value": "normal" },
+                        { "name": "加粗", "value": "bold" }
+                    ]
+                },
+                { "name": "textColor", "displayName": "文字颜色", "value": "#FFFFFF", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "valueColor", "displayName": "数值颜色", "value": "#86EBFF", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } }
+            ]
+        },
+        {
+            "name": "labelBoxStyle",
+            "displayName": "背景样式",
+            "warp": "w-collapse",
+            "className": "rowTwo",
+            "value": [
+                { "name": "backgroundColor", "displayName": "背景颜色", "value": "#003B66E6", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "borderColor", "displayName": "边框颜色", "value": "#16BCEB", "type": "w-color-picker", "className": "w100", "props": { "isShowInput": true } },
+                { "name": "borderWidth", "displayName": "边框宽度", "value": 1, "type": "w-input-number", "className": "w100" },
+                { "name": "borderRadius", "displayName": "圆角", "value": 3, "type": "w-input-number", "className": "w100" },
+                { "name": "paddingX", "displayName": "水平内边距", "value": 8, "type": "w-input-number", "className": "w100" },
+                { "name": "paddingY", "displayName": "垂直内边距", "value": 6, "type": "w-input-number", "className": "w100" }
+            ]
+        }
+    ]
+}

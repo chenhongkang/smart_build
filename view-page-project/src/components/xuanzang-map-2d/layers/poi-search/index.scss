@@ -1,0 +1,296 @@
+$xz-common-text-color: #235;
+$xz-white-color: #fff;
+$xz-conmon-bg-color: #f5f7fa;
+$xz-button-color: #c9ced6;
+$xz-box-shadow-color1: rgb(0 0 0 / 10%);
+$xz-border-color: #e9ecf2;
+$xz-bulue-color: #38f;
+
+.poi-search {
+    position: absolute;
+    z-index: 100;
+    color: $xz-common-text-color;
+    font-size: 14px;
+    border-radius: 4px;
+    box-shadow: 0 2px 24px 2px $xz-box-shadow-color1;
+    filter: blur(0);
+
+    .search-button {
+        @include size(36px, 36px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        line-height: 36px;
+        background-color: #3385ff;
+        border: 0 solid #3385ff;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .search-button:hover {
+        background-color: #2e77e5;
+    }
+
+    .poi-search-normal {
+        width: 400px;
+
+        .search-header {
+            width: 100%;
+
+            &-contain {
+                @include size(100%, 36px);
+
+                display: flex;
+
+                .poi-type {
+                    @include size(100px, 100%);
+
+                    background: #f5f7fa;
+                    // border: 1px solid #e9ecf2;
+                    border-radius: 4px 0 0 4px;
+                    user-select: none;
+
+                    .poi-type-text {
+                        @include size(56px, 16px);
+                        @include multiellipsis(1);
+
+                        margin-left: 4px;
+                        line-height: 16px;
+                    }
+
+                    .dropdown {
+                        @include size(16px, 16px);
+
+                        margin-left: 4px;
+                        line-height: 16px;
+                    }
+
+                    .icon-jiantouxia{
+                        transform: scale(0.8);
+                    }
+
+                    .icon-putongdianwei{
+                        margin-left: 5px;
+                    }
+                }
+
+                .poi-key {
+                    height: 100%;
+                    background: #f5f7fa;
+
+                    .search-loading {
+                        animation: infinite-rotate 2s linear infinite;
+                    }
+
+                    .icon-search {
+                        cursor: pointer;
+                        margin-left: 5px;
+                    }
+
+                    .icon-search:hover {
+                        color: #38f;
+                    }
+                    
+                    >input {
+                        // color: $xz-common-text-color;
+                        border: none;
+                        height:100%;
+                    }
+                }
+
+                .search-button {
+                    @include size(58px, 36px);
+
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    line-height: 36px;
+                    background-color: #3385ff;
+                    border: 0 solid #3385ff;
+                    border-radius: 0 4px 4px 0;
+                    cursor: pointer;
+                }
+
+                .search-button:hover {
+                    background-color: #2e77e5;
+                }
+
+                .width-calc {
+                    width: calc(100% - 110px);
+                    border-radius: 0 4px 4px 0;
+                }
+
+                .width-100 {
+                    width: calc(100% - 58px);
+                    border-radius: 4px 0 0 4px;
+                }
+            }
+        }
+
+        .search-result {
+            z-index: 101;
+            width: calc(100% - 10px);
+            overflow: auto;
+            background: $xz-white-color;
+
+            .result-content {
+                width: calc(100% - 20px);
+                margin-top: 10px;
+                margin-left: 10px;
+
+                .result-bar {
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                    margin-bottom: 8px;
+                    border: 1px solid $xz-border-color;
+                    border-radius: 4px;
+                    cursor: pointer;
+
+                    .reslut-img {
+                        @include size(16px, 24px);
+
+                        margin-left: 8px;
+                        object-fit: fill;
+                    }
+
+                    .text-content {
+                        width: 100%;
+                        margin: 4px 12px 4px 4px;
+
+                        .result-title-content {
+                            display: flex;
+                            margin: 2px 0;
+
+                            .result-title-text {
+                                @include size($width: calc(100% - 50px), $height: auto);
+                                @include multiellipsis(1);
+
+                                font-weight: 400;
+                                font-size: 14px;
+                                line-height: 22px;
+                            }
+
+                            .result-tag {
+                                @include size($width: 80px, $height: auto);
+                                @include multiellipsis(2);
+
+                                color: #fff;
+                                font-size: 12px;
+                                line-height: 22px;
+                                text-align: center;
+                                background-color: #0cc2f9;
+                                border-radius: 8px;
+                            }
+                        }
+
+                        .result-text {
+                            @include multiellipsis(3);
+
+                            color: #6b7a99;
+                            font-weight: 400;
+                            font-size: 12px;
+                            line-height: 22px;
+                        }
+                    }
+
+                    .popup-text {
+                        display: block;
+                        white-space: pre-wrap;
+                    }
+                }
+
+                .result-bar:hover {
+                    background: $xz-conmon-bg-color;
+                }
+
+                .result-bar-select {
+                    background: $xz-conmon-bg-color;
+                }
+            }
+
+            .result-none-tip {
+                @include size(100%, 36px);
+
+                line-height: 36px;
+                text-align: center;
+            }
+        }
+
+        .search-foot {
+            @include size(calc(100% - 10px), 42px);
+
+            display: flex;
+            justify-content: center;
+            padding-top: 2px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            background: $xz-white-color;
+            align-items: center;
+
+            .pagination {
+                display: flex;
+                align-items: center;
+
+                .pagination-item {
+                    min-width: 32px;
+                    height: 32px;
+                    margin-left: 8px;
+                    padding: 0 8px;
+                    // color: $xz-common-text-color;
+                    line-height: 32px;
+                    text-align: center;
+                    border: 1px solid $xz-border-color;
+                    border-radius: 2px;
+                    cursor: pointer;
+                }
+
+                .page-active {
+                    color: $xz-bulue-color;
+                    border-color: $xz-bulue-color;
+                }
+
+                .cursor-disabled {
+                    color: $xz-border-color;
+                    cursor: not-allowed;
+                }
+
+                .icon-youjiantou {
+                    margin-left: 8px;
+                }
+            }
+
+            .total {
+                height: 32px;
+                // color: $xz-common-text-color;
+                line-height: 32px;
+            }
+        }
+
+        .flex-element {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes infinite-rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    }
+    
+    .search-header {
+        .ant-input-affix-wrapper:focus,
+        .ant-input-affix-wrapper-focused {
+            box-shadow: unset;
+        }
+        .ant-input{
+            color:unset
+        }
+    }
+}

@@ -1,0 +1,16 @@
+@charset 'UTF-8';
+
+.view {
+    position: relative;
+    min-height: 100vh;
+
+    .preview-card {
+        position: absolute;
+    }
+
+    .preview-card-error {
+        padding: 12px;
+        color: #c53030;
+        background: #fff1f1;
+    }
+}

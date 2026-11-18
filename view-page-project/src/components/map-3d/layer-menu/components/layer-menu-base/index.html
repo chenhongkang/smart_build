@@ -1,0 +1,20 @@
+<article class="layer-menu-base">
+    <ul class="menu" v-click-outside="onClickOutside">
+        <template v-for="(menu,idx) in menuData">
+            <li :class="menuItemWarpper(menu)" v-show="!menu?.beHidden" :key="menu.id" @click="onMenuClick(menu)"
+                @mouseover="onMouseover(menu)">
+                <a-tooltip class="tip-box" :title="menu.name" placement="right" :destroyTooltipOnHide="true">
+                    <em :class="['layer-menu-icon',menu.icon]" :style="{fontSize: menu?.iconSize+'px'}"></em>
+                </a-tooltip>
+                <MultipleSelection :ref="`MultiSelect-${menu.id}`" v-show="showMultipleSelection(menu)" :menu="menu"
+                    @click-menu-interaction="clickMenuInteraction" @do-interact-with-layer="doInteractWithLayer"
+                    @push-relation-menu-id="pushRelationMenuId" @splice-relation-menu-id="spliceRelationMenuId">
+                    <template #bgImg>
+                        <slot name="multiSelectBgImg" :multiSelectStatus="showMultipleSelection(menu)"></slot>
+                    </template>
+                </MultipleSelection>
+                <slot name="extraContentInMenu" :menu="menu"></slot>
+            </li>
+        </template>
+    </ul>
+</article>

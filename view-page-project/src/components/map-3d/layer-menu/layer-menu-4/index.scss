@@ -1,0 +1,89 @@
+.layer-menu-4 {
+    > .menu {
+        .menu-item {
+            @include size(50px, 50px);
+            @include bg-img("./assets/images/layer-menu-bg.svg");
+            @include flex(row, center, center);
+            position: relative;
+            margin-bottom: 6px;
+            cursor: pointer;
+
+            > .tip-box {
+                @include size;
+            }
+
+            > .layer-menu-icon {
+                @include flex(row, center, center);
+                font-size: 26px;
+                background-image: -webkit-linear-gradient(#ffffff, #6edbf7);
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            > .layer-menu-multiple-selection {
+                @include absolute($top: 4px, $right: 60px);
+                max-width: 264px;
+                min-height: 40px;
+
+                > .container {
+                    position: relative;
+                    min-width: 134px;
+                    height: 100%;
+
+                    > .checkbox {
+                        padding: 10px;
+
+                        > .check-all,
+                        > .ant-checkbox-group {
+                            .ant-checkbox {
+                                &::after {
+                                    border: 1px solid #e0e0e0;
+                                }
+
+                                &.ant-checkbox-indeterminate {
+                                    .ant-checkbox-inner {
+                                        &::after {
+                                            background-image: linear-gradient(180deg, #a3ecff 0%, #00afff 100%);
+                                        }
+                                    }
+                                }
+
+                                &.ant-checkbox-checked {
+                                    > .ant-checkbox-inner {
+                                        border: 1px solid #e0e0e0;
+                                        background-image: linear-gradient(180deg, #a3ecff 0%, #00afff 100%);
+                                        &::after {
+                                            display: none;
+                                        }
+                                    }
+                                }
+                            }
+                            .ant-checkbox-inner {
+                                background: rgba(29, 35, 36, 0.89);
+                                border: 1px solid #e0e0e0;
+                            }
+                        }
+                        > .check-all {
+                            margin-bottom: 8px;
+                        }
+
+                        > .ant-checkbox-group {
+                            width: 100%;
+
+                            .ant-checkbox-group-item {
+                                @include flex(row, flex-start, center);
+
+                                span:last-child {
+                                    @include ellipsis;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .menu-item-active {
+            @include bg-img("./assets/images/active.svg");
+        }
+    }
+}

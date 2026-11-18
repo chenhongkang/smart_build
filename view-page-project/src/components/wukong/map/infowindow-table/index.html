@@ -1,0 +1,15 @@
+<article :class="wrapClasses">
+    <div :class="[prefixCls + '-caption']">
+        <p>{{caption}}</p>
+        <w-label @change="handleClick" :info="tableLabelData">
+            <template #iconfont>
+                <em class="iconfont icon-bianji1"></em>
+            </template>
+        </w-label>
+    </div>
+    <w-table :columns="columns" :data="tableBodyData"></w-table>
+    <IforwindowConfig v-model="visible" @table-data-update="onDataUpdate" :tableData="tableBodyData"
+        :responseResult="responseResult" :pageType="pageType" :pageProjectInfo="pageProjectInfo"
+        :moduleInfo="moduleInfo" :layers="layers" :modules="modules" :mapBase="mapBase" :groupId="groupId"
+        :getCurInteraction="getCurInteraction" :infoWindowName="infoWindowName" />
+</article>

@@ -1,0 +1,139 @@
+{
+    "base": {
+        "moduleName": "DroneLayer3D",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "webgl无人机图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "无人机巡航图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "opt": {
+                            "layerOpt": {
+                                "beginLevel": 0,
+                                "endLevel": 24
+                            },
+                            "commonOpt": {
+                                "zoom": false,
+                                "tickCallback": null
+                            },
+                            "firstViewOpt": {
+                                "firstViewEnabled": false,
+                                "headingOffset": 180,
+                                "pitch": -30,
+                                "range": 2000
+                            },
+                            "packetOpt": {
+                                "id": "id1",
+                                "multiplier": 4,
+                                "range": "CLAMPED",
+                                "step": "SYSTEM_CLOCK_MULTIPLIER",
+                                "shouldAnimate": true,
+                                "distanceThreshold": 2
+                            },
+                            "posOpt": {
+                                "lonKey": "x",
+                                "latKey": "y",
+                                "timeKey": "timestamp",
+                                "height": 120,
+                                "polylineHeightOffset": -118
+                            },
+                            "enabledEvent": false,
+                            "eventOpt": {
+                                "timePoints": [],
+                                "stopOnPoint": false,
+                                "eventName": "dronePointEvent"
+                            },
+                            "enabledLabel": true,
+                            "labelOpt": {
+                                "font": "40",
+                                "horizontalOrigin": "CENTER",
+                                "verticalOrigin": "CENTER",
+                                "scale": 0.6,
+                                "style": "FILL",
+                                "text": "无人机",
+                                "scaleByDistance": [1.0, 1.0, 2.0, 1.0],
+                                "translucencyByDistance": [1.0, 1.0, 2.0, 1.0],
+                                "showBackground": true,
+                                "backgroundColorString": "rgba(50,50,50,1.0)",
+                                "backgroundPadding": [7, 5],
+                                "pixelOffset": [0, -90],
+                                "pixelOffsetScaleByDistance": [0, 5, 10000, 1],
+                                "eyeOffset": [0.0, 0.0, 0.0],
+                                "fillColorString": "rgba(255,255,255,1)",
+                                "outlineColorString": "rgba(255,255,255,1)"
+                            },
+                            "enabledModel": true,
+                            "modelOpt": {
+                                "scale": 112.4,
+                                "modelType": "drone",
+                                "silhouetteSize": 0,
+                                "silhouetteColorString": "rgba(255,255,0,1)",
+                                "heightReference": "NONE",
+                                "keepUp": true
+                            },
+                            "enabledPath": true,
+                            "pathOpt": {
+                                "colorString": "rgba(51, 204, 255, 1)",
+                                "width": 6
+                            },
+                            "enabledPolyline": false,
+                            "polylineOpt": {
+                                "colorString": "rgba(255, 155, 0, 1)",
+                                "width": 2,
+                                "clampToGround": false,
+                                "zIndex": 3
+                            },
+                            "enabledEllipse": false,
+                            "ellipseOpt": {
+                                "semiMajorAxis": 80,
+                                "semiMinorAxis": 80,
+                                "height": 0,
+                                "heightReference": "NONE",
+                                "extrudedHeight": 20,
+                                "colorString": "rgba(255,255,0,0.6)"
+                            },
+                            "enabledArrow": false,
+                            "arrowOpt": {
+                                "imgName": "arrow.png",
+                                "semiMajorAxis": 100,
+                                "semiMinorAxis": 100,
+                                "height": 200,
+                                "heightReference": "NONE",
+                                "zIndex": 4,
+                                "posOffset": 400,
+                                "rotation": 180
+                            }
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

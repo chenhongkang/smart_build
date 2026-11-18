@@ -1,0 +1,6 @@
+<div :style="style" class="key-point-list">
+    <div class="header"><em class="cancle iconfont icon-jichuguanbi" @click="$emit('close')"></em></div>
+    <div class="content">
+        <div v-for="(point, index) in keyPointData" :key="index"><KeyPointListItem :data="point"></KeyPointListItem></div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+$table-caption-font-color: rgba(255, 255, 255, 0.6);
+$mask-bg-color-color: rgba(25, 27, 36, 0.8);
+
+.wukong-info-window-style-new {
+    position: relative;
+    width: 100%;
+    margin: 10px 0px;
+
+    >p {
+        @include font(14px);
+        color: $table-caption-font-color;
+    }
+
+    >.layout-scale {
+        @include size($height: 20px, $width: 116px);
+        @include absolute($right: 10px, $top: 0);
+        @include flex($align-items: center);
+        background-color: transparent;
+
+        .iconfont {
+            color: rgba($color: #fff, $alpha: 0.3);
+        }
+    }
+
+    .wukong-item {
+        padding: 0px !important;
+    }
+
+    .style-show {
+        @include size($width: 100%, $height: 216px);
+        @include flex($justify-content: center, $align-items: center);
+        margin-top: 8px;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(163, 193, 254, 0.2);
+        border-radius: 6px;
+        position: relative;
+        overflow-y: auto;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+        .mask {
+            @include size;
+            @include absolute($top: 0);
+            @include flex(column, center, center);
+            border-radius: 6px;
+            background: $mask-bg-color-color;
+            color: #fff;
+            z-index: 1;
+            cursor: pointer;
+
+            .iconfont {
+                font-size: 28px;
+                color: #fff;
+            }
+        }
+    }
+}

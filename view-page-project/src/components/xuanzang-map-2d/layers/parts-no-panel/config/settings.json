@@ -1,0 +1,128 @@
+{
+    "base": {
+        "moduleName": "PartsNoPanelXZ2d",
+        "version": "v0.0.1",
+        "developer": "cz",
+        "moduleText": "二维部件无面板图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "部件(无面板)图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "layerTreeStyle",
+            "displayName": "部件树样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "props": {
+                "defaultState": true
+            },
+            "value": [
+                {
+                    "name": "mapIdLabel",
+                    "displayName": "专题ID",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mapId",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-select",
+                    "className": "w70",
+                    "$interface": "getMapIdList",
+                    "options": []
+                },
+                {
+                    "name": "partAdvancedStyle",
+                    "displayName": "样式高级配置",
+                    "type": "w-part-advanced-style",
+                    "config": {
+                        "component": null,
+                        "componentName": "",
+                        "style": null
+                    },
+                    "value": {
+                        "mapId": null,
+                        "WPartInfoWindowConfig": {
+                            "style": {
+                                "exteriorConf": {
+                                    "enable": true,
+                                    "style": {
+                                        "width": "380px",
+                                        "height": "220px",
+                                        "color": "#00FFFF",
+                                        "backgroundColor": "#122236"
+                                    }
+                                },
+                                "titleConf": {
+                                    "fontStyle": {
+                                        "fontFamily": "优设标题黑",
+                                        "fontWeight": "normal",
+                                        "color": "#fff",
+                                        "fontSize": "22px"
+                                    }
+                                },
+                                "contentConf": {
+                                    "propertyStyle": {
+                                        "color": "#3AC4FF",
+                                        "fontSize": "14px"
+                                    },
+                                    "valueStyle": {
+                                        "color": "#fff",
+                                        "fontSize": "14px",
+                                        "rowLimit": true,
+                                        "rowCount": 2
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "defaultInfowindow": true,
+                        "clickCenterZoom": false,
+                        "cluster": {
+                            "distance": 50,
+                            "level": 12
+                        },
+                        "layerLoadingEnable": false,
+                        "regionKeyFieldList": [
+                            "_citycode",
+                            "_distcode",
+                            "_streetcode",
+                            "_commcode",
+                            "_cellcode"
+                        ],
+                        "primaryKey": "gid",
+                        "pgEnable": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

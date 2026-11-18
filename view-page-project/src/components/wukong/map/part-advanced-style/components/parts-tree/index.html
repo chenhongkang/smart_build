@@ -1,0 +1,47 @@
+<div class="parts-config-tree">
+    <div class="parts-config-tree-search">
+        <div class="search-select">
+            <div class="search-select-content" @click="selectOpen = !selectOpen">
+                <span>{{ currentType?.name || "" }}</span>
+                <em class="iconfont icon-xiasanjiaoxing" :class="{'is-open':selectOpen}"></em>
+            </div>
+            <ul class="search-select-options" :class="{'is-open':selectOpen}">
+                <template v-for="(option, index) in selectOptions">
+                    <li class="search-select-options-item" @click="selectChange(option, index)">
+                        {{ option.name }}
+                    </li>
+                </template>
+            </ul>
+        </div>
+        <div class="search-input">
+            <input type="text" :value="currentInput" @keyup.enter="handleEnter" @input="handleInput">
+            <em class="iconfont icon-sousuo1" @click="handleEnter"></em>
+        </div>
+    </div>
+    <div class="parts-config-tree-content">
+        <ul>
+            <template v-for="(patrsItem,index) in partsData">
+                <li class="parts-item" :key="patrsItem.mainUniqueCode">
+                    <div class="parts-item-content" @click="openTree(index)">
+                        <em class="iconfont icon-xiasanjiaoxing" :class="{'triangle-open':patrsItem?.isOpen}"></em>
+                        <span>{{patrsItem.mainTypeName}}</span>
+                    </div>
+                    <ul class="parts-item-children" :class="{'is-close':!patrsItem?.isOpen}"
+                        v-if="patrsItem.childrens && patrsItem.childrens.length > 0">
+                        <template v-for="(item,j) in patrsItem.childrens">
+                            <li class="parts-item-children-single"
+                                :class="{'parts-item-children-select':currentValue?.subUniqueCode === item.subUniqueCode}"
+                                :key="item.subUniqueCode" @click="treeClick(item)">
+                                <div class="border-left"></div>
+                                <em class="iconfont" :class="partsTypeClass(item?.geomType)"></em>
+                                <span>{{item.subTypeName}}</span>
+                                <em class="iconfont icon-zidingyi cutom-style-sign"
+                                    v-if="customPartsConfig[item.subUniqueCode] && customPartsConfig[item.subUniqueCode]?.isConfigChanged"></em>
+                            </li>
+                        </template>
+                    </ul>
+                </li>
+            </template>
+        </ul>
+    </div>
+</div>

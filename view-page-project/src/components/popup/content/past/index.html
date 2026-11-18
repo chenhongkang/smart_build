@@ -1,0 +1,13 @@
+<div class="view-popup" :style="{...style, width: '100%',height: '100%'}">
+    <div class="view-box" v-if="pageInfo.pageCards?.length" ref="viewBox" :style="{...style }">
+        <template v-for="item in pageCardsUse">
+            <component v-if="needUpdate(item?.moduleData)" class="view-item" :class="item.base?.categoryCode"
+                :key="item.id" :beHidden="item.beHidden"
+                :interaction="{...item.wukong_emit_interaction, moduleData: item?.moduleData}" :data-module="item.id"
+                :id="item.id" :data="dataType ? {...item.data, type: dataType} : item.data" :config="item.style"
+                :style="{...item.moduleConfig?.style, 'z-index': item.level}" :is="getCode(item)"
+                :onInteraction="item.wukong_on_interaction" :popupPara="para" :popupId="popupId"
+                :packagesPath="packagesPath(item)" :ref="item.id" />
+        </template>
+    </div>
+</div>

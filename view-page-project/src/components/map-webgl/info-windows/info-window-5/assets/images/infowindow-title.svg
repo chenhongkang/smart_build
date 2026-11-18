@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="304px" height="24px" viewBox="0 0 304 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 72</title>
+    <defs>
+        <linearGradient x1="97.0122621%" y1="50.2222962%" x2="-7.97972799e-15%" y2="49.7790371%" id="linearGradient-1">
+            <stop stop-color="#19A8FE" offset="0%"></stop>
+            <stop stop-color="#6894FF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="高级组件更新汇总" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="新组件2" transform="translate(-6582.000000, -85.000000)">
+            <g id="编组-72" transform="translate(6582.000000, 85.000000)">
+                <path d="M12.618034,0 L302.381966,0 C302.934251,-2.12811546e-14 303.381966,0.44771525 303.381966,1 C303.381966,1.1552451 303.345821,1.30835816 303.276393,1.4472136 L292.276393,23.4472136 C292.107001,23.7859976 291.760738,24 291.381966,24 L1.61803399,24 C1.06574924,24 0.618033989,23.5522847 0.618033989,23 C0.618033989,22.8447549 0.654179081,22.6916418 0.723606798,22.5527864 L11.7236068,0.552786405 C11.8929988,0.214002376 12.2392619,1.18650284e-15 12.618034,0 Z" id="矩形" fill="url(#linearGradient-1)" opacity="0.719612"></path>
+                <polygon id="矩形" fill="#FFFFFF" opacity="0.667619978" points="68 9 74 12 68 15"></polygon>
+                <polygon id="矩形备份-42" fill="#FFFFFF" opacity="0.667619978" transform="translate(233.000000, 12.000000) scale(-1, 1) translate(-233.000000, -12.000000) " points="230 9 236 12 230 15"></polygon>
+            </g>
+        </g>
+    </g>
+</svg>

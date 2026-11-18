@@ -1,0 +1,13 @@
+<div v-if="info?.beGroup" class="view-group-layers">
+    <div class="view-group-rotation" :class="groupHoverBinding.className" :style="[groupTransformStyle, groupHoverBinding.style]">
+        <ViewGroup v-for="item in info.children" :key="item.id" :info="item" :parentInfo="info" v-bind="getPara(item)" :getPara="getPara">
+            <template #default="{ info, parentInfo }">
+                <slot :info="info" :parentInfo="parentInfo"></slot>
+            </template>
+        </ViewGroup>
+        <div class="view-group-hover-layer"></div>
+    </div>
+</div>
+<fragment v-else>
+    <slot :info="info" :parentInfo="parentInfo"></slot>
+</fragment>

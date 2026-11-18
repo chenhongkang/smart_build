@@ -1,0 +1,612 @@
+{
+    "base": {
+        "moduleName": "MapAmap",
+        "version": "v0.0.8",
+        "developer": "杨忠",
+        "moduleText": "高德地图",
+        "type": "map",
+        "updateContent": "",
+        "systemVersion": "v1.3.0",
+        "plugins": [
+            "map-amap"
+        ]
+    },
+    "configuration": [
+        {
+            "name": "screen",
+            "displayName": "位置和尺寸",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "x",
+                    "displayName": "X",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "y",
+                    "displayName": "Y",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "width",
+                    "displayName": "宽度",
+                    "value": 1920,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度",
+                    "value": 1080,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "H"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "base",
+            "displayName": "当前地图参数",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "keyLabel",
+                    "displayName": "key",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "key",
+                    "displayName": "key",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-input"
+                },
+                {
+                    "name": "securityLabel",
+                    "displayName": "密钥",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "security",
+                    "displayName": "security",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-input"
+                },
+                {
+                    "name": "styleLabel",
+                    "displayName": "自定义样式",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "styleName",
+                    "displayName": "styleName",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-input"
+                },
+                {
+                    "name": "defaultStyleLabel",
+                    "displayName": "官方样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "defaultStyle",
+                    "displayName": "defaultStyle",
+                    "value": "normal",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "标准",
+                            "value": "normal"
+                        },
+                        {
+                            "name": "影像",
+                            "value": "raster"
+                        },
+                        {
+                            "name": "幻影黑",
+                            "value": "dark"
+                        },
+                        {
+                            "name": "月光银",
+                            "value": "light"
+                        },
+                        {
+                            "name": "远山黛",
+                            "value": "whitesmoke"
+                        },
+                        {
+                            "name": "草色青",
+                            "value": "fresh"
+                        },
+                        {
+                            "name": "雅士灰",
+                            "value": "grey"
+                        },
+                        {
+                            "name": "涂鸦",
+                            "value": "graffiti"
+                        },
+                        {
+                            "name": "马卡龙",
+                            "value": "macaron"
+                        },
+                        {
+                            "name": "靛青蓝",
+                            "value": "blue"
+                        },
+                        {
+                            "name": "极夜蓝",
+                            "value": "darkblue"
+                        },
+                        {
+                            "name": "酱籽",
+                            "value": "wine"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "layers",
+            "displayName": "图层列表",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "layers",
+                    "displayName": "添加图层",
+                    "value": [],
+                    "type": "w-icon-btn",
+                    "$interface": true
+                }
+            ]
+        },
+        {
+            "name": "layerMenus",
+            "displayName": "图层控制菜单",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "layerMenus",
+                    "displayName": "添加菜单",
+                    "value": [],
+                    "type": "w-icon-btn",
+                    "$interface": true
+                }
+            ]
+        },
+        {
+            "name": "center",
+            "displayName": "地图中心点",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "mapCenterLabel",
+                    "displayName": "粘贴",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "mapCenter",
+                    "displayName": "mapCenter",
+                    "value": "{'x':'114.3026259943428','y':'30.54979421340084','zoom':'8'}",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "xLabel",
+                    "displayName": "X",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "x",
+                    "displayName": "X",
+                    "value": "114.3026259943428",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "yLabel",
+                    "displayName": "Y",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "y",
+                    "displayName": "Y",
+                    "value": "30.54979421340084",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "8",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layerTools",
+            "displayName": "工具栏",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "layerTools",
+                    "displayName": "工具栏配置",
+                    "value": [],
+                    "type": "w-icon-btn",
+                    "props": {
+                        "icon": "icon-gongjuxiang"
+                    },
+                    "$interface": true
+                }
+            ],
+            "subConfig": [
+                {
+                    "name": "toolConfig",
+                    "displayName": "",
+                    "value": [
+                        {
+                            "name": "backCenter",
+                            "text": "回到中心点",
+                            "icon": "iconfont icon-locate-reset",
+                            "state": true,
+                            "sortIdx": 1,
+                            "isChecked": true
+                        },
+                        {
+                            "name": "migrate",
+                            "text": "影像切换",
+                            "icon": "senior senior-quanqiu,senior senior--cell",
+                            "state": false,
+                            "sortIdx": 2,
+                            "isChecked": true,
+                            "fn": "function hook(emap,state){ if(state){ emap.switchBaseMap('raster');}else{emap.switchBaseMap('vector');}}"
+                        },
+                        {
+                            "name": "getMapCenter",
+                            "text": "获取中心点",
+                            "icon": "base base-ditu2",
+                            "sortIdx": 3,
+                            "state": false,
+                            "isChecked": true
+                        },
+                        {
+                            "name": "hideLayerFromLayerMenus",
+                            "text": "隐藏图层菜单图层",
+                            "icon": "base base-ditu2",
+                            "sortIdx": 4,
+                            "state": false,
+                            "isChecked": false
+                        }
+                    ],
+                    "type": "w-layer-tool-config"
+                }
+            ]
+        },
+        {
+            "name": "mapStyle",
+            "displayName": "地图配置",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "levelLabel",
+                    "displayName": "地图级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "beginLevel",
+                    "displayName": "",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 2,
+                        "max": 25
+                    }
+                },
+                {
+                    "name": "midLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "endLevel",
+                    "displayName": "",
+                    "value": 26,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 3,
+                        "max": 26
+                    }
+                },
+                {
+                    "name": "baseMapLevelLabel",
+                    "displayName": "底图可见级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mapBeginLevel",
+                    "displayName": "",
+                    "value": 2,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 2,
+                        "max": 25
+                    }
+                },
+                {
+                    "name": "midLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "mapEndLevel",
+                    "displayName": "",
+                    "value": 26,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 3,
+                        "max": 26
+                    }
+                },
+                {
+                    "name": "fureEnableLabel",
+                    "displayName": "设置地图显示要素",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "roadLayer",
+                    "displayName": "道路",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "roadEnable",
+                    "displayName": "roadEnable",
+                    "value": "1",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "显示",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "不显示",
+                            "value": "0"
+                        }
+                    ]
+                },
+                {
+                    "name": "buildingLayer",
+                    "displayName": "建筑物",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "buildingEnable",
+                    "displayName": "building",
+                    "value": "1",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "显示",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "不显示",
+                            "value": "0"
+                        }
+                    ]
+                },
+                {
+                    "name": "pointLayer",
+                    "displayName": "标注",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pointEnable",
+                    "displayName": "pointEnable",
+                    "value": "1",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "显示",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "不显示",
+                            "value": "0"
+                        }
+                    ]
+                },
+                {
+                    "name": "bgLayer",
+                    "displayName": "区域面",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bgEnable",
+                    "displayName": "bgEnable",
+                    "value": "1",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "显示",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "不显示",
+                            "value": "0"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "mapDeveloper",
+            "displayName": "高级配置",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "mapSetting": {
+                            "roadNetEnable": true
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        },
+        {
+            "name": "layerControl",
+            "displayName": "高级控件配置",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "controler",
+                    "displayName": "",
+                    "language": "json",
+                    "value": {
+                        "menu": {
+                            "id": "layer-menu1634265488012",
+                            "level": 9,
+                            "componentName": "LayerMenu6",
+                            "type": "layer-menu",
+                            "w": 55,
+                            "h": 160,
+                            "x": 1351,
+                            "y": 100,
+                            "subMenuTriggerMode": "mouseover"
+                        },
+                        "tool": {
+                            "id": "layer-tool1634265488012",
+                            "level": 9,
+                            "componentName": "LayerTool1",
+                            "type": "layer-tool",
+                            "w": 147,
+                            "h": 147,
+                            "x": 1350,
+                            "y": 920
+                        }
+                    },
+                    "type": "w-editor",
+                    "props": {
+                        "style": {
+                            "height": "200px"
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

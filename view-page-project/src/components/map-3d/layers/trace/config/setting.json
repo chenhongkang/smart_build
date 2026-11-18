@@ -1,0 +1,944 @@
+{
+    "base": {
+        "moduleName": "Trace",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "三维轨迹图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "轨迹",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w50"
+                },
+                {
+                    "name": "shouldAnimate",
+                    "displayName": "自动播放",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w50"
+                },
+                {
+                    "name": "multiplierLabel",
+                    "displayName": "初始速度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "multiplier",
+                    "displayName": "multiplier",
+                    "value": 1,
+                    "type": "w-select",
+                    "className": "w30",
+                    "options": [
+                        {
+                            "name": "1.0 X",
+                            "value": 1
+                        },
+                        {
+                            "name": "10.0 X",
+                            "value": 10
+                        },
+                        {
+                            "name": "50.0 X",
+                            "value": 50
+                        },
+                        {
+                            "name": "100.0 X",
+                            "value": 100
+                        },
+                        {
+                            "name": "480.0 X",
+                            "value": 480
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "labelOpt",
+            "displayName": "顶部文字标签",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabledLabel",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "textLabel",
+                    "displayName": "内容",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "text",
+                    "displayName": "text",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "fontLabel",
+                    "displayName": "大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "font",
+                    "displayName": "font",
+                    "value": 30,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "px"
+                    }
+                },
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColorString",
+                    "displayName": "填充色",
+                    "value": "#FFFF00FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "outlineColorStringLabel",
+                    "displayName": "边框色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineColorString",
+                    "displayName": "outlineColorString",
+                    "value": "#00FF00FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "showBackground",
+                    "displayName": "文字标签背景框",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "backgroundColorStringLabel",
+                    "displayName": "填充色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "backgroundColorString",
+                    "displayName": "backgroundColorString",
+                    "value": "#323232FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "backgroundPaddingLabel",
+                    "displayName": "内边距",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w44"
+                },
+                {
+                    "name": "backgroundPaddingX",
+                    "displayName": "backgroundPaddingX",
+                    "value": 7,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "backgroundPaddingY",
+                    "displayName": "backgroundPaddingY",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "Y"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "modelOpt",
+            "displayName": "模型",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabledModel",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "modelTypeLabel",
+                    "displayName": "模型图标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "modelType",
+                    "displayName": "modelType",
+                    "value": "police",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "police",
+                            "text": "警察",
+                            "value": "police",
+                            "imgUrl": "@/assets/images/map/trace/police.png"
+                        },
+                        {
+                            "name": "gridMan",
+                            "text": "监督员",
+                            "value": "gridMan",
+                            "imgUrl": "@/assets/images/map/trace/grid.png"
+                        },
+                        {
+                            "name": "redCar",
+                            "text": "红色小车",
+                            "value": "redCar",
+                            "imgUrl": "@/assets/images/map/trace/redCar.png"
+                        },
+                        {
+                            "name": "vehicle",
+                            "text": "卡车",
+                            "value": "vehicle",
+                            "imgUrl": "@/assets/images/map/trace/vehicle.png"
+                        },
+                        {
+                            "name": "policeCar",
+                            "text": "警车",
+                            "value": "policeCar",
+                            "imgUrl": "@/assets/images/map/trace/policeCar.png"
+                        },
+                        {
+                            "name": "cleanCar",
+                            "text": "清扫车",
+                            "value": "cleanCar",
+                            "imgUrl": "@/assets/images/map/trace/cleanCar.png"
+                        },
+                        {
+                            "name": "waterCar",
+                            "text": "洒水车",
+                            "value": "waterCar",
+                            "imgUrl": "@/assets/images/map/trace/waterCar.png"
+                        },
+                        {
+                            "name": "lawCar",
+                            "text": "环卫执法车",
+                            "value": "lawCar",
+                            "imgUrl": "@/assets/images/map/trace/lawCar.png"
+                        },
+                        {
+                            "name": "garbageCar",
+                            "text": "垃圾车",
+                            "value": "garbageCar",
+                            "imgUrl": "@/assets/images/map/trace/garbageCar.png"
+                        },
+                        {
+                            "name": "suckCar",
+                            "text": "吸污车",
+                            "value": "suckCar",
+                            "imgUrl": "@/assets/images/map/trace/suckCar.png"
+                        },
+                        {
+                            "name": "fireTruck",
+                            "text": "消防车",
+                            "value": "fireTruck",
+                            "imgUrl": "@/assets/images/map/trace/fireTruck.png"
+                        },
+                        {
+                            "name": "muckTruck",
+                            "text": "渣土车1",
+                            "value": "muckTruck",
+                            "imgUrl": "@/assets/images/map/trace/muckTruckGray.png"
+                        }
+                        ,
+                        {
+                            "name": "muckCar",
+                            "text": "渣土车2",
+                            "value": "muckCar",
+                            "imgUrl": "@/assets/images/map/trace/muckTruck.png"
+                        }
+                    ],
+                    "config": {
+                        "imgStyle": {
+                            "width": 85,
+                            "height": 116
+                        }
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "缩放比",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 3,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0.000001,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "semiAxisLabel",
+                    "displayName": "底座半径",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w44"
+                },
+                {
+                    "name": "semiMajorAxis",
+                    "displayName": "semiMajorAxis",
+                    "value": 80,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 1000000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "semiMinorAxis",
+                    "displayName": "semiMinorAxis",
+                    "value": 80,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 0,
+                        "max": 1000000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "ellipseColorStringLabel",
+                    "displayName": "底座颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "ellipseColorString",
+                    "displayName": "colorString",
+                    "value": "#FFFF00FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "imageOpt",
+            "displayName": "图标",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabledImage",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "imageUrlLabel",
+                    "displayName": "图标",
+                    "type": "w-label"
+                },
+                {
+                    "name": "imageUrl",
+                    "displayName": "imageUrl",
+                    "value": "/files/iconfont/map/5Lq65ZGYLee7vw.png",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/5Lq65ZGYLee7vw.png",
+                            "icon": "",
+                            "iconColor": "#fff",
+                            "iconFamily": "senior",
+                            "iconFontSize": "12",
+                            "x": 0,
+                            "y": 0
+                        }
+                    }
+                },
+                {
+                    "name": "imageScaleLabel",
+                    "displayName": "图标比例",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "imageScale",
+                    "displayName": "posOffset",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "name": "lineOpt",
+            "displayName": "轨迹线",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabledPath",
+                    "displayName": "已走轨迹线",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "pathColorStringLabel",
+                    "displayName": "轨迹颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pathColorString",
+                    "displayName": "pathColorString",
+                    "value": "#00FF00FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "pathWidthLabel",
+                    "displayName": "轨迹宽度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "pathWidth",
+                    "displayName": "pathWidth",
+                    "value": 8,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0.01,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "enabledPolyline",
+                    "displayName": "轨迹线",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "polylineColorStringLabel",
+                    "displayName": "轨迹颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "polylineColorString",
+                    "displayName": "polylineColorString",
+                    "value": "#FF0000FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "polylineColorWidthLabel",
+                    "displayName": "轨迹线颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "polylineColorWidth",
+                    "displayName": "polylineColorWidth",
+                    "value": 4,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "name": "arrowOpt",
+            "displayName": "引导图标",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabledArrow",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "imgNameLabel",
+                    "displayName": "图标",
+                    "type": "w-label"
+                },
+                {
+                    "name": "imgName",
+                    "displayName": "imgName",
+                    "value": "/files/iconfont/map/YXJyb3c.png",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/YXJyb3c.png",
+                            "icon": "",
+                            "iconColor": "#fff",
+                            "iconFamily": "senior",
+                            "iconFontSize": "12",
+                            "x": 0,
+                            "y": 0
+                        }
+                    }
+                },
+                {
+                    "name": "sizeLabel",
+                    "displayName": "尺寸",
+                    "type": "w-label",
+                    "className": "w24"
+                },
+                {
+                    "name": "neardis",
+                    "displayName": "N",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "nearscale",
+                    "displayName": "S",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "H"
+                    }
+                },
+                {
+                    "name": "posOffsetLabel",
+                    "displayName": "位置偏移",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "posOffset",
+                    "displayName": "posOffset",
+                    "value": 400,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1,
+                        "max": 10000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "others",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "developerEnable",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "range",
+                    "displayName": "播放循环",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "heightLabel",
+                    "displayName": "高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "height",
+                    "displayName": "height",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 1000000
+                    }
+                },
+                {
+                    "name": "controlLabel",
+                    "displayName": "轨迹面板位置",
+                    "type": "w-label",
+                    "className": "w44"
+                },
+                {
+                    "name": "controlX",
+                    "displayName": "controlX",
+                    "value": 500,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "controlY",
+                    "displayName": "controlY",
+                    "value": 830,
+                    "type": "w-input-number",
+                    "className": "w25",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "H"
+                    }
+                },
+                {
+                    "name": "panelSizeLabel",
+                    "displayName": "轨迹面板宽度",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "panelWidth",
+                    "displayName": "panelWidth",
+                    "value": 894,
+                    "type": "w-input-number",
+                    "className": "w60",
+                    "config": {
+                        "min": 600,
+                        "max": 7680,
+                        "suffix": "px"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "traceDigStyle",
+            "displayName": "轨迹挖掘",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "traceDigEnable",
+                    "displayName": "开启",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "symbolLabel",
+                    "displayName": "图片样式",
+                    "type": "w-label"
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "图标",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    }
+                },
+                {
+                    "name": "size",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.0001,
+                        "max": 10000,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "idKeyLabel",
+                    "displayName": "轨迹id字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "idKey",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "requestTypeLabel",
+                    "displayName": "轨迹类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "requestType",
+                    "displayName": "requestType",
+                    "value": 1,
+                    "type": "w-select",
+                    "className": "w30",
+                    "options": [
+                        {
+                            "name": "人员",
+                            "value": 1
+                        },
+                        {
+                            "name": "车辆",
+                            "value": 2
+                        }
+                    ]
+                },
+                {
+                    "name": "customStyleLabel",
+                    "displayName": "图层分类",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "classFieldLabel",
+                    "displayName": "分类字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "classField",
+                    "value": "state",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "enableClassifyLabel",
+                    "displayName": "是否开启",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "enableClassify",
+                    "displayName": "",
+                    "value": "disabled",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "enable",
+                            "text": "开启",
+                            "value": "enabled"
+                        },
+                        {
+                            "name": "disable",
+                            "text": "不开启",
+                            "value": "disabled"
+                        }
+                    ],
+                    "needRelation": true
+                },
+                {
+                    "name": "customScheme",
+                    "displayName": "",
+                    "value": [
+                        {
+                            "name": 1,
+                            "type": "",
+                            "imageUrl": ""
+                        }
+                    ],
+                    "type": "w-custom-color",
+                    "props": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "序号",
+                                "width": 40
+                            },
+                            {
+                                "key": "type",
+                                "title": "分类",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "imageUrl",
+                                "title": "样式",
+                                "slot": "image",
+                                "slotIndex": [],
+                                "width": 100
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": [],
+                                "width": 40
+                            }
+                        ]
+                    },
+                    "relation": {
+                        "$&&": [
+                            "enabled"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "polylineOpt": {
+                            "clampToGround": false
+                        },
+                        "firstViewOpt": {
+                            "firstViewEnabled": false,
+                            "headingOffset": -90,
+                            "pitch": -40,
+                            "range": 2000
+                        },
+                        "posOpt": {
+                            "lonKey": "x",
+                            "latKey": "y",
+                            "timeKey": "timestamp"
+                        },
+                        "isDynamic": false,
+                        "distanceThreshold": 4
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,100 @@
+.wk-measure-distance-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 28px;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+
+    &__prefix,
+    &__value,
+    &__unit {
+        line-height: 1;
+    }
+
+    &__value {
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__actions {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 6px;
+        gap: 4px;
+    }
+
+    &__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        pointer-events: auto;
+
+        &:hover {
+            color: #ff5f57;
+        }
+
+        .iconfont {
+            font-size: 14px;
+        }
+
+        &--hide {
+            position: relative;
+
+            &::after {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                color: #003b66;
+                font-family: Arial, sans-serif;
+                font-size: 12px;
+                font-weight: 700;
+                line-height: 1;
+                content: "\00d7";
+                pointer-events: none;
+                transform: translate(-50%, -50%);
+            }
+
+            &:hover {
+                color: inherit;
+
+                &::after {
+                    color: #ff5f57;
+                }
+            }
+        }
+    }
+}
+
+.wk-measure-distance-start-preview,
+.wk-measure-distance-end-preview {
+    position: relative;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+
+    &__point {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        box-sizing: content-box;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.wk-measure-distance-start-preview {
+    &__label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+    }
+}

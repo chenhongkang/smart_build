@@ -1,0 +1,174 @@
+{
+    "base": {
+        "moduleName": "ImageLayer",
+        "version": "v0.0.1",
+        "developer": "杨忠",
+        "moduleText": "图片图层",
+        "updateContent": ""
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "图片图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "imageStyle",
+            "displayName": "图片配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "imageUrlLabel",
+                    "displayName": "图片地址",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "imageUrl",
+                    "displayName": "模型地址",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "minLevelLabel",
+                    "displayName": "最小层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minLevel",
+                    "displayName": "最小层级",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 1000
+                    }
+                },
+                {
+                    "name": "maxLevelLabel",
+                    "displayName": "最大层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "maxLevel",
+                    "displayName": "最大层级",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 1000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，打开图层时缩放到全局视角",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "zoomOffestLabel",
+                    "displayName": "缩放留白",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "zoomOffest",
+                    "displayName": "缩放留白",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 1000
+                    },
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "bounds": null
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

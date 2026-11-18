@@ -1,0 +1,283 @@
+.track-player-unity {
+    @include size(894px, 134px);
+    @include bg-img("./assets/images/track-player-bg.png", $size: 100% 100%);
+    position: absolute;
+    margin: auto;
+    z-index: 12;
+
+    .track-player-spinning {
+        position: relative;
+        width: 100%;
+        height: 100%;
+
+        .ant-spin-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+
+            >.close {
+                @include size(22px, 20px);
+                @include font(16px, bold);
+                @include absolute($top: -7px, $right: -8px);
+                @include flex(row, center, center);
+                border-radius: 50%;
+                color: #fff;
+                background: #0091fa;
+                cursor: pointer;
+            }
+
+            .no-data {
+                @include absolute($top: 20px, $right: calc(50% - 32px));
+                color: #fff;
+                font-size: 20px;
+                font-weight: bold;
+                z-index: 99;
+            }
+
+            >.prev-day,
+            >.next-day {
+                width: 0;
+                height: 0;
+                border-top: 8px solid transparent;
+                border-bottom: 8px solid transparent;
+                border-radius: 2px;
+                cursor: pointer;
+            }
+
+            >.prev-day {
+                @include absolute($top: 15px, $left: 20px);
+                border-right: 9px solid #00daff;
+                z-index: 1;
+            }
+
+            >.next-day {
+                @include absolute($top: 15px, $right: 20px);
+                z-index: 1;
+
+                &.active {
+                    border-left: 12px solid #00daff;
+                    cursor: pointer;
+                }
+
+                &.disabled {
+                    border-left: 10px solid #c0c0c0;
+                    cursor: not-allowed;
+                }
+            }
+
+            >.echarts {
+                @include size(100%, 60px);
+                @include absolute(10px, 0, unset, 0);
+                margin: auto;
+            }
+
+            >.slider {
+                @include absolute(73px, 0, unset, 0);
+                margin: 0 60px;
+
+                .ivu-slider-wrap {
+                    height: 4px;
+                    margin: 16px 0;
+                    border-radius: 3px;
+
+                    .ivu-slider-bar {
+                        height: 2.5px;
+                        border-radius: 2px;
+                    }
+
+                    .ivu-slider-button-wrap {
+                        @include size(18px, 82px);
+                        top: -5px;
+                    }
+                }
+            }
+
+            >.views {
+                @include absolute($right: 20px, $bottom: 22px);
+                font-size: 26px;
+                color: #fff;
+                cursor: pointer;
+                z-index: 1;
+
+                &.active {
+                    color: #0091fa;
+                }
+
+                &.default {
+                    color: #fff;
+                }
+            }
+
+            >.footer {
+                @include size($height: 45px);
+                @include absolute($bottom: 5px);
+                @include flex(row, space-between, center);
+                padding: 0 20px;
+
+                >.date {
+                    @include size($width: 170px);
+                    @include flex(row, space-around, center);
+
+                    p {
+                        @include font(12px);
+                        color: #fff;
+                    }
+
+                    .date {
+                        .ant-calendar-picker-input.ant-input {
+                            @include size(110px, 30px);
+                            @include font(12px);
+                            line-height: 30px;
+                            color: #fff;
+                            border-radius: 2px;
+                            background: rgba(24, 49, 104, 0.4);
+                            border: 1px solid #487fe6;
+                            padding-right: 20px;
+                        }
+
+                        .ant-calendar-picker-clear,
+                        .ant-calendar-picker-icon {
+                            right: 7px;
+                            color: #fff;
+                        }
+
+                        .ant-calendar-picker-clear {
+                            display: none;
+                        }
+                    }
+                }
+
+                >.track-repaint {
+                    @include absolute($left: 200px, $top: 2px);
+                    @include size($width: 120px);
+                    @include flex(row, center, center);
+                    @include bg-img("./assets/images/track-play-repaint-bg.png");
+                    @include font(12px);
+                    color: #fff;
+                    cursor: pointer;
+
+                    p,
+                    .iconfont {
+                        height: 30px;
+                        line-height: 26px;
+                    }
+
+                    .iconfont {
+                        margin-right: 5px;
+                    }
+
+                    &:active {
+                        color: #23f6ff;
+                    }
+                }
+
+                >.footer-center {
+                    @include flex(row, center, center);
+
+                    >.track-control {
+                        @include size($width: 100px);
+                        @include flex(row, center, center);
+                        color: #fff;
+                        cursor: pointer;
+
+                        .iconfont {
+                            &:active {
+                                color: #23f6ff;
+                            }
+                        }
+
+                        .center {
+                            font-size: 30px;
+                            margin: 0 10px;
+                        }
+                    }
+
+                    >.play-speed {
+                        @include size($width: 140px);
+                        @include flex(row, space-around, center);
+                        @include bg-img("./assets/images/track-play-speed-select-bg.png");
+                        background-size: 100% 130%;
+                        padding: 0 20px;
+
+                        p {
+                            @include font(12px);
+                            height: 30px;
+                            line-height: 28px;
+                            color: #fff;
+                        }
+
+                        .select {
+                            width: 70px;
+
+                            .ant-select-selection {
+                                border: none;
+                            }
+
+                            .ant-select-arrow {
+                                right: -3px;
+                            }
+
+                            .ant-select-selection--single .ant-select-selection__rendered {
+                                margin-right: 10px;
+                            }
+                        }
+                    }
+                }
+
+                >.switch-view {
+                    @include size($width: 120px);
+                    @include flex(row, center, center);
+                    @include bg-img("./assets/images/track-play-speed-select-bg.png");
+                    @include font(12px);
+                    cursor: pointer;
+
+                    p,
+                    .iconfont {
+                        height: 30px;
+                        line-height: 26px;
+                    }
+
+                    .iconfont {
+                        margin-right: 5px;
+                    }
+
+                    &.active {
+                        color: #23f6ff;
+                    }
+
+                    &.default {
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.track-player-select-dropdown {
+    border: 1px solid #487fe6;
+    background: linear-gradient(180deg, #0d3951 0%, #0c48c1);
+    width: 80px !important;
+
+    .ant-select-dropdown-menu-item-active,
+    .ant-select-dropdown-menu-item-selected {
+        background-color: rgba(0, 188, 212, 0.4) !important;
+    }
+}
+
+.track-player-date-picker-dropdown {
+    border: 1px solid #487fe6;
+    font-size: 12px;
+
+    .ant-calendar-input-wrap {
+        border-bottom: 1px solid #487fe6 !important;
+    }
+
+    .ant-calendar-picker-container .ant-calendar .ant-calendar-footer {
+        border-top: 1px solid #487fe6 !important;
+    }
+
+    .ant-calendar-disabled-cell .ant-calendar-date {
+        background: none;
+    }
+}

@@ -1,0 +1,104 @@
+%icon-size {
+    width: 20px;
+    height: 12px;
+}
+%flex-column-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tick-marks {
+    @extend %flex-column-center;
+    // width: 124px;
+    height: 497px;
+    pointer-events: none;
+
+    > .title {
+        // width: 100%;
+        font-family: PangMenZhengDao-3;
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 16px;
+        color: #b3ffdb;
+        letter-spacing: 0;
+        margin-bottom: 20px;
+        text-align: center;
+
+        > .unit {
+            font-weight: 400;
+            font-size: 12px;
+        }
+    }
+
+    > .main {
+        @extend %flex-column-center;
+        position: relative;
+        width: 112px;
+
+        > .upper-icon {
+            @include bg-img("./assets/images/upper.png", $size: 100% 100%);
+            @extend %icon-size;
+            position: relative;
+            top: 10px;
+        }
+        > .tick-container {
+            @include bg-img("./assets/images/ticks.png", $size: 100% 100%);
+            @extend %flex-column-center;
+            width: 100%;
+            height: 469px;
+
+            .tick-view {
+                width: 50px;
+                height: 432px;
+                overflow: hidden;
+                position: relative;
+
+                > .tick-scroll-box {
+                    display: flex;
+                    flex-direction: column-reverse;
+                    justify-content: center;
+                    align-items: center;
+                    transition: bottom 0.6s ease-in-out;
+                    width: 100%;
+                    position: absolute;
+
+                    > .tick {
+                        font-size: 20px;
+                        line-height: 36px;
+                        font-weight: 600;
+                        color: #a0b0b6;
+                    }
+                }
+            }
+        }
+        > .lower-icon {
+            @include bg-img("./assets/images/lower.png", $size: 100% 100%);
+            @extend %icon-size;
+            position: relative;
+            top: -10px;
+        }
+
+        > .side-view {
+            position: absolute;
+            top: calc(50% - 36px);
+            display: flex;
+            align-items: center;
+
+            > .arrow {
+                @include bg-img("./assets/images/arrow.png", $size: 100% 100%);
+                width: 12px;
+                height: 8px;
+                transform: rotate(90deg);
+            }
+            > .cur-val {
+                font-family: PangMenZhengDao-3;
+                font-weight: 800;
+                font-size: 24px;
+                color: #b3ffdb;
+                letter-spacing: 0;
+            }
+        }
+    }
+}

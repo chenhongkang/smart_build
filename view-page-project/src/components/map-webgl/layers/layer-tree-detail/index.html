@@ -1,0 +1,56 @@
+<div class="map-legend-detail-container" :style="`bottom: ${normalStyle?.bottom}px;left:${normalStyle?.left}px`">
+    <div class="map-legend-detail-switch">
+        <div v-for="item in btnGroups" @click="onChangeSwitch(item)" :key="item.label" :class="item.enabled ? (item.select ? 'map-legend-detail-switch-item-selected' : 'map-legend-detail-switch-item') : 'map-legend-detail-switch-item-disabled'">{{ item.label }}</div>
+    </div>
+    <div class="map-legend-container-detail">
+        <div v-show="curGroupId === 'airspace'" class="map-legend-container-detail-content">
+            <div v-for="(group, cIndex) in airTreeGroups" :key="group.id" class="map-legend-container-detail-content-group">
+                <div v-show="group.id !== 'group'">
+                    <div class="map-legend-container-detail-content-group-title">{{ group.label }}
+                         <a-checkbox v-show="group.showCheckbox" :indeterminate="group.indeterminate" :checked="group.checked" @change="e=>onCheckAreaAll(e, group)" class="map-legend-container-detail-content-group-check"></a-checkbox>
+                    </div>
+                    <div class="map-legend-container-detail-content-group-content" :style="`grid-template-rows: repeat(${group.rowCount}, minmax(40px, auto))`">
+                        <div v-for="item in group.children" :key="item.layerName"  class="map-legend-container-detail-content-group-item">
+                            <a-checkbox :defaultChecked="item.value" :checked="item.value" @change="e=>onChangeLayerItem(e, group.id,item)" class="map-legend-container-detail-content-group-check">
+                                <span v-show="item.showIcon" class="map-legend-check-radio" :style="`background-color: ${item.iconColor}`" />
+                                <span class="map-legend-check-label">{{ item.label }}</span>
+                                <span v-show="item.showCount" class="map-legend-check-count">{{ item.count }}</span>
+                            </a-checkbox>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div v-show="curGroupId === 'facility'" class="map-legend-container-detail-content">
+            <div v-for="(group, cIndex) in deviceTreeGroups" :key="group.id" class="map-legend-container-detail-content-group">
+                <div class="map-legend-container-detail-content-group-title">{{ group.label }}
+                    <a-checkbox v-show="group.showCheckbox" :indeterminate="group.indeterminate" :checked="group.checked" @change="e=>onCheckAreaAll(e, group)" class="map-legend-container-detail-content-group-check"></a-checkbox>
+                </div>
+                <div class="map-legend-container-detail-content-group-content" :style="`grid-template-rows: repeat(${group.rowCount}, minmax(40px, auto))`">
+                    <div v-for="item in group.children" :key="item.layerName"  class="map-legend-container-detail-content-group-item">
+                        <a-checkbox :defaultChecked="item.value" :checked="item.value" @change="e=>onChangeLayerItem(e, group.id,item)" class="map-legend-container-detail-content-group-check">
+                            <span v-show="item.showIcon" class="map-legend-check-radio" :style="`background-color: ${item.iconColor}`" />
+                            <span class="map-legend-check-label">{{ item.label }}</span>
+                            <span v-show="item.showCount" class="map-legend-check-count">{{ item.count }}</span>
+                        </a-checkbox>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div v-show="curGroupId === 'information'" class="map-legend-container-detail-content">
+            <div v-for="(group, cIndex) in infoTreeGroups" :key="group.id" class="map-legend-container-detail-content-group">
+                <div class="map-legend-container-detail-content-group-title">{{ group.label }}</div>
+                <div class="map-legend-container-detail-content-group-content" :style="`grid-template-rows: repeat(${group.rowCount}, minmax(40px, auto))`">
+                    <div v-for="item in group.children" :key="item.layerName"  class="map-legend-container-detail-content-group-item">
+                        <a-checkbox :defaultChecked="item.value" @change="e=>onChangeLayerItem(e, group.id,item)" class="map-legend-container-detail-content-group-check">
+                            <span v-show="item.showIcon" class="map-legend-check-radio" :style="`background-color: ${item.iconColor}`" />
+                            <span class="map-legend-check-label">{{ item.label }}</span>
+                            <span v-show="item.showCount" class="map-legend-check-count">{{ item.count }}</span>
+                        </a-checkbox>
+                    </div>
+                </div>
+                <div class="map-legend-container-detail-content-group-bottom"></div>
+            </div>
+        </div>
+    </div>
+</div>

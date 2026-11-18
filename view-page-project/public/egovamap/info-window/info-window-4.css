@@ -1,0 +1,103 @@
+/*
+    2、3维地图部件图层信息框样式
+*/
+.info-window-4-border {
+    position: relative;
+    min-width: 260px;
+}
+
+.info-window-4-border > .svg-container {
+    position: absolute;
+}
+
+.info-window-4 {
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 0 20px 20px;
+}
+
+.info-window-4-close {
+    position: absolute;
+    top: 24px;
+    right: 20px;
+    color: var(--theme-color);
+}
+
+.info-window-4-close > .icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.info-window-4-title {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    width: 118px;
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.info-window-4-content {
+    display: flex;
+    flex-flow: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin: 50px 0 20px 0;
+    width: 100%;
+    flex: 1;
+}
+
+.info-window-4-content .image {
+    width: 120px;
+    height: 90px;
+    object-fit: contain;
+    margin-right: 20px;
+}
+
+.info-window-4-content .field-list .field {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.info-window-4-content .field-list .field span {
+    display: inline-block;
+    word-break: break-all;
+}
+
+.info-window-4-content .field-list .field .field-key {
+    word-break: keep-all;
+}
+
+.info-window-4-content .field-list .field:last-child {
+    margin: 0;
+}
+
+.info-window-4-btn-groups {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-window-4-btn-groups .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    text-align: center;
+    border-radius: 2px;
+    margin-right: 26px;
+    background: rgba(9, 229, 246, 0.6);
+    box-shadow: 0px 0px 11px 2px var(--theme-color) inset;
+    cursor: pointer;
+}
+
+.info-window-4-btn-groups .button:last-child {
+    margin: 0;
+}

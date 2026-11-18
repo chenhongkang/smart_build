@@ -1,0 +1,56 @@
+@charset "UTF-8";
+
+.part-custom-config {
+    width: 640px;
+    height: 621px;
+    background: rgba(30, 38, 59, 0.4);
+    border: 1px solid #444a61;
+    border-radius: 6px;
+
+    .part-tree {
+        @include size($width: 35%, $height: 100%);
+        border-right: 1px solid #444a61;
+        position: absolute;
+
+        &-content {
+            position: absolute;
+            top: 30px;
+            height: calc(100% - 30px);
+
+            .search-select-options {
+                border: none;
+            }
+        }
+    }
+
+    .config-content {
+        @include size($width: 65%);
+        @import "../part-default-config/index.scss";
+        position: absolute;
+        left: 35%;
+
+        .wukong-part-default-config {
+            margin: 30px 10px 0 10px;
+        }
+
+        .point-img-preview {
+            margin: 80px 60px;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #323950;
+            border: 1px solid rgba(163, 193, 254, 0.2);
+            border-radius: 6px;
+        }
+
+        .disabled {
+            display: none;
+        }
+
+        .reset {
+            @include absolute($bottom: 40px, $right: 75px);
+        }
+    }
+}

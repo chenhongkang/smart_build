@@ -1,0 +1,268 @@
+{
+    "data": [
+        {
+            "id": "airspace",
+            "label": "空域",
+            "dataApi": ["http://127.0.0.1:8081/start/airspace/airspacePlan"],
+            "useStaticGroup": true,
+            "enabled": true,
+            "select": false,
+            "dynamicGroupApi": "http://127.0.0.1:8081/start/superviseAirspaceGroup/list",
+            "staticGroup": [
+                {
+                    "id": "status",
+                    "label": "空域状态",
+                    "column": 1,
+                    "showCheckbox": true,
+                    "children": [
+                        {
+                            "id": "03",
+                            "label": "禁飞状态",
+                            "value": true,
+                            "showIcon": true,
+                            "showCount": true,
+                            "count": 0,
+                            "iconColor": "#FF4433"
+                        },
+                        {
+                            "id": "02",
+                            "label": "管制状态",
+                            "value": true,
+                            "showIcon": true,
+                            "showCount": true,
+                            "count": 0,
+                            "iconColor": "#FF4433"
+                        },
+                        {
+                            "id": "01",
+                            "label": "监视状态",
+                            "value": true,
+                            "showIcon": true,
+                            "showCount": true,
+                            "count": 0,
+                            "iconColor": "#FFAA00"
+                        },
+                        {
+                            "id": "00",
+                            "label": "报告状态",
+                            "value": true,
+                            "showIcon": true,
+                            "showCount": true,
+                            "count": 0,
+                            "iconColor": "#11C79B"
+                        }
+                    ]
+                },
+                {
+                    "id": "assort",
+                    "label": "空域分类",
+                    "showCheckbox": true,
+                    "column": 2,
+                    "children": [
+                        {
+                            "id": "A",
+                            "label": "A类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "B",
+                            "label": "B类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "C",
+                            "label": "C类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "D",
+                            "label": "D类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "E",
+                            "label": "E类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "G",
+                            "label": "G类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        },
+                        {
+                            "id": "W",
+                            "label": "W类",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "grid",
+                    "label": "空域网格",
+                    "showCheckbox": false,
+                    "column": 1,
+                    "children": [
+                        {
+                            "id": "grid",
+                            "label": "网格模式",
+                            "value": false,
+                            "showIcon": false,
+                            "showCount": false
+                        }
+                    ]
+                },
+                {
+                    "id": "route",
+                    "label": "划设航路",
+                    "showCheckbox": false,
+                    "column": 1,
+                    "rowCount": 2,
+                    "children": [
+                        {
+                            "id": "route",
+                            "label": "航路",
+                            "api": "http://127.0.0.1:8081/start/superviseAirspace/typeList",
+                            "value": true,
+                            "showIcon": false,
+                            "showCount": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "facility",
+            "label": "设施",
+            "dataApi": ["http://127.0.0.1:8081/start/superviseAirspace/typeList"],
+            "useStaticGroup": false,
+            "enabled": true,
+            "select": false,
+            "dynamicGroupApi": "http://127.0.0.1:8081/start/superviseAirspaceGroup/list",
+            "staticGroup": [
+                {
+                    "id": "airport",
+                    "label": "起降设施",
+                    "column": 1,
+                    "api": "http://127.0.0.1:8081/dex-api/free/exchange//unity/gis/manage/getdevicebaseinfolist",
+                    "children": [
+                        {
+                            "id": "airport",
+                            "label": "机库",
+                            "value": true,
+                            "showIcon": false,
+                            "count": 0,
+                            "showCount": true
+                        }
+                    ]
+                },
+                {
+                    "id": "perception",
+                    "label": "感知设施",
+                    "childDefaultValue": true,
+                    "column": 1,
+                    "api": "http://127.0.0.1:8081/start/superviseAirspace/typeList",
+                    "children": []
+                },
+                {
+                    "id": "drone",
+                    "label": "飞行设施",
+                    "column": 1,
+                    "api": "http://127.0.0.1:8081/dex-api/free/exchange//unity/gis/manage/getdevicebaseinfolist",
+                    "children": [
+                        {
+                            "id": "drone",
+                            "label": "注册无人机",
+                            "value": true,
+                            "showIcon": false,
+                            "count": 0,
+                            "showCount": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "information",
+            "label": "情报",
+            "dataApi": ["http://127.0.0.1:8081/start/superviseAirspace/typeList"],
+            "useStaticGroup": true,
+            "enabled": true,
+            "dynamicGroupApi": "http://127.0.0.1:8081/start/superviseAirspaceGroup/list",
+            "staticGroup": [
+                {
+                    "id": "control",
+                    "label": "管控",
+                    "children": [
+                        {
+                            "id": "fence",
+                            "label": "电子围栏",
+                            "showIcon": false,
+                            "showCount": true,
+                            "count": 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "label": "地图",
+            "dataApi": ["http://127.0.0.1:8081/start/superviseAirspace/typeList"],
+            "useStaticGroup": true,
+            "enabled": false,
+            "dynamicGroupApi": "http://127.0.0.1:8081/start/superviseAirspaceGroup/list",
+            "staticGroup": [
+                {
+                    "id": "",
+                    "label": "空域状态",
+                    "children": [
+                        {
+                            "id": "请填充正确过滤id",
+                            "label": "禁飞状态",
+                            "showIcon": true,
+                            "iconColor": "#FF4433"
+                        },
+                        {
+                            "id": "请填充正确过滤id",
+                            "label": "管制状态",
+                            "showIcon": true,
+                            "iconColor": "#FF4433"
+                        },
+                        {
+                            "id": "请填充正确过滤id",
+                            "label": "监视状态",
+                            "showIcon": true,
+                            "iconColor": "#FFAA00"
+                        },
+                        {
+                            "id": "请填充正确过滤id",
+                            "label": "报告状态",
+                            "showIcon": true,
+                            "iconColor": "#11C79B"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

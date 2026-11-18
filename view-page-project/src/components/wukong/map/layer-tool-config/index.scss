@@ -1,0 +1,72 @@
+@charset 'UTF-8';
+
+.layer-tool-config {
+    >.title {
+        @include flex(row, space-between, center);
+        @include font(14px);
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 10px;
+
+        >.label {
+            margin: 0;
+        }
+    }
+
+    >.wk-table-wrapper {
+        .wk-table-header {
+            .wk-table-cell {
+                padding: 0;
+                text-align: center;
+            }
+        }
+
+        .wk-table-body {
+            .wk-table-cell {
+                .wukong-checkbox {
+                    padding-left: 14px;
+                    margin-bottom: 0;
+                }
+
+                .wukong-input .wk-input {
+                    margin-bottom: 0;
+                    height: 32px;
+                    line-height: 32px;
+                    border: none;
+                }
+
+                .wukong-input-number {
+                    margin-bottom: 0;
+
+                    .wk-input-number-handler {
+                        height: 16px;
+                    }
+
+                    .wk-input-number-input {
+                        border: none;
+                        height: 32px;
+                        line-height: 32px;
+                    }
+                }
+
+                .wk-switch-warpper {
+                    justify-content: center;
+                }
+
+                .editor {
+                    height: 32px;
+                    line-height: 32px;
+                    margin: 0;
+
+                    &.fullscreen {
+                        width: 75%;
+                    }
+                }
+
+                .action {
+                    text-align: center;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}

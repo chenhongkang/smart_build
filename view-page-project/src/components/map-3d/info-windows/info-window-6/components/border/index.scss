@@ -1,0 +1,18 @@
+.info-window-6-border {
+    position: relative;
+    min-width: 282px;
+
+    > .svg-container {
+        @include absolute(0, 0, 0, 0);
+    }
+
+    > .svg-mask-bg {
+        @include absolute(6px, 6px, 14px, 6px);
+        border-radius: 8px;
+        @include bg-img("../../assets/images/mask-bg.png");
+        // background-repeat: repeat;
+        background-size: cover;
+        z-index: -1;
+        opacity: 0.1;
+    }
+}

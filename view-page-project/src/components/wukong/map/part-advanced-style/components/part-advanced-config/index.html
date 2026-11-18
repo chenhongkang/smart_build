@@ -1,0 +1,31 @@
+<a-modal class="wukong-part-advanced-config" :visible="visible" :width="800" :height="760" title="部件样式高级配置"
+    :footer="null" @cancel="onCancel">
+    <div class="window-content">
+        <div class="layout">
+            <div class="appearance tabs">
+
+                <ul>
+                    <li :class="['part-type-tab',{'active':activePart===type.value}]" v-for="(type,index) in partTypes"
+                        :key="index" :ref="`partType${index}`">
+                        <div class="part-type-tab-title" @click="activePart=type.value">
+                            <em :class="type.icon"></em>
+                            <span>{{type.text}}</span>
+                        </div>
+                    </li>
+                    <div class="tabs-end-radius" />
+                </ul>
+                <div class="tabs-fill-before shadow" :style="beforeStyle" />
+                <div class="tabs-fill-after shadow" :style="afterStyle" />
+            </div>
+            <div class="part-component-container">
+                <component :is="activePart" :info="defaultLayOutConfig" :mapId="mapId" :getResponse="getResponse"
+                    :themeStyle="themeStyle" :getCurrentConfig="getCurrentConfig"
+                    @change="(para) => onCmpChange(para, activePart)" />
+            </div>
+            <!-- 按钮 -->
+            <div class="btn-group">
+                <w-buttons class="w90" :info="moduleSettingBtns" @change="onLayerBtnsChange" />
+            </div>
+        </div>
+    </div>
+</a-modal>

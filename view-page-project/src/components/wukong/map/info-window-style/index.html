@@ -1,0 +1,47 @@
+<article class="wukong-info-window-style-new">
+    <p>{{cloneData?.displayName}}</p>
+    <w-scale class="layout-scale" :info="scaleInfo" @change="onScaleChange" />
+    <div class="style-show" @click="visible=true">
+        <div :style="scale" v-if="componentName">
+            <component :is="componentName" :close="()=>{}" :info="style()" />
+        </div>
+        <div v-else class="mask">
+            <em class="iconfont icon-yangshipeizhi"></em>
+            点击配置
+        </div>
+    </div>
+    <template v-for="(item, index) in config">
+        <component :is="item.warp" :class="item.className" :info="item" :key="`${item.name}-${index}`">
+            <template v-for="(it, ind) in item.value">
+                <component
+                    :slot="it.position || 'content'"
+                    v-bind="it.props"
+                    :moduleInfo="moduleInfo"
+                    :getCurInteraction="getCurInteraction"
+                    :getResponse="getResponse"
+                    :class="it.className"
+                    :key="`${it.name}-${ind}`"
+                    :info="it"
+                    :is="it.type"
+                    :pageType="pageType"
+                    :pageProjectInfo="pageProjectInfo"
+                    :modules="modules"
+                    :mapBase="mapBase"
+                    :layers="layers"
+                    :groupId="groupId"
+                    :infoWindowName="infoWindowName"
+                    @change="(para) => onCmpChange(para, it.name, item.name)"
+                />
+            </template>
+        </component>
+    </template>
+    <WInfoWindowConfig
+        v-model="visible"
+        :mapBase="mapBase"
+        :gisRender="gisRender"
+        :defaultLayOutConfig="defaultLayOutConfig"
+        :curComponentName="componentName"
+        @submit="onSelectStyle"
+        @on-gis-render="onGisRender"
+    />
+</article>

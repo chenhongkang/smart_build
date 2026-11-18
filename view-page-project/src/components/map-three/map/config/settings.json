@@ -1,0 +1,412 @@
+{
+    "base": {
+        "moduleName": "MapThree",
+        "version": "v1.1.9",
+        "developer": "陈鸿康",
+        "moduleText": "Threejs地图",
+        "type": "map",
+        "updateContent": "初版",
+        "systemVersion": "v1.3.0"
+    },
+    "configuration": [{
+            "name": "screen",
+            "displayName": "位置和尺寸",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [{
+                    "name": "x",
+                    "displayName": "X",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "y",
+                    "displayName": "Y",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "width",
+                    "displayName": "宽度",
+                    "value": 1920,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度",
+                    "value": 1080,
+                    "type": "w-input-number",
+                    "className": "w48",
+                    "config": {
+                        "suffix": "H"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "base",
+            "displayName": "当前地图参数",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [
+                {
+                    "name": "label",
+                    "displayName": "背景",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "showBottomBg",
+                    "displayName": "",
+                    "value": "show",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "显示",
+                            "value": "show"
+                        },
+                        {
+                            "name": "不显示",
+                            "value": "hide"
+                        }
+                    ]
+                },
+                {
+                    "name": "gridLabel",
+                    "displayName": "网格开关",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "showGrid",
+                    "displayName": "",
+                    "value": "hide",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        { "name": "显示", "value": "show" },
+                        { "name": "不显示", "value": "hide" }
+                    ]
+                },
+                {
+                    "name": "bgSizeModeLabel",
+                    "displayName": "背景大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bgSizeMode",
+                    "displayName": "",
+                    "value": "auto",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "className": "w70",
+                    "options": [
+                        { "name": "固定", "value": "fixed" },
+                        { "name": "自适应", "value": "auto" }
+                    ]
+                },
+                {
+                    "name": "bgFixedSizeLabel",
+                    "displayName": "固定边长",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": { "$&&": ["fixed"] }
+                },
+                {
+                    "name": "bgFixedSize",
+                    "displayName": "",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": { "min": 0.01 },
+                    "relation": { "$&&": ["fixed"] }
+                },
+                {
+                    "name": "bgAutoPaddingLabel",
+                    "displayName": "边缘留白 (%)",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": { "$&&": ["auto"] }
+                },
+                {
+                    "name": "bgAutoPadding",
+                    "displayName": "",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": { "min": 0 },
+                    "relation": { "$&&": ["auto"] }
+                },
+                {
+                    "name": "bgMode",
+                    "displayName": "",
+                    "value": "color",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        { "name": "颜色", "value": "color" },
+                        { "name": "图片", "value": "image" }
+                    ]
+                },
+                {
+                    "name": "bgTintColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label",
+                    "relation": { "$&&": ["color"] }
+                },
+                {
+                    "name": "bgTintColor",
+                    "displayName": "",
+                    "value": "#0a1626",
+                    "className": "w70",
+                    "type": "w-color-picker",
+                    "props": { "isShowInput": true },
+                    "relation": { "$&&": ["color"] }
+                },
+                {
+                    "name": "bgImageLabel",
+                    "displayName": "背景图片",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label",
+                    "relation": { "$&&": ["image"] }
+                },
+                {
+                    "name": "bgImageUrl",
+                    "displayName": "背景图片",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-image-upload",
+                    "config": { "url": "/unity/image/upload?@state=single&kind=style" },
+                    "relation": { "$&&": ["image"] }
+                }
+            ]
+        },
+        {
+            "name": "layers",
+            "displayName": "图层列表",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "layers",
+                "displayName": "添加图层",
+                "value": [],
+                "type": "w-icon-btn",
+                "$interface": true
+            }]
+        },
+        {
+            "name": "layerMenus",
+            "displayName": "图层控制菜单",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "layerMenus",
+                "displayName": "添加菜单",
+                "value": [],
+                "type": "w-icon-btn",
+                "$interface": true
+            }]
+        },
+        {
+            "name": "center",
+            "displayName": "地图中心点",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "className": "rowTwo",
+            "value": [{
+                    "name": "mapCenterLabel",
+                    "displayName": "粘贴",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "mapCenter",
+                    "displayName": "mapCenter",
+                    "value": "{'x':'-6.081854684649694','y':'27.040434204838828','zoom':'19.86515790233179'}",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "xLabel",
+                    "displayName": "X",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "x",
+                    "displayName": "X",
+                    "value": "-6.081854684649694",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "yLabel",
+                    "displayName": "Y",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "y",
+                    "displayName": "Y",
+                    "value": "27.040434204838828",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "19.86515790233179",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "rotateX",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "rotateX",
+                    "displayName": "rotateX",
+                    "value": "19.86515790233179",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "rotateY",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "rotateY",
+                    "displayName": "rotateY",
+                    "value": "19.86515790233179",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                },
+                {
+                    "name": "",
+                    "displayName": "rotateZ",
+                    "value": "",
+                    "className": "w30",
+                    "type": "w-label"
+                },
+                {
+                    "name": "rotateZ",
+                    "displayName": "rotateZ",
+                    "value": "19.86515790233179",
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layerControl",
+            "displayName": "高级控件配置",
+            "warp": "w-collapse-column",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "controler",
+                "displayName": "",
+                "language": "json",
+                "value": {
+                    "menu": {
+                        "id": "layer-menu1634265488012",
+                        "level": 9,
+                        "componentName": "LayerMenu6",
+                        "type": "layer-menu",
+                        "width": 55,
+                        "height": 160,
+                        "x": 1351,
+                        "y": 100,
+                        "subMenuTriggerMode": "mouseover"
+                    },
+                    "tool": {
+                        "id": "layer-tool1634265488012",
+                        "level": 9,
+                        "componentName": "LayerTool1",
+                        "type": "layer-tool",
+                        "width": 147,
+                        "height": 147,
+                        "x": 1350,
+                        "y": 920
+                    }
+                },
+                "type": "w-editor",
+                "props": {
+                    "style": {
+                        "height": "200px"
+                    }
+                }
+            }]
+        }
+    ]
+}

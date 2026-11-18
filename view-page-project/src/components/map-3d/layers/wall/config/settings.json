@@ -1,0 +1,213 @@
+{
+    "base": {
+        "moduleName": "Wall",
+        "version": "v0.0.1",
+        "developer": "饶磊",
+        "moduleText": "三维光墙图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "光墙",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "缩放",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": false,
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": true
+                        },
+                        {
+                            "name": "关闭",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "name": "heightLabel",
+                    "displayName": "高度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "height",
+                    "displayName": "height",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "wallColorStringLabel",
+                    "displayName": "光墙颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "wallColorString",
+                    "displayName": "wallColorString",
+                    "value": "#00FF00FF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "flowSpeedLabel",
+                    "displayName": "纹理流速",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70"
+                },
+                {
+                    "name": "flowSpeed",
+                    "displayName": "flowSpeed",
+                    "value": 1,
+                    "type": "w-select",
+                    "className": "w30",
+                    "options": [
+                        {
+                            "name": "0 X",
+                            "value": 0
+                        },
+                        {
+                            "name": "0.5 X",
+                            "value": 0.5
+                        },
+                        {
+                            "name": "1 X",
+                            "value": 1
+                        },
+                        {
+                            "name": "2 X",
+                            "value": 2
+                        },
+                        {
+                            "name": "10.0 X",
+                            "value": 10
+                        }
+                    ]
+                },
+                {
+                    "name": "textureUrlTypeLabel",
+                    "displayName": "纹理获取",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "textureUrlType",
+                    "displayName": "纹理获取",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "uploadFromLocal",
+                    "options": [
+                        {
+                            "name": "uploadFromLocal",
+                            "text": "本地上传",
+                            "value": "uploadFromLocal"
+                        },
+                        {
+                            "name": "useUrlString",
+                            "text": "使用地址",
+                            "value": "useUrlString"
+                        }
+                    ]
+                },
+                {
+                    "name": "textureLabel",
+                    "displayName": "纹理图片",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["uploadFromLocal"]
+                    }
+                },
+                {
+                    "name": "texture",
+                    "displayName": "纹理图片",
+                    "value": "",
+                    "type": "w-image-upload",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map"
+                    },
+                    "relation": {
+                        "$&&": ["uploadFromLocal"]
+                    }
+                },
+                {
+                    "name": "textureUrlLabel",
+                    "displayName": "图片地址",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["useUrlString"]
+                    }
+                },
+                {
+                    "name": "textureUrl",
+                    "displayName": "图片地址",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": ["useUrlString"]
+                    }
+                }
+
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

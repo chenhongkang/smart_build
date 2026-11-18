@@ -1,0 +1,209 @@
+{
+    "base": {
+        "moduleName": "SearchAround",
+        "version": "v0.0.1",
+        "developer": "杨忠",
+        "moduleText": "搜周边",
+        "updateContent": ""
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "搜周边",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "radarStyle",
+            "displayName": "雷达配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，缩放到雷达位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "radiusLabel",
+                    "displayName": "雷达半径",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "radius",
+                    "displayName": "雷达半径",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.01,
+                        "max": 100000,
+                        "suffix": "米"
+                    }
+                },
+                {
+                    "name": "imageTypeLabel",
+                    "displayName": "雷达动图",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pictureType",
+                    "displayName": "pictureType",
+                    "value": "scan_blue",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "蓝色扫描",
+                            "value": "scan_blue"
+                        },
+                        {
+                            "name": "黄色扫描",
+                            "value": "scan_yellow"
+                        },
+                        {
+                            "name": "黄色呼吸",
+                            "value": "breath_yellow"
+                        },
+                        {
+                            "name": "红色呼吸",
+                            "value": "breath_red"
+                        },
+                        {
+                            "name": "自定义",
+                            "value": "custom"
+                        }
+                    ]
+                },
+                {
+                    "name": "symbolUrlLabel",
+                    "displayName": "动态图",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "图标",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "",
+                        "iconConfig": {
+                            "baseImgUrl": "",
+                            "icon": "",
+                            "iconColor": "#fff",
+                            "iconFamily": "",
+                            "iconFontSize": "12",
+                            "x": 0,
+                            "y": 0
+                        }
+                    },
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "durationLabel",
+                    "displayName": "动画周期",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "duration",
+                    "displayName": "duration",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0
+                    }
+                },
+                {
+                    "name": "btnTextLabel",
+                    "displayName": "按钮文字",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "btnText",
+                    "displayName": "btnText",
+                    "value": "搜周边",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

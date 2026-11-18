@@ -1,0 +1,25 @@
+<article class="bim-control-panel">
+    <div class="btn-area">
+        <a-button :type="actionIndex === 0 ? 'primary' : ''" @click="handleTypeChange(0)" :class="{selected:actionIndex === 0}">
+            弹开
+        </a-button>
+        <a-button :type="actionIndex === 1 ? 'primary' : ''" @click="handleTypeChange(1)" :class="{selected:actionIndex === 1}">
+            裁剪
+        </a-button>
+    </div>
+    <!-- 楼层列表 -->
+    <div class="floor-area" v-show="floors.length">
+        <!-- 向上按钮 -->
+        <!-- <span class="up">
+            <img src="./assets/images/up.png" alt="" class="navImg" />
+        </span> -->
+        <!-- 楼层 -->
+        <div v-for="(item,index) in floors" :key="index" class="floor" :class="{actived: item.ID == floorID + 1}">
+            <span @click="handleSlideChange(index)" class="name">{{item.NAME}}</span>
+        </div>
+        <!-- 向下按钮 -->
+        <!-- <span class="down">
+            <img src="./assets/images/down.png" alt="" class="navImg" />
+        </span> -->
+    </div>
+</article>

@@ -1,0 +1,26 @@
+<article class="weather-simulation">
+    <div class="close" @click="close"></div>
+    <div class="title">
+        <span class="label">天气仿真</span>
+    </div>
+    <div class="content">
+        <div class="content-bar">
+            <div class="item" @click="changeState('sunny')" :class="type === 'sunny' ? 'active' : ''">
+                <div class="icon sunny"></div>
+                <label for="">晴</label>
+            </div>
+            <div class="item" @click="changeState('rain')" :class="type === 'rain' ? 'active' : ''">
+                <div class="icon rain"></div>
+                <label for="">雨</label>
+            </div>
+            <div class="item" @click="changeState('snow')" :class="type === 'snow' ? 'active' : ''">
+                <div class="icon snow"></div>
+                <label for="">雪</label>
+            </div>
+            <div class="item" @click="changeState('fog')" :class="type === 'fog' ? 'active' : ''">
+                <div class="icon forst"></div>
+                <label for="">雾</label>
+            </div>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,212 @@
+$entryWidth: 54px;
+$entryHeight: 54px;
+
+.comp-ai-container {
+    @include size;
+    position: relative;
+    // pointer-events: auto !important;
+    &.pointer-events-none {
+        pointer-events: none;
+    }
+
+    .comp-ai-container-transform {
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+    }
+    &.has-command:hover {
+        background: #d8d8d800;
+        box-shadow: inset 0 0 30px 10px #0577ff80;
+        border-radius: 8px;
+        .ai-entry {
+            display: block;
+        }
+    }
+    .ai-entry {
+        @include size($entryWidth, $entryHeight);
+        @include bg-img("~@/assets/images/ai/btn-ai.png");
+        display: none;
+        transition: transform 0.3s ease-in-out;
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 5;
+        &:hover {
+            display: block;
+            &.left {
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+            &.right {
+                transform: translate(50%, -50%) scale(1.5);
+            }
+        }
+        &.left {
+            @include absolute($left: 0, $top: 0);
+            transform: translate(-50%, -50%);
+        }
+        &.right {
+            @include absolute($right: 0, $top: 0);
+            transform: translate(50%, -50%);
+        }
+    }
+    .ai-detail {
+        @include size(460px, 448px);
+        position: absolute;
+        padding: 20px;
+        border: 1px solid #ffffff66;
+        border-radius: 16px;
+        background-image: linear-gradient(166deg, #7819aee6 0%, #1a1e93e6 19%, #000c49e6 36%, #00224be6 72%, #1f58bce6 100%);
+        pointer-events: auto;
+        &.left {
+            left: calc($entryWidth / -2);
+            // @include absolute($left: $entryWidth / -2, $top: 0);
+            transform: translate(-100%, 0);
+        }
+        &.right {
+            right: calc($entryWidth / -2);
+            // @include absolute($right: $entryWidth / -2, $top: 0);
+            transform: translate(100%, 0);
+        }
+        &.top {
+            bottom: 0
+        }
+        &.bottom {
+            top: 0;
+        }
+        .close {
+            @include absolute($right: 23px, $top: 20px);
+            @include size(24px, 24px);
+            @include bg-img("~@/assets/images/ai/ai-close.png");
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    }
+    .instruction-title {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    .ai-swiper-container {
+        @include size(400px, 210px);
+        // @include flex(column, flex-start, center);
+        .ai-swiper-item {
+            @include size(100px, 100px);
+            @include flex(column, flex-start, center);
+            padding: 10px;
+            border: 2px solid rgba(115, 159, 254, 0.2);
+            border-radius: 4px;
+            background: rgba(115, 159, 254, 0.2);
+            cursor: pointer;
+            &:hover {
+                border: 2px solid #739FFE;
+            }
+            &.empty {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+        .instruction-img {
+            @include size(48px, 48px);
+        }
+        .instruction-text {
+            @include ellipsis();
+            width: calc(100% - 24px);
+            text-align: center;
+        }
+    }
+    .ai-detail-tip {
+        @include size(206px, 56px);
+        padding: 8px 12px;
+        border: 1px solid rgba(115, 159, 254, 0.4);
+        margin-bottom: 16px;
+        border-radius: 4px;
+        background: rgba(0, 45, 100, 0.8);
+        font-family: Source Han Sans,serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        white-space: nowrap;
+    }
+    .scroll-container {
+        max-height: 320px;
+        overflow: hidden auto;
+        &::-webkit-scrollbar {
+            width: 0;
+        }
+    }
+    .talk-container {
+        @include flex(column, flex-start, flex-start);
+        .talk-item {
+            margin-bottom: 16px;
+        }
+        .user {
+            align-self: flex-end;
+            .user-talk {
+                max-width: 380px;
+                margin-top: 20px;
+                padding: 8px 12px;
+                border: 1px solid rgba(115, 219, 254, 0.4);
+                border-radius: 4px;
+                background: rgba(0, 199, 255, 0.1965);
+                > span {
+                    margin-left: 4px;
+                    color: #7AE8FF;
+                }
+            }
+        }
+        .ai-talk {
+            max-width: 420px;
+            .ai-content {
+                padding: 8px 12px;
+                margin-bottom: 8px;
+                border: 1px solid rgba(115, 219, 254, 0.4);
+                border-radius: 4px;
+                background: #002d64cc;
+            }
+            .ai-footer {
+                @include flex(row, space-between, center);
+                &-left {
+                    @include flex(row, flex-start, center);
+                    &-item {
+                        @include flex(row, flex-start, center);
+                        font-size: 12px;
+                        color: #5D7185;
+                        font-family: PingFangSC-Regular,serif;
+                        cursor: pointer;
+                        &:not(:last-child) {
+                            margin-right: 30px;
+                        }
+                        &:nth-child(1)::before {
+                            @include bg-img("~@/assets/images/ai/ai-select.png");
+                            @include size(18px, 16px);
+                            content: "";
+                            margin-right: 5px
+                        }
+                        &:nth-child(2)::before {
+                            @include bg-img("~@/assets/images/ai/ai-copy.png");
+                            @include size(18px, 16px);
+                            content: "";
+                            margin-right: 5px
+                        }
+                    }
+                }
+                &-right {
+                    @include flex(row, flex-end, center);
+                    &-item {
+                        height: 24px;
+                        padding: 0 6px;
+                        border: 1px solid #ffffff66;
+                        border-radius: 2px;
+                        background-image: linear-gradient(108deg, #7819AE 0%, #1F58BC 100%);
+                        line-height: 24px;
+                        cursor: pointer;
+                        &:not(:last-child) {
+                            margin-right: 8px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #ffffff;
+    }
+}

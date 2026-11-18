@@ -1,0 +1,16 @@
+<article>
+    <LayerMenuBase
+        class="layer-menu-3"
+        :menus="menus"
+        :mapLoad="mapLoad"
+        :interaction="interaction"
+        :subMenuTriggerMode="subMenuTriggerMode"
+        :passiveTriggerData="passiveTriggerData"
+        @on-relation-menuId-change="onRelationMenuIdChange"
+    >
+        <template #multiSelectBgImg="{multiSelectStatus}">
+            <MultipleSelectionBg :status="multiSelectStatus" />
+        </template>
+    </LayerMenuBase>
+    <legend :legend-data="legendData"></legend>
+</article>

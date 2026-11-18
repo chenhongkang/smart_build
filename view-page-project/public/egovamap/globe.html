@@ -1,0 +1,24 @@
+<!DOCTYPE html
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height:100%;width:100%;" xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>eGovaGlobe三维</title>
+	<link rel="stylesheet" href="./info-window/assets/font/iconfont.css">
+	<link rel="stylesheet" href="./info-window/index.css">
+</head>
+
+<body>
+	<div id="cesiumContainer" class="fullWindow"></div>
+	<div id="loadingIndicator" class="loadingIndicator" style="display: none;"></div>
+	<script type="text/javascript">
+		var parentVar = window.parent.WebGLMapLoadingVisible;
+		if (parentVar !== false) {
+			var loadingIndicator = document.getElementById('loadingIndicator');
+			loadingIndicator.style.display = 'block';
+		}
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+{
+    "base": {
+        "moduleName": "StaticLayer3D",
+        "version": "v0.0.2",
+        "developer": "何天鸿",
+        "moduleText": "webgl静态图层支持模型点击"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "GIS静态图层",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "staticLayerNameLabel",
+                    "displayName": "静态要素名",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "staticLayerName",
+                    "displayName": "staticLayerName",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "mapClickEnabled",
+                    "displayName": "是否启用地图点击事件",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w60"
+                },
+                {
+                    "name": "clickColorLabel",
+                    "displayName": "点击颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickColor",
+                    "displayName": "clickColor",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "mmsServerUrl": ""
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

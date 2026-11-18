@@ -1,0 +1,113 @@
+.info-window-7-border {
+    position: relative;
+    min-width: 282px;
+}
+
+.info-window-7-border > .svg-container {
+    position: absolute;
+}
+
+.info-window-7-close {
+    position: absolute;
+    color: var(--theme-color);
+}
+
+.info-window-7-close > .icon {
+    font-size: var(--icon-fontSize);
+    cursor: pointer;
+}
+
+.info-window-7 .info-window-7-title {
+    height: 48px;
+    line-height: 48px;
+}
+
+.info-window-7-content {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.info-window-7-content .field-list {
+    width: 100%;
+    height: 100%;
+}
+
+.info-window-7-content .field {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    position: relative;
+    font-weight: 400;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.info-window-7-content .field > .info-window-7-img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.info-window-7-content .field > .info-window-7-icon {
+    font-size: 20px;
+    margin-right: 10px;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(180deg, #ffffff 0%, #4e9be7 100%);
+}
+
+.info-window-7-content .field span {
+    overflow: hidden;
+    -ms-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all;
+    margin-right: 3px;
+    min-width: 20px;
+}
+
+.info-window-7-content .field span:last-child {
+    margin: 0;
+    flex: 1;
+}
+
+.info-window-7-content .field:last-child {
+    margin: 0;
+}
+
+.info-window-7-btn-groups {
+    display: flex;
+    flex-flow: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-window-7-btn-groups .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    text-align: center;
+    margin-right: 26px;
+
+    background: rgba(9, 229, 246, 0.6);
+    border-radius: 2px;
+    box-shadow: 0px 0px 11px 2px var(--theme-color) inset;
+
+    cursor: pointer;
+}
+
+.info-window-7-btn-groups .button:last-child {
+    margin: 0;
+}
+
+.info-window-7 {
+    position: relative;
+    padding: 0 20px 0 42px;
+}

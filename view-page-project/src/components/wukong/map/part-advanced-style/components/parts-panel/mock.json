@@ -1,0 +1,72 @@
+[
+    {
+        "mainUniqueCode": "1",
+        "childrens": [
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "101",
+                "phyLayerID": 101,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "102",
+                "phyLayerID": 102,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "103",
+                "phyLayerID": 103,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "104",
+                "phyLayerID": 104,
+                "nums": 140
+            }
+        ],
+        "mainTypeName": "车辆",
+        "nums": 290
+    },
+    {
+        "mainUniqueCode": "2",
+        "childrens": [
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "201",
+                "phyLayerID": 101,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "202",
+                "phyLayerID": 102,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "203",
+                "phyLayerID": 103,
+                "nums": 140
+            },
+            {
+                "subTypeName": "在线车辆",
+                "geomType": null,
+                "subUniqueCode": "204",
+                "phyLayerID": 104,
+                "nums": 140
+            }
+        ],
+        "mainTypeName": "网格员",
+        "nums": 290
+    }
+]

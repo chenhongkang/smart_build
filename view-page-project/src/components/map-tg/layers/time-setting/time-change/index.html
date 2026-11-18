@@ -1,0 +1,18 @@
+    <div class="time-panel" :style="{ background:backGroundColor, left: `${offsetX || 0}px`,top: `${offsetY || 0}px`}">
+        <div class="time-title">时间设置</div>
+        <div class="time-content">
+            <label class="time-display" >{{currentTime}}</label>
+             <div class="time-current">
+                <span>实时时间</span>
+                <a-switch class="time-current-switch"  checked-children="开" un-checked-children="关" @change="currentTimeSwitch"></a-switch>
+             </div>
+            </div>
+             <div class="time-slider">
+                <a-slider class="slider"  v-model:value="silderValue"  :tooltipVisible="tooltipVisible" :tip-formatter="timeTips" :disabled="silderEnable" :step=".01" :min=0 :max=24 :marks="marks" @change="timeSliderChange" @afterChange="afterTimeSliderChange">
+                    <template #mark="{ label, point }">
+                        <template >{{ label }}</template>
+                      </template>
+                </a-slider>
+             </div>
+    </div>
+

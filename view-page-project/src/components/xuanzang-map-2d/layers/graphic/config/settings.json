@@ -1,0 +1,2287 @@
+{
+    "base": {
+        "moduleName": "GraphicXZ2d",
+        "version": "v0.0.1",
+        "developer": "chengzhuo",
+        "moduleText": "二维点图层",
+        "updateContent": "条件样式逻辑修复"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "GraphicXZ2d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "点图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "textStyle",
+            "displayName": "点位样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "styleTypeLabel",
+                    "displayName": "样式类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "styleType",
+                    "displayName": "styleType",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "统一样式",
+                            "value": "default"
+                        },
+                        {
+                            "name": "条件样式",
+                            "value": "condition"
+                        }
+                    ],
+                    "props": {
+                        "popconfirm": {
+                            "show": true,
+                            "title": "切换类型需重新绑定图层控制菜单，确认切换？",
+                            "okText": "确认",
+                            "cancelText": "取消"
+                        }
+                    }
+                },
+                {
+                    "name": "symbolLabel",
+                    "displayName": "点位样式",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "symbolUrl",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "scale",
+                    "displayName": "scale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "倍"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionTypeLable",
+                    "displayName": "条件类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionType",
+                    "displayName": "conditionType",
+                    "value": "frontend",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "返回值中字段",
+                            "value": "frontend"
+                        },
+                        {
+                            "name": "接口参数",
+                            "value": "backend"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionFieldLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "conditionField",
+                    "displayName": "conditionField",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    }
+                },
+                {
+                    "name": "styleList",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "condition"
+                        ]
+                    },
+                    "template": [
+                        {
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [
+                                {
+                                    "name": "valueLabel",
+                                    "displayName": "参数值",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "value",
+                                    "displayName": "value",
+                                    "value": "",
+                                    "type": "w-input",
+                                    "className": "w70"
+                                },
+                                {
+                                    "name": "symbolUrlLabel",
+                                    "displayName": "点位样式",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "symbolUrl",
+                                    "displayName": "symbolUrl",
+                                    "value": "",
+                                    "type": "w-image-compositing",
+                                    "className": "w70",
+                                    "config": {
+                                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                                        "iconConfig": {
+                                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                                            "icon": "senior senior-yishangbao",
+                                            "iconColor": "#00FFFF",
+                                            "iconFamily": "senior",
+                                            "iconFontSize": "46",
+                                            "x": 65,
+                                            "y": 108
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "scaleLabel",
+                                    "displayName": "显示比例",
+                                    "className": "w30 mtop20",
+                                    "value": "",
+                                    "type": "w-label"
+                                },
+                                {
+                                    "name": "scale",
+                                    "displayName": "scale",
+                                    "value": 1,
+                                    "type": "w-input-number",
+                                    "className": "w70 mtop20",
+                                    "config": {
+                                        "min": 0.01,
+                                        "max": 1000,
+                                        "suffix": "倍"
+                                    }
+                                },
+                                {
+                                    "name": "subClusterEnabledLabel",
+                                    "displayName": "聚类",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                },
+                                {
+                                    "name": "subClusterEnabled",
+                                    "displayName": "subClusterEnabled",
+                                    "value": "open",
+                                    "type": "w-slider-buttons",
+                                    "className": "w70",
+                                    "needRelation": true,
+                                    "options": [
+                                        {
+                                            "name": "开启",
+                                            "value": "open"
+                                        },
+                                        {
+                                            "name": "关闭",
+                                            "value": "close"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "subClusterSymbolUrlLabel",
+                                    "displayName": "聚类样式",
+                                    "className": "w30",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "open"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "subClusterSymbolUrl",
+                                    "displayName": "subClusterSymbolUrl",
+                                    "value": "",
+                                    "type": "w-image-compositing",
+                                    "className": "w70",
+                                    "config": {
+                                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                                        "iconConfig": {
+                                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                                            "icon": "senior senior-yishangbao",
+                                            "iconColor": "#00FFFF",
+                                            "iconFamily": "senior",
+                                            "iconFontSize": "46",
+                                            "x": 65,
+                                            "y": 108
+                                        }
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "open"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "subClusterScaleLabel",
+                                    "displayName": "显示比例",
+                                    "className": "w30 mtop20",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "relation": {
+                                        "$&&": [
+                                            "open"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "subClusterScale",
+                                    "displayName": "subClusterScale",
+                                    "value": 1,
+                                    "type": "w-input-number",
+                                    "className": "w70 mtop20",
+                                    "config": {
+                                        "min": 0.01,
+                                        "max": 1000,
+                                        "suffix": "倍"
+                                    },
+                                    "relation": {
+                                        "$&&": [
+                                            "open"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "uniteClusterStyle",
+            "displayName": "统一聚类",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "clusterEnabled",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "useCustomStyleLabel",
+                    "displayName": "聚类样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "useCustomStyle",
+                    "displayName": "useCustomStyle",
+                    "value": true,
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "使用自定义样式",
+                            "value": true
+                        },
+                        {
+                            "name": "使用默认样式",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "customStyleLabel",
+                    "displayName": "自定义样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "symbolUrlLabel",
+                    "displayName": "点位样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "图标",
+                    "value": "/files/iconfont/map/6JOd57u6Imy54K55L2NMw.png",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd57u6Imy54K55L2NMw.png",
+                            "icon": "",
+                            "iconColor": "#fff",
+                            "iconFamily": "senior",
+                            "iconFontSize": "12",
+                            "x": 0,
+                            "y": 0
+                        }
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 0.3,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "倍"
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "criticalLabel",
+                    "displayName": "散开临界值",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "critical",
+                    "displayName": "criticalLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "levelLabel",
+                    "displayName": "散开级别",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "level",
+                    "displayName": "scatterLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "value": -2,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -24,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "clickShowSpiralPointLabel",
+                    "displayName": "散开类型",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickShowSpiralPoint",
+                    "displayName": "clickShowSpiralPoint",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "value": "false",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "散开",
+                            "value": "false"
+                        },
+                        {
+                            "name": "开花",
+                            "value": "true"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "clusterNum",
+            "displayName": "聚类数字",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "数字颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "fillColor",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "fontStyleLabel",
+                    "displayName": "粗细/大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fontWeight",
+                    "displayName": "字体粗细",
+                    "value": "normal",
+                    "type": "w-select",
+                    "className": "w32",
+                    "options": [
+                        {
+                            "name": "常规体",
+                            "value": "normal"
+                        },
+                        {
+                            "name": "粗体",
+                            "value": "bolder"
+                        },
+                        {
+                            "name": "细体",
+                            "value": "lighter"
+                        }
+                    ]
+                },
+                {
+                    "name": "fontSize",
+                    "displayName": "字号",
+                    "value": "20",
+                    "type": "w-select",
+                    "className": "w32",
+                    "options": [
+                        {
+                            "name": "12",
+                            "value": "12"
+                        },
+                        {
+                            "name": "14",
+                            "value": "14"
+                        },
+                        {
+                            "name": "16",
+                            "value": "16"
+                        },
+                        {
+                            "name": "18",
+                            "value": "18"
+                        },
+                        {
+                            "name": "20",
+                            "value": "20"
+                        },
+                        {
+                            "name": "22",
+                            "value": "22"
+                        },
+                        {
+                            "name": "24",
+                            "value": "24"
+                        },
+                        {
+                            "name": "26",
+                            "value": "26"
+                        },
+                        {
+                            "name": "28",
+                            "value": "28"
+                        },
+                        {
+                            "name": "30",
+                            "value": "30"
+                        },
+                        {
+                            "name": "32",
+                            "value": "32"
+                        },
+                        {
+                            "name": "34",
+                            "value": "34"
+                        },
+                        {
+                            "name": "36",
+                            "value": "36"
+                        },
+                        {
+                            "name": "38",
+                            "value": "38"
+                        },
+                        {
+                            "name": "40",
+                            "value": "40"
+                        },
+                        {
+                            "name": "42",
+                            "value": "42"
+                        },
+                        {
+                            "name": "44",
+                            "value": "44"
+                        },
+                        {
+                            "name": "46",
+                            "value": "46"
+                        },
+                        {
+                            "name": "48",
+                            "value": "48"
+                        },
+                        {
+                            "name": "50",
+                            "value": "50"
+                        },
+                        {
+                            "name": "52",
+                            "value": "52"
+                        },
+                        {
+                            "name": "54",
+                            "value": "54"
+                        },
+                        {
+                            "name": "56",
+                            "value": "56"
+                        },
+                        {
+                            "name": "58",
+                            "value": "58"
+                        },
+                        {
+                            "name": "60",
+                            "value": "60"
+                        },
+                        {
+                            "name": "62",
+                            "value": "62"
+                        },
+                        {
+                            "name": "64",
+                            "value": "64"
+                        },
+                        {
+                            "name": "66",
+                            "value": "66"
+                        },
+                        {
+                            "name": "68",
+                            "value": "68"
+                        },
+                        {
+                            "name": "70",
+                            "value": "70"
+                        },
+                        {
+                            "name": "72",
+                            "value": "72"
+                        }
+                    ]
+                },
+                {
+                    "name": "textStartLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xoffset",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "yoffset",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "Y"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "textLabelStyle",
+            "displayName": "点位数据",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableText",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "textStyleLabel",
+                    "displayName": "文本样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "数字颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "fillColor",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "fontStyleLabel",
+                    "displayName": "粗细/大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "fontWeight",
+                    "displayName": "fontWeight",
+                    "value": "normal",
+                    "type": "w-select",
+                    "className": "w32",
+                    "options": [
+                        {
+                            "name": "常规体",
+                            "value": "normal"
+                        },
+                        {
+                            "name": "粗体",
+                            "value": "bolder"
+                        },
+                        {
+                            "name": "细体",
+                            "value": "lighter"
+                        }
+                    ]
+                },
+                {
+                    "name": "fontSize",
+                    "displayName": "fontSize",
+                    "value": "20",
+                    "type": "w-select",
+                    "className": "w32",
+                    "options": [
+                        {
+                            "name": "12",
+                            "value": "12"
+                        },
+                        {
+                            "name": "14",
+                            "value": "14"
+                        },
+                        {
+                            "name": "16",
+                            "value": "16"
+                        },
+                        {
+                            "name": "18",
+                            "value": "18"
+                        },
+                        {
+                            "name": "20",
+                            "value": "20"
+                        },
+                        {
+                            "name": "22",
+                            "value": "22"
+                        },
+                        {
+                            "name": "24",
+                            "value": "24"
+                        },
+                        {
+                            "name": "26",
+                            "value": "26"
+                        },
+                        {
+                            "name": "28",
+                            "value": "28"
+                        },
+                        {
+                            "name": "30",
+                            "value": "30"
+                        },
+                        {
+                            "name": "32",
+                            "value": "32"
+                        },
+                        {
+                            "name": "34",
+                            "value": "34"
+                        },
+                        {
+                            "name": "36",
+                            "value": "36"
+                        },
+                        {
+                            "name": "38",
+                            "value": "38"
+                        },
+                        {
+                            "name": "40",
+                            "value": "40"
+                        },
+                        {
+                            "name": "42",
+                            "value": "42"
+                        },
+                        {
+                            "name": "44",
+                            "value": "44"
+                        },
+                        {
+                            "name": "46",
+                            "value": "46"
+                        },
+                        {
+                            "name": "48",
+                            "value": "48"
+                        },
+                        {
+                            "name": "50",
+                            "value": "50"
+                        },
+                        {
+                            "name": "52",
+                            "value": "52"
+                        },
+                        {
+                            "name": "54",
+                            "value": "54"
+                        },
+                        {
+                            "name": "56",
+                            "value": "56"
+                        },
+                        {
+                            "name": "58",
+                            "value": "58"
+                        },
+                        {
+                            "name": "60",
+                            "value": "60"
+                        },
+                        {
+                            "name": "62",
+                            "value": "62"
+                        },
+                        {
+                            "name": "64",
+                            "value": "64"
+                        },
+                        {
+                            "name": "66",
+                            "value": "66"
+                        },
+                        {
+                            "name": "68",
+                            "value": "68"
+                        },
+                        {
+                            "name": "70",
+                            "value": "70"
+                        },
+                        {
+                            "name": "72",
+                            "value": "72"
+                        }
+                    ]
+                },
+                {
+                    "name": "textStartLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xoffset",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "yoffset",
+                    "displayName": "",
+                    "value": -6,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "labelZoomEnabledLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "层级控制",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "textZoomEnabled",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "层级控制",
+                    "value": "hide",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "show",
+                            "text": "开",
+                            "value": "show"
+                        },
+                        {
+                            "name": "hide",
+                            "text": "关",
+                            "value": "hide"
+                        }
+                    ]
+                },
+                {
+                    "name": "textLevelRangeLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "层级范围",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "show"
+                        ]
+                    }
+                },
+                {
+                    "name": "textBeginLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "可见层级1",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    },
+                    "relation": {
+                        "$&&": [
+                            "show"
+                        ]
+                    }
+                },
+                {
+                    "name": "textRangeLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10",
+                    "relation": {
+                        "$&&": [
+                            "show"
+                        ]
+                    }
+                },
+                {
+                    "name": "textEndLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "可见层级2",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    },
+                    "relation": {
+                        "$&&": [
+                            "show"
+                        ]
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "matchFieldLabel",
+                    "displayName": "匹配字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "matchField",
+                    "displayName": "matchField",
+                    "language": "javascript",
+                    "value": "data.field1",
+                    "type": "w-editor"
+                }
+            ]
+        },
+        {
+            "name": "selectStyle",
+            "displayName": "选中效果",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableSelectStyle",
+                    "displayName": "开启",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "selectStyleTypeLabel",
+                    "displayName": "效果类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "selectStyleType",
+                    "displayName": "animate",
+                    "value": "default",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "默认配置",
+                            "value": "default"
+                        },
+                        {
+                            "name": "自定义图片",
+                            "value": "picture"
+                        }
+                    ]
+                },
+                {
+                    "name": "selectScaleStyleNote",
+                    "displayName": "放大效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectScaleEnableLabel",
+                    "displayName": "放大图标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectScaleEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "scaleEnable"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": false
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectScaleLabel",
+                    "displayName": "放大倍数",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "scaleEnable"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectScale",
+                    "displayName": "",
+                    "value": 1.0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1.0,
+                        "max": 4.8,
+                        "step": 0.2
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "scaleEnable"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectAnimationNote",
+                    "displayName": "动态效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationEnableLabel",
+                    "displayName": "是否开启",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationEnable",
+                    "displayName": "",
+                    "value": false,
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "useAnimation"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": false
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "default"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectAnimationTypeLabel",
+                    "displayName": "动效类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation"
+                        ]
+                    }
+                },
+                {
+                    "name": "selectAnimationType",
+                    "displayName": "",
+                    "value": "flash",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "闪烁效果",
+                            "value": "flash"
+                        },
+                        {
+                            "name": "呼吸效果",
+                            "excludeMapEngineVersions": ["mapv26"],
+                            "value": "breath"
+                        },
+                        {
+                            "name": "跳动效果",
+                            "value": "position"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation"
+                        ]
+                    }
+                },
+                {
+                    "name": "flashDurationLabel",
+                    "displayName": "闪烁时间",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "flash"
+                        ]
+                    }
+                },
+                {
+                    "name": "flashDuration",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-custom-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 0.5,
+                        "max": 2,
+                        "step": 0.1
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "flash"
+                        ]
+                    }
+                },
+                {
+                    "name": "breathRangeLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "呼吸范围",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "breath"
+                        ]
+                    }
+                },
+                {
+                    "name": "breathRange",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 50,
+                        "suffix": "px"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "breath"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpDurationLabel",
+                    "displayName": "跳动时间",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "position"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpDuration",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-custom-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 0.5,
+                        "max": 2,
+                        "step": 0.1
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "position"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpOffsetLabel",
+                    "displayName": "跳动幅度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "position"
+                        ]
+                    }
+                },
+                {
+                    "name": "jumpOffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-custom-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 1,
+                        "max": 50,
+                        "step": 0.1
+                    },
+                    "relation": {
+                        "$&&": [
+                            "default",
+                            "useAnimation",
+                            "position"
+                        ]
+                    }
+                },
+                {
+                    "name": "pictureUsageLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "图片用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "pictureUsage",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": "switchIcon",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "切换图标",
+                            "value": "switchIcon"
+                        },
+                        {
+                            "name": "叠加动效",
+                            "excludeMapEngineVersions": ["mapv26"],
+                            "value": "overlayAnimation"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "useGifLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "是否动图",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "useAnimatedIcon",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": "false",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "yes",
+                            "text": "是",
+                            "value": "true"
+                        },
+                        {
+                            "name": "no",
+                            "text": "否",
+                            "value": "false"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "pictureSourceLabel",
+                    "displayName": "图片类型",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "pictureSource",
+                    "displayName": "",
+                    "value": "upload",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "上传图片",
+                            "value": "upload"
+                        },
+                        {
+                            "name": "在线素材",
+                            "value": "library"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "picturePlaceholder",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "picture"
+                        ]
+                    }
+                },
+                {
+                    "name": "uploadImg",
+                    "displayName": "图片上传",
+                    "value": "",
+                    "type": "w-image-upload",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "upload"
+                        ]
+                    }
+                },
+                {
+                    "name": "onlineImg",
+                    "displayName": "在线资源",
+                    "className": "w50",
+                    "value": "",
+                    "type": "w-input",
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "library"
+                        ]
+                    }
+                },
+                {
+                    "name": "onlineLabel",
+                    "displayName": "资源库",
+                    "className": "w20",
+                    "value": "icons",
+                    "type": "w-label",
+                    "props": {
+                        "style": {
+                            "text-align": "right"
+                        }
+                    },
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "library"
+                        ]
+                    }
+                },
+                {
+                    "name": "overlayImgoffsetLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "叠加偏移",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "overlayAnimation"
+                        ]
+                    }
+                },
+                {
+                    "name": "overlayImgOffsetX",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "X"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "overlayAnimation"
+                        ]
+                    }
+                },
+                {
+                    "name": "overlayImgOffsetY",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w35",
+                    "config": {
+                        "min": -100,
+                        "max": 100,
+                        "suffix": "Y"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "picture",
+                            "overlayAnimation"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "levelLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "可见级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "beginLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "midLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "endLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 30
+                    }
+                },
+                {
+                    "name": "clusterDistanceLabel",
+                    "displayName": "聚类距离",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clusterDistance",
+                    "displayName": "",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 100000,
+                        "suffix": "px"
+                    }
+                },
+                {
+                    "name": "isClickZoomLabel",
+                    "displayName": "点击效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "isClickZoom",
+                    "displayName": "isClickZoom",
+                    "value": "stay",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "自动居中",
+                            "value": "autoZoom"
+                        },
+                        {
+                            "name": "位置不变",
+                            "value": "stay"
+                        }
+                    ]
+                },
+                {
+                    "name": "animateLabel",
+                    "displayName": "点位初始动画",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "animate",
+                    "displayName": "animate",
+                    "value": "false",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "true"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "initTimeLabel",
+                    "displayName": "动画时长",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "true"
+                        ]
+                    }
+                },
+                {
+                    "name": "initTime",
+                    "displayName": "",
+                    "value": 0.5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10
+                    },
+                    "relation": {
+                        "$&&": [
+                            "true"
+                        ]
+                    }
+                },
+                {
+                    "name": "pointOffsetDistanceLabel",
+                    "displayName": "点位偏移",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "autoZoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "pointOffsetDistance",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -10000,
+                        "max": 10000,
+                        "suffix": "px"
+                    },
+                    "relation": {
+                        "$&&": [
+                            "autoZoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "tipOffsetLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "autoZoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "offsetTip",
+                    "displayName": "点位居中时,垂直偏移量,单位:px",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip",
+                    "relation": {
+                        "$&&": [
+                            "autoZoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，打开图层时缩放到全局视角",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "zoomModelLabel",
+                    "displayName": "zoom方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomModel",
+                    "displayName": "zoomModel",
+                    "value": "EVERYTIME",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "每次都开启",
+                            "value": "EVERYTIME"
+                        },
+                        {
+                            "name": "仅首次开启",
+                            "value": "FIRSTTIME"
+                        }
+                    ]
+                },
+                {
+                    "name": "awakenLabel",
+                    "displayName": "被动唤醒",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "awaken",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "awakenTipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awakenTip",
+                    "displayName": "开启后，图层关闭时也可以被交互",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "flocusModeLabel",
+                    "displayName": "聚焦方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusMode",
+                    "displayName": "focusMode",
+                    "value": "showAll",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "聚焦时显示全部点位",
+                            "value": "showAll"
+                        },
+                        {
+                            "name": "聚焦时其他点位保持原状态",
+                            "value": "stay"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusZoomEnableLabel",
+                    "displayName": "聚焦缩放",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusZoomEnable",
+                    "displayName": "awaken",
+                    "value": "zoom",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "zoom"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "closeZoom"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusZoomLevelLabel",
+                    "displayName": "缩放等级",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusZoomLevel",
+                    "displayName": "",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    },
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusAnimationLabel",
+                    "displayName": "聚焦动画",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusAnimation",
+                    "displayName": "focusAnimation",
+                    "value": "centerAndZoom",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "快速切换",
+                            "value": "centerAndZoom"
+                        },
+                        {
+                            "name": "平移后缩放",
+                            "value": "moveAndZoom"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationTimeZoomLabel",
+                    "displayName": "聚焦缩放动画时长",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationTimeZoom",
+                    "displayName": "",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationTimeMoveLabel",
+                    "displayName": "聚焦平移动画时长",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "animationTimeMove",
+                    "displayName": "",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "open",
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line",
+                    "excludeMapEngineVersions": ["mapv26"]
+                },
+                {
+                    "name": "sizeLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "根据地图级别缩放显示比例",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "minLevelLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "小级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "minLevel",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "sizeMidLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "时",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "minScale",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "minScale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1e-05,
+                        "max": 1000,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "maxLevelLabel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "大级别",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "maxLevel",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "maxLevel",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "sizeMidLabel1",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "时",
+                    "type": "w-label",
+                    "className": "w10 center"
+                },
+                {
+                    "name": "maxScale",
+                    "excludeMapEngineVersions": ["mapv26"],
+                    "displayName": "maxScale",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1e-05,
+                        "max": 1000,
+                        "suffix": "倍"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "layerLoadingEnable": false
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

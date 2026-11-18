@@ -1,0 +1,25 @@
+.data-settings {
+    @include size;
+    position: initial;
+    overflow-y: auto;
+    transition: all linear 500ms;
+    padding-right: 10px;
+
+    >.module-data-settings {
+        width: 290px;
+
+        .wukong-editor.fullscreen {
+            top: 40px;
+            right: unset;
+            bottom: 0;
+            left: 0;
+            width: 30%;
+            // height: auto !important;
+            height: calc(100% - 40px) !important;
+        }
+    }
+
+    >.not-yet {
+        text-align: center;
+    }
+}

@@ -1,0 +1,147 @@
+{
+    "base": {
+        "moduleName": "CascadeLayerXZ3d",
+        "version": "0.0.1",
+        "developer": "qiujin",
+        "moduleText": "级联图层"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "CascadeLayerXZ3d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "级联图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "mapZoomLabel",
+                    "displayName": "鼠标滚轮",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mouseWheelModel",
+                    "displayName": "鼠标滚轮事件",
+                    "value": "ZOOM",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "地图常规缩放",
+                            "value": "ZOOM"
+                        },
+                        {
+                            "name": "层级切换",
+                            "value": "LEVEL"
+                        },
+                        {
+                            "name": "仅响应图层下钻",
+                            "value": "LEVELDOWN"
+                        },
+                        {
+                            "name": "仅响应图层回滚",
+                            "value": "LEVELUP"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "cascadeSet",
+            "displayName": "层级设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableClassifyLabel",
+                    "displayName": "设置图层层级",
+                    "type": "w-item",
+                    "value": "enabled"
+                },
+                {
+                    "name": "customScheme",
+                    "displayName": "",
+                    "type": "w-custom-color",
+                    "value": [
+                        {
+                            "name": 1,
+                            "layerId": "",
+                            "layerField": "",
+                            "outField": ""
+                        }
+                    ],
+                    "props": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "序号",
+                                "width": 40
+                            },
+                            {
+                                "key": "layerId",
+                                "title": "id",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "layerField",
+                                "title": "field",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "outField",
+                                "title": "out",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": []
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

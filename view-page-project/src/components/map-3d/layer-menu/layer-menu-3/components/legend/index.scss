@@ -1,0 +1,41 @@
+.layer-menu-3-legend {
+    position: fixed;
+    bottom: 33px;
+    // width: 148px;
+    background: rgba(255, 255, 255, 1);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 4px 0 rgba(7, 43, 72, 0.31), inset 0 0 30px 3px #FFFFFF;
+    border-radius: 4px;
+    transform: translateX(-100%);
+
+    .legend-title {
+        height: 33px;
+        background: rgba(25, 168, 254, 0.90);
+        box-shadow: 0 1px 1px 0 rgba(1, 27, 56, 0.24);
+        border-radius: 4px 4px 0 0;
+        text-align: center;
+        line-height: 33px;
+    }
+
+    .legend-container {
+        color: #202A3D;
+        padding: 0 15px;
+
+        .legend-item{
+            display: flex;
+            padding: 5px 0;
+            // align-items: center;
+            // justify-content: space-around;
+
+            .legend-icon{
+                display: flex;
+                align-items: center;
+                margin-right: 15px;
+
+                img{
+                    width: 20px;
+                }
+            }
+        }
+    }
+}

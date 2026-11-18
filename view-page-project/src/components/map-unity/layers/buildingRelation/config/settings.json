@@ -1,0 +1,132 @@
+{
+    "base": {
+        "moduleName": "BuildingRelation",
+        "version": "v0.0.1",
+        "developer": "xuyangbo",
+        "moduleText": "晶石建筑物赋色图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "建筑物赋色",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "keyFieldNameLabel",
+                    "displayName": "编码字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label"
+                }, {
+                    "name": "keyFieldName",
+                    "displayName": "keyFieldName",
+                    "value": "gisCode",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "样式设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "styleConditionFieldLabel",
+                    "displayName": "条件字段",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label"
+                }, {
+                    "name": "styleConditionField",
+                    "displayName": "styleConditionField",
+                    "value": "refName",
+                    "type": "w-input",
+                    "className": "w70"
+                }, {
+                    "name": "styleList",
+                    "displayName": "样式列表",
+                    "type": "w-group-collapse",
+                    "value": [],
+                    "config": {
+                        "emitChangeDetail": true
+                    },
+                    "template": [{
+                            "name": "accordion1",
+                            "displayName": "样式1",
+                            "warp": "w-collapse",
+                            "className": "rowTwo",
+                            "props": {
+                                "defaultState": true
+                            },
+                            "value": [{
+                                "name": "refNameLabel",
+                                "displayName": "参数值",
+                                "className": "w30",
+                                "value": "",
+                                "type": "w-label"
+                            },
+                            {
+                                "name": "refName",
+                                "displayName": "refName",
+                                "value": "",
+                                "type": "w-input",
+                                "className": "w70"
+                            },
+                            {
+                                    "name": "colorLabel",
+                                    "displayName": "颜色",
+                                    "value": "",
+                                    "type": "w-label",
+                                    "className": "w30"
+                                }, 
+                                {
+                                    "name": "color",
+                                    "displayName": "颜色",
+                                    "value": "#FFFFFFFF",
+                                    "type": "w-color-picker",
+                                    "className": "w70",
+                                    "props": {
+                                        "isShowInput": true
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

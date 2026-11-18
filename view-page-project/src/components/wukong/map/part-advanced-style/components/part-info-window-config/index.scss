@@ -1,0 +1,170 @@
+.part-info-window-config {
+    @include size($width: 100%, $height: 100%);
+    padding: 25px 40px 50px 40px;
+
+    @mixin partinput() {
+        height: 32px;
+        line-height: 32px;
+        background: rgba(30, 38, 59, 0.4);
+        border: 1px solid #444a61;
+    }
+
+    .config-tab {
+        ul {
+            @include flex($align-items: center, $justify-content: center);
+
+            li:nth-child(1) {
+                margin-right: 70px;
+            }
+
+            li {
+                position: relative;
+                font-weight: 500;
+                color: #fff;
+                opacity: 0.6;
+                padding: 10px 5px;
+                cursor: pointer;
+
+                .bottom {
+                    transition: all 0.2s;
+                }
+            }
+
+            .select-style {
+                opacity: 1;
+                .bottom {
+                    @include absolute($bottom: 0px, $left: 0px);
+                    @include size($width: 100%, $height: 4px);
+                    border-radius: 2px;
+                    background: linear-gradient(180deg, #00b7ff 0%, #3c75e3 100%);
+                }
+            }
+        }
+    }
+
+    .info-window-panel-config {
+        margin-top: 20px;
+
+        .info-window-content {
+            @include size($width: 100%, $height: 316px);
+            @include flex($align-items: center, $justify-content: center);
+            background: #323950;
+            border: 1px solid rgba(163, 193, 254, 0.2);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        article {
+            position: relative;
+            @include flex();
+
+            .reset{
+                @include absolute($bottom: 10px, $right: 10px);
+            }
+            // .reset-btn {
+            //     
+            //     // width: 93px;
+            //     padding: 0px 5px;
+            //     height: 20px;
+            //     line-height: 20px;
+            //     opacity: 0.8;
+            //     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.43) 100%);
+            //     border-radius: 4px;
+            //     cursor: pointer;
+
+            //     span{
+            //         font-size: 12px;
+            //     }
+
+            //     &:hover {
+            //         opacity: 1;
+            //     }
+            // }
+        }
+
+        .config-panel {
+            display: inline-block;
+            width: calc(50% - 16px);
+
+            .wukong-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 15px;
+
+                .wukong-item-title {
+                    font-size: 14px;
+                    opacity: 0.6;
+                }
+
+                .wukong-item-content {
+                    display: flex;
+                    width: 70%;
+                }
+            }
+
+            .wk-color-picker-input {
+                @include partinput();
+            }
+
+            .wukong-select {
+                margin-bottom: 0px;
+            }
+
+            .wk-select {
+                @include partinput();
+            }
+
+            .wukong-input-number {
+                display: inline-flex;
+                margin-bottom: 0px;
+            }
+
+            .wukong-input-number .wukong-input-number-wrap input {
+                @include partinput();
+            }
+
+            .wukong-color-picker {
+                margin-bottom: 0px;
+            }
+
+            .wk-color-picker {
+                height: 32px;
+
+                .wk-color-picker-color {
+                    min-width: 32px;
+                }
+            }
+        }
+
+        .left-panel {
+            margin-right: 14px;
+        }
+
+        .right-panel {
+            margin-left: 14px;
+        }
+    }
+
+    .info-window-interation-config {
+        margin-top: 20px;
+
+        &-content {
+            @include size($width: 640px, $height: 564px);
+            background: rgba(30, 38, 59, 0.4);
+            border: 1px solid #444a61;
+            border-radius: 8px;
+        }
+    }
+
+    .w65 {
+        width: 65%;
+    }
+
+    .w33 {
+        width: 33%;
+    }
+
+    .mr5 {
+        margin-right: 5px;
+    }
+}

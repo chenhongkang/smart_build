@@ -1,0 +1,29 @@
+<div v-show="isShow" class="map-legend-container" :style="`bottom: ${normalStyle?.bottom}px;left:${normalStyle?.left}px`">
+    <div class="map-legend-container-title">
+        <div>图层列表</div>
+        <div @click="expandContent = !expandContent">
+            <em v-show="expandContent" class="iconfont icon-jiantouxia xk-icon-rotate" />
+            <em v-show="!expandContent" class="iconfont icon-jiantouxia xk-icon" />
+        </div>
+    </div>
+    <transition name="slide-down">
+        <div v-if="expandContent" class="map-legend-container-content">
+            <div v-for="item in treeItems">
+                <div
+                    v-if="item.visible"
+                    :key="item.id"
+                    class="map-legend-container-content-item"
+                    :title="`${item.label}: ${item.layerShow ? '已开启' : '已关闭'}`">
+                    <div class="item-name">{{ item.label }}</div>
+                    <a-switch
+                        v-model:checked="item.layerShow"
+                        checked-children="开启"
+                        un-checked-children="关闭"
+                        :disabled="!item.enabled"
+                        @change="onChangeLayerItem(item)"
+                    ></a-switch>
+                </div>
+            </div>
+        </div>
+    </transition>
+</div>

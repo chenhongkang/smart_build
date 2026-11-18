@@ -1,0 +1,63 @@
+.heat-map-legend {
+    @include size($width: 300px, $height: 80px);
+    @include flex(row, center, flex-end, nowrap);
+    position: absolute;
+    z-index: 11;
+    transition: right 2s;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid rgba(24, 144, 255, 0.34);
+    background-color: rgba(6, 27, 60, 0.5);
+    box-shadow: inset 0 0 10px rgba(24, 144, 255, 0.34);
+    font-size: 16px;
+    color: #fff;
+    border-radius: 3px;
+
+    .text {
+        margin-right: 10px;
+        line-height: 16px;
+    }
+
+    .color-legend {
+        position: relative;
+        @include size($width: calc(100% - 60px), $height: 20px);
+
+        & > div {
+            position: absolute;
+            .tri {
+                @include absolute($left: 0px, $bottom: -10px);
+                width: 0;
+                height: 0;
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+            }
+
+            &:first-child {
+                color: rgb(136, 218, 104);
+                top: -36px;
+                left: -4px;
+                .tri {
+                    border-top: 10px solid rgb(136, 218, 104);
+                }
+            }
+
+            &:nth-child(2) {
+                color: rgb(241, 238, 124);
+                top: -36px;
+                left: calc(50% - 8px);
+                .tri {
+                    border-top: 10px solid rgb(241, 238, 124);
+                }
+            }
+
+            &:nth-child(3) {
+                color: rgb(243, 118, 116);
+                top: -36px;
+                right: -4px;
+                .tri {
+                    border-top: 10px solid rgb(243, 118, 116);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+<div class="traceXZ3d">
+    <TrackPlayer
+        v-if="playerShow"
+        :id="id"
+        :info="control"
+        :control-info="controlInfo"
+        :emap="emap"
+        :trace-handle="traceHandle"
+        :spinning="loading"
+        :chart-data="chartData"
+        :close="clearTrace"
+        :nodata="nodata"
+        :traceTime="traceTime"
+        :first-view-enabled="firstViewEnabled"
+        @datechange="dateChange"
+        @trackrepaint="trackRepaint"
+    >
+    </TrackPlayer>
+</div>

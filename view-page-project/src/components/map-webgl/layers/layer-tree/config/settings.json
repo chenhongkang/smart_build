@@ -1,0 +1,156 @@
+{
+    "base": {
+        "moduleName": "XKLayerTree",
+        "version": "v0.0.1",
+        "developer": "饶磊",
+        "moduleText": "V25图层目录树"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "目录树",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "dataWay",
+            "displayName": "数据接入方式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "wayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "way",
+                    "displayName": "way",
+                    "value": "panel",
+                    "type": "w-custom-radio",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "usage",
+                            "text": "图层用途",
+                            "value": "usage"
+                        },
+                        {
+                            "name": "panel",
+                            "text": "数据面板",
+                            "value": "panel"
+                        }
+                    ]
+                },
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["usage"]
+                    }
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": {},
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "$interfacePara": {
+                        "type": "line"
+                    },
+                    "options": [],
+                    "relation": {
+                        "$&&": ["usage"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "默认样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "positionLabel",
+                    "displayName": "位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "leftLabel",
+                    "displayName": "左侧(px)",
+                    "type": "w-label",
+                    "className": "w25"
+                },
+                {
+                    "name": "left",
+                    "displayName": "",
+                    "value": 20,
+                    "className": "w25",
+                    "type": "w-input-number"
+                },
+                {
+                    "name": "bottomLabel",
+                    "displayName": "底部(px)",
+                    "type": "w-label",
+                    "className": "w25"
+                },
+                {
+                    "name": "bottom",
+                    "displayName": "",
+                    "value": 20,
+                    "className": "w25",
+                    "type": "w-input-number"
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "交互设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "isShow",
+                    "displayName": "显示图层",
+                    "value": true,
+                    "type": "w-switch"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

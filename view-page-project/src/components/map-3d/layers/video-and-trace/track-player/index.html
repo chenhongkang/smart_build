@@ -1,0 +1,96 @@
+<div class="xk-trace-player-3d">
+    <div class="tarce-header">
+        <div class="uav-img"></div>
+        <label class="uav-name">{{currentUavInfo.deviceName}}</label>
+        <div class="info-bar">
+            <span class="uav-status">{{currentUavInfo.statusLbael}}</span>
+            <span class="time-info">{{currentUavInfo.timeInfo}}</span>
+            <span class="close-icon" @click="close"></span>
+        </div>
+    </div>
+    <div ref="xkVideoMap" class="video-contain">
+        <div ref="xkVideoContain" class="v-m-change">
+            <video ref="videoRef" style="width: 100%; height: 100%; object-fit: fill" :autoplay="!historyTrace" muted
+                controls></video>
+            <div v-if="historyTrace" class="video-control"></div>
+            <div v-show="reconnectionBtnEnable" class="video-control video-reconnection">
+                <div v-show="videoNone" class="reconnection-tip">未找到视频文件</div>
+                <a-button type="primary" @click="reConnectionFlv">点击重连</a-button>
+            </div>
+            <div v-if="vidoTypeEnable" class="video-type-change">
+                <div v-if="deviceDetailInfo.dockFlvUrl" class="type-btn"
+                    :class="{'type-btn-selecte':flvVideoType==='dock'}" @click="changeFlvType('dock')">
+                    舱内视频</div>
+                <div class="type-btn" :class="{'type-btn-selecte':flvVideoType==='uav'}" @click="changeFlvType('uav')">
+                    实时图传
+                </div>
+                <div v-if="deviceDetailInfo.aiFlvUrl" class="type-btn" :class="{'type-btn-selecte':flvVideoType==='ai'}"
+                    @click="changeFlvType('ai')">智能识别
+                </div>
+            </div>
+            <div v-show="historyTrace&&videoNone" class="video-control video-none">{{ videoErrorTip }}</div>
+        </div>
+        <div ref="xkChangeIcon" class="change-cion" @click="videoFullScreen"></div>
+    </div>
+    <div v-if="historyTrace" id="xz-history-trace-control" class="history-trace-control">
+        <div class="xk-slider-custom">
+            <div class="progress-bar">
+                <div class="trace-progress" :style="traceDivStyle.mapTraceDivStyle"></div>
+                <div class="video-progress">
+                    <div v-for="(itemStyle, index) in traceDivStyle.videoDivStyle" :key="`xk-video-p${index}`"
+                        class="video-element" :style="itemStyle"></div>
+                </div>
+            </div>
+            <a-slider v-model:value="historyTraceTime" class="xk-custom-slider slide-style" :min="0" :max="1000"
+                :tip-formatter="tipFormatter" @change="sliderChange" />
+        </div>
+        <div class="slider-time-tip">
+            <span class="start-time">{{taskTimeInfo.startTime}}</span>
+            <span class="end-time">{{taskTimeInfo.endTime}}</span>
+        </div>
+        <div class="control-btns">
+            <div class="play-button">
+                <label class="field-text">播放轨迹</label>
+                <span class="center iconfont play-icon" :class="[playStatus?'icon--zanting':'icon--bofang']"
+                    @click="changePlayStatus(!playStatus)"></span>
+            </div>
+            <div class="play-speed">
+                <label class="field-text">播放速度</label>
+                <div class="speed-type-drop" @mouseenter="speedEnableChange(true)"
+                    @mouseleave="speedEnableChange(false)">
+                    <label class="drop-text">{{speedSelect.label}}</label>
+                    <svg class="icon drop-icon" viewBox="0 0 1024 1024" version="1.1">
+                        <path d="M510.182608 762.39791 71.456449 261.260306 952.544575 261.260306Z" fill="#aaaaaa"
+                            p-id="6718"></path>
+                    </svg>
+                    <div v-show="speedListEnable" class="drop-list-panel">
+                        <div class="drop-list" @click.stop>
+                            <li v-for="type in playSpeedOptions" class="list-text" @click="speedChange(type)">
+                                {{type.label}}</li>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div v-if="showDownloadBtn" class="video-download-button">
+                <label class="field-text">视频下载</label>
+                <span class="center base base-xiajiang" :class="{'base-jiazaidengdai':downLoading}" @click="downloadVideo()"></span>
+
+            </div>
+        </div>
+        <div v-if="showInfoPanel" class="bottom-div"></div>
+    </div>
+    <div v-if="showInfoPanel" class="info-content">
+        <div v-for="(item,index) in infoFields" :key="`info-${index}`" class="info-item">
+            <div class="value-span">{{item.value+""+item.unit}}</div>
+            <div class="field-span">{{item.fieldLabel}}</div>
+        </div>
+    </div>
+    <a-modal :visible="downloadShow" title="下载地址" class="download" centered :after-close="closeDownload" @cancel="closeDownload">
+        <template #closeIcon><em class="base base-guanbi" @click="closeDownload" /></template>
+        <div class="download-contain">
+            <em class="base base-changjingguanli" @click="copyText" />
+            <div class="url-text">{{ showText(downloadTxt) }}</div>
+        </div>
+        <template #footer><a-button type="primary" class="primary" @click="closeDownload">确认</a-button></template>
+    </a-modal>
+</div>

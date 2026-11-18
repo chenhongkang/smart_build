@@ -1,0 +1,116 @@
+@charset "UTF-8";
+
+.part-tree-config {
+    height: 100%;
+
+    .part-tree-content {
+        height: 100%;
+        display: flex;
+
+        .base-info {
+            @include size($height: 646px, $width: 364px);
+            position: absolute;
+            overflow: auto;
+
+            .reset {
+                width: 100px;
+                margin-left: auto;
+                margin-right: 20px;
+            }
+
+            .title {
+                margin: 20px 20px 0 40px;
+
+                &::before {
+                    content: "";
+                    margin-right: 8px;
+                    display: inline-block;
+                    width: 4px;
+                    height: 12px;
+                    background-image: linear-gradient(180deg, #00B7FF 0%, #3C75E3 100%);
+                }
+
+                span {
+                    font-weight: 600;
+                    font-size: 14px;
+                    color: #FFFFFF;
+                    line-height: 28px;
+                }
+            }
+
+            .module-style-settings {
+                margin-top: 10px;
+
+                .wukong-item {
+
+                    .wukong-item-title {
+                        opacity: 0.6;
+                        font-weight: 400;
+                        font-size: 14px;
+                        color: #FFFFFF;
+                        letter-spacing: 0;
+                        line-height: 32px;
+                    }
+                }
+
+                .wk-color-picker-color {
+                    height: 32px;
+                    min-width: 32px;
+                    border: 1px solid rgba(163, 193, 254, 0.20);
+                }
+
+                .wk-color-picker-input {
+                    height: 32px;
+                    background: rgba(30, 38, 59, 0.40);
+                    font-weight: 400;
+                    font-size: 14px;
+                    color: #FFFFFF;
+                    letter-spacing: 0;
+                    border: 1px solid #444A61;
+                    border-radius: 2px;
+                }
+            }
+
+            .fonts {
+                .wukong-item-content {
+                    display: flex;
+                    justify-content: space-between;
+                }
+
+                .wk-color-picker-input {
+                    height: 32px;
+                    width: 100px;
+                }
+
+                .wukong-input-number {
+                    width: 66px;
+
+                    .wukong-input-number-wrap input {
+                        background: rgba(30, 38, 59, 0.40);
+                        border: 1px solid #444A61;
+                        height: 32px;
+                    }
+                }
+            }
+        }
+
+        .part-tree-preview {
+            @include size($height: 626px, $width: 316px);
+            position: absolute;
+            border-radius: 12px;
+            background: #323950;
+            border: 1px solid rgba(163, 193, 254, 0.20);
+            padding: 15px;
+            margin-top: 20px;
+            left: 364px;
+
+            .part-tree-panel-mask {
+                @include size($height: 100%, $width: 100%);
+                @include absolute($top:0px, $left:0px);
+                z-index: 99;
+            }
+        }
+    }
+
+
+}

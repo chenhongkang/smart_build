@@ -1,0 +1,208 @@
+{
+    "base": {
+        "moduleName": "DockLayer3D",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "三维机场图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "机场区域图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "keySetting",
+            "displayName": "字段设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "idKeyLable",
+                    "displayName": "id字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "idKey",
+                    "value": "id",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "lonKeyLable",
+                    "displayName": "经度字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lonKey",
+                    "value": "x",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "latKeyLable",
+                    "displayName": "纬度字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "latKey",
+                    "value": "y",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "rangeKeyLable",
+                    "displayName": "半径字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "rangeKey",
+                    "value": "range",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "emerKeyLable",
+                    "displayName": "应急半径字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "emerKey",
+                    "value": "emerRange",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "progressKeyLable",
+                    "displayName": "进度字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "progressKey",
+                    "value": "progress",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "styleKeyLable",
+                    "displayName": "样式字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "styleKey",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "styleMapping": {
+                            "default": {
+                                "type": "",
+                                "labelSettings": {
+                                    "enabled": true,
+                                    "textField": "text",
+                                    "scale": 1,
+                                    "height": 200,
+                                    "colorString": "rgb(255,255,255)",
+                                    "backgroundEnabled": false,
+                                    "backgroundColorString": "rgba(50, 50, 50, 0.6)"
+                                },
+                                "coverageSettings": {
+                                    "depthTestEnabled": true,
+                                    "colorString": "rgb(100, 100, 200)",
+                                    "progressEnabled": true,
+                                    "progressColorString": "rgba(50, 110, 80, 0.8)",
+                                    "timeFactor": 1.0,
+                                    "innerColorString": "rgba(102,255,0,0.2)",
+                                    "emerColorString": "rgba(255,204,0,0.4)"
+                                },
+                                "modelSettings": {
+                                    "enabled": true,
+                                    "url": "dock.glb",
+                                    "scale": 1,
+                                    "maximumScale": 20
+                                }
+                            },
+                            "active": {
+                                "coverageSettings": {
+                                    "colorString": "rgb(200, 0, 0)"
+                                }
+                            }
+                        },
+                        "advSettings": {
+                            "clickEnabled": false
+                        },
+                        "useImageryEffectType": true,
+                        "imageryEffectSettings": {
+                            "ringSettings": {
+                                "innerRingColor": "rgba(102,255,0, 0.3)",
+                                "outerRingColor": "rgba(255,204,0, 0.3)",
+                                "innerRingWidth": 16,
+                                "outerRingWidth": 16
+                            },
+                            "handsSettings": {
+                                "inner": {
+                                    "color": "rgba(102,255,0,0.4)",
+                                    "width": 16,
+                                    "prefixText": "通常作业半径",
+                                    "angle": 135
+                                },
+                                "outer": {
+                                    "color": "rgba(255,204,0,0.4)",
+                                    "width": 16,
+                                    "prefixText": "最大作业半径",
+                                    "angle": 45
+                                }
+                            },
+                            "advSettings": {
+                                "darkness": 0.5,
+                                "handsMarkerEnabled": true,
+                                "zoom": false,
+                                "legendDisplayLevelThreshold": 13,
+                                "showLabelBorder": true
+                            }
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

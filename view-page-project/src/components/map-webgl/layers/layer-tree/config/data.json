@@ -1,0 +1,19 @@
+{
+    "data": [
+        {
+            "id": "aircraft",
+            "label": "飞行器",
+            "layerName": "xk-aircraft-Layer",
+            "enabled": true,
+            "visible": true,
+            "layerShow": false
+        },
+        { "id": "drone-port", "label": "无人机场", "layerName": "xk-dronePort-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "5g-base", "label": "5G 基站", "layerName": "xk-5gBase-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "comm-base", "label": "通信基站", "layerName": "xk-commBase-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "weather-station", "label": "气象台", "layerName": "xk-weatherStation-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "landmark", "label": "地标建筑", "layerName": "xk-landmark-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "important-building", "label": "重要建筑", "layerName": "xk-importantBuilding-Layer", "enabled": true, "visible": true, "layerShow": false },
+        { "id": "airspace", "label": "空域", "layerName": "xk-airspace-Layer", "enabled": true, "visible": true, "layerShow": false }
+    ]
+}

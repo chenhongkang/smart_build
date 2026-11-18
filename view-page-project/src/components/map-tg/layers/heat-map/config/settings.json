@@ -1,0 +1,625 @@
+{
+    "base": {
+        "moduleName": "HeatMapTG",
+        "version": "v0.0.1",
+        "developer": "易阳",
+        "moduleText": "图观热力图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "热力图",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "热力图样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "heatTypeLabel",
+                    "displayName": "外观类型",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "heatType",
+                    "displayName": "",
+                    "value": "default",
+                    "className": "w60",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "标准热图",
+                            "value": "default"
+                        },
+                        {
+                            "name": "点状热图",
+                            "value": "dot"
+                        }
+                    ]
+                },
+                {
+                    "name": "transparencyLabel",
+                    "displayName": "透明度",
+                    "className": "w60",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "transparency",
+                    "displayName": "透明度",
+                    "value": 80,
+                    "type": "w-input-number",
+                    "className": "w40",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "%"
+                    }
+                },
+                {
+                    "name": "heightLabel",
+                    "displayName": "高度（米）",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "height",
+                    "displayName": "高度（米）",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w40",
+                    "config": {
+                        "min": 0,
+                        "max": 1000
+                    }
+                },
+                {
+                    "name": "radiusLabel",
+                    "displayName": "点半径（米）",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w60"
+                },
+                {
+                    "name": "radius",
+                    "displayName": "点半径（米）",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w40",
+                    "config": {
+                        "min": 0,
+                        "max": 200
+                    }
+                }
+            ]
+        },
+        {
+            "name": "color",
+            "displayName": "配色",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "colorMaxLabel",
+                    "displayName": "最大值上限颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "colorMax",
+                    "displayName": "color",
+                    "value": "#FF6000",
+                    "type": "w-color-picker",
+                    "className": "w60",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    }
+                },
+                {
+                    "name": "colorMinLabel",
+                    "displayName": "最小值下限颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "colorMin",
+                    "displayName": "color",
+                    "value": "#009acf",
+                    "type": "w-color-picker",
+                    "className": "w60",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "maxData",
+            "displayName": "顶峰点位",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enabled",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "maxDataLengthLabel",
+                    "displayName": "顶峰数据量",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "maxDataLength",
+                    "displayName": "maxDataLength",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w44",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "topPointStyleLabel",
+                    "displayName": "顶峰点样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "iconNameLabel",
+                    "displayName": "点位样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "iconName",
+                    "displayName": "图标",
+                    "value": "icon_01",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "iconScaleLabel",
+                    "displayName": "图标显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "iconScale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "enableText",
+                    "displayName": "启用点位文本",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "pointLabelLabel",
+                    "displayName": "文本样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "fontStyleLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w40"
+                },
+                {
+                    "name": "fillColor",
+                    "displayName": "填充色",
+                    "value": "#D0021B",
+                    "type": "w-color-picker",
+                    "className": "w60",
+                    "props": {
+                        "isShowInput": true,
+                        "colorFormat": "hex8"
+                    }
+                },
+                {
+                    "name": "labelScaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "labelScale",
+                    "displayName": "",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.1,
+                        "max": 10,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "matchFieldLabel",
+                    "displayName": "匹配字段",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "matchField",
+                    "displayName": "matchField",
+                    "value": "value",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "autoScale",
+                    "displayName": "自动缩放",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "awakenLabel",
+                    "displayName": "被动唤醒",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "awaken",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "awakenTipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awakenTip",
+                    "displayName": "开启后，图层关闭时也可以被交互",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "pitchLabel",
+                    "displayName": "聚焦俯仰角度",
+                    "type": "w-label",
+                    "className": "w50",
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "pitch",
+                    "displayName": "pitch",
+                    "value": 60,
+                    "type": "w-input-number",
+                    "className": "w50",
+                    "config": {
+                        "min": 0,
+                        "max": 90
+                    },
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "distanceLabel",
+                    "displayName": "聚焦距离",
+                    "type": "w-label",
+                    "className": "w50",
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "distance",
+                    "displayName": "distance",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w50",
+                    "config": {
+                        "min": 0.1,
+                        "max": 1000
+                    },
+                    "relation": {
+                        "$&&": [
+                            "open"
+                        ]
+                    }
+                },
+                {
+                    "name": "coordTypeLabel",
+                    "displayName": "坐标类型",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "coordType",
+                    "displayName": "",
+                    "value": 0,
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "经纬度坐标",
+                            "value": 0
+                        }
+                    ]
+                },
+                {
+                    "name": "coordTypeZLabel",
+                    "displayName": "Z 轴坐标类型",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "coordTypeZ",
+                    "displayName": "",
+                    "value": 0,
+                    "className": "w70",
+                    "type": "w-select",
+                    "options": [
+                        {
+                            "name": "相对世界0海拔",
+                            "value": 0
+                        },
+                        {
+                            "name": "相对世界地表",
+                            "value": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "xFieldLabel",
+                    "displayName": "x字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xField",
+                    "displayName": "x字段名称",
+                    "value": "x",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "yFieldLabel",
+                    "displayName": "y字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "yField",
+                    "displayName": "y字段名称",
+                    "value": "y",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "zFieldLabel",
+                    "displayName": "z字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zField",
+                    "displayName": "z字段名称",
+                    "value": "z",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "valueFieldLabel",
+                    "displayName": "值字段名称",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "valueField",
+                    "displayName": "值字段名称",
+                    "value": "value",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "getMinMaxTypeLabel",
+                    "displayName": "最大最小值",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "getMinMaxType",
+                    "displayName": "getMinMaxType",
+                    "value": "auto",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "默认",
+                            "value": "auto"
+                        },
+                        {
+                            "name": "自定义",
+                            "value": "custom"
+                        }
+                    ]
+                },
+                {
+                    "name": "minVLabel",
+                    "displayName": "最小值",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "minValue",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "maxVLabel",
+                    "displayName": "最大值",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "maxValue",
+                    "displayName": "",
+                    "value": 100,
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": [
+                            "custom"
+                        ]
+                    }
+                },
+                {
+                    "name": "autoLevel",
+                    "displayName": "根据地图层级自动刷新热图效果",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "高级配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "config",
+                    "displayName": "其他参数",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

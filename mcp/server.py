@@ -47,9 +47,11 @@ async def list_component_style_templates(
 
 
 @mcp.tool()
-async def download_component_js() -> dict[str, object]:
-    """查询固定悟空组件并下载编译后的 UMD JavaScript 文件。"""
-    return await wukong.download_component_js(bearer_token())
+async def download_component_js(
+    template_id: str, card_id: str, folder_name: str,
+) -> dict[str, object]:
+    """下载组件 UMD JavaScript、样式、卡片数据及 JS 引用的静态图片。"""
+    return await wukong.download_component_js(bearer_token(), template_id, card_id, folder_name)
 
 
 if __name__ == "__main__":

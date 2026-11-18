@@ -1,0 +1,1055 @@
+{
+    "base": {
+        "moduleName": "Line3D",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "三维线图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "线",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "dataWay",
+            "displayName": "数据接入方式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "wayLabel",
+                    "displayName": "接入方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100"
+                },
+                {
+                    "name": "way",
+                    "displayName": "way",
+                    "value": "panel",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "usage",
+                            "text": "图层用途",
+                            "value": "usage"
+                        },
+                        {
+                            "name": "panel",
+                            "text": "数据面板",
+                            "value": "panel"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "general",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": {},
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "$interfacePara": {
+                        "type": "line"
+                    },
+                    "options": []
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "可见层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "最小可见级别",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "最大可见级别",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                }
+            ]
+        },
+        {
+            "name": "normalStyle",
+            "displayName": "线样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "widthLabel",
+                    "displayName": "宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "线粗细值",
+                    "value": 10,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "typeLabel",
+                    "displayName": "填充类型",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "type",
+                    "displayName": "线填充类型",
+                    "value": "colorLine",
+                    "type": "w-select",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "纯色填充",
+                            "value": "colorLine"
+                        },
+                        {
+                            "name": "纹理填充",
+                            "value": "textureLine"
+                        },
+                        {
+                            "name": "体填充",
+                            "value": "volumeLine"
+                        }
+                    ]
+                },
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "textureTypeLabel",
+                    "displayName": "纹理图案",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "textureType",
+                    "displayName": "纹理类型",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "textureDefault",
+                    "options": [
+                        {
+                            "name": "textureDefault",
+                            "text": "默认纹理",
+                            "value": "textureDefault"
+                        },
+                        {
+                            "name": "textureCustom",
+                            "text": "自定义",
+                            "value": "textureCustom"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "textureUrlTypeLabel",
+                    "displayName": "纹理获取",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom"]
+                    }
+                },
+                {
+                    "name": "textureUrlType",
+                    "displayName": "纹理获取",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "uploadFromLocal",
+                    "options": [
+                        {
+                            "name": "uploadFromLocal",
+                            "text": "本地上传",
+                            "value": "uploadFromLocal"
+                        },
+                        {
+                            "name": "useUrlString",
+                            "text": "使用地址",
+                            "value": "useUrlString"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom"]
+                    }
+                },
+                {
+                    "name": "textureStyleLabel",
+                    "displayName": "纹理样式",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "textureDefault"]
+                    }
+                },
+                {
+                    "name": "textureStyle",
+                    "displayName": "",
+                    "value": "slash",
+                    "className": "w70",
+                    "type": "w-iconfonts",
+                    "options": [
+                        {
+                            "value": "slash",
+                            "className": "iconfont icon-youxiexian"
+                        },
+                        {
+                            "value": "dot",
+                            "className": "iconfont icon-yuandian"
+                        },
+                        {
+                            "value": "verticalLine",
+                            "className": "iconfont icon-shuxian"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["textureLine", "textureDefault"]
+                    }
+                },
+                {
+                    "name": "textureColorLabel",
+                    "displayName": "纹理颜色",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "textureDefault"]
+                    }
+                },
+                {
+                    "name": "textureColor",
+                    "displayName": "纹理颜色值",
+                    "value": "#00CFFF59",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["textureLine", "textureDefault"]
+                    }
+                },
+                {
+                    "name": "textureLabel",
+                    "displayName": "纹理图片",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom", "uploadFromLocal"]
+                    }
+                },
+                {
+                    "name": "texture",
+                    "displayName": "纹理图片",
+                    "value": "",
+                    "type": "w-image-upload",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map"
+                    },
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom", "uploadFromLocal"]
+                    }
+                },
+                {
+                    "name": "textureUrlLabel",
+                    "displayName": "图片地址",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom", "useUrlString"]
+                    }
+                },
+                {
+                    "name": "textureUrl",
+                    "displayName": "图片地址",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": ["textureLine", "textureCustom", "useUrlString"]
+                    }
+                },
+                {
+                    "name": "textureDensityLabel",
+                    "displayName": "纹理密度",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "textureDensity",
+                    "displayName": "纹理密度",
+                    "value": 1,
+                    "type": "w-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 1,
+                        "max": 500,
+                        "step": 10,
+                        "minLabel": "疏",
+                        "maxLabel": "密"
+                    },
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "texturePeriodLabel",
+                    "displayName": "纹理流动",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "texturePeriod",
+                    "displayName": "纹理流动值",
+                    "value": 0,
+                    "type": "w-slider",
+                    "className": "w70",
+                    "props": {
+                        "min": 0,
+                        "max": 2,
+                        "step": 0.1,
+                        "minLabel": "不动",
+                        "maxLabel": "较快"
+                    },
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "showDirectionLabel",
+                    "displayName": "显示移动",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "showDirection",
+                    "displayName": "显示移动",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "unShowDirection",
+                    "options": [
+                        {
+                            "name": "unShowDirection",
+                            "text": "否",
+                            "value": "unShowDirection"
+                        },
+                        {
+                            "name": "enableShowDirection",
+                            "text": "是",
+                            "value": "enableShowDirection"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "reverseLabel",
+                    "displayName": "是否反向",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "reverse",
+                    "displayName": "是否反向",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "unenableReverse",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    },
+                    "options": [
+                        {
+                            "name": "unenableReverse",
+                            "text": "否",
+                            "value": "unenableReverse"
+                        },
+                        {
+                            "name": "enableReverse",
+                            "text": "是",
+                            "value": "enableReverse"
+                        }
+                    ]
+                },
+                {
+                    "name": "directionWidthLabel",
+                    "displayName": "移动线宽度",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "directionWidth",
+                    "displayName": "移动线宽度",
+                    "value": 0.1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0
+                    },
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "volumeDirectionSpeedLabel",
+                    "displayName": "移动线速率",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "volumeDirectionSpeed",
+                    "displayName": "移动线速率",
+                    "value": 3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0
+                    },
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "moveColorStringLabel",
+                    "displayName": "移动线颜色",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "moveColorString",
+                    "displayName": "移动线颜色",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["volumeLine"]
+                    }
+                },
+                {
+                    "name": "enableBorderLabel",
+                    "displayName": "边框",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "enableBorder",
+                    "displayName": "边框",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "withoutBorder",
+                    "options": [
+                        {
+                            "name": "withoutBorder",
+                            "text": "无",
+                            "value": "withoutBorder"
+                        },
+                        {
+                            "name": "withBorder",
+                            "text": "有",
+                            "value": "withBorder"
+                        }
+                    ]
+                },
+                {
+                    "name": "borderTypeLabel",
+                    "displayName": "边框粗细",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "borderWidth",
+                    "displayName": "宽度",
+                    "value": 3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    },
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "borderColorLabel",
+                    "displayName": "边框颜色",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "borderColor",
+                    "displayName": "边框颜色",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "customStyleLabel",
+                    "displayName": "选中效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "fillLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["colorLine"]
+                    }
+                },
+                {
+                    "name": "fill",
+                    "displayName": "fillColor",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["colorLine"]
+                    }
+                },
+                {
+                    "name": "textureUrlTypeForFocusLabel",
+                    "displayName": "纹理获取",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "textureUrlTypeForFocus",
+                    "displayName": "纹理获取",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "needRelation": true,
+                    "value": "uploadFromLocalForFocus",
+                    "options": [
+                        {
+                            "name": "uploadFromLocalForFocus",
+                            "text": "本地上传",
+                            "value": "uploadFromLocalForFocus"
+                        },
+                        {
+                            "name": "useUrlStringForFocus",
+                            "text": "使用地址",
+                            "value": "useUrlStringForFocus"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": ["textureLine"]
+                    }
+                },
+                {
+                    "name": "selectedTextureLabel",
+                    "displayName": "纹理图片",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "uploadFromLocalForFocus"]
+                    }
+                },
+                {
+                    "name": "selectedTexture",
+                    "displayName": "纹理图片",
+                    "value": "",
+                    "type": "w-image-upload",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map"
+                    },
+                    "relation": {
+                        "$&&": ["textureLine", "uploadFromLocalForFocus"]
+                    }
+                },
+                {
+                    "name": "selectedTextureUrlLabel",
+                    "displayName": "图片地址",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["textureLine", "useUrlStringForFocus"]
+                    }
+                },
+                {
+                    "name": "selectedTextureUrl",
+                    "displayName": "图片地址",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70",
+                    "relation": {
+                        "$&&": ["textureLine", "useUrlStringForFocus"]
+                    }
+                },
+                {
+                    "name": "borderColorLabel",
+                    "displayName": "边框颜色",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "borderColor",
+                    "displayName": "边框颜色",
+                    "value": "#00CFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["withBorder"]
+                    }
+                },
+                {
+                    "name": "WeakEfftLabel",
+                    "displayName": "点击弱化",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "weakLabel",
+                    "displayName": "是否开启",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "weak",
+                    "displayName": "是否开启",
+                    "value": "0",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "weak",
+                            "text": "是",
+                            "value": "1"
+                        },
+                        {
+                            "name": "notweak",
+                            "text": "否",
+                            "value": "0"
+                        }
+                    ]
+                },
+                {
+                    "name": "weakRatioLabel",
+                    "displayName": "弱化比例",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "weakRatio",
+                    "displayName": "weakRatio",
+                    "value": 0.3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 1,
+                        "suffix": "R"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "hoverStyle",
+            "displayName": "悬停效果",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "hoverEnabled",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "填充色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "hoverLineColorLabel",
+                    "displayName": "颜色配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "hoverLineColor",
+                    "displayName": "填充色",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "borderLabel",
+                    "displayName": "边框",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "hoverShowBorderLabel",
+                    "displayName": "是否显示",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "props": {
+                        "style": {
+                            "line-height": "26px"
+                        }
+                    }
+                },
+                {
+                    "name": "hoverShowBorder",
+                    "displayName": "hoverShowBorder",
+                    "value": "showBorder",
+                    "className": "w70",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "显示",
+                            "value": "showBorder"
+                        },
+                        {
+                            "name": "不显示",
+                            "value": "hideBorder"
+                        }
+                    ]
+                },
+                {
+                    "name": "hoverBorderRatioLabel",
+                    "displayName": "边框比例",
+                    "type": "w-label",
+                    "className": "w30 center",
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderRatio",
+                    "displayName": "hoverBorderRatio",
+                    "value": 1.0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "%"
+                    },
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderColorLabel",
+                    "displayName": "颜色配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderColor",
+                    "displayName": "填充色",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "hoverStyle",
+            "displayName": "悬停效果",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "hoverEnabled",
+                    "displayName": "开启",
+                    "value": true,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "fillColorLabel",
+                    "displayName": "填充色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "hoverLineColorLabel",
+                    "displayName": "颜色配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "hoverLineColor",
+                    "displayName": "填充色",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "borderLabel",
+                    "displayName": "边框",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "hoverShowBorderLabel",
+                    "displayName": "是否显示",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label",
+                    "props": {
+                        "style": {
+                            "line-height": "26px"
+                        }
+                    }
+                },
+                {
+                    "name": "hoverShowBorder",
+                    "displayName": "hoverShowBorder",
+                    "value": "showBorder",
+                    "className": "w70",
+                    "type": "w-slider-buttons",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "显示",
+                            "value": "showBorder"
+                        },
+                        {
+                            "name": "不显示",
+                            "value": "hideBorder"
+                        }
+                    ]
+                },
+                {
+                    "name": "hoverBorderRatioLabel",
+                    "displayName": "边框比例",
+                    "type": "w-label",
+                    "className": "w30 center",
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderRatio",
+                    "displayName": "hoverBorderRatio",
+                    "value": 1.0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100,
+                        "suffix": "%"
+                    },
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderColorLabel",
+                    "displayName": "颜色配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                },
+                {
+                    "name": "hoverBorderColor",
+                    "displayName": "填充色",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": ["showBorder"]
+                    }
+                }
+            ]
+        }
+    ]
+}

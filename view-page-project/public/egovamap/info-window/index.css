@@ -1,0 +1,40 @@
+@charset 'UTF-8';
+@import url("./info-window-base.css");
+@import url("./info-window-1.css");
+@import url("./info-window-3.css");
+@import url("./info-window-4.css");
+@import url("./info-window-5.css");
+@import url("./info-window-7.css");
+@import url("./info-window-8.css");
+@import url("./info-window-xk.css");
+@import url("./info-window-xk-2.css");
+
+* {
+    box-sizing: border-box;
+}
+
+ul,
+li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    background: rgba(158, 158, 158, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(158, 158, 158, 0.6);
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="17px" height="17px" viewBox="0 0 17 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>上对齐</title>
+    <g id="画布（升级）" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组、多选、右键" transform="translate(-633.000000, -451.000000)">
+            <g id="上对齐" transform="translate(633.500000, 451.832879)">
+                <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                <g id="编组-35" transform="translate(8.000000, 8.000000) rotate(90.000000) translate(-8.000000, -8.000000) translate(1.583333, 1.000000)" fill="#FFFFFF">
+                    <rect id="矩形" fill-opacity="0.4" x="0" y="0" width="1.16666667" height="14" rx="0.583333333"></rect>
+                    <path d="M3.33333333,4.66666667 L11.8333333,4.66666667 C12.3856181,4.66666667 12.8333333,5.11438192 12.8333333,5.66666667 L12.8333333,8.33333333 C12.8333333,8.88561808 12.3856181,9.33333333 11.8333333,9.33333333 L3.33333333,9.33333333 C2.78104858,9.33333333 2.33333333,8.88561808 2.33333333,8.33333333 L2.33333333,5.66666667 C2.33333333,5.11438192 2.78104858,4.66666667 3.33333333,4.66666667 Z" id="矩形" fill-opacity="0.65"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

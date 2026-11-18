@@ -1,0 +1,36 @@
+{
+  "layerName": "heatMapTest",
+  "dataSettings": {
+    "xField": "x",
+    "yField": "y",
+    "vField": "value",
+    "data": {}
+  },
+  "color": {
+    "0.35": "rgb(136,218,104)",
+    "0.7": "rgb(241,238,124)",
+    "1.0": "rgb(243,118,116)"
+  },
+  "areaSize": 120,
+  "opacity": 0.4,
+  "adaptiveOpacityEnabled": true,
+  "adaptiveMinOpacity": 0.2,
+  "adaptiveMaxOpacity": 0.9,
+  "stretchHeight": 12000,
+  "autoStretchEnabled": true,
+  "adaptiveDensityEnabled": false,
+  "density": 1400,
+  "type": 2,
+  "meshLinesEnabled": true,
+  "height": 10,
+  "flattenedPercentage": 0.5,
+  "zoom": false,
+  "typeSettings": {
+    "stretchHeight": 1000,
+    "density": 10000,
+    "size": 50,
+    "useFixedHeatScale": false,
+    "heatMax": 1,
+    "heatGamma": 1
+  }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="55px" height="55px" viewBox="0 0 55 55" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>工具栏</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#00CAFF" offset="0%"></stop>
+            <stop stop-color="#0099FF" stop-opacity="0.566706731" offset="100%"></stop>
+        </linearGradient>
+        <path d="M20.0857143,4.27086841 L16.5142857,4.27086841 L16.5142857,1.69352899 C16.5142857,0.759441905 15.8736607,0 15.0857143,0 L6.51428571,0 C5.72633929,0 5.08571429,0.759441905 5.08571429,1.69352899 L5.08571429,4.27086841 L1.51428571,4.27086841 C1.11919643,4.27086841 0.8,4.6492663 0.8,5.11763291 L0.8,21.1532355 C0.8,21.6216021 1.11919643,22 1.51428571,22 L20.0857143,22 C20.4808036,22 20.8,21.6216021 20.8,21.1532355 L20.8,5.11763291 C20.8,4.6492663 20.4808036,4.27086841 20.0857143,4.27086841 Z M6.51428571,1.69352899 L15.0857143,1.69352899 L15.0857143,4.26028386 L6.51428571,4.26028386 L6.51428571,1.69352899 L6.51428571,1.69352899 Z M19.3714286,20.306471 L2.22857143,20.306471 L2.22857143,13.1354342 L8.50089286,13.1354342 L8.50089286,14.7231176 C8.50089286,15.1914842 8.82008929,15.5698821 9.21517857,15.5698821 L12.3848214,15.5698821 C12.7799107,15.5698821 13.0991071,15.1914842 13.0991071,14.7231176 L13.0991071,13.1354342 L19.3714286,13.1354342 L19.3714286,20.306471 Z M9.92946429,13.8763531 L9.92946429,10.7009863 L11.6705357,10.7009863 L11.6705357,13.8763531 L9.92946429,13.8763531 Z M19.3714286,11.4419052 L13.0991071,11.4419052 L13.0991071,9.85422179 C13.0991071,9.38585518 12.7799107,9.0074573 12.3848214,9.0074573 L9.21517857,9.0074573 C8.82008929,9.0074573 8.50089286,9.38585518 8.50089286,9.85422179 L8.50089286,11.4419052 L2.22857143,11.4419052 L2.22857143,5.9643974 L19.3714286,5.9643974 L19.3714286,11.4419052 Z" id="path-2"></path>
+        <filter x="-27.5%" y="-15.9%" width="155.0%" height="150.0%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="素材整理" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="地图工具栏/菜单/搜索框" transform="translate(-756.000000, -102.000000)">
+            <g id="工具栏" transform="translate(757.600000, 103.800000)">
+                <circle id="椭圆形" stroke="#00B6FF" stroke-width="0.8" fill-opacity="0.566706731" fill="#0099FF" cx="26" cy="26" r="26"></circle>
+                <circle id="椭圆形" stroke="#00B6FF" stroke-width="0.8" fill="url(#linearGradient-1)" cx="26.4" cy="26.4" r="20"></circle>
+                <g id="形状-2" transform="translate(15.600000, 14.200000)" fill-rule="nonzero">
+                    <g id="形状">
+                        <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                        <use fill="#FFFFFF" xlink:href="#path-2"></use>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

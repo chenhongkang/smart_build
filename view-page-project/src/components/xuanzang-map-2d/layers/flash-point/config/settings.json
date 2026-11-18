@@ -1,0 +1,178 @@
+{
+    "base": {
+        "moduleName": "FlashPointXZ2d",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "二维荧光点图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "荧光点",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "荧光点样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "colors",
+                    "displayName": "点颜色",
+                    "value": [
+                        {
+                            "name": 1,
+                            "color": "#FFE7411C"
+                        },
+                        {
+                            "name": 2,
+                            "color": "#FFE74166"
+                        },
+                        {
+                            "name": 3,
+                            "color": "#FFE741CC"
+                        },
+                        {
+                            "name": 4,
+                            "color": "#FFE741FF"
+                        }
+                    ],
+                    "type": "w-custom-color",
+                    "config": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "配色",
+                                "width": 40
+                            },
+                            {
+                                "key": "percentage",
+                                "title": "百分比",
+                                "slot": "number",
+                                "slotIndex": [],
+                                "width": 0
+                            },
+                            {
+                                "key": "color",
+                                "title": "颜色值",
+                                "slot": "color",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": [],
+                                "width": 40
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "size",
+                    "displayName": "整体缩放比例",
+                    "type": "w-label",
+                    "className": "w48 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w48 mtop20",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "S"
+                    }
+                },
+                {
+                    "name": "flickerEnabledLabel",
+                    "displayName": "闪烁",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "flickerEnabled",
+                    "displayName": "flickerEnabled",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "levelRangeLabel",
+                    "displayName": "层级范围",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "beginLevel",
+                    "displayName": "可见层级1",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "rangeLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "endLevel",
+                    "displayName": "可见层级2",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 10000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "javascript",
+                    "value": "{condition:null}",
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

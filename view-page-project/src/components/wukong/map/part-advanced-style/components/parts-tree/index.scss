@@ -1,0 +1,175 @@
+.parts-config-tree {
+    @include size($width: 100%, $height: 100%);
+
+    .parts-config-tree-search {
+        @include size($width: calc(100% - 20px), $height: 32px);
+        @include flex($align-items: center);
+        background: rgba(30, 38, 59, 0.4);
+        border: 1px solid #444a61;
+        border-radius: 2px;
+        margin: 0 10px 20px 10px;
+
+        .search-select {
+            position: relative;
+            @include size($width: 80px, $height: 100%);
+            z-index: 99;
+            border-right: 1px solid #444a61;
+
+            &-content {
+                height: 100%;
+                line-height: 32px;
+                vertical-align: middle;
+                text-align: center;
+                font-size: 14px;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-around;
+
+                .iconfont {
+                    transition: transform 0.2s;
+                }
+
+                .is-open {
+                    transform: rotate(180deg);
+                }
+            }
+
+            &-options {
+                @include absolute($top: 35px, $left: 0px);
+                width: 100%;
+                height: 0px;
+                overflow: hidden;
+                background: rgba(30, 38, 59, 1);
+                border: 1px solid #444a61;
+                border-radius: 4px;
+                color: rgba($color: #fff, $alpha: 0.6);
+                transition: height 0.2s;
+
+                li {
+                    line-height: 32px;
+                    padding-left: 10px;
+
+                    &:hover {
+                        color: #fff;
+                        cursor: pointer;
+                    }
+                }
+            }
+
+            .is-open {
+                height: 130px;
+            }
+        }
+
+        .search-input {
+            position: relative;
+            @include size($width: calc(100% - 80px), $height: 100%);
+            outline: none;
+
+            input {
+                @include size(calc(100% - 30px), 100%);
+                padding-left: 10px;
+                background-color: transparent;
+                border: none;
+                outline: none;
+
+                &:focus {
+                    border: none;
+                }
+            }
+
+            .iconfont {
+                @include absolute($right: 10px, $top: 4px);
+            }
+        }
+    }
+
+    .parts-config-tree-content {
+        position: absolute;
+        width: 100%;
+        height: calc(100% - 50px);
+        top: 50px;
+        overflow-y: auto;
+
+        .parts-item {
+            margin-bottom: 5px;
+
+            &-content {
+                @include flex($align-items: center);
+                line-height: 32px;
+                font-size: 14px;
+                padding-left: 20px;
+                cursor: pointer;
+
+                .iconfont {
+                    transform: rotate(270deg);
+                    transition: transform 0.2s;
+                }
+
+                span {
+                    display: inline-block;
+                    width: calc(100% - 30px);
+                    margin-left: 5px;
+                    @include ellipsis();
+                }
+
+                .triangle-open {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .is-close {
+                height: 0;
+            }
+
+            &-children {
+                line-height: 28px;
+                overflow: hidden;
+
+                &-single {
+                    @include flex($align-items: center);
+                    position: relative;
+                    cursor: pointer;
+                    padding-left: 40px;
+
+                    span {
+                        display: inline-block;
+                        width: calc(100% - 50px);
+                        margin-left: 5px;
+                        @include ellipsis();
+                    }
+
+                    .border-left {
+                        @include absolute($top: 0px, $left: 0px);
+                        @include size($width: 0px, $height: 100%);
+                        background-image: linear-gradient(180deg, #00b7ff 0%, #3c75e3 100%);
+                    }
+
+                    &:hover {
+                        color: #1b9af3;
+                        background-color: rgba($color: #fff, $alpha: 0.1);
+
+                        .border-left {
+                            width: 2px;
+                        }
+                    }
+
+                    .cutom-style-sign {
+                        background-image: linear-gradient(180deg, #00ffd8 0%, #8597ff 82%);
+                        background-clip: text;
+                        color: transparent !important;
+                    }
+                }
+
+                &-select {
+                    color: #1b9af3;
+                    background-color: rgba($color: #fff, $alpha: 0.1);
+
+                    .border-left {
+                        width: 2px;
+                    }
+                }
+            }
+        }
+    }
+}

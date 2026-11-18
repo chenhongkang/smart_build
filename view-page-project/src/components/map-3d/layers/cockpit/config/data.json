@@ -1,0 +1,31 @@
+{
+    "data": [
+        {
+            "panData": {
+                "attitudeHead": 0,
+                "verticalText": "垂直速度",
+                "verticalSpeed": 0,
+                "horizontalText": "水平速度",
+                "horizontalSpeed": 0,
+                "gimbalPitch": 0,
+                "gimbalRoll": 0
+            },
+            "stBarData": {
+                "gpsNum": 5,
+                "linkWorkMode": "4G",
+                "rate": "123KB/s",
+                "linkQuality": 4,
+                "capacityPercent": 80
+            },
+            "headerData": {
+                "dstDistance": 132,
+                "remainFlightTime": "24:11",
+                "disText": "离目标点还有",
+                "timeText": "剩余飞行时间"
+            },
+            "homeDistance": 132,
+            "elevation": 0,
+            "pilotState": 0
+        }
+    ]
+}

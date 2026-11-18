@@ -1,0 +1,325 @@
+{
+    "base": {
+        "moduleName": "UavTraceLayer",
+        "version": "v0.0.2",
+        "developer": "yz",
+        "moduleText": "星揆轨迹"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "星揆轨迹",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "traceSetting",
+            "displayName": "轨迹设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "pathColorStringLabel",
+                    "displayName": "已走轨迹颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pathColorString",
+                    "displayName": "pathColorString",
+                    "value": "rgba(51, 204, 255, 1)",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "pathWidthLabel",
+                    "displayName": "已走轨迹宽度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "pathWidth",
+                    "displayName": "pathWidth",
+                    "value": 8,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.01,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "polylineColorStringLabel",
+                    "displayName": "轨迹颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "polylineColorString",
+                    "displayName": "polylineColorString",
+                    "value": "rgba(255, 155, 0, 1)",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "polylineColorWidthLabel",
+                    "displayName": "迹线宽度",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "polylineColorWidth",
+                    "displayName": "polylineColorWidth",
+                    "value": 4,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 1,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "name": "panelSetting",
+            "displayName": "面板位置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "bottomLabel",
+                    "displayName": "bottomY",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "bottomY",
+                    "displayName": "font",
+                    "value": 62,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "px"
+                    }
+                },
+                {
+                    "name": "leftLabel",
+                    "displayName": "leftX",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "leftX",
+                    "displayName": "font",
+                    "value": 500,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 10000,
+                        "suffix": "px"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "startPointStyle",
+            "displayName": "起飞点样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "symbolLabel",
+                    "displayName": "图片样式",
+                    "type": "w-label"
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "图标",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    }
+                },
+                {
+                    "name": "size",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.0001,
+                        "max": 10000,
+                        "suffix": "倍"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "routePointStyle",
+            "displayName": "航点样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "symbolLabel",
+                    "displayName": "图片样式",
+                    "type": "w-label"
+                },
+                {
+                    "name": "symbolUrl",
+                    "displayName": "图标",
+                    "value": "",
+                    "type": "w-image-compositing",
+                    "className": "w70",
+                    "config": {
+                        "url": "/unity/image/upload?@state=single&kind=common/map",
+                        "iconConfig": {
+                            "baseImgUrl": "/files/iconfont/map/6JOd6ImyNA.png",
+                            "icon": "senior senior-yishangbao",
+                            "iconColor": "#00FFFF",
+                            "iconFamily": "senior",
+                            "iconFontSize": "46",
+                            "x": 65,
+                            "y": 108
+                        }
+                    }
+                },
+                {
+                    "name": "size",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 0.0001,
+                        "max": 10000,
+                        "suffix": "倍"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "routeLineStyle",
+            "displayName": "航线样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "lineColorLabel",
+                    "displayName": "颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineColor",
+                    "displayName": "lineColor",
+                    "value": "#eb6a14",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "lineWidthLabel",
+                    "displayName": "线宽",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "lineWidth",
+                    "displayName": "宽度",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "xkServer": "",
+                        "flvUrl": "",
+                        "aiUrl": "",
+                        "userParams": {
+                            "accessToken": "",
+                            "tenantId": ""
+                        },
+                        "posOpt": {
+                            "lonKey": "longitude",
+                            "latKey": "latitude",
+                            "timeKey": "createTime",
+                            "zKey": "height",
+                            "height": 1,
+                            "polylineHeightOffset": -0.1
+                        },
+                        "showInfoPanel": false,
+                        "videoTypeControl": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

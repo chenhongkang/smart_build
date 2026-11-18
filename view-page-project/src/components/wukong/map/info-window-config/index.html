@@ -1,0 +1,59 @@
+<a-modal class="wukong-info-window-config-new" :visible="visible" :width="1348" title="信息框" :footer="null" @cancel="onCancel">
+    <div class="window-content">
+        <div class="appearance panel">
+            <div class="title">外观样式</div>
+            <a-radio-group name="infoWindowGroup" v-model="selectedStyle">
+                <div class="style-item" v-for="(info,index) in infoWindowList" :key="`${info.name}${index}`">
+                    <div class="show-content" :class="{'item-selected': selectedStyle === info.value}">
+                        <img :src="info.imgUrl" alt="" />
+                    </div>
+                    <div class="style-radio">
+                        <a-radio :value="info.value"> {{ info.text }} </a-radio>
+                    </div>
+                </div>
+            </a-radio-group>
+        </div>
+        <div class="layout">
+            <div class="title">
+                <span>布局配置</span>
+                <div class="render-type">
+                    <a-tooltip placement="bottom" title="默认为普通渲染方式，开启后可通过GIS引擎渲染信息框" :destroyTooltipOnHide="true">
+                        <em class="icon iconfont icon-igw-f-explain-circular"></em>
+                    </a-tooltip>
+
+                    <w-switch :info="renderTypeData" open="GIS引擎渲染" close="GIS引擎渲染" @change="onRenderTypeChange" />
+                </div>
+            </div>
+            <div class="layout-content">
+                <w-scale class="layout-scale" :info="scaleInfo" @change="onScaleChange" />
+                <component :style="infoWinStyle" :is="selectedStyle" :info="comInfo" :close="()=>{}" ref="infoComEl" />
+            </div>
+            <div class="config-content">
+                <div class="layout-item" :class="{'layout-select': index === selectLayoutIndex}" v-for="(item, index) in layOutConfig" @click="onLayoutItemClick(item, index)">
+                    <component :is="item.warp" :class="item.className" :info="item" :key="`${item.name}-${index}`">
+                        <template v-for="(it, ind) in item.value">
+                            <component
+                                :slot="it.position || 'content'"
+                                :class="it.className"
+                                :key="`${it.name}-${ind}`"
+                                :info="it"
+                                :is="it.type"
+                                v-bind="it.props"
+                                @change="(para) => onCmpChange(para, it.name, item.name)"
+                            />
+                        </template>
+                    </component>
+                </div>
+            </div>
+            <div class="btn-group">
+                <w-buttons class="w90" :info="moduleSettingBtns" @change="onLayerBtnsChange" />
+            </div>
+        </div>
+        <div class="config-info panel">
+            <div class="title">{{ selectLayout?.displayName || "" }}</div>
+            <div class="item-config-style">
+                <ModuleStyleSettings v-if="itemConfig" :fonts="fonts" :info="itemConfig" @change="onItemStyleChange" />
+            </div>
+        </div>
+    </div>
+</a-modal>

@@ -1,0 +1,186 @@
+{
+    "base": {
+        "moduleName": "ModelAmap",
+        "version": "v0.0.1",
+        "developer": "杨忠",
+        "moduleText": "高德模型图层",
+        "updateContent": ""
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "模型图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "modelStyle",
+            "displayName": "模型配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "modelUrlLabel",
+                    "displayName": "模型地址",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "modelUrl",
+                    "displayName": "模型地址",
+                    "value": "/static/amap/car.glb",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "scaleLabel",
+                    "displayName": "显示比例",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "scale",
+                    "displayName": "比例",
+                    "value": 1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0.01,
+                        "max": 1000,
+                        "suffix": "倍"
+                    }
+                },
+                {
+                    "name": "xAngleLabel",
+                    "displayName": "x轴旋转",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "xAngle",
+                    "displayName": "",
+                    "value": 90,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -180,
+                        "max": 180,
+                        "suffix": "°"
+                    }
+                },
+                {
+                    "name": "yAngleLabel",
+                    "displayName": "y轴旋转",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "yAngle",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -180,
+                        "max": 180,
+                        "suffix": "°"
+                    }
+                },
+                {
+                    "name": "zAngleLabel",
+                    "displayName": "z轴旋转",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zAngle",
+                    "displayName": "",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -180,
+                        "max": 180,
+                        "suffix": "°"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "其它配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoomLabel",
+                    "displayName": "zoom",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoom",
+                    "displayName": "zoom",
+                    "value": "close",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "zoomTip",
+                    "displayName": "开启后，打开图层时缩放到全局视角",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "keyIdFiled": "",
+                        "threeUrl": "/static/amap/three.min.js",
+                        "gltfLoaderUrl": "/static/amap/GLTFLoader.js"
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

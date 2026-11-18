@@ -1,0 +1,355 @@
+{
+    "base": {
+        "moduleName": "CascadeXZLayer",
+        "version": "0.1.0",
+        "developer": "qyf",
+        "moduleText": "级联图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "级联图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "mask",
+                    "displayName": "开启遮罩",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100",
+                    "needRelation": true
+                },
+                {
+                    "name": "maskExpandLabel",
+                    "displayName": "遮罩外扩",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "maskExpand",
+                    "displayName": "遮罩外扩",
+                    "value": 3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "borderLineColorLabel",
+                    "displayName": "遮罩颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "maskColor",
+                    "displayName": "beginColorStr",
+                    "value": "#ffffffff",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "maskModelLabel",
+                    "displayName": "遮罩效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "maskModel",
+                    "displayName": "maskModel",
+                    "value": "ALLSHOW",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "一直开启",
+                            "value": "ALLSHOW"
+                        },
+                        {
+                            "name": "仅第一层级开启",
+                            "value": "FIRSTSHOW"
+                        },
+                        {
+                            "name": "仅钻取时开启",
+                            "value": "DOWNSHOW"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            true
+                        ]
+                    }
+                },
+                {
+                    "name": "mapSpan",
+                    "displayName": "地图可平移",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "mapZoomLabel",
+                    "displayName": "鼠标滚轮",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "mouseWheelModel",
+                    "displayName": "鼠标滚轮事件",
+                    "value": "ZOOM",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "地图常规缩放",
+                            "value": "ZOOM"
+                        },
+                        {
+                            "name": "层级切换",
+                            "value": "LEVEL"
+                        },
+                        {
+                            "name": "仅响应图层下钻",
+                            "value": "LEVELDOWN"
+                        },
+                        {
+                            "name": "仅响应图层回滚",
+                            "value": "LEVELUP"
+                        },
+                        {
+                            "name": "禁用",
+                            "value": "HIDE"
+                        }
+                    ]
+                },
+                {
+                    "name": "clickEventLable",
+                    "displayName": "点击动作",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickEvent",
+                    "displayName": "clickEvent",
+                    "value": "layer",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "fill",
+                            "text": "下钻一级",
+                            "value": "level"
+                        },
+                        {
+                            "name": "notFill",
+                            "text": "下一个图层",
+                            "value": "layer"
+                        }
+                    ]
+                },
+                {
+                    "name": "mapLayerLabel",
+                    "displayName": "底图",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "baseMapShow",
+                    "displayName": "baseMapShow",
+                    "value": "enabled",
+                    "type": "w-custom-radio",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "enable",
+                            "text": "显示",
+                            "value": "enabled"
+                        },
+                        {
+                            "name": "disable",
+                            "text": "不显示",
+                            "value": "disabled"
+                        }
+                    ],
+                    "needRelation": true
+                },
+                {
+                    "name": "mapShowTypeLabel",
+                    "displayName": "显示方式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "enabled"
+                        ]
+                    }
+                },
+                {
+                    "name": "mapShowType",
+                    "displayName": "mapShowType",
+                    "value": "ALLSHOW",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "一直显示",
+                            "value": "ALLSHOW"
+                        },
+                        {
+                            "name": "关闭网格时显示",
+                            "value": "CLOSEGRIDSHOW"
+                        }
+                    ],
+                    "relation": {
+                        "$&&": [
+                            "enabled"
+                        ]
+                    }
+                },
+                {
+                    "name": "menuCloseTypeLabel",
+                    "displayName": "菜单关闭效果",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "menuClose",
+                    "displayName": "menuClose",
+                    "value": "close",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "关闭图层",
+                            "value": "close"
+                        },
+                        {
+                            "name": "透明显示",
+                            "value": "transparent"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "cascadeSet",
+            "displayName": "层级设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "enableClassifyLabel",
+                    "displayName": "设置图层层级",
+                    "type": "w-item",
+                    "value": "enabled"
+                },
+                {
+                    "name": "customScheme",
+                    "displayName": "",
+                    "type": "w-custom-color",
+                    "value": [
+                        {
+                            "name": 1,
+                            "layerId": "",
+                            "layerField": "",
+                            "outField": "",
+                            "centerZoom": ""
+                        }
+                    ],
+                    "props": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "序号",
+                                "width": 40
+                            },
+                            {
+                                "key": "layerId",
+                                "title": "id",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "layerField",
+                                "title": "field",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "outField",
+                                "title": "out",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "centerZoom",
+                                "title": "中心点",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": []
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

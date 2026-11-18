@@ -1,0 +1,27 @@
+@mixin hover-effect-layer {
+    position: absolute;
+    top: calc(0px - var(--hover-effect-margin-top, 0px));
+    right: calc(0px - var(--hover-effect-margin-right, 0px));
+    bottom: calc(0px - var(--hover-effect-margin-bottom, 0px));
+    left: calc(0px - var(--hover-effect-margin-left, 0px));
+    z-index: 2147483647;
+    box-sizing: border-box;
+    pointer-events: none;
+    opacity: 0;
+    border: var(--hover-effect-border-width, 0px) var(--hover-effect-border-style, solid) var(--hover-effect-border-color, transparent);
+    border-radius: var(--hover-effect-border-radius, 0px);
+    background: var(--hover-effect-background, linear-gradient(transparent, transparent));
+    background-clip: padding-box;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: var(--hover-effect-background-size, auto);
+    transition: opacity 120ms ease-out;
+}
+
+@mixin hover-effect-gradient-border {
+    border-color: transparent;
+    background: var(--hover-effect-background, linear-gradient(transparent, transparent)) padding-box, var(--hover-effect-border-gradient, transparent) border-box;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    background-size: var(--hover-effect-background-size, auto), auto;
+}

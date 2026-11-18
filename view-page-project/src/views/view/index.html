@@ -1,0 +1,7 @@
+<div id="view" class="view">
+    <div v-for="(item, index) in loadedCards" :key="index" class="preview-card" :style="item.position">
+        <div v-if="item.error" class="preview-card-error">{{ item.name }}：{{ item.error }}</div>
+        <component v-else :is="item.componentName" :config="item.config" :data="item.data"
+            :style="{ ...item.moduleConfig.style, left: '0px', top: '0px' }" :packagesPath="item.packagePath" />
+    </div>
+</div>

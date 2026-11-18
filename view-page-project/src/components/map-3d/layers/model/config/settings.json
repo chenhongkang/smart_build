@@ -1,0 +1,331 @@
+{
+    "base": {
+        "moduleName": "Model3D",
+        "version": "v0.0.1",
+        "developer": "邱锦",
+        "moduleText": "三维模型图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "模型图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "style",
+            "displayName": "模型样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "modelUrlLabel",
+                    "displayName": "模型地址",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "volumeLine"
+                        ]
+                    }
+                },
+                {
+                    "name": "modelUrl",
+                    "displayName": "模型地址",
+                    "value": "kongmingdeng.glb",
+                    "type": "w-input",
+                    "className": "w70",
+                    "copyEnable": false
+                },
+                {
+                    "name": "modelScaleLabel",
+                    "displayName": "模型比例",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "volumeLine"
+                        ]
+                    }
+                },
+                {
+                    "name": "modelScale",
+                    "displayName": "模型比例",
+                    "value": "10",
+                    "type": "w-input",
+                    "className": "w70",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "zoom",
+                    "displayName": "缩放到图层",
+                    "value": true,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "clearLabel",
+                    "displayName": "是否清除",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clear",
+                    "displayName": "是否清除",
+                    "value": "true",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "true"
+                        },
+                        {
+                            "name": "否",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "minZoomLabel",
+                    "displayName": "可见层级",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minZoom",
+                    "displayName": "最小可见级别",
+                    "value": 0,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "maxZoomLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxZoom",
+                    "displayName": "最大可见级别",
+                    "value": 24,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 0,
+                        "max": 24
+                    }
+                },
+                {
+                    "name": "activeAnimations",
+                    "displayName": "开启动画",
+                    "value": false,
+                    "type": "w-checkbox",
+                    "className": "w100"
+                },
+                {
+                    "name": "clickEnableLabel",
+                    "displayName": "开启点击",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "clickEnable",
+                    "displayName": "开启点击",
+                    "value": "click",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "是",
+                            "value": "click"
+                        },
+                        {
+                            "name": "否",
+                            "value": "false"
+                        }
+                    ]
+                },
+                {
+                    "name": "clickColorLabel",
+                    "displayName": "点击颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "click"
+                        ]
+                    }
+                },
+                {
+                    "name": "clickColor",
+                    "displayName": "clickColor",
+                    "value": "#1B9AEEFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    },
+                    "relation": {
+                        "$&&": [
+                            "click"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "modelFloatStyle",
+            "displayName": "模型浮动效果",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "modelFloatEnabled",
+                    "displayName": "开启",
+                    "value": false,
+                    "type": "w-switch",
+                    "position": "header"
+                },
+                {
+                    "name": "modelFloatLabel",
+                    "displayName": "浮动配置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "moveLifeLabel",
+                    "displayName": "移动时间",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "moveLife",
+                    "displayName": "移动时间",
+                    "value": 1000,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 100,
+                        "max": 10000
+                    }
+                },
+                {
+                    "name": "minSpeedLabel",
+                    "displayName": "速度区间",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minSpeed",
+                    "displayName": "最小速度",
+                    "value": 5,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1,
+                        "max": 50
+                    }
+                },
+                {
+                    "name": "maxSpeedLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxSpeed",
+                    "displayName": "最大速度",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 1,
+                        "max": 50
+                    }
+                },
+                {
+                    "name": "minHeightLabel",
+                    "displayName": "高度区间",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "minHeight",
+                    "displayName": "最小高度",
+                    "value": 50,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 10,
+                        "max": 2000
+                    }
+                },
+                {
+                    "name": "maxHeightLabel",
+                    "displayName": "至",
+                    "type": "w-label",
+                    "className": "w10"
+                },
+                {
+                    "name": "maxHeight",
+                    "displayName": "最大高度",
+                    "value": 500,
+                    "type": "w-input-number",
+                    "className": "w30",
+                    "config": {
+                        "min": 10,
+                        "max": 2000
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "advSettings": {
+                            "headingField": "angleY"
+                        }
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

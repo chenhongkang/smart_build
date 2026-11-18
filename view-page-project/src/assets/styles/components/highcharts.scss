@@ -1,0 +1,19 @@
+/* --------------------------------------------
+1、去除highcharts logo水印
+---------------------------------------------*/
+.highcharts-credits {
+    display: none;
+}
+
+/* --------------------------------------------
+2、去除highcharts 背景色
+---------------------------------------------*/
+.hcharts {
+    .highcharts-root {
+        overflow: visible !important;
+
+        .highcharts-background {
+            fill: none;
+        }
+    }
+}

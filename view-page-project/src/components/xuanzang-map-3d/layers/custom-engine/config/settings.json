@@ -1,0 +1,70 @@
+{
+    "base": {
+        "moduleName": "CustomEngineLayerXZ3d",
+        "moduleText": "自定义引擎图层",
+        "version": "v0.0.1",
+        "developer": "egova"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "value": [
+                {
+                    "name": "name",
+                    "value": "自定义引擎图层",
+                    "type": "w-input",
+                    "displayName": "图层名称",
+                    "className": "w100"
+                }
+            ]
+        },
+        {
+            "name": "engine",
+            "displayName": "引擎接口",
+            "warp": "w-collapse",
+            "props": {
+                "defaultState": true
+            },
+            "value": [
+                {
+                    "name": "api",
+                    "value": "marker",
+                    "type": "w-input",
+                    "displayName": "接口名称",
+                    "className": "w100"
+                },
+                {
+                    "name": "parameters",
+                    "value": {
+                        "dataSettings": {
+                            "data": [],
+                            "idKey": "id",
+                            "lonKey": "x",
+                            "latKey": "y"
+                        },
+                        "styleMapping": {
+                            "default": {
+                                "pointStyle": {
+                                    "show": true,
+                                    "pixelSize": 12,
+                                    "color": "rgb(255,102,0)"
+                                }
+                            }
+                        },
+                        "advSettings": {
+                            "enabledPoint": true,
+                            "enabledBillboard": false,
+                            "enabledLabel": false
+                        }
+                    },
+                    "type": "w-editor",
+                    "displayName": "引擎参数",
+                    "className": "w100",
+                    "language": "json"
+                }
+            ]
+        }
+    ]
+}

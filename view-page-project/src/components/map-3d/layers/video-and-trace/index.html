@@ -1,0 +1,10 @@
+<div v-show="isShow" ref="xkPlayerContain3d" class='xk-trace-video' :style="panelStyle">
+    <TrackPlayer v-if="panelEnable" :layerName="layerName" :taskInfo="taskInfo" :traceOption="traceOption"
+        :layerStyle="layerStyle" :backendServer="backendServer" :showInfoPanel="showInfoPanel" :showDownloadBtn="showDownloadBtn" :emap="emap"
+        @finish="componentsFinish" :frustumParams="frustumParams" :videoTypeControl="videoTypeControl" :params="params"
+        @close="closePanel" @statusChange="statusChange">
+    </TrackPlayer>
+    <div v-show="loadingEnable" class="xk-trace-mask">
+        <img class="custom-img" :src="loadImage" alt="" />
+    </div>
+</div>

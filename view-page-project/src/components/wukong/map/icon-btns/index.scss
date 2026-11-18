@@ -1,0 +1,53 @@
+.wukong-icon-btns {
+    @include flex(column, flex-start, flex-start);
+
+
+
+    >.icon-btn {
+        display: flex;
+        color: rgba(255, 255, 255, 0.8);
+        margin: 0 10px 0 0;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+        &.active {
+            color: #3388FF;
+        }
+
+        >.iconfont {
+            font-size: 24px;
+
+            &.w12 {
+                font-size: 16px;
+            }
+
+            &.w16 {
+                font-size: 16px;
+            }
+
+            &.w20 {
+                font-size: 16px;
+            }
+
+            &.w24 {
+                font-size: 16px;
+            }
+
+            &.w32 {
+                font-size: 32px;
+            }
+
+            &.w48 {
+                font-size: 16px;
+            }
+        }
+
+
+    }
+
+    &.horizon {
+        @include flex(row, flex-start, flex-start);
+    }
+}

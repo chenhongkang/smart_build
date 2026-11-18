@@ -1,0 +1,31 @@
+<InfoWindow1Border :borderStyle="borderStyle" :titleBgStyle="titleBgStyle" :themeStyle="themeStyle">
+    <div class="info-window-1" ref="info" :style="exteriorStyle">
+        <span class=" info-window-1-close" :style="closeStyle" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <p class="info-window-1-title" ref="title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>
+        </p>
+        <div ref="content" class="info-window-1-content" :style="contentStyle">
+            <img class="image" :style="imageStyle" @click="viewPic" :src="imageData?.value || placeholderImg" alt="" />
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`"
+                    @click="handleClick(field)">
+                    <span :style="propertyStyle">{{field?.text}}</span>
+                    <span :style="valueStyle(field)">{{field?.value}}</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-1-btn-groups" :style="buttonGropuStyle">
+            <li class="button" :style="buttonStyle(btn)" v-for="(btn,index) in buttonData"
+                :key="`${btn?.name}-${index}`" @click="handleClick(btn)">
+                {{btn?.text}}
+            </li>
+        </ul>
+        <div class="footer-line" :style="footerLineStyle">
+            <div class="info-footer-point"></div>
+            <div class="info-footer-line"></div>
+        </div>
+    </div>
+</InfoWindow1Border>

@@ -1,0 +1,30 @@
+<div ref="popupBox" v-show="isShow" class="popup-box" :class="[!mask && !fullScreen && !drag ? positionType : '']"
+    :style="[{'z-index': zIndex},!mask ? style : maskStyle]" :data-module="popupPage">
+    <div v-if="mask" class="popup-mask" @click="hide"></div>
+    <transition :appear="true" :enter-active-class="`animate__animated ${animateIn}`"
+        :leave-active-class="`animate__animated ${animateOut}`">
+        <div class="popup" v-show="isShowPopup && isLoaded" :class="[mask && !fullScreen && !drag ? positionType : '']"
+            :style="mask ? style : {}">
+            <component v-if="renderComponent" v-bind="renderComponent.props" v-on="renderComponent.on"
+                @hook:mounted="onLoaded"></component>
+            <template v-else>
+                <div v-if="openDrag" :style="dragStyle" class="popup-header" @mousedown="onMousedown" @click="handleEffect" ref="dragDiv"></div>
+                <span v-if="closeBtnEnable" class="popup-close" :class="closeIcon" :style="closeStyle"
+                    @click="handleEffect($event, hide)" ref="closeBtnDiv"></span>
+                <div class="popup-body" ref="popupBody" :style="isMove ? {'pointer-events': 'none'} : {}">
+                    <slot>
+                        <template v-if="isComponent">
+                            <ContentView v-if="popupPage" :isShowPopup="isShowPopup"
+                                :pageId="popupPage" :popupId="info?.id" :para="para" @loaded="onLoaded" />
+                        </template>
+                        <template v-else-if="iframeUrl && isShowPopup">
+                            <img v-if="verifyPic" class="popup-pic" v-concat="iframeUrl" alt="加载错误" @load="onLoaded">
+                            <iframe v-else class="popup-iframe" :src="`${iframeUrl}&wkPopup=1`" title="popup" allow="*"
+                                @load="onLoaded"></iframe>
+                        </template>
+                    </slot>
+                </div>
+            </template>
+        </div>
+    </transition>
+</div>

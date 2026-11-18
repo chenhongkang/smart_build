@@ -1,0 +1,31 @@
+@charset 'UTF-8';
+@import "../../../assets/styles/common/hover-effect";
+
+.view-group-layers {
+    position: absolute;
+    pointer-events: none;
+
+    .view-group-rotation {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        transform-origin: center center;
+
+        &.hover-effect-enabled {
+            > .view-group-hover-layer {
+                @include hover-effect-layer;
+            }
+
+            &.hover-effect-border-gradient > .view-group-hover-layer {
+                @include hover-effect-gradient-border;
+            }
+
+            @media (hover: hover) and (pointer: fine) {
+                &:hover > .view-group-hover-layer {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

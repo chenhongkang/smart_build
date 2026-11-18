@@ -1,0 +1,65 @@
+<main class="map">
+    <canvas id="canvasMap"></canvas>
+    <!-- <div v-show="layerLoading" class="layer-loading-contain" :style="loadBgStyle">
+        <div v-if="loadImge" class="custom-load">
+            <img :src="loadImge" alt="" class="custom-img" :style="loadImgeStyle" />
+        </div>
+        <div v-else class="defalut-load">
+            <img :src="defalutLoadingImg" alt="" class="loading-img" />
+            <div class="loading-text">数据加载中，请稍后...</div>
+        </div>
+    </div> -->
+    <!-- <template v-if="maskShow">
+        <div class="map-mask" :style="maskStyle">
+            <img src="../../../assets/images/map/loading.gif" alt="" />
+        </div>
+    </template> -->
+
+    <template>
+        <template v-if="showLayers?.length && mapLoad">
+            <template v-for="(item, index) in showLayers">
+                <component
+                    v-if="item && item.enable"
+                    :ref="`layer${item.id}`"
+                    :pageLayerRequest="pageLayerRequest"
+                    :key="item.id"
+                    :data-name="item.customModuleName"
+                    :data-module="item.id"
+                    :is="item?.style?.base?.moduleName"
+                    :config="item.style"
+                    :infoWindowData="item.infoWindowData"
+                    :interaction="getEmitInteraction(item)"
+                    :onInteraction="getOnInteraction(item)"
+                    :data="item.data"
+                    :id="item.id"
+                    :sort="item.sort"
+                    :subLayers="item.subLayers"
+                    @layerStateChange="onLayerStateChange"
+                    @queryStateChage="onQueryStateChage"
+                    :loadLayerTree="loadLayerTree"
+                />
+            </template>
+        </template>
+        <!-- <template v-if="infoWindowLayers?.length">
+            <template v-for="(item, index) in infoWindowLayers">
+                <InfoWindowCreate2d v-if="item && item.layerIsEnable" :data-module="item.id" :key="item.id" :config="item" :interaction="getInfoEmitInteraction(item)" :emap="emap" />
+            </template>
+        </template> -->
+        <div class="layer-menu-wrapper com" :style="toolsStyle?.menu" v-if="menus?.length && layerMenu?.name">
+            <component
+                :is="layerMenu.name"
+                :subMenuTriggerMode="layerMenu.subMenuTriggerMode"
+                :passiveTriggerData="passiveTriggerData"
+                :menus="menus"
+                :mapLoad="mapLoad"
+                :interaction="menusEmitInteraction"
+            />
+        </div>
+        <!-- <div class="circle-tools-wrapper com" :key="`${id}-${layerTool?.name}`" :style="toolsStyle?.tool" v-if="layerTools?.length && layerTool?.name">
+            <component :is="layerTool.name" :tools="layerTools" :emap="emap" />
+        </div>
+        <div class="map-search-wrapper com" :key="`${id}-${searchTool?.name}`" :style="toolsStyle?.search" v-if="searchTool?.name">
+            <component :is="searchTool.name" />
+        </div> -->
+    </template>
+</main>

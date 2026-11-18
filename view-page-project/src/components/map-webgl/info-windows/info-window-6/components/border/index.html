@@ -1,0 +1,53 @@
+<article class="info-window-6-border">
+    <div class="svg-mask-bg"></div>
+    <svg class="svg-container" :style="svgStyle">
+        <defs>
+            <polygon id="info-window-6-path-1" :points="innerBorderPath"></polygon>
+            <filter x="-1.7%" y="-2.6%" width="103.3%" height="105.4%" filterUnits="objectBoundingBox"
+                id="info-window-6-filter-3">
+                <feGaussianBlur stdDeviation="4" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
+                <feOffset dx="0" dy="0" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+                <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"
+                    result="shadowInnerInner1"></feComposite>
+                <feColorMatrix :values="colorMatrix" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+            </filter>
+            <linearGradient x1="0%" y1="100%" x2="100%" y2="100%" id="info-window-6-linearGradient-4">
+                <stop :stop-color="themeColor" offset="0%"></stop>
+                <stop :stop-color="themeColor" stop-opacity="0" offset="100%"></stop>
+            </linearGradient>
+        </defs>
+        <g id="info-window-6-页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g id="info-window-6-画板" transform="translate(-207.999098, -167.972198)">
+                <g id="info-window-6-编组" transform="translate(209.000000, 168.972198)">
+                    <path :d="borderPath" id="info-window-6-外" stroke-opacity="0.703804496" :stroke="borderColor"
+                        opacity="0.502944946"></path>
+                    <g id="info-window-6-内" transform="translate(4.080280, 3.688325)">
+                        <mask id="info-window-6-mask-2" fill="white">
+                            <use xlink:href="#info-window-6-path-1"></use>
+                        </mask>
+                        <g id="info-window-6-底">
+                            <use fill-opacity="0.8" :fill="borderFillColor" fill-rule="evenodd"
+                                xlink:href="#info-window-6-path-1">
+                            </use>
+                            <use fill="black" fill-opacity="1" filter="url(#info-window-6-filter-3)"
+                                xlink:href="#info-window-6-path-1"></use>
+                            <use :stroke="borderStrokeColor" stroke-width="1" xlink:href="#info-window-6-path-1"></use>
+                        </g>
+                        <path :d="maskPath" id="info-window-6-纹理" :fill="maskFillColor" opacity="0.054990496"
+                            mask="url(#info-window-6-mask-2)"></path>
+                    </g>
+                    <path
+                        d="M16.2569589,161.932002 L19.7543419,165.429034 L14.5082674,165.429034 L11.0108845,161.932002 L16.2569589,161.932002 Z M23.6888978,162.80626 L26.311935,165.429034 L22.3773791,165.429034 L19.7543419,162.80626 L23.6888978,162.80626 Z M27.6234536,163.680518 L30.2464909,163.680518 L31.9951824,165.429034 L29.3721451,165.429034 L27.6234536,163.680518 Z"
+                        id="info-window-6-三角左" fill="url(#info-window-6-linearGradient-4)"
+                        :transform="leftRectTransform"></path>
+                    <path
+                        d="M252.960314,161.932002 L256.457697,165.429034 L251.211622,165.429034 L247.714239,161.932002 L252.960314,161.932002 Z M260.392253,162.80626 L263.01529,165.429034 L259.080734,165.429034 L256.457697,162.80626 L260.392253,162.80626 Z M264.326808,163.680518 L266.949846,163.680518 L268.698537,165.429034 L266.0755,165.429034 L264.326808,163.680518 Z"
+                        id="info-window-6-三角右" fill="url(#info-window-6-linearGradient-4)"
+                        :transform="rightRectTransform">
+                    </path>
+                </g>
+            </g>
+        </g>
+    </svg>
+    <slot></slot>
+</article>

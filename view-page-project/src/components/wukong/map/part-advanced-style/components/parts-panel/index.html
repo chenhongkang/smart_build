@@ -1,0 +1,267 @@
+<div class="parts-panel" :class="[themeStyle === 'deep'?'panel-deep':'panel-shallow']" :style="panel">
+    <p class="parts-panel-title" :style="title" :class="[themeStyle === 'deep'?'title-deep':'title-shallow']">
+        <span>部件列表</span>
+        <em class="iconfont icon-jichuguanbi" v-if="closeBtn?.show" @click="close" :style="{color:closeBtn.color}"></em>
+    </p>
+    <div class="parts-panel-content" :class="{'parts-panel-content-shallow':themeStyle === 'shallow'}" :style="bgLinear">
+        <div class="parts-panel-content-container" :class="{'parts-panel-container-shallow':themeStyle === 'shallow'}">
+            <div v-if="themeStyle === 'deep'" class="header-tool-contain">
+                <button v-if="!visibleParams.layerSelectBarEnable && resetButtonEnable" class="reset-btn"  @click="resetPartsPanel">
+                    重置
+                </button>
+                <div class="parts-search-contain" :class="{'width-100 ':!visibleParams.layerSelectBarEnable && !resetButtonEnable,'width-85':!visibleParams.layerSelectBarEnable && resetButtonEnable}">
+                    <div class="search-input-contain-deep" @mouseenter="searchFocus" @mouseleave="searchBlur">
+                        <a-input v-model:value="searchValue" class="custom-input" placeholder="搜索部件类型" :style="searchStyle" @pressEnter="search" />
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" class="custom-search-button" @click="search">
+                            <path
+                                d="M7.77273047,3.27274485 C5.28744909,3.27274485 3.27273047,5.28746151 3.27273047,7.77274046 C3.27273046,7.99867755 3.08957208,8.18183575 2.86363477,8.18183575 C2.63769745,8.18183575 2.45453906,7.99867755 2.45453906,7.77274046 C2.45453906,6.36226835 3.01484075,5.00956417 4.01219611,4.01220977 C5.00955148,3.01485538 6.36225698,2.45455424 7.77273047,2.45455424 C7.91888629,2.45455424 8.05393984,2.53252736 8.12701775,2.65910189 C8.20009566,2.78567642 8.20009566,2.94162267 8.12701775,3.0681972 C8.05393984,3.19477173 7.91888629,3.27274486 7.77273047,3.27274485 L7.77273047,3.27274485 Z M17.7455391,17.7451526 C17.5866506,17.9040537 17.3711439,17.9933244 17.1464326,17.9933244 C16.9217213,17.9933244 16.7062147,17.9040537 16.5473262,17.7451526 L14.1504609,15.3486588 C13.8195836,15.0177818 13.8195836,14.4813241 14.1504609,14.1504471 C14.4813383,13.8195701 15.0177965,13.8195701 15.3486738,14.1504471 L17.7451348,16.5468881 C17.904095,16.7057236 17.993442,16.9212037 17.9935179,17.145919 C17.9935936,17.3706344 17.9043921,17.5861748 17.7455391,17.7451174 L17.7455391,17.7451526 Z M7.77273047,15.5454458 C3.47996997,15.5454458 0,12.0654792 0,7.77272288 C0,3.47996657 3.47996997,0 7.77273047,0 C12.065491,0 15.5454609,3.47996657 15.5454609,7.77272288 C15.5454609,12.0654792 12.065491,15.5454458 7.77273047,15.5454458 L7.77273047,15.5454458 Z M7.77273047,1.63636364 C4.38371924,1.63636364 1.63638281,4.38369738 1.63638281,7.7727053 C1.63638281,11.1617132 4.38371924,13.909047 7.77273047,13.909047 C11.1617417,13.909047 13.9090781,11.1617132 13.9090781,7.7727053 C13.9090781,4.38369738 11.1617417,1.63636364 7.77273047,1.63636364 L7.77273047,1.63636364 Z"
+                                :fill="searchBarHighLightColor"
+                                fill-rule="nonzero"
+                            />
+                        </svg>
+                        <div v-show="searchResultEnable" class="search-result-panel">
+                            <div class="search-result-div" :style="searchResultStyle">
+                                <a-empty v-show="searchResult.length===0" description="未搜索到内容" :image="emptyPic" />
+                                <li v-for="item in searchResult" class="result-bar" :key="`parts-search-${item.code}`" :style="searchBarHightStyle" @click="searchResultClick(item)">
+                                    {{item.text}}
+                                </li>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div v-if="visibleParams.layerSelectBarEnable" class="type-select-contain" :style="layerSelectStyle">
+                    <div class="type-change-button border-radius-left" :style="[drawType==='point'?layerSelectHightStyle:'']" @click="changePointType('point')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="design-iconfont">
+                            <path
+                                d="M7.77999322,1 L8,1.00200994 C9.14259468,1.00575131 10.2613837,1.32891773 11.2299897,1.93500604 C11.2999966,1.95499608 11.3659835,1.98600662 11.4249834,2.02900845 C12.11417,2.49197936 12.6976135,3.09551455 13.1369921,3.79997276 C13.2443429,3.89208834 13.3146801,4.01998129 13.3349801,4.15997121 C13.7729877,4.97395684 14.0009884,5.88595109 14,6.81293104 C14.0002681,8.24826071 13.4559745,9.63024287 12.4769863,10.6798961 C12.4503996,10.7219366 12.4195741,10.7611416 12.384993,10.7968966 L8.58199524,14.6588572 C8.55502736,14.7231099 8.51402209,14.780513 8.46198549,14.8268583 C8.27593002,15.0062603 7.9978831,15.0509329 7.76499371,14.9388408 C7.65894268,14.8980955 7.56739753,14.8267447 7.50198955,14.7338541 L3.606014,10.782909 C3.56737745,10.7436738 3.53347772,10.700041 3.50501002,10.6529054 C2.54044159,9.60438228 2.00351189,8.2326515 2,6.80795404 C2.0668247,3.6789828 4.5181449,1.16775739 7.56141397,1.00681619 L7.77999322,1 Z M9.1008854,4.49896412 L6.90043085,4.49896412 C6.3481461,4.49896412 5.90043085,4.94667937 5.90043085,5.49896412 L5.90043085,7.69937847 C5.90043085,8.25166322 6.3481461,8.69937847 6.90043085,8.69937847 L9.1008854,8.69937847 C9.65317015,8.69937847 10.1008854,8.25166322 10.1008854,7.69937847 L10.1008854,5.49896412 C10.1008854,4.94667937 9.65317015,4.49896412 9.1008854,4.49896412 Z"
+                                :fill="[drawType==='point'?layerHighlightColor:layerDefaultColor]"
+                                fill-rule="nonzero"
+                                opacity="1"
+                            />
+                        </svg>
+                        <label class="ml-4">分布</label>
+                    </div>
+                    <div class="type-change-button border-radius-right" :style="[drawType==='heatmap'?layerSelectHightStyle:'']" @click="changePointType('heatmap')">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="design-iconfont">
+                            <g :fill="[drawType==='heatmap'?layerHighlightColor:layerDefaultColor]" fill-rule="nonzero" opacity="1">
+                                <path
+                                    d="M4.76875,6.50625 C4.76875,7.97941235 5.55467272,9.3406705 6.83046873,10.0772517 C8.10626474,10.8138329 9.67811026,10.8138329 10.9539063,10.0772517 C12.2297023,9.3406705 13.015625,7.97941235 13.015625,6.50625 C13.015625,5.03308765 12.2297023,3.6718295 10.9539063,2.93524832 C9.67811026,2.19866714 8.10626474,2.19866714 6.83046873,2.93524832 C5.55467272,3.6718295 4.76875,5.03308765 4.76875,6.50625 L4.76875,6.50625 Z"
+                                />
+                                <path
+                                    d="M3.3875,7.5828125 C1.98125,7.9359375 0.940625,9.2078125 0.937495012,10.721875 C0.934375,12.4828125 2.4,13.9578125 4.1609375,13.9687993 C5.5953125,13.9765625 6.8140625,13.0546875 7.25,11.7703125 C7.3578125,11.4515625 7.196875,11.103125 6.88125,10.984375 C5.559375,10.4875 4.5328125,9.384375 4.1421875,8.0140625 C4.0515625,7.6890625 3.7140625,7.5 3.3875,7.5828125 Z M1.9453125,3.1953125 C1.9453125,3.66422359 2.19547358,4.09751531 2.60156249,4.33197086 C3.00765141,4.56642641 3.50797359,4.56642641 3.91406251,4.33197086 C4.32015142,4.09751531 4.5703125,3.66422359 4.5703125,3.1953125 C4.5703125,2.47043877 3.98268623,1.8828125 3.2578125,1.8828125 C2.53293877,1.8828125 1.9453125,2.47043877 1.9453125,3.1953125 L1.9453125,3.1953125 Z M12.809375,10.5671875 C11.540625,10.55625 10.5109375,11.5875 10.5203125,12.85625 C10.53125,14.0921875 11.5328125,15.0953125 12.76875,15.1046875 C14.0375,15.115625 15.0671875,14.084375 15.0578125,12.815625 C15.046875,11.5796875 14.0453125,10.578125 12.809375,10.5671875 Z"
+                                />
+                            </g>
+                        </svg>
+                        <label class="ml-4">热力</label>
+                    </div>
+                </div>
+            </div>
+            <div v-if="themeStyle === 'shallow'" class="header-tool-contain h-40">
+                <div class="parts-search-contain parts-search-contain-shallow" :class="{'width-100 ':!visibleParams.layerSelectBarEnable}">
+                    <div class="search-type-drop" :style="searchStyle" @mouseenter="searchTypeEnableChange(true)" @mouseleave="searchTypeEnableChange(false)">
+                        <label class="drop-text">{{searchType.label}}</label>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" class="drop-icon">
+                            <path d="M0 3L12 3 6 9z" transform="translate(0 -3)" :fill="searchBarHighLightColor" fill-rule="evenodd" />
+                        </svg>
+                        <div v-show="searchTypeEnable" class="drop-list-panel">
+                            <div class="drop-list" :style="searchResultStyle" @click.stop>
+                                <li v-for="type in searchTypes" class="list-text" :style="searchBarHightStyle" @click="serchTypeClick(type)">{{type.label}}</li>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-input-contain-shallow" @mouseenter="searchFocus" @mouseleave="searchBlur">
+                        <a-input v-model:value="searchValue" class="custom-input" :placeholder="searchType.placeholder" :style="searchStyle" @pressEnter="search" />
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" class="custom-search-button" @click="search">
+                            <path
+                                d="M7.77273047,3.27274485 C5.28744909,3.27274485 3.27273047,5.28746151 3.27273047,7.77274046 C3.27273046,7.99867755 3.08957208,8.18183575 2.86363477,8.18183575 C2.63769745,8.18183575 2.45453906,7.99867755 2.45453906,7.77274046 C2.45453906,6.36226835 3.01484075,5.00956417 4.01219611,4.01220977 C5.00955148,3.01485538 6.36225698,2.45455424 7.77273047,2.45455424 C7.91888629,2.45455424 8.05393984,2.53252736 8.12701775,2.65910189 C8.20009566,2.78567642 8.20009566,2.94162267 8.12701775,3.0681972 C8.05393984,3.19477173 7.91888629,3.27274486 7.77273047,3.27274485 L7.77273047,3.27274485 Z M17.7455391,17.7451526 C17.5866506,17.9040537 17.3711439,17.9933244 17.1464326,17.9933244 C16.9217213,17.9933244 16.7062147,17.9040537 16.5473262,17.7451526 L14.1504609,15.3486588 C13.8195836,15.0177818 13.8195836,14.4813241 14.1504609,14.1504471 C14.4813383,13.8195701 15.0177965,13.8195701 15.3486738,14.1504471 L17.7451348,16.5468881 C17.904095,16.7057236 17.993442,16.9212037 17.9935179,17.145919 C17.9935936,17.3706344 17.9043921,17.5861748 17.7455391,17.7451174 L17.7455391,17.7451526 Z M7.77273047,15.5454458 C3.47996997,15.5454458 0,12.0654792 0,7.77272288 C0,3.47996657 3.47996997,0 7.77273047,0 C12.065491,0 15.5454609,3.47996657 15.5454609,7.77272288 C15.5454609,12.0654792 12.065491,15.5454458 7.77273047,15.5454458 L7.77273047,15.5454458 Z M7.77273047,1.63636364 C4.38371924,1.63636364 1.63638281,4.38369738 1.63638281,7.7727053 C1.63638281,11.1617132 4.38371924,13.909047 7.77273047,13.909047 C11.1617417,13.909047 13.9090781,11.1617132 13.9090781,7.7727053 C13.9090781,4.38369738 11.1617417,1.63636364 7.77273047,1.63636364 L7.77273047,1.63636364 Z"
+                                :fill="searchBarHighLightColor"
+                                fill-rule="nonzero"
+                            />
+                        </svg>
+                        <div v-show="searchResultEnable" class="search-result-panel">
+                            <div class="search-result-div" :style="searchResultStyle">
+                                <a-empty v-show="searchResult.length===0" description="未搜索到内容" :image="emptyPic" />
+                                <li v-for="item in searchResult" class="result-bar" :key="`parts-search-${item.code}`" :style="searchBarHightStyle" @click="searchResultClick(item)">
+                                    {{item.text}}
+                                </li>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div v-if="visibleParams.layerSelectBarEnable" class="type-select-contain type-select-contain-shallow" :style="layerSelectStyle">
+                    <div class="type-change-button border-radius-left-shallow" :style="[drawType==='cluster'?layerSelectHightStyle:'']" @click="changePointType('cluster')">
+                        <label class="ml-4">聚类</label>
+                    </div>
+                    <div class="type-change-button border-radius-right-shallow" :style="[drawType==='point'?layerSelectHightStyle:'']" :class="{disabled:selectSubList.length > subTypeNumberLimit && region.regionType < scatterPointRegionType - 1}"
+                    @click="changePointType('point')">
+                        <label class="ml-4">散点</label>
+                    </div>
+                </div>
+            </div>
+            <div class="region-select" :style="{height:regionStyle.size * 2.5 + 'px'}">
+                <template v-for="(regionItem, index) in regionSelectData">
+                    <em v-if="themeStyle === 'shallow'&&index>0" class="region-segme"></em>
+                    <div class="region-item" :key="`region-select-${regionItem.regionType}`" :style="{width:regionItem.show === false ? 0 : 100/regionShowAmount + '%'}">
+                        <PartsPanelSelect
+                            :ref="`regionSelect${regionItem.regionType}`"
+                            :dropdown="selectStyle"
+                            :disabled="regionItem.disabled"
+                            labelName="regionName"
+                            labelValue="regionCode"
+                            :show="regionItem.show"
+                            :placeholder="regionItem.placeholder"
+                            :selectOptions="regionItem.regionData"
+                            @select-change="(region)=>{selectChange(region,regionItem,index)}"
+                            @clear="regionClear(regionItem.regionType)"
+                            :limit-region-type="limitRegionType"
+                            :region-type="regionItem.regionType"
+                        ></PartsPanelSelect>
+                    </div>
+                </template>
+            </div>
+            <ul v-if="themeStyle === 'deep'" class="parts-panel-collapse">
+                <template v-for="(patrsItem,index) in partsData">
+                    <li
+                        class="patrs-collapse-item"
+                        :class="{'collapse-active':currentMainType == patrsItem.mainUniqueCode, 'collapse-open':currentCollapseCode == patrsItem.mainUniqueCode}"
+                        :key="`patrs-item-${patrsItem.mainUniqueCode || index}`"
+                    >
+                        <p class="collapse-header collapse-shadow" :style="mainTitle" @click="collapseChange(patrsItem)">
+                            <template v-if="showPartNum==false">
+                                <span>{{patrsItem.mainTypeName}}</span>
+                            </template>
+                            <template v-else>
+                                <span>{{patrsItem.mainTypeName}}（{{ patrsItem.nums }}）</span>
+                            </template>
+
+                            <span class="change-arrow" v-if="patrsItem.childrens.length > 0">
+                                <em class="iconfont icon-daohang-shouqi"></em>
+                            </span>
+                        </p>
+                        <div class="collapse-content">
+                            <!-- 深色多选 -->
+                            <div class="multi-check-box" v-show="itemCheckModel.single">
+                                <button class="multi-check-btn" @click.stop="toggleModel">
+                                    批量选择模式
+                                </button>
+                            </div>
+                            <div class="multi-check-box" v-show="!itemCheckModel.single">
+                                <button class="multi-check-btn" @click.stop="selectDeepAll($event, patrsItem)">
+                                    全选
+                                </button>
+                                <button class="multi-check-btn" @click.stop="clearDeepAll($event, patrsItem)">
+                                    清除
+                                </button>
+                                <button class="multi-check-btn" @click.stop="toggleModel()">
+                                    返回单选模式
+                                </button>
+                            </div>
+                            <ul class="collapse-radio-group">
+                                <template v-for="(item,index) in patrsItem.childrens">
+                                    <li :key="`patrs-item-childrens-${index}-${item.subUniqueCode || index}`" :style="subTitle">
+                                        <label v-if="itemCheckModel.single" :class="wrapClasses(item)" @click.prevent="select(item, patrsItem)" :style="{fontSize:subTitle.fontSize}">
+                                            <span :class="radioClasses(item)">
+                                                <span :class="innerClasses" :style="{borderColor:subTitle.color}"></span>
+                                                <input type="radio" :class="inputClasses" :checked="isChecked(item)" :name="item.subTypeName" />
+                                            </span>
+                                            <template v-if="showPartNum==false">
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}</span>
+                                            </template>
+                                            <template v-else>
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}（{{ item.nums }}）</span>
+                                            </template>
+                                        </label>
+                                        <label v-else :class="wrapClasses(item)" :style="{fontSize:subTitle.fontSize}" class="multi-select-content"
+                                            @click.prevent="selectDeepMulti($event, item, patrsItem)">
+                                            <div class="custom-check-box" :class="{'custom-check-box-bg':item.select}"
+                                                style="border-color: #FFFFFF; margin-right: 6px;">
+                                                <span class="box-select" v-show="item.select"></span>
+                                            </div>
+                                            <template v-if="showPartNum==false">
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}</span>
+                                            </template>
+                                            <template v-else>
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}（{{
+                                                    item.nums }}）</span>
+                                            </template>
+                                        </label>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+            <ul v-if="themeStyle === 'shallow'" class="parts-panel-collapse">
+                <template v-for="(patrsItem,index) in partsData">
+                    <li
+                        class="patrs-collapse-item"
+                        :class="{'collapse-active':currentMainType == patrsItem.mainUniqueCode, 'collapse-open':currentCollapseCode == patrsItem.mainUniqueCode}"
+                        :key="`patrs-item-${patrsItem.mainUniqueCode || index}`"
+                    >
+                        <div class="collapse-header collapse-header-shallow" :style="mainTitle" @click="collapseChange(patrsItem)">
+                            <div
+                                class="custom-check-box"
+                                :class="{'custom-check-box-bg':patrsItem.selectSize===patrsItem.childrens.length}"
+                                :style="{ borderColor:CheckBoxBorderColor }"
+                                @click.stop="selectAllChange(patrsItem)"
+                            >
+                                <span v-show="patrsItem.selectSize>0" :class="[patrsItem.selectSize===patrsItem.childrens.length?'box-select':'box-part-select']"> </span>
+                            </div>
+                            <template v-if="showPartNum==false">
+                                <span>{{patrsItem.mainTypeName}}</span>
+                            </template>
+                            <template v-else>
+                                <span>{{patrsItem.mainTypeName}}（{{ patrsItem.nums }}）</span>
+                            </template>
+                            <span class="change-arrow-shallow" v-if="patrsItem.childrens.length > 0">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" class="arrow-icon">
+                                    <path d="M0 3L12 3 6 9z" transform="translate(0 -3)" :fill="searchBarHighLightColor" fill-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="collapse-content collapse-content-shallow">
+                            <ul class="collapse-radio-group collapse-radio-group-shallow">
+                                <template v-for="(item,index) in patrsItem.childrens">
+                                    <li :key="`patrs-item-childrens-${index}-${item.subUniqueCode || index}`" class="li-shallow" :style="subTitle">
+                                        <label :class="wrapClasses(item)" :style="{fontSize:subTitle.fontSize}" @click.prevent="selectMuilt(item, patrsItem)">
+                                            <div class="custom-check-box" :class="{'custom-check-box-bg':item.select}" :style="{ borderColor:CheckBoxBorderColor }">
+                                                <span v-show="item.select" class="box-select"></span>
+                                            </div>
+                                            <template v-if="showPartNum==false">
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}</span>
+                                            </template>
+                                            <template v-else>
+                                                <span class="check-text" v-show-tootip="`${item.subTypeName}(${item.nums})`">{{item.subTypeName}}（{{ item.nums }}）</span>
+                                            </template>
+                                        </label>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </div>
+    <footer>
+        <template v-if="visibleParams.selectedPromptBtn" v-for="(cvItem,index) in currentValues">
+            <div class="current-values-item" :key="cvItem?.subUniqueCode || `currentValues-${index}`">
+                <template v-if="showPartNum==false">
+                    <span>{{cvItem.subTypeName}}</span>
+                </template>
+                <template v-else>
+                    <span>{{cvItem.subTypeName}}（{{ cvItem.nums }}）</span>
+                </template>
+                <span class="close" @click="cancelSelect(cvItem)">
+                    <em class="icon base base-cuocha_kuai"></em>
+                </span>
+            </div>
+        </template>
+    </footer>
+    <div v-if="themeStyle === 'shallow'" class="shallow-options">
+        <a-button class="query-button" :class="{'w-160':!showPanel}" @click="shallowQuery" :style="bottomBtns?.solid">{{buttonText[0]}}</a-button>
+        <button class="clear-button" :class="{'w-160':!showPanel}" @click="shallowClear" :style="bottomBtns?.hollow">{{buttonText[1]}}</button>
+        <button class="clear-button" @click="popupShow" v-if="showPanel" :style="bottomBtns?.hollow">{{buttonText[2]}}</button>
+    </div>
+</div>

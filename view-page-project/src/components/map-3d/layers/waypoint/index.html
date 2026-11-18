@@ -1,0 +1,15 @@
+<div class="waypoint-layer">
+    <DrawTool
+        v-if="isShow"
+        :id="id"
+        :emap="emap"
+        :toolBottom="toolBottom"
+        :toolRight="toolRight"
+        :range="searchRadius"
+        :serverUrl="serverUrl"
+        :pathOpt="pathOpt"
+        :pointOpt="pointOpt"
+        @dockSelect="dockSelect"
+        @executeTask="executeTask"
+    ></DrawTool>
+</div>

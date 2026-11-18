@@ -1,0 +1,64 @@
+<InfoWindow1Border :borderStyle="borderStyle" :titleBgSize="titleBgSize" :themeStyle="themeStyle">
+    <div class="info-window-3" ref="info" :style="exteriorStyle">
+        <span class=" info-window-3-close" :style="closeStyle" @click="close">
+            <em class=" icon base base-cuocha_kuai"></em>
+        </span>
+        <p class="info-window-3-title" ref="title" :style="titleStyle">
+            <span>{{titleData?.text}}</span>
+            <span>{{titleData?.value}}</span>
+            <!-- 连接线 -->
+            <svg width="118px" height="67px" class="footer-line" viewBox="0 0 118 67" version="1.1">
+                <defs>
+                    <linearGradient x1="80.7184592%" y1="0%" x2="24.924218%" y2="87.4201576%"
+                        id="linearGradient-1-line">
+                        <stop :stop-color="footerColor" stop-opacity="0.85" offset="0%"></stop>
+                        <stop :stop-color="footerColor" stop-opacity="0.479246727" offset="56.4110008%"></stop>
+                        <stop :stop-color="footerColor" stop-opacity="0" offset="100%"></stop>
+                    </linearGradient>
+                </defs>
+                <g id="test" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <g id="项目组件" transform="translate(-9.000000, -52.000000)">
+                        <g id="出来的光" transform="translate(9.840000, 52.423115)">
+                            <rect id="矩形备份-2" stroke-opacity="0.15" :stroke="footerColor" fill-opacity="0"
+                                :fill="footerColor"
+                                transform="translate(102.670082, 14.998598) rotate(45.000000) translate(-102.670082, -14.998598) "
+                                x="93.1714838" y="5.5" width="18.997197" height="18.997197"></rect>
+                            <rect id="矩形备份-3" stroke-opacity="0.45" :stroke="footerColor" fill-opacity="0"
+                                :fill="footerColor"
+                                transform="translate(102.670082, 14.998598) rotate(45.000000) translate(-102.670082, -14.998598) "
+                                x="98.1714838" y="10.5" width="8.997197" height="8.997197"></rect>
+                            <rect id="矩形备份-4" fill-opacity="0.85" :fill="footerColor"
+                                transform="translate(102.670082, 14.998598) rotate(45.000000) translate(-102.670082, -14.998598) "
+                                x="100.671484" y="13" width="3.997197" height="3.997197"></rect>
+                            <rect id="矩形备份-5" fill-opacity="0.85" :fill="footerColor" x="42.671484" y="14" width="60"
+                                height="2"></rect>
+                            <polygon id="矩形备份-6" fill="url(#linearGradient-1-line)"
+                                points="-5.18162575e-16 51.5777478 42.671484 13.9992992 42.671484 15.9992992 17.0007398 65.5768846">
+                            </polygon>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </p>
+        <div ref="content" class="info-window-3-content" :style="contentStyle">
+            <img class="image" @click="viewPic" :style="imageStyle" :src="imageData?.value || placeholderImg"
+                alt="" />
+            <ul ref="field" class="field-list" :style="fieldStyle">
+                <li class="field" v-for="(field,index) in fieldData" :key="`${field.name}-${index}`"
+                    @click="onClick(field)">
+                    <span v-show-tootip :style="propertyStyle">{{field?.text}}</span>
+                    <span :style="valueStyle(field)">{{field?.value}}</span>
+                </li>
+            </ul>
+        </div>
+        <ul class="info-window-3-btn-groups" :style="buttonGropuStyle">
+            <li class="button" :style="`color:${iconColor[index]?.color}`" v-for="(btn,index) in buttonData"
+                :key="`${btn?.name}-${index}`" @click="onClick(btn)">
+                <span class="btn-warpper" :style="buttonStyle(btn)">
+                    <em :style="`color:${iconColor[index]?.color}`" :class="iconColor[index]?.icon"></em>
+                    <span :style="`color:${iconColor[index]?.color}`">{{btn?.text}}</span>
+                </span>
+            </li>
+        </ul>
+    </div>
+</InfoWindow1Border>

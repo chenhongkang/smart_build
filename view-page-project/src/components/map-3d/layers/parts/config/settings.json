@@ -1,0 +1,223 @@
+{
+    "base": {
+        "moduleName": "Parts3d",
+        "version": "v0.0.1",
+        "developer": "程卓",
+        "moduleText": "三维部件图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "部件",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "layerTreeStyle",
+            "displayName": "图层树样式",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "props": {
+                "defaultState": true
+            },
+            "value": [
+                {
+                    "name": "positionOrSizeLabel",
+                    "displayName": "位置/尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "panelPositionLabel",
+                    "displayName": "面板位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "offsetX",
+                    "displayName": "",
+                    "value": 100,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "offsetY",
+                    "displayName": "",
+                    "value": 200,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "panelSizeLabel",
+                    "displayName": "尺寸大小",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 480,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": 100,
+                        "max": 1000,
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "",
+                    "value": 800,
+                    "type": "w-input-number",
+                    "className": "w32",
+                    "config": {
+                        "min": 100,
+                        "max": 1000,
+                        "suffix": "H"
+                    }
+                },
+                {
+                    "name": "lineLabel",
+                    "displayName": "",
+                    "className": "w100",
+                    "value": "",
+                    "type": "w-line"
+                },
+                {
+                    "name": "partTreeStyleLabel",
+                    "displayName": "部件树样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w100 note"
+                },
+                {
+                    "name": "symbolPic",
+                    "displayName": "symbolPic",
+                    "value": "part-list-1.png",
+                    "type": "w-custom-radio",
+                    "options": [
+                        {
+                            "name": "partList1",
+                            "text": "样式一",
+                            "value": "part-list-1.png",
+                            "imgUrl": "@/assets/images/map/part/part-list-1.png"
+                        }
+                    ],
+                    "config": {
+                        "imgStyle": {
+                            "width": 132,
+                            "height": 148
+                        }
+                    }
+                },
+                {
+                    "name": "partAdvancedStyle",
+                    "displayName": "高级样式配置",
+                    "type": "w-part-advanced-style",
+                    "config": {
+                        "component": null,
+                        "componentName": "",
+                        "style": null
+                    },
+                    "value": {
+                        "WPartInfoWindowConfig": {
+                            "style": {
+                                "exteriorConf": {
+                                    "enable": true,
+                                    "style": {
+                                        "width": "380px",
+                                        "height": "220px",
+                                        "color": "#00FFFF",
+                                        "backgroundColor": "#122236"
+                                    }
+                                },
+                                "titleConf": {
+                                    "fontStyle": {
+                                        "fontFamily": "优设标题黑",
+                                        "fontWeight": "normal",
+                                        "color": "#fff",
+                                        "fontSize": "22px"
+                                    }
+                                },
+                                "contentConf": {
+                                    "propertyStyle": {
+                                        "color": "#3AC4FF",
+                                        "fontSize": "14px"
+                                    },
+                                    "valueStyle": {
+                                        "color": "#fff",
+                                        "fontSize": "14px",
+                                        "rowLimit": true,
+                                        "rowCount": 2
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "mediaRootURL": "",
+                        "projectRegionType": "",
+                        "projectRegionCode": "",
+                        "regionPlaceHolder": {
+                            "1": "",
+                            "2": "",
+                            "3": "",
+                            "4": ""
+                        },
+                        "showLayerSwitchBtn": false,
+                        "heatMapOptions": {
+                            "gradient": {
+                                "0.2": "rgba(74,144,226, 0.2)",
+                                "0.4": "rgba(126,211,33, 0.2)",
+                                "0.6": "rgba(248,231,28, 0.2)",
+                                "0.8": "rgba(245,166,35, 0.2)",
+                                "1.0": "rgba(208,2,27, 0.2)"
+                            },
+                            "radius": 40
+                        },
+                        "heatMapCommonOptions": {
+                            "zoom": true,
+                            "showLegend": true,
+                            "legendX": 50,
+                            "legendY": 950,
+                            "heatType": 1
+                        },
+                        "disableDepthTestDistance": "0",
+                        "mainTypeOrder":[]
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

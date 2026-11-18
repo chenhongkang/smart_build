@@ -1,0 +1,93 @@
+<div class="cockpit" :style="{'background-size': isShow ? '100% 100%' : '200% 200%'}">
+    <!-- 上部 -->
+    <header class="header" :style="{opacity: isShow ? 1: 0}">
+        <div v-if="isWayPoint" class="box">
+            <div class="title">{{headerData.disText}}</div>
+            <div class="val">{{headerData.dstDistance?.toFixed(1)}}</div>
+            <div class="unit">米</div>
+        </div>
+        <div class="box">
+            <div class="title">{{headerData.timeText}}</div>
+            <div><span class="val">{{headerData.remainMinutes}}</span>分<span class="val">{{headerData.remainSecond}}</span>秒</div>
+        </div>
+    </header>
+    <!-- 左侧 -->
+    <aside class="left side" :class="{ active: sideBarShow }">
+        <TickLeft :arrowDirection="'left'" :title="'离起飞点距离'" :tickVal="50" :curVal="homeDistance?.toFixed(1)" :unitType="'M'"></TickLeft>
+    </aside>
+    <!-- 右侧 -->
+    <aside class="right side" :class="{ active: sideBarShow }">
+        <TickMarks :arrowDirection="'right'" :title="'相对地面高度'" :tickVal="10" :curVal="elevation?.toFixed(1)"></TickMarks>
+    </aside>
+    <!-- 底部 -->
+    <footer class="footer" :class="{ active: sideBarShow }">
+        <!-- 底部左侧进度条 -->
+        <PercentageBar :titleText="'飞行时长'" :cur="curTime ? Number(curTime?.toFixed(1)) : undefined" :total="totalTime ? Number(totalTime?.toFixed(1)) : undefined" :iconName="'min.png'"></PercentageBar>
+        <!-- 底部中间面板 -->
+        <div class="dashboard">
+            <!-- 指南针表盘 -->
+            <div class="compass-box">
+                <div class="inner-pan" :style="`transform: rotate(${attitudeHead}deg)`"></div>
+                <div class="needle"></div>
+            </div>
+            <!-- 状态显示 -->
+            <div class="state-box">
+                {{pilotStateDesc}}
+            </div>
+            <!-- 按钮区域 -->
+            <div class="btn-box" @click="btnClick">
+                <div :class="['btn', {active: activeBtn === 'RTH'}]" data-type="RTH">一键返航</div>
+                <div v-if="showManual" :class="['btn', {active: activeBtn === 'Manual' && missionState === 'stop', btnDisabled: missionState === 'ongoing'} ]" data-type="Manual">手动任务</div>
+            </div>
+            <!-- 速度表盘 -->
+            <div class="speed-box left">
+                <div class="needle" :style="`transform: rotate(${verticalRotate}deg) translate(-50%, -50%)`"></div>
+                <div class="desc">
+                    <div>{{panData.verticalRotate}}</div>
+                    <div>{{panData.verticalText}}</div>
+                </div>
+            </div>
+            <div class="speed-box right">
+                <div class="needle" :style="`transform: rotate(${horizontalRotate}deg) translate(-50%, -50%)`"></div>
+                <div class="desc">
+                    <div>{{panData.horizontalRotate}}</div>
+                    <div>{{panData.horizontalText}}</div>
+                </div>
+            </div>
+            <!-- 右侧云台表盘 -->
+            <div class="gimbal-box">
+                <div class="needle" :style="`transform: rotate(${gimbalPitch}deg) translate(-50%, -50%)`"></div>
+            </div>
+            <!-- 左侧横滚角 -->
+            <div class="roll-box">
+                <div class="needle" :style="`transform: rotate(${gimbalRoll}deg) translate(-50%, -50%)`"></div>
+            </div>
+        </div>
+        <!-- 底部右侧进度条 -->
+        <PercentageBar :titleText="'飞行里程'" :cur="curDis ? Number(curDis?.toFixed(1)) : undefined" :total="totlDis ? Number(totlDis?.toFixed(1)) : undefined" :iconName="'km.png'"></PercentageBar>
+    </footer>
+    <!-- 游离部分 -->
+    <div class="status-bar" :style="{opacity: isShow ? 1: 0}">
+        <div class="st-box">
+            <img class="st-img" :src="getIconUrl('satellite')" alt="" />
+            <span class="st-text w40">{{stBarData.gpsNum}}</span>
+        </div>
+        <div class="st-box">
+            <img class="st-img" :src="getIconUrl('linkWorkMode')" alt="" />
+            <span class="st-text w40">{{stBarData.linkWorkMode}}</span>
+        </div>
+        <div class="st-box">
+            <img class="st-img" :src="getIconUrl('rate')" alt="" />
+            <span class="st-text rate">{{stBarData.rate}}</span>
+        </div>
+        <div class="st-box">
+            <img class="st-img" :src="getLinkQualityIconUrl(stBarData.linkQuality)" alt="" />
+            <span class="st-text fixed-width">{{linkQualityDesc}}</span>
+        </div>
+        <div class="st-box">
+            <span class="btPercent" :style="{width: `${(24 * stBarData.capacityPercent) / 100}px`}"></span>
+            <img class="st-img battery" :src="getIconUrl('capacityPercent')" alt="" />
+            <span class="st-text fixed-width">{{stBarData.capacityPercent}}%</span>
+        </div>
+    </div>
+</div>

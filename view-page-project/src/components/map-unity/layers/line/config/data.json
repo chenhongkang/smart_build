@@ -1,0 +1,47 @@
+{
+    "data": {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "id": "1",
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [
+                        [
+                            [114.1614281, 30.66354082],
+                            [114.4941293, 30.53248893]
+                        ]
+                    ]
+                },
+                "geometry_name": "the_geom",
+                "properties": {
+                    "id": "1"
+                }
+            },
+            {
+                "type": "Feature",
+                "id": "2",
+                "geometry": {
+                    "type": "MultiLineString",
+                    "coordinates": [
+                        [
+                            [114.1664281, 30.66854082],
+                            [114.4991293, 30.53748893]
+                        ]
+                    ]
+                },
+                "geometry_name": "the_geom",
+                "properties": {
+                    "id": "2"
+                }
+            }
+        ],
+        "crs": {
+            "type": "name",
+            "properties": {
+                "name": "urn:ogc:def:crs:EPSG::4326"
+            }
+        }
+    }
+}

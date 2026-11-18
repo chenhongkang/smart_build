@@ -1,0 +1,19 @@
+<article class="layer-menu-multiple-selection">
+    <div class="container">
+        <slot name="bgImg"></slot>
+        <section class="checkbox">
+            <div class="check-all">
+                <a-checkbox :indeterminate="indeterminate" :checked="checkAll" @change="onCheckAllChange">
+                    全选
+                </a-checkbox>
+            </div>
+            <a-checkbox-group v-model="checkedList" :options="plainOptions" @change="onChange">
+                <template slot="label" slot-scope="{ name }">
+                    <a-tooltip v-show-tootip :title="name" placement="right" :destroyTooltipOnHide="true">
+                        {{ name }}
+                    </a-tooltip>
+                </template>
+            </a-checkbox-group>
+        </section>
+    </div>
+</article>

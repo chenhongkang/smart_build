@@ -1,0 +1,197 @@
+{
+    "base": {
+        "moduleName": "ZoomOperationXZ2d",
+        "version": "v0.0.1",
+        "developer": "gzk",
+        "moduleText": "地图缩放"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "地图缩放",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "地图缩放",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "配色",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [              
+                {
+                    "name": "relativePosLabel",
+                    "displayName": "相对位置",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "relativePos",
+                    "displayName": "relativePos",
+                    "value": "rightTop",
+                    "type": "w-select",
+                    "className": "w70",
+                    "options": [
+                        {
+                            "name": "左上角",
+                            "value": "leftTop"
+                        },
+                        {
+                            "name": "右上角",
+                            "value": "rightTop"
+                        },
+                        {
+                            "name": "左下角",
+                            "value": "leftBottom"
+                        },
+                        {
+                            "name": "右下角",
+                            "value": "rightBottom"
+                        }
+                    ]
+                },
+                {
+                    "name": "positionLabel",
+                    "displayName": "坐标",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w20 mtop20"
+                },
+                {
+                    "name": "xoffset",
+                    "displayName": "",
+                    "value": 20,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 1000,
+                        "suffix": "X"
+                    }
+                },
+                {
+                    "name": "yoffset",
+                    "displayName": "",
+                    "value": 60,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 1000,
+                        "suffix": "Y"
+                    }
+                },
+                {
+                    "name": "sizeLabel",
+                    "displayName": "尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w20 mtop20"
+                },
+                {
+                    "name": "width",
+                    "displayName": "",
+                    "value": 32,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 1000,
+                        "suffix": "W"
+                    }
+                },
+                {
+                    "name": "height",
+                    "displayName": "",
+                    "value": 72,
+                    "type": "w-input-number",
+                    "className": "w40 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 1000,
+                        "suffix": "H"
+                    }
+                },              
+                {
+                    "name": "backgroundColorLabel",
+                    "displayName": "背景颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "backgroundColor",
+                    "displayName": "backgroundColor",
+                    "value": "#FFFFFFFF",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "iconSizeLabel",
+                    "displayName": "图标尺寸",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30 mtop20"
+                },
+                {
+                    "name": "iconSize",
+                    "displayName": "",
+                    "value": 12,
+                    "type": "w-input-number",
+                    "className": "w70 mtop20",
+                    "config": {
+                        "min": 10,
+                        "max": 40,
+                        "step": 1
+                    }
+                },
+                {
+                    "name": "iconColorLabel",
+                    "displayName": "图标颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "iconColor",
+                    "displayName": "iconColor",
+                    "value": "#0CC2F9",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "other",
+            "displayName": "高级配置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "config",
+                    "displayName": "其他参数",
+                    "language": "json",
+                    "value": {},
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

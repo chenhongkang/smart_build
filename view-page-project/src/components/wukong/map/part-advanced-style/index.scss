@@ -1,0 +1,17 @@
+.wukong-part-advanced-style {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #2C2F38;
+
+    .style-show {
+        &:hover {
+            cursor: pointer;
+        }
+
+        p {
+            @include font(14px);
+        }
+    }
+}

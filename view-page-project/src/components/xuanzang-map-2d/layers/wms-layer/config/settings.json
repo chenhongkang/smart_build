@@ -1,0 +1,241 @@
+{
+    "base": {
+        "moduleName": "WMSLayerXZ2d",
+        "version": "v0.0.1",
+        "developer": "qyf",
+        "moduleText": "二维WMS图层"
+    },
+    "configuration": [
+        {
+            "name": "code",
+            "displayName": "图层编码",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "编码",
+                    "value": "WMSLayerXZ2d",
+                    "type": "w-input",
+                    "copyEnable": true,
+                    "config": {
+                        "readonly": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "动态瓦片图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "common",
+            "displayName": "通用设置",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "layerUsageLabel",
+                    "displayName": "图层用途",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "layerUsageID",
+                    "displayName": "",
+                    "value": "",
+                    "className": "w70",
+                    "type": "w-select",
+                    "$interface": "getLayerUsage",
+                    "options": []
+                },
+                {
+                    "name": "filterStringLabel",
+                    "displayName": "筛选条件",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "filterString",
+                    "displayName": "filterString",
+                    "value": "1=1",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "awakenLabel",
+                    "displayName": "被动唤醒",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "awaken",
+                    "displayName": "awaken",
+                    "value": "open",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "open"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "close"
+                        }
+                    ]
+                },
+                {
+                    "name": "styleNameLabel",
+                    "displayName": "样式名称",
+                    "className": "w30",
+                    "value": "",
+                    "type": "w-label"
+                },
+                {
+                    "name": "styleName",
+                    "displayName": "styleName",
+                    "value": "",
+                    "type": "w-input",
+                    "className": "w70"
+                },
+                {
+                    "name": "tipLabel",
+                    "displayName": "",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "styleNameTip",
+                    "displayName": "谨慎设置，设置前需确认地图服务中是否有该样式",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w70 note mtopf10 tip"
+                },
+                {
+                    "name": "outlineColorLabel",
+                    "displayName": "边框颜色",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineColor",
+                    "displayName": "边框颜色",
+                    "value": "rgba(0,255,255,1)",
+                    "type": "w-color-picker",
+                    "className": "w70",
+                    "props": {
+                        "isShowInput": true
+                    }
+                },
+                {
+                    "name": "outlineWidthLabel",
+                    "displayName": "边框宽度",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "outlineWidth",
+                    "displayName": "边框宽度",
+                    "value": 3,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": 0,
+                        "max": 100
+                    }
+                },
+                {
+                    "name": "focusZoomEnableLabel",
+                    "displayName": "缩放聚焦",
+                    "value": "",
+                    "type": "w-label",
+                    "className": "w30"
+                },
+                {
+                    "name": "focusZoomEnable",
+                    "displayName": "awaken",
+                    "value": "zoom",
+                    "type": "w-slider-buttons",
+                    "className": "w70",
+                    "needRelation": true,
+                    "options": [
+                        {
+                            "name": "开启",
+                            "value": "zoom"
+                        },
+                        {
+                            "name": "关闭",
+                            "value": "closeZoom"
+                        }
+                    ]
+                },
+                {
+                    "name": "focusZoomLevelLabel",
+                    "displayName": "缩放等级",
+                    "type": "w-label",
+                    "className": "w30",
+                    "relation": {
+                        "$&&": [
+                            "zoom"
+                        ]
+                    }
+                },
+                {
+                    "name": "focusZoomLevel",
+                    "displayName": "",
+                    "value": -1,
+                    "type": "w-input-number",
+                    "className": "w70",
+                    "config": {
+                        "min": -1,
+                        "max": 24
+                    },
+                    "relation": {
+                        "$&&": [
+                            "zoom"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "mapCursorDefault": true,
+                        "pointRadius": 20
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

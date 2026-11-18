@@ -1,0 +1,366 @@
+﻿.wukong-map-zoom-control {
+    position: absolute;
+    z-index: 20;
+    box-sizing: border-box;
+    user-select: none;
+    pointer-events: auto;
+    width: var(--zoom-control-base-width);
+    height: var(--zoom-control-base-height);
+    overflow: visible;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    color: #ffffff;
+
+    * {
+        box-sizing: border-box;
+    }
+
+    button {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .zoom-control-content {
+        display: flex;
+        align-items: center;
+        width: var(--zoom-control-base-width);
+        height: var(--zoom-control-base-height);
+        transform: scale(var(--zoom-control-scale));
+        transform-origin: top left;
+    }
+
+    &.is-button .zoom-control-content {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    &.is-slider .zoom-control-content {
+        flex-direction: column;
+    }
+
+    .map-orientation-tools {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 5px;
+    }
+
+    .map-compass-btn {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        background: url("./assets/ellipse.png") center / 56px 56px no-repeat;
+    }
+    .map-compass-btn::before {
+        position: absolute;
+        top: 15px;
+        left: 14px;
+        width: 28px;
+        height: 28px;
+        border: 1px solid #77abe04d;
+        border-radius: 50%;
+        box-shadow: inset 0 0 6px linear-gradient(0deg, #2fd1ff1a 0%, #02286a00 100%)/* rgba(44, 178, 255, 0.24) */;
+        width: 28px;
+        height: 28px;
+        content: "";
+        pointer-events: none;
+    }
+
+    .map-crosshair-btn {
+        position: relative;
+        width: 32px;
+        height: 32px;
+        margin-top: 8px;
+        padding: 0;
+        background: url("./assets/tool-button-bg.png") center / 32px 32px no-repeat;
+    }
+
+    .map-compass-btn::after,
+    .map-crosshair-btn::after,
+    .zoom-btn::after {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        opacity: 0;
+        transition: opacity 0.16s ease;
+        content: "";
+    }
+
+    .zoom-btn::after,
+    .map-crosshair-btn::after {
+        border-radius: 2px;
+    }
+
+    .map-compass-btn:hover::after,
+    .map-crosshair-btn:hover::after,
+    .zoom-btn:hover::after {
+        opacity: 1;
+    }
+
+    .compass-pointer,
+    .compass-reset,
+    .compass-arrow,
+    .compass-turn {
+        position: absolute;
+        display: block;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .compass-pointer {
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        transform-origin: center;
+        transition: transform 0.18s ease;
+    }
+
+    .compass-reset {
+        top: 3px;
+        left: 10px;
+        width: 8px;
+        height: 22px;
+        background-image: url("./assets/resetRotate.png");
+        background-size: 8px 22px;
+        pointer-events: none;
+    }
+
+    .compass-arrow {
+        left: 22px;
+        z-index: 1;
+        width: 12px;
+        height: 12px;
+        background-size: 12px 12px;
+        pointer-events: none;
+    }
+
+    .compass-arrow-up {
+        top: 2px;
+        background-image: url("./assets/arrow-up.png");
+    }
+
+    .compass-arrow-down {
+        bottom: 2px;
+        background-image: url("./assets/arrow-down.png");
+    }
+
+    .compass-turn {
+        top: 12px;
+        z-index: 3;
+        height: 32px;
+        padding: 0;
+    }
+    /* .compass-turn:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        filter: grayscale(1) brightness(0.45);
+    } */
+
+    .compass-turn-left {
+        left: 0;
+        width: 18px;
+        background-image: url("./assets/turnClockwise.png");
+        background-size: 6px 24px;
+    }
+
+    .compass-turn-right {
+        right: 0;
+        width: 18px;
+        background-image: url("./assets/turnAntiClockwise.png");
+        background-size: 7px 24px;
+    }
+
+    .crosshair-icon {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 20px;
+        height: 20px;
+        background: url("./assets/center.png") center / 20px 20px no-repeat;
+    }
+
+    .zoom-slider-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 32px;
+        min-height: 200px;
+        padding: 0 2px 6px;
+        background: url("./assets/scale-bg.png") center top / 32px 200px no-repeat;
+    }
+    .zoom-btn,
+    .zoom-level {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 2px;
+        // background: #8cd5ff80;
+
+    }
+
+    .zoom-slider-panel .zoom-level {
+        background: transparent;
+    }
+
+    .zoom-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+    }
+
+    .zoom-btn-in {
+        background: #8cd5ff80;
+    }
+
+    .zoom-btn-out {
+        background: #8cd5ff33;
+    }
+
+    .slider-btn {
+        flex: 0 0 20px;
+    }
+
+    .zoom-slider-panel .slider-btn {
+        width: 20px;
+        height: 20px;
+    }
+
+    .zoom-icon {
+        display: block;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .zoom-icon-plus {
+        width: 16px;
+        height: 16px;
+        background-image: url("./assets/plus.png");
+        background-size: 16px 16px;
+    }
+
+    .zoom-icon-minus {
+        width: 16px;
+        height: 16px;
+        background-image: url("./assets/plus-small.png");
+        background-size: 16px 16px;
+    }
+
+    .zoom-level {
+        height: 22px;
+        margin-bottom: 0;
+        color: #ffffff;
+        font-size: 12px;
+        line-height: 22px;
+        text-align: center;
+        white-space: nowrap;
+        background-size: 32px 22px;
+        text-shadow: 0 1px 2px rgba(0, 22, 45, 0.65);
+    }
+
+    .zoom-slider {
+        position: relative;
+        width: 32px;
+        height: 122px;
+        margin: 5px 0 7px;
+        cursor: pointer;
+    }
+
+    .zoom-slider-track,
+    .zoom-slider-fill {
+        position: absolute;
+        left: 15px;
+        bottom: 0;
+        width: 2px;
+        border-radius: 2px;
+    }
+
+    .zoom-slider-track {
+        top: 0;
+        background: rgba(130, 221, 255, 0.72);
+        box-shadow: 0 0 8px rgba(56, 199, 255, 0.92);
+    }
+
+    .zoom-slider-fill {
+        background: #31c8ff;
+        box-shadow: 0 0 9px rgba(49, 200, 255, 0.9);
+    }
+
+    .zoom-slider-thumb {
+        position: absolute;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        margin-left: -7px;
+        margin-bottom: -7px;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        background: #19b6ff;
+        box-shadow: 0 0 7px rgba(25, 182, 255, 0.9);
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    .zoom-scale {
+        position: relative;
+        width: 72px;
+        height: 30px;
+        margin-top: 4px;
+        border: 1px solid rgba(93, 181, 237, 0.78);
+        border-radius: 2px;
+        background: rgba(10, 75, 126, 0.86);
+        color: #ffffff;
+        text-align: center;
+        box-shadow: inset 0 0 8px rgba(55, 185, 255, 0.28), 0 0 5px rgba(0, 81, 136, 0.38);
+    }
+
+    .zoom-scale-label {
+        height: 16px;
+        font-size: 12px;
+        line-height: 16px;
+        white-space: nowrap;
+        text-shadow: 0 1px 2px rgba(0, 22, 45, 0.65);
+    }
+
+    .zoom-scale-line {
+        position: relative;
+        width: 54px;
+        height: 9px;
+        margin: 0 auto;
+        border-bottom: 2px solid #ffffff;
+
+        &::before,
+        &::after {
+            position: absolute;
+            bottom: -2px;
+            width: 2px;
+            height: 7px;
+            background: #ffffff;
+            content: "";
+        }
+
+        &::before {
+            left: 0;
+        }
+
+        &::after {
+            right: 0;
+        }
+    }
+}

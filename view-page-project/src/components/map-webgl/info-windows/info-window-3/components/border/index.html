@@ -1,0 +1,70 @@
+<article class="info-window-3-border">
+    <svg class="svg-container" :style="svgStyle">
+        <defs>
+            <filter x="-240%" y="-240%" width="636.6%" height="636.6%" filterUnits="objectBoundingBox"
+                id="info-window-3-left-triangle-filter">
+                <feMorphology radius="1" operator="dilate" in="SourceAlpha" result="shadowSpreadOuter1" />
+                <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1" />
+                <feGaussianBlur stdDeviation="3" in="shadowOffsetOuter1" result="shadowBlurOuter1" />
+                <feColorMatrix values="0 0 0 0 0.090929878 0 0 0 0 0.604566417 0 0 0 0 1 0 0 0 1 0"
+                    in="shadowBlurOuter1" />
+            </filter>
+            <path id="info-window-3-left-triangle" :d="leftTriangle" />
+
+            <filter x="-148.3%" y="-148.3%" width="368.3%" height="368.3%" filterUnits="objectBoundingBox"
+                id="info-window-3-right-triangle-filter">
+                <feMorphology radius="1" operator="dilate" in="SourceAlpha" result="shadowSpreadOuter1" />
+                <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1" />
+                <feGaussianBlur stdDeviation="3" in="shadowOffsetOuter1" result="shadowBlurOuter1" />
+                <feColorMatrix values="0 0 0 0 0.090929878 0 0 0 0 0.604566417 0 0 0 0 1 0 0 0 1 0"
+                    in="shadowBlurOuter1" />
+            </filter>
+            <path id="info-window-3-right-triangle" :d="rightTriangle" />
+            <linearGradient x1="54.1229727%" y1="0%" x2="54.1229727%" y2="102.018746%"
+                id="info-window-3-linearGradient-1">
+                <stop stop-color="#377BCC" offset="0%"></stop>
+                <stop stop-color="#07478F" offset="100%"></stop>
+                <stop stop-color="#023469" offset="100%"></stop>
+                <stop stop-color="#0A2051" offset="100%"></stop>
+            </linearGradient>
+        </defs>
+        <g id="info-window-3-border" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <use fill="#000" filter="url(#info-window-3-left-triangle-filter)"
+                xlink:href="#info-window-3-left-triangle" />
+            <use fill="#3FD4FF" xlink:href="#info-window-3-left-triangle" />
+
+            <use fill="#000" filter="url(#info-window-3-right-triangle-filter)"
+                xlink:href="#info-window-3-right-triangle" />
+            <use fill="#3FD4FF" xlink:href="#info-window-3-right-triangle" />
+
+            <polygon id="info-window-3-path" fill="url(#info-window-3-linearGradient-1)" fill-rule="nonzero"
+                :points="path">
+            </polygon>
+
+            <polyline id="info-window-3-path-1" v-bind="strokeAttr" :points="path1">
+            </polyline>
+            <polyline id="info-window-3-path-2" v-bind="strokeAttr" :points="path2">
+            </polyline>
+            <polygon id="info-window-3-path-3" fill="#47AAFE" :points="path3">
+            </polygon>
+
+            <line v-bind="line1" id="line-1" stroke="#64CEE6" stroke-width="1.5" stroke-linecap="round">
+            </line>
+            <line v-bind="line2" id="line-2" stroke="#64CEE6" stroke-width="1.5" stroke-linecap="round">
+            </line>
+            <line v-bind="line3" id="line-3" stroke="#64CEE6" stroke-width="1.5" stroke-linecap="round">
+            </line>
+            <line v-bind="line4" id="line-4" stroke="#64CEE6" stroke-width="1.5" stroke-linecap="round">
+            </line>
+            <line v-bind="line5" id="line-5">
+            </line>
+            <line v-bind="line6" id="line-5">
+            </line>
+
+            <rect id="rect1" fill="#64CEE6" v-bind="rect1" width="2" height="2" rx="0.5"></rect>
+            <rect id="rect2" fill="#64CEE6" v-bind="rect2" width="16" height="2" rx="0.5"></rect>
+            <rect id="rect3" fill="#64CEE6" v-bind="rect3" width="4" height="2" rx="0.5"></rect>
+        </g>
+    </svg>
+    <slot></slot>
+</article>

@@ -1,0 +1,88 @@
+{
+    "base": {
+        "moduleName": "CascadeLayerUnity",
+        "version": "0.1.0",
+        "developer": "程卓",
+        "moduleText": "级联图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [
+                {
+                    "name": "name",
+                    "displayName": "图层名称",
+                    "value": "级联图层",
+                    "type": "w-input",
+                    "copyEnable": false
+                }
+            ]
+        },
+        {
+            "name": "cascadeSet",
+            "displayName": "图层关联",
+            "className": "rowTwo",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "cascadeSetLabel",
+                    "displayName": "关联图层",
+                    "type": "w-item",
+                    "value":"enabled"
+                },
+                {
+                    "name": "cascadeLayer",
+                    "displayName": "",
+                    "type": "w-custom-color",
+                    "value": [
+                        {
+                            "name": 1,
+                            "layerId": "",
+                            "layerField": "",
+                            "outField": "",
+                            "centerZoom":{}
+                        }
+                    ],
+                    "props": {
+                        "column": [
+                            {
+                                "key": "name",
+                                "title": "序号",
+                                "width": 40
+                            },
+                            {
+                                "key": "layerId",
+                                "title": "id",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "layerField",
+                                "title": "field",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "outField",
+                                "title": "out",
+                                "slot": "icon",
+                                "slotIndex": []
+                            },
+                            {
+                                "key": "action",
+                                "title": "操作",
+                                "slot": "action",
+                                "slotIndex": []
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

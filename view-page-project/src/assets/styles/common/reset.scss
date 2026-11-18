@@ -1,0 +1,133 @@
+@charset 'UTF-8';
+
+body,
+#app {
+    @include size;
+    background: transparent;
+    overflow: hidden;
+}
+
+body {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#app {
+    position: relative;
+    overflow: auto;
+}
+
+ul,
+li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+details,
+summary {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    :focus {
+        outline: none;
+    }
+}
+
+img {
+    vertical-align: middle;
+    border-style: none;
+}
+
+p,
+dl,
+dd,
+dt,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    padding: 0;
+    margin: 0;
+}
+
+/* --------------------------------------------
+                * 初始化滚动条样式 *
+---------------------------------------------*/
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+    background: rgba(158, 158, 158, 0.4);
+
+    &:hover {
+        background: rgba(158, 158, 158, 0.6);
+    }
+}
+
+.loading {
+    @include size;
+    @include flex(row, center, center);
+    background: linear-gradient(180deg, #303750 0%, #131930);
+
+    >.iconfont {
+        color: #40a3ff;
+        font-size: 36px;
+        animation: rotateTurn 2.6s linear infinite;
+    }
+
+    @keyframes rotateTurn {
+        to {
+            transform: rotate(1turn);
+            transform-origin: center center;
+        }
+    }
+}
+
+.word-mark {
+    @include absolute($right: 0, $top: 0);
+    @include ellipsis;
+    line-height: 0.32rem;
+    background: #2884ff;
+    padding: 0 2em;
+    color: #fff;
+    transform-origin: left bottom;
+    transform: translate(29.29%, -100%) rotate(45deg);
+    text-indent: 0;
+    font-size: 0.12rem;
+}
+
+:root {
+    --text-color: rgba(255, 255, 255, 0.8);
+    --text-color-2: #fff;
+    --text-color-3: rgba(255, 255, 255, 0.4);
+    --background-color: #22242b;
+    --background-color-2: #2d2f38;
+    --background-color-3: rgb(24, 27, 36);
+    --background-color-4: rgba(37, 137, 255, 1);
+    --background-color-5: rgba(37, 137, 255, 0.3);
+    --border-color: #000;
+    --background-gradient: linear-gradient(141deg,
+            rgba(82, 126, 195, 1) 0%,
+            rgba(81, 125, 194, 1) 0%,
+            rgba(96, 91, 143, 1) 31%,
+            rgba(24, 58, 130, 1) 68%,
+            rgba(15, 34, 90, 1) 100%,
+            rgba(19, 53, 126, 1) 100%);
+}
+
+[v-cloak] {
+    display: none;
+}

@@ -1,0 +1,10 @@
+<article class="interaction-setting" v-if="drawerVisible">
+    <ModuleInteractionSettings v-if="!isInfoDataEmpty" :pageType="pageType" :pageProjectInfo="pageProjectInfo"
+        :moduleInfo="moduleInfo" :layers="layers" :info="infoData" :modules="modules" :mapBase="mapBase"
+        :groupId="groupId" @change="onChangeDataInteraction" :getCurInteraction="getCurInteraction"
+        upstreamType="INFOWINDOW" :curInfoWindowId="curInfoWindowId" :infoWindowName="infoWindowName"
+        :eventName="eventName" />
+    <p class="back" @click="handleClose">
+        返回
+    </p>
+</article>

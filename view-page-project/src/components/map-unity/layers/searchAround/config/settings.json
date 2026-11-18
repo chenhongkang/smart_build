@@ -1,0 +1,50 @@
+{
+    "base": {
+        "moduleName": "SearchAround",
+        "version": "v0.0.1",
+        "developer": "何天鸿",
+        "moduleText": "晶石搜周边图层"
+    },
+    "configuration": [
+        {
+            "name": "layer",
+            "displayName": "图层名称",
+            "warp": "w-item",
+            "config": {
+                "align": "vertical"
+            },
+            "value": [{
+                "name": "name",
+                "displayName": "图层名称",
+                "value": "搜周边图层",
+                "type": "w-input",
+                "copyEnable": false
+            }]
+        },
+        {
+            "name": "developer",
+            "displayName": "高级配置",
+            "warp": "w-collapse",
+            "value": [
+                {
+                    "name": "code",
+                    "displayName": "配置",
+                    "language": "json",
+                    "value": {
+                        "radarParams": {
+                            "cylinderRadarHeight": 1000,
+                            "radarRadius": 1000,
+                            "backCircleRadius": 1000,
+                            "cylinderRadarShow": true,
+                            "backImageIsRotate": true,
+                            "backImageRotatePeriod": 1,
+                            "zoom": false
+                        },
+                        "awaken": true
+                    },
+                    "type": "w-editor"
+                }
+            ]
+        }
+    ]
+}

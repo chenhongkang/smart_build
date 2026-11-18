@@ -1,0 +1,5 @@
+<article class="data-settings">
+    <ModuleDataSettings v-if="data" :key="`${data.id}-data-settings`" :info="data" :moduleInfo="moduleInfo"
+        :getResponse="getResponse" :isResponse="isResponse" @change="onChangeDataInteraction" />
+    <div class="not-yet" v-else>加载中</div>
+</article>

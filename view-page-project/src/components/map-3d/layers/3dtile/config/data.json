@@ -1,0 +1,14 @@
+{
+    "data": [
+        {
+            "urlJoint": "../",
+            "name": "白模-城镇房屋420102",
+            "visible": true,
+            "type": "manual",
+            "proxy": false,
+            "url": "",
+            "driver": "3dtiles",
+            "reuseTexture": false
+        }
+    ]
+}
