@@ -1,5 +1,5 @@
 window.webSetting = {
-    serviceUrl: window.envDev ? "/dev" : "/wukong",
+    serviceUrl: window.envDev ? "/wukong" : "/wukong",
     serveUrl: "",
     packageUrl: "",
     timeout: 60000,

@@ -12,7 +12,7 @@ import zipfile
 import httpx
 
 
-BASE_URL = "http://wk.egova.com.cn:8042/wukong-backend/"
+BASE_URL = "http://10.250.1.250:8042/wukong-backend/"
 MAX_COMPONENT_JS_BYTES = 32 * 1024 * 1024
 MAX_COMPONENT_IMAGES = 256
 MAX_COMPONENT_IMAGE_BYTES = 64 * 1024 * 1024  # 单次组件下载的图片总量。
@@ -21,7 +21,7 @@ IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bm
 COMPONENT_REQUEST = {
     "beGroup": False,
     "beTemplate": True,
-    "pageId": "e2265940-076a-4159-a7ea-036229f2a9ea",
+    "pageId": "f415c18e-0abf-447c-b0cd-9a653f90febd",
 }
 
 

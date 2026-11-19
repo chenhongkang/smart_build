@@ -1,0 +1,22 @@
+[
+  {
+    "name": "0",
+    "text": "当日",
+    "value": "tab1"
+  },
+  {
+    "name": "1",
+    "text": "历史最高",
+    "value": "tab2"
+  },
+  {
+    "name": "2",
+    "text": "近7个平均工作日",
+    "value": "tab3"
+  },
+  {
+    "name": "3",
+    "text": "近7个节假日平均",
+    "value": "tab4"
+  }
+]

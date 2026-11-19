@@ -9,22 +9,31 @@ function scanPackages(root) {
         .sort();
 }
 
-class PackageManifestPlugin {
-    constructor(root) {
-        this.root = root;
+function ensurePackageManifest(root) {
+    const manifestPath = path.join(root, "manifest.json");
+    let content;
+    try {
+        content = fs.readFileSync(manifestPath, "utf8");
+    } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        const names = scanPackages(root);
+        fs.mkdirSync(root, { recursive: true });
+        fs.writeFileSync(manifestPath, `${JSON.stringify(names, null, 2)}\n`, { flag: "wx" });
+        return names;
     }
 
-    apply(compiler) {
-        compiler.hooks.emit.tap("PackageManifestPlugin", compilation => {
-            if (fs.existsSync(this.root)) compilation.contextDependencies.add(this.root);
-            else compilation.missingDependencies.add(this.root);
-            const manifest = JSON.stringify(scanPackages(this.root));
-            compilation.assets["packages/manifest.json"] = {
-                source: () => manifest,
-                size: () => Buffer.byteLength(manifest)
-            };
-        });
+    let names;
+    try {
+        names = JSON.parse(content.charCodeAt(0) === 0xfeff ? content.slice(1) : content);
+    } catch {
+        throw new Error(`${manifestPath} 格式无效：不是有效的 JSON`);
     }
+    if (!Array.isArray(names) || names.some(name =>
+        typeof name !== "string" || !name || name === "." || name === ".." || name.includes("/") || name.includes("\\")
+    )) {
+        throw new Error(`${manifestPath} 格式无效：应为组件目录名数组`);
+    }
+    return names;
 }
 
-module.exports = { scanPackages, PackageManifestPlugin };
+module.exports = { scanPackages, ensurePackageManifest };

@@ -25,11 +25,11 @@ const minCardWidth = 300;
 const maxPreviewHeight = 320;
 
 export function getPackagePage(names: string[], requestedPage: number) {
-    const sorted = [...new Set(names)].sort();
-    const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+    const uniqueNames = [...new Set(names)];
+    const totalPages = Math.max(1, Math.ceil(uniqueNames.length / pageSize));
     const page = Math.min(totalPages, Math.max(1, Math.floor(requestedPage)));
     const start = (page - 1) * pageSize;
-    return { names: sorted.slice(start, start + pageSize), page, pageSize, totalPages, total: sorted.length };
+    return { names: uniqueNames.slice(start, start + pageSize), page, pageSize, totalPages, total: uniqueNames.length };
 }
 
 export function getGridLayout(width: number) {

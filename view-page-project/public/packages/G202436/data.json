@@ -5,7 +5,8 @@
     "value": "1000",
     "unit": "km²",
     "total": 0,
-    "beraising": true
+    "beraising": true,
+    "default": true
   },
   {
     "name": "cell",
@@ -13,34 +14,39 @@
     "value": "700",
     "unit": "个",
     "total": 100,
-    "beraising": true
+    "beraising": true,
+    "default": false
   },
   {
     "name": "records",
     "text": "案件受理量",
     "value": -5,
     "unit": "万",
-    "beraising": false
+    "beraising": false,
+    "default": false
   },
   {
     "name": "component",
     "text": "部件",
     "value": "3",
     "unit": "万",
-    "beraising": true
+    "beraising": true,
+    "default": false
   },
   {
     "name": "records",
     "text": "案件受理量",
     "value": -5,
     "unit": "万",
-    "beraising": false
+    "beraising": false,
+    "default": false
   },
   {
     "name": "component",
     "text": "部件",
     "value": "3",
     "unit": "万",
-    "beraising": true
+    "beraising": true,
+    "default": false
   }
 ]

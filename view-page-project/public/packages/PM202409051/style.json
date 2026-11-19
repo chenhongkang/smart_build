@@ -1,11 +1,14 @@
 {
   "base": {
     "moduleName": "MixedEcharts1",
-    "version": "v0.1.37",
+    "version": "v0.2.2",
     "developer": "陈岩",
     "moduleText": "混合图表1",
-    "updateContent": "数据映射升级",
-    "systemVersion": "v1.4.0",
+    "updateContent": "公共逻辑提取",
+    "systemVersion": "v1.7.0",
+    "plugins": [
+      "echarts"
+    ],
     "x": 18,
     "y": 290,
     "width": 464,
@@ -100,18 +103,18 @@
       ]
     },
     {
-      "name": "customModuleName",
-      "displayName": "名称获取(用于hook中自定义获取组件)",
+      "name": "styleTempalteConfig",
+      "displayName": "",
       "warp": "w-item",
       "config": {
         "align": "vertical"
       },
       "value": [
         {
-          "name": "name",
-          "displayName": "名称获取(用于hook中自定义获取组件)",
+          "name": "styleTempalte",
+          "displayName": "样式模板",
           "value": "",
-          "type": "w-input"
+          "type": "w-style-template"
         }
       ]
     },
@@ -1314,6 +1317,32 @@
       ]
     },
     {
+      "name": "loadingDataConfig",
+      "displayName": "加载中配置",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "show",
+          "displayName": "",
+          "value": true,
+          "type": "w-switch",
+          "position": "header",
+          "props": {
+            "open": "开启",
+            "close": "不开启"
+          }
+        },
+        {
+          "name": "loadingData",
+          "displayName": "加载中",
+          "value": {},
+          "type": "w-loading-data-config",
+          "template": []
+        }
+      ]
+    },
+    {
       "name": "noDataConfig",
       "displayName": "无数据配置",
       "warp": "w-collapse",
@@ -1327,699 +1356,11 @@
           "position": "header"
         },
         {
-          "name": "typeLabel",
-          "displayName": "样式类型",
-          "className": "w30",
-          "value": "",
-          "type": "w-label"
-        },
-        {
-          "name": "type",
-          "displayName": "样式类型",
-          "value": "text",
-          "type": "w-custom-radio",
-          "needRelation": true,
-          "className": "w70",
-          "options": [
-            {
-              "name": "text",
-              "text": "默认样式",
-              "value": "text"
-            },
-            {
-              "name": "image",
-              "text": "自定义图片",
-              "value": "image"
-            }
-          ]
-        },
-        {
-          "name": "textConfig",
-          "displayName": "文本配置",
-          "value": "",
-          "className": "w100 note",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textLabel",
-          "displayName": "文本",
-          "className": "w30",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "text",
-          "displayName": "文本",
-          "value": "暂无数据",
-          "type": "w-input",
-          "className": "w70",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "layoutLabel",
-          "displayName": "布局方式",
-          "className": "w30",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "layout",
-          "displayName": "布局方式",
-          "value": "top",
-          "type": "w-custom-radio",
-          "className": "w70",
-          "options": [
-            {
-              "name": "top",
-              "text": "居上",
-              "value": "top"
-            },
-            {
-              "name": "center",
-              "text": "居中",
-              "value": "center"
-            },
-            {
-              "name": "bottom",
-              "text": "居下",
-              "value": "bottom"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textFontFamilyLabel",
-          "displayName": "选择字体",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textFontFamily",
-          "displayName": "选择字体",
-          "value": "auto",
-          "className": "w70",
-          "type": "w-select",
-          "$interface": true,
-          "options": [],
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textFontSizeLabel",
-          "displayName": "粗细/大小",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textFontWeight",
-          "displayName": "字体粗细",
-          "value": "bolder",
-          "type": "w-select",
-          "className": "w37",
-          "options": [
-            {
-              "name": "常规体",
-              "value": "normal"
-            },
-            {
-              "name": "粗体",
-              "value": "bolder"
-            },
-            {
-              "name": "细体",
-              "value": "lighter"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textFontSize",
-          "displayName": "字号",
-          "value": "24",
-          "type": "w-select",
-          "className": "w25",
-          "options": [
-            {
-              "name": "12",
-              "value": "12"
-            },
-            {
-              "name": "14",
-              "value": "14"
-            },
-            {
-              "name": "16",
-              "value": "16"
-            },
-            {
-              "name": "18",
-              "value": "18"
-            },
-            {
-              "name": "20",
-              "value": "20"
-            },
-            {
-              "name": "22",
-              "value": "22"
-            },
-            {
-              "name": "24",
-              "value": "24"
-            },
-            {
-              "name": "26",
-              "value": "26"
-            },
-            {
-              "name": "28",
-              "value": "28"
-            },
-            {
-              "name": "30",
-              "value": "30"
-            },
-            {
-              "name": "32",
-              "value": "32"
-            },
-            {
-              "name": "34",
-              "value": "34"
-            },
-            {
-              "name": "36",
-              "value": "36"
-            },
-            {
-              "name": "38",
-              "value": "38"
-            },
-            {
-              "name": "40",
-              "value": "40"
-            },
-            {
-              "name": "42",
-              "value": "42"
-            },
-            {
-              "name": "44",
-              "value": "44"
-            },
-            {
-              "name": "46",
-              "value": "46"
-            },
-            {
-              "name": "48",
-              "value": "48"
-            },
-            {
-              "name": "50",
-              "value": "50"
-            },
-            {
-              "name": "52",
-              "value": "52"
-            },
-            {
-              "name": "54",
-              "value": "54"
-            },
-            {
-              "name": "56",
-              "value": "56"
-            },
-            {
-              "name": "58",
-              "value": "58"
-            },
-            {
-              "name": "60",
-              "value": "60"
-            },
-            {
-              "name": "62",
-              "value": "62"
-            },
-            {
-              "name": "64",
-              "value": "64"
-            },
-            {
-              "name": "66",
-              "value": "66"
-            },
-            {
-              "name": "68",
-              "value": "68"
-            },
-            {
-              "name": "70",
-              "value": "70"
-            },
-            {
-              "name": "72",
-              "value": "72"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textColorLabel",
-          "displayName": "文字颜色",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "textColor",
-          "displayName": "文字颜色",
-          "value": "#fff",
-          "type": "w-color-picker",
-          "className": "w70",
-          "props": {
-            "isShowInput": true
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientShow",
-          "displayName": "渐变填充",
-          "value": true,
-          "type": "w-checkbox",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientType",
-          "displayName": "渐变方式",
-          "value": "bottom",
-          "type": "w-select",
-          "className": "w70",
-          "options": [
-            {
-              "name": "从上往下渐变",
-              "value": "bottom"
-            },
-            {
-              "name": "从下往上渐变",
-              "value": "top"
-            },
-            {
-              "name": "从左往右渐变",
-              "value": "right"
-            },
-            {
-              "name": "从右往左渐变",
-              "value": "left"
-            },
-            {
-              "name": "径向渐变",
-              "value": "radial"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientStartLabel",
-          "displayName": "",
-          "value": "",
-          "type": "w-label",
-          "className": "w24",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientStart",
-          "displayName": "起始颜色",
-          "value": "#FFFFFF",
-          "type": "w-color-picker",
-          "className": "w70",
-          "props": {
-            "isShowInput": true
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientEndLabel",
-          "displayName": "",
-          "value": "",
-          "type": "w-label",
-          "className": "w24",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "gradientEnd",
-          "displayName": "结束颜色",
-          "value": "#31DEFB",
-          "type": "w-color-picker",
-          "className": "w70",
-          "props": {
-            "isShowInput": true
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowShow",
-          "displayName": "阴影",
-          "value": false,
-          "type": "w-checkbox",
-          "className": "w24",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowColor",
-          "displayName": "阴影颜色",
-          "value": "#FFFFFFB8",
-          "type": "w-color-picker",
-          "className": "w20",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowBlurRadius",
-          "displayName": "模糊半径",
-          "value": 4,
-          "type": "w-input-number",
-          "className": "w44",
-          "config": {
-            "min": 0,
-            "suffix": "B"
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowOffsetLabel",
-          "displayName": "",
-          "value": "",
-          "type": "w-label",
-          "className": "w24",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowOffsetX",
-          "displayName": "X",
-          "value": 2,
-          "type": "w-input-number",
-          "className": "w32",
-          "config": {
-            "suffix": "X"
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "shadowOffsetY",
-          "displayName": "Y",
-          "value": 2,
-          "type": "w-input-number",
-          "className": "w32",
-          "config": {
-            "suffix": "Y"
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "strokeShow",
-          "displayName": "描边",
-          "value": false,
-          "type": "w-checkbox",
-          "className": "w24",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "strokeColor",
-          "displayName": "描边颜色",
-          "value": "#09E5F6",
-          "type": "w-color-picker",
-          "className": "w20",
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "strokeWidth",
-          "displayName": "描边宽度",
-          "value": 0.5,
-          "type": "w-input-number",
-          "className": "w44",
-          "config": {
-            "min": 0,
-            "suffix": "W"
-          },
-          "relation": {
-            "$&&": [
-              "text"
-            ]
-          }
-        },
-        {
-          "name": "imageConfig",
-          "displayName": "图片配置",
-          "value": "",
-          "className": "w100 note",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "image"
-            ]
-          }
-        },
-        {
-          "name": "imageSourceLabel",
-          "displayName": "图片来源",
-          "className": "w30",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "image"
-            ]
-          }
-        },
-        {
-          "name": "imageSource",
-          "displayName": "图片来源",
-          "value": "upload",
-          "type": "w-custom-radio",
-          "needRelation": true,
-          "className": "w70",
-          "options": [
-            {
-              "name": "onlineUrl",
-              "text": "在线地址",
-              "value": "onlineUrl"
-            },
-            {
-              "name": "upload",
-              "text": "本地上传",
-              "value": "upload"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "image"
-            ]
-          }
-        },
-        {
-          "name": "onlineUrlLabel",
-          "displayName": "图片地址",
-          "className": "w30",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "image",
-              "onlineUrl"
-            ]
-          }
-        },
-        {
-          "name": "onlineUrl",
-          "displayName": "图片地址",
-          "value": "",
-          "type": "w-input",
-          "className": "w70",
-          "relation": {
-            "$&&": [
-              "image",
-              "onlineUrl"
-            ]
-          }
-        },
-        {
-          "name": "imageUrlLabel",
-          "displayName": "本地上传",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "image",
-              "upload"
-            ]
-          }
-        },
-        {
-          "name": "imageUrl",
-          "displayName": "本地上传",
-          "value": "./assets/images/notData.png",
-          "className": "w70",
-          "type": "w-image-upload",
-          "config": {
-            "url": "/free/image/upload?@state=single&kind=style"
-          },
-          "relation": {
-            "$&&": [
-              "image",
-              "upload"
-            ]
-          }
-        },
-        {
-          "name": "objectFitLabel",
-          "displayName": "填充类型",
-          "value": "",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "image"
-            ]
-          }
-        },
-        {
-          "name": "objectFit",
-          "displayName": "填充类型",
-          "value": "none",
-          "type": "w-select",
-          "className": "w70",
-          "options": [
-            {
-              "name": "保持原有尺寸",
-              "value": "none"
-            },
-            {
-              "name": "拉伸并填充整个容器",
-              "value": "fill"
-            },
-            {
-              "name": "保持原有尺寸比例，内容被缩放",
-              "value": "contain"
-            },
-            {
-              "name": "保持原有尺寸比例，部分内容可能被剪切",
-              "value": "cover"
-            }
-          ],
-          "relation": {
-            "$&&": [
-              "image"
-            ]
-          }
+          "name": "noData",
+          "displayName": "无数据",
+          "value": {},
+          "type": "w-no-data-config",
+          "template": []
         }
       ]
     }

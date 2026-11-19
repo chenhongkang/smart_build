@@ -2160,7 +2160,7 @@
         {
           "name": "imgBG",
           "displayName": "图片",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/page/Page_00003759/2022052692384.svg",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/Swiper5/8ebb5908-97c3-4adb-8c46-465b820f40c4/2022052692384.svg",
           "type": "w-image-upload",
           "config": {
             "url": "/free/image/upload?@state=single&kind=style"

@@ -704,7 +704,7 @@
         {
           "name": "imageUrl",
           "displayName": "上传图片",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/20260224/b2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012173458.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/UniversalTractor2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012173458.png",
           "className": "w70",
           "type": "w-image-upload",
           "config": {
@@ -5310,7 +5310,7 @@
         {
           "name": "imageUrl",
           "displayName": "上传图片",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/20260224/b2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012113985.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/UniversalTractor2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012113985.png",
           "className": "w70",
           "type": "w-image-upload",
           "config": {
@@ -5830,7 +5830,7 @@
         {
           "name": "imageUrl",
           "displayName": "上传图片",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/20260224/b2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012129662.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/UniversalTractor2/b24b5514-facb-431c-a0a3-4185e7406b0f/2026012129662.png",
           "className": "w70",
           "type": "w-image-upload",
           "config": {

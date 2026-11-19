@@ -1,0 +1,110 @@
+[
+  {
+    "name": "accept",
+    "text": "受理",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 1560,
+        "unit": "个"
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 1560,
+        "unit": "个"
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 1560,
+        "unit": "个"
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1460,
+        "unit": "个"
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1360,
+        "unit": "个"
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560,
+        "unit": "个"
+      },
+      {
+        "name": "10",
+        "text": "10月",
+        "value": 1460,
+        "unit": "个"
+      },
+      {
+        "name": "11",
+        "text": "11月",
+        "value": 1360,
+        "unit": "个"
+      }
+    ]
+  },
+  {
+    "name": "register",
+    "text": "立案",
+    "value": [
+      {
+        "name": "4",
+        "text": "4月",
+        "value": 1020,
+        "unit": "个"
+      },
+      {
+        "name": "5",
+        "text": "5月",
+        "value": 1020,
+        "unit": "个"
+      },
+      {
+        "name": "6",
+        "text": "6月",
+        "value": 1020,
+        "unit": "个"
+      },
+      {
+        "name": "7",
+        "text": "7月",
+        "value": 1460,
+        "unit": "个"
+      },
+      {
+        "name": "8",
+        "text": "8月",
+        "value": 1360,
+        "unit": "个"
+      },
+      {
+        "name": "9",
+        "text": "9月",
+        "value": 1560,
+        "unit": "个"
+      },
+      {
+        "name": "10",
+        "text": "10月",
+        "value": 1460,
+        "unit": "个"
+      },
+      {
+        "name": "11",
+        "text": "11月",
+        "value": 1360,
+        "unit": "个"
+      }
+    ]
+  }
+]

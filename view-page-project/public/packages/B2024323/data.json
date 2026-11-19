@@ -4,30 +4,83 @@
       "name": "field1",
       "text": "区域",
       "value": "双墩镇",
-      "styleValue": 10
+      "styleValue": 10,
+      "default": true
     },
     {
       "name": "field2",
       "text": "有效上报数",
       "value": "58",
+      "styleValue": 20,
+      "default": false
+    },
+    {
+      "name": "field3",
+      "text": "累计上报数",
+      "value": "60",
       "styleValue": 20
     },
     {
       "name": "field4",
       "text": "按期核查数",
       "value": "55",
+      "styleValue": 30,
+      "default": false
+    },
+    {
+      "name": "field5",
+      "text": "核查完成率",
+      "value": "94.8%",
       "styleValue": 30
     },
     {
       "name": "field6",
       "text": "综合评分",
       "value": "98",
-      "styleValue": 40
+      "styleValue": 40,
+      "default": false
     },
     {
       "name": "field7",
       "text": "排名",
       "value": "/files/iconfont/illustration/57yW57uEIDM1.png",
+      "styleValue": 10,
+      "default": false
+    },
+    {
+      "name": "field8",
+      "text": "所属片区",
+      "value": "北部片区",
+      "styleValue": 10
+    },
+    {
+      "name": "field9",
+      "text": "负责人",
+      "value": "李明",
+      "styleValue": 10
+    },
+    {
+      "name": "field10",
+      "text": "联系电话",
+      "value": "138****1001",
+      "styleValue": 10
+    },
+    {
+      "name": "field11",
+      "text": "更新时间",
+      "value": "2026-09-04",
+      "styleValue": 10
+    },
+    {
+      "name": "field12",
+      "text": "状态",
+      "value": "正常",
+      "styleValue": 10
+    },
+    {
+      "name": "field13",
+      "text": "备注",
+      "value": "无",
       "styleValue": 10
     }
   ],
@@ -36,30 +89,83 @@
       "name": "field1",
       "text": "区域",
       "value": "水湖镇",
-      "styleValue": 50
+      "styleValue": 50,
+      "default": false
     },
     {
       "name": "field2",
       "text": "有效上报数",
       "value": "50",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field3",
+      "text": "累计上报数",
+      "value": "53",
       "styleValue": 50
     },
     {
       "name": "field4",
       "text": "按期核查数",
       "value": "45",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field5",
+      "text": "核查完成率",
+      "value": "90.0%",
       "styleValue": 50
     },
     {
       "name": "field6",
       "text": "综合评分",
       "value": "97",
-      "styleValue": 50
+      "styleValue": 50,
+      "default": false
     },
     {
       "name": "field7",
       "text": "排名",
       "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9.png",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field8",
+      "text": "所属片区",
+      "value": "中部片区",
+      "styleValue": 50
+    },
+    {
+      "name": "field9",
+      "text": "负责人",
+      "value": "王芳",
+      "styleValue": 50
+    },
+    {
+      "name": "field10",
+      "text": "联系电话",
+      "value": "138****1002",
+      "styleValue": 50
+    },
+    {
+      "name": "field11",
+      "text": "更新时间",
+      "value": "2026-09-04",
+      "styleValue": 50
+    },
+    {
+      "name": "field12",
+      "text": "状态",
+      "value": "正常",
+      "styleValue": 50
+    },
+    {
+      "name": "field13",
+      "text": "备注",
+      "value": "无",
       "styleValue": 50
     }
   ],
@@ -68,30 +174,83 @@
       "name": "field1",
       "text": "区域",
       "value": "双凤经开区",
-      "styleValue": 50
+      "styleValue": 50,
+      "default": false
     },
     {
       "name": "field2",
       "text": "有效上报数",
       "value": "44",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field3",
+      "text": "累计上报数",
+      "value": "46",
       "styleValue": 50
     },
     {
       "name": "field4",
       "text": "按期核查数",
       "value": "40",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field5",
+      "text": "核查完成率",
+      "value": "90.9%",
       "styleValue": 50
     },
     {
       "name": "field6",
       "text": "综合评分",
       "value": "96",
-      "styleValue": 50
+      "styleValue": 50,
+      "default": false
     },
     {
       "name": "field7",
       "text": "排名",
       "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDI.png",
+      "styleValue": 50,
+      "default": false
+    },
+    {
+      "name": "field8",
+      "text": "所属片区",
+      "value": "南部片区",
+      "styleValue": 50
+    },
+    {
+      "name": "field9",
+      "text": "负责人",
+      "value": "张伟",
+      "styleValue": 50
+    },
+    {
+      "name": "field10",
+      "text": "联系电话",
+      "value": "138****1003",
+      "styleValue": 50
+    },
+    {
+      "name": "field11",
+      "text": "更新时间",
+      "value": "2026-09-04",
+      "styleValue": 50
+    },
+    {
+      "name": "field12",
+      "text": "状态",
+      "value": "正常",
+      "styleValue": 50
+    },
+    {
+      "name": "field13",
+      "text": "备注",
+      "value": "无",
       "styleValue": 50
     }
   ],
@@ -100,30 +259,83 @@
       "name": "field1",
       "text": "区域",
       "value": "杜集镇",
-      "styleValue": 100
+      "styleValue": 100,
+      "default": false
     },
     {
       "name": "field2",
       "text": "有效上报数",
       "value": "41",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field3",
+      "text": "累计上报数",
+      "value": "45",
       "styleValue": 100
     },
     {
       "name": "field4",
       "text": "按期核查数",
       "value": "35",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field5",
+      "text": "核查完成率",
+      "value": "85.4%",
       "styleValue": 100
     },
     {
       "name": "field6",
       "text": "综合评分",
       "value": "95",
-      "styleValue": 100
+      "styleValue": 100,
+      "default": false
     },
     {
       "name": "field7",
       "text": "排名",
       "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDM.png",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field8",
+      "text": "所属片区",
+      "value": "东部片区",
+      "styleValue": 100
+    },
+    {
+      "name": "field9",
+      "text": "负责人",
+      "value": "刘洋",
+      "styleValue": 100
+    },
+    {
+      "name": "field10",
+      "text": "联系电话",
+      "value": "138****1004",
+      "styleValue": 100
+    },
+    {
+      "name": "field11",
+      "text": "更新时间",
+      "value": "2026-09-04",
+      "styleValue": 100
+    },
+    {
+      "name": "field12",
+      "text": "状态",
+      "value": "关注",
+      "styleValue": 100
+    },
+    {
+      "name": "field13",
+      "text": "备注",
+      "value": "核查进度待提升",
       "styleValue": 100
     }
   ],
@@ -132,30 +344,83 @@
       "name": "field1",
       "text": "区域",
       "value": "岗集镇",
-      "styleValue": 100
+      "styleValue": 100,
+      "default": false
     },
     {
       "name": "field2",
       "text": "有效上报数",
       "value": "35",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field3",
+      "text": "累计上报数",
+      "value": "40",
       "styleValue": 100
     },
     {
       "name": "field4",
       "text": "按期核查数",
       "value": "30",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field5",
+      "text": "核查完成率",
+      "value": "85.7%",
       "styleValue": 100
     },
     {
       "name": "field6",
       "text": "综合评分",
       "value": "94",
-      "styleValue": 100
+      "styleValue": 100,
+      "default": false
     },
     {
       "name": "field7",
       "text": "排名",
       "value": "/files/iconfont/illustration/57yW57uEIDM15aSH5Lu9IDQ.png",
+      "styleValue": 100,
+      "default": false
+    },
+    {
+      "name": "field8",
+      "text": "所属片区",
+      "value": "西部片区",
+      "styleValue": 100
+    },
+    {
+      "name": "field9",
+      "text": "负责人",
+      "value": "陈晨",
+      "styleValue": 100
+    },
+    {
+      "name": "field10",
+      "text": "联系电话",
+      "value": "138****1005",
+      "styleValue": 100
+    },
+    {
+      "name": "field11",
+      "text": "更新时间",
+      "value": "2026-09-04",
+      "styleValue": 100
+    },
+    {
+      "name": "field12",
+      "text": "状态",
+      "value": "关注",
+      "styleValue": 100
+    },
+    {
+      "name": "field13",
+      "text": "备注",
+      "value": "核查进度待提升",
       "styleValue": 100
     }
   ]

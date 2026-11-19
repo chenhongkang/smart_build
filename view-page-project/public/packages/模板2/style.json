@@ -1,0 +1,497 @@
+{
+  "base": {
+    "moduleName": "CustomImg",
+    "version": "v0.1.4",
+    "developer": "陈松博",
+    "moduleText": "定制滚动图片",
+    "updateContent": "修复拖动图片不生效的问题",
+    "systemVersion": "v1.7.0",
+    "plugins": [
+      "v-viewer"
+    ],
+    "x": 700,
+    "y": 300,
+    "width": 400,
+    "height": 300
+  },
+  "configuration": [
+    {
+      "name": "code",
+      "displayName": "组件ID",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "组件ID",
+          "value": "CustomImg",
+          "type": "w-input",
+          "copyEnable": true,
+          "config": {
+            "readonly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "title",
+      "displayName": "组件名称",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "名称",
+          "value": "定制滚动图片-old",
+          "type": "w-input"
+        }
+      ]
+    },
+    {
+      "name": "screen",
+      "displayName": "组件尺寸",
+      "warp": "w-item",
+      "className": "rowTwo",
+      "props": {
+        "style": {
+          "margin-bottom": 0
+        }
+      },
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "x",
+          "displayName": "X",
+          "value": 680,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "X"
+          }
+        },
+        {
+          "name": "y",
+          "displayName": "Y",
+          "value": 96,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "Y"
+          }
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "value": 400,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "value": 300,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "H"
+          }
+        }
+      ]
+    },
+    {
+      "name": "styleTempalteConfig",
+      "displayName": "",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "styleTempalte",
+          "displayName": "样式模板",
+          "value": "",
+          "type": "w-style-template"
+        }
+      ]
+    },
+    {
+      "name": "prop",
+      "displayName": "",
+      "warp": "w-item",
+      "className": "rowTwo",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "dataTypeLabel",
+          "displayName": "获取方式",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "dataType",
+          "value": "define",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "自定义上传",
+              "value": "define"
+            },
+            {
+              "name": "从数据获取",
+              "value": "data"
+            }
+          ]
+        },
+        {
+          "name": "imgLabel",
+          "displayName": "图片内容",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "image",
+          "displayName": "背景图",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/CustomImg/59a635dc-d7a2-43c0-952c-af641331c750/2026042822842.png",
+          "type": "w-image-upload",
+          "className": "w70",
+          "config": {
+            "url": "/free/image/upload?@state=single&kind=style"
+          }
+        },
+        {
+          "name": "defaultImgLabel",
+          "displayName": "默认地址",
+          "value": "",
+          "className": "w30",
+          "type": "w-label"
+        },
+        {
+          "name": "defaultImg",
+          "displayName": "",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/a6589752-5f95-461e-813e-befb2313d456.png",
+          "className": "w70",
+          "type": "w-input"
+        }
+      ]
+    },
+    {
+      "name": "animation",
+      "displayName": "动画配置",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "directionLabel",
+          "displayName": "滚动方向",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "direction",
+          "displayName": "滚动方向",
+          "value": "leftToRight",
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "从左向右",
+              "value": "leftToRight"
+            },
+            {
+              "name": "从右向左",
+              "value": "rightToLeft"
+            }
+          ]
+        },
+        {
+          "name": "durationLabel",
+          "displayName": "滚动时间",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "duration",
+          "displayName": "滚动时间",
+          "value": 5,
+          "type": "w-input-number",
+          "className": "w70"
+        }
+      ]
+    },
+    {
+      "name": "img",
+      "displayName": "图片配置",
+      "warp": "w-collapse",
+      "config": {
+        "align": "vertical"
+      },
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "overTurnLabel",
+          "displayName": "图片翻转",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "overTurn",
+          "displayName": "图片翻转",
+          "value": "none",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "options": [
+            {
+              "name": "无",
+              "value": "none",
+              "type": "text"
+            },
+            {
+              "name": "iconfont icon-hengxiangfanzhuan",
+              "value": "line",
+              "type": "icon"
+            },
+            {
+              "name": "iconfont icon-zongxiangfanzhuan",
+              "value": "row",
+              "type": "icon"
+            }
+          ]
+        },
+        {
+          "name": "showSliderLabel",
+          "displayName": "显示滚动条",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "showSlider",
+          "value": false,
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "options": [
+            {
+              "name": "开启",
+              "value": true
+            },
+            {
+              "name": "关闭",
+              "value": false
+            }
+          ]
+        },
+        {
+          "name": "rotateAngleLabel",
+          "displayName": "旋转角度",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "rotateAngle",
+          "displayName": "旋转角度",
+          "value": 0,
+          "type": "w-custom-slider",
+          "className": "w70",
+          "props": {
+            "min": -180,
+            "max": 180,
+            "step": 1,
+            "pointFlag": true,
+            "pointValue": 0
+          }
+        },
+        {
+          "name": "gradientAlphaLabel",
+          "displayName": "不透明度",
+          "value": "",
+          "type": "w-label",
+          "className": "w24"
+        },
+        {
+          "name": "gradientAlpha",
+          "displayName": "不透明度",
+          "value": 100,
+          "type": "w-custom-slider",
+          "className": "w70",
+          "props": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        {
+          "name": "clickTypeLabel",
+          "displayName": "单击效果",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "clickType",
+          "value": "interaction",
+          "type": "w-select",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "触发交互",
+              "value": "interaction"
+            },
+            {
+              "name": "放大预览",
+              "value": "zoom"
+            },
+            {
+              "name": "事件穿透",
+              "value": "event"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "imgBorder",
+      "displayName": "图片边框",
+      "warp": "w-collapse",
+      "config": {
+        "align": "vertical"
+      },
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "imgBorderShow",
+          "displayName": "显示",
+          "value": false,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "borderColorLabel",
+          "displayName": "边框颜色",
+          "className": "w30",
+          "type": "w-label",
+          "value": ""
+        },
+        {
+          "name": "borderColor",
+          "displayName": "边框颜色",
+          "value": "#355E85",
+          "type": "w-color-picker",
+          "className": "w70",
+          "props": {
+            "isShowInput": true
+          }
+        },
+        {
+          "name": "lineLabel",
+          "displayName": "类型/粗细",
+          "className": "w30",
+          "type": "w-label",
+          "value": ""
+        },
+        {
+          "name": "lineStyle",
+          "displayName": "外框线条类型",
+          "value": "solid",
+          "type": "w-select",
+          "className": "w48",
+          "options": [
+            {
+              "name": "实线",
+              "value": "solid"
+            },
+            {
+              "name": "虚线",
+              "value": "dashed"
+            }
+          ]
+        },
+        {
+          "name": "lineStyleValue",
+          "displayName": "外框线条粗细",
+          "value": 2,
+          "type": "w-input-number",
+          "className": "w20",
+          "config": {
+            "min": 0,
+            "suffix": ""
+          }
+        },
+        {
+          "name": "borderRadiusLabel",
+          "displayName": "圆角大小",
+          "value": "",
+          "type": "w-label",
+          "className": "w24"
+        },
+        {
+          "name": "borderRadius",
+          "displayName": "圆角大小",
+          "value": 8,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "noDataConfig",
+      "displayName": "无数据配置",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "show",
+          "displayName": "开启",
+          "value": true,
+          "type": "w-switch",
+          "position": "header"
+        },
+        {
+          "name": "noData",
+          "displayName": "无数据",
+          "value": {
+            "layout": "top",
+            "type": "image",
+            "text": "暂无数据",
+            "imageUrl": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/illustration/5pqC5peg5pWw5o2uLem7mOiupOWbvg.png",
+            "textStyle": {
+              "fontSize": "24px",
+              "fontFamily": "auto",
+              "fontWeight": "bolder",
+              "color": "#fff",
+              "background-image": "linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 30%, #31DEFB 100%)",
+              "-webkit-background-clip": "text",
+              "-webkit-text-fill-color": "transparent"
+            },
+            "imageStyle": {
+              "objectFit": "contain",
+              "width": "50%"
+            }
+          },
+          "type": "w-no-data-config",
+          "template": []
+        }
+      ]
+    }
+  ]
+}

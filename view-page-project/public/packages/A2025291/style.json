@@ -704,7 +704,7 @@
         {
           "name": "imageUrl",
           "displayName": "上传图片",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/20260108/32/328252cc-a8f8-4229-94e6-21ccae6a2203/2026010831266.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/UniversalTractor2/328252cc-a8f8-4229-94e6-21ccae6a2203/2026010831266.png",
           "className": "w70",
           "type": "w-image-upload",
           "config": {

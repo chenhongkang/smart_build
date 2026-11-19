@@ -290,7 +290,7 @@
         {
           "name": "localImageCenter",
           "displayName": "图片上传",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/a60724f2-c1b0-4dde-a264-fcb3858fd0eb/2024111967384.png",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/images/cardTemplate/UniversalTractor/a60724f2-c1b0-4dde-a264-fcb3858fd0eb/2024111967384.png",
           "type": "w-image-upload",
           "config": {
             "url": "/free/image/upload?@state=single&kind=style"

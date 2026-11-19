@@ -1,0 +1,139 @@
+[
+  {
+    "status": {
+      "text": "",
+      "value": "report",
+      "icontype": "achieve"
+    },
+    "list": [
+      {
+        "name": "reportType",
+        "text": "发现",
+        "value": "发现"
+      },
+      {
+        "name": "human",
+        "text": "经办人名称",
+        "value": "智能安全系统[AI识别]"
+      },
+      {
+        "name": "3",
+        "text": "发现时间",
+        "value": "2024-01-01 08:36:17"
+      },
+      {
+        "name": "4",
+        "text": "事件小类",
+        "value": "消防车通道占用"
+      },
+      {
+        "name": "5",
+        "text": "事件地址",
+        "value": "大古道巷与蔡锷南路交叉口西南角天网杆"
+      },
+      {
+        "name": "6",
+        "text": "事件描述",
+        "value": "在【大古道巷】大古道巷与蔡锷南路交叉口西南角天网杆发现机动车[京N5HZ17]违规占用消防车道,占用: 61分钟"
+      }
+    ]
+  },
+  {
+    "status": {
+      "text": "",
+      "value": "processing",
+      "icontype": "achieve",
+      "pic": "/files/iconfont/illustration/1711cb62-374a-4d65-9e11-16d68687543f.png"
+    },
+    "list": [
+      {
+        "name": "reportType",
+        "text": "分拨",
+        "value": "分拨"
+      },
+      {
+        "name": "human",
+        "text": "经办人名称",
+        "value": "城市运行中心[蔡述锋]"
+      },
+      {
+        "name": "3",
+        "text": "受理时间",
+        "value": "2024-01-01 08:36:17"
+      },
+      {
+        "name": "3",
+        "text": "分拨时间",
+        "value": "2024-01-01 08:36:17"
+      },
+      {
+        "name": "6",
+        "text": "分拨意见",
+        "value": "已核实为真实事件，请快速处置。",
+        "status": [
+          {
+            "text": "受理",
+            "state": true
+          },
+          {
+            "text": "不受理",
+            "state": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "status": {
+      "text": "",
+      "value": "overdue",
+      "icontype": "achieve"
+    },
+    "list": [
+      {
+        "name": "reportType",
+        "text": "处置",
+        "value": "处置"
+      },
+      {
+        "name": "human",
+        "text": "经办人名称",
+        "value": "五一商圈指挥调度系统[蔡述锋]"
+      },
+      {
+        "name": "4",
+        "text": "处理情况",
+        "value": "",
+        "status": [
+          {
+            "text": "未处理",
+            "state": false
+          },
+          {
+            "text": "处理中",
+            "state": false
+          },
+          {
+            "text": "处置完毕",
+            "state": true
+          }
+        ]
+      },
+      {
+        "name": "4",
+        "text": "处理时间",
+        "value": "2024-01-01 13:02:41"
+      },
+      {
+        "name": "6",
+        "text": "处理意见",
+        "value": "执行办理工作项"
+      },
+      {
+        "name": "5",
+        "text": "联系电话",
+        "value": ""
+      }
+    ]
+  }
+]

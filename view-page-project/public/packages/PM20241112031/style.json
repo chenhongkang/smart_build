@@ -1,9 +1,10 @@
 {
   "base": {
     "moduleName": "Footer7",
-    "version": "v0.0.7",
+    "version": "v0.1.2",
     "developer": "吴杨琴",
     "moduleText": "导航栏",
+    "updateContent": "修复移入移出时二级导航异常关闭的问题",
     "systemVersion": "v1.7.0",
     "x": 250,
     "y": 850,
@@ -95,22 +96,6 @@
           "config": {
             "suffix": "H"
           }
-        }
-      ]
-    },
-    {
-      "name": "customModuleName",
-      "displayName": "名称获取(用于hook中自定义获取组件)",
-      "warp": "w-item",
-      "config": {
-        "align": "vertical"
-      },
-      "value": [
-        {
-          "name": "name",
-          "displayName": "名称获取(用于hook中自定义获取组件)",
-          "value": "",
-          "type": "w-input"
         }
       ]
     },
@@ -580,6 +565,33 @@
           "className": "w100 note"
         },
         {
+          "name": "bgTypeLabel",
+          "displayName": "背景状态",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "bgType",
+          "value": "default",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "默认",
+              "value": "default"
+            },
+            {
+              "name": "选中",
+              "value": "selected"
+            },
+            {
+              "name": "悬浮",
+              "value": "hover"
+            }
+          ]
+        },
+        {
           "name": "label",
           "displayName": "样式类型",
           "value": "",
@@ -605,25 +617,14 @@
         },
         {
           "name": "label",
-          "displayName": "默认样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "color"
-            ]
-          }
-        },
-        {
-          "name": "label",
           "displayName": "边框颜色",
           "value": "",
           "type": "w-label",
           "className": "w30",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -645,7 +646,8 @@
           ],
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -658,7 +660,8 @@
           "relation": {
             "$&&": [
               "color",
-              "normal"
+              "normal",
+              "default"
             ]
           }
         },
@@ -673,7 +676,8 @@
           "relation": {
             "$&&": [
               "normal",
-              "color"
+              "color",
+              "default"
             ]
           },
           "className": "w70"
@@ -686,7 +690,8 @@
           "relation": {
             "$&&": [
               "gradient",
-              "color"
+              "color",
+              "default"
             ]
           },
           "type": "w-label"
@@ -722,7 +727,8 @@
           "relation": {
             "$&&": [
               "gradient",
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -778,7 +784,8 @@
           "relation": {
             "$&&": [
               "gradient",
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -790,7 +797,8 @@
           "className": "w30",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -812,7 +820,8 @@
           ],
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -825,7 +834,8 @@
           "relation": {
             "$&&": [
               "color",
-              "bgNormal"
+              "bgNormal",
+              "default"
             ]
           }
         },
@@ -840,7 +850,8 @@
           "relation": {
             "$&&": [
               "bgNormal",
-              "color"
+              "color",
+              "default"
             ]
           },
           "className": "w70"
@@ -853,7 +864,8 @@
           "relation": {
             "$&&": [
               "bgGradient",
-              "color"
+              "color",
+              "default"
             ]
           },
           "type": "w-label"
@@ -889,7 +901,8 @@
           "relation": {
             "$&&": [
               "bgGradient",
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -945,7 +958,8 @@
           "relation": {
             "$&&": [
               "bgGradient",
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -956,7 +970,8 @@
           "type": "w-label",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -978,7 +993,8 @@
           ],
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -993,7 +1009,8 @@
           },
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -1005,7 +1022,8 @@
           "className": "w30",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -1021,29 +1039,8 @@
           },
           "relation": {
             "$&&": [
-              "color"
-            ]
-          }
-        },
-        {
-          "name": "Label",
-          "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "color"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "选中样式",
-          "className": "w100 note",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "color"
+              "color",
+              "default"
             ]
           }
         },
@@ -1054,7 +1051,8 @@
           "type": "w-label",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "selected"
             ]
           }
         },
@@ -1076,7 +1074,86 @@
           ],
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "selected"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "selected"
+            ]
+          }
+        },
+        {
+          "name": "selectPictureType",
+          "displayName": "样式",
+          "value": "selectPictureShow",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "显示",
+              "value": "selectPictureShow"
+            },
+            {
+              "name": "不显示",
+              "value": "selectPictureHide"
+            }
+          ],
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "selected"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "picture",
+              "diff",
+              "selected"
+            ]
+          }
+        },
+        {
+          "name": "diffSelectPictureType",
+          "displayName": "样式",
+          "value": "diffSelectPictureShow",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "显示",
+              "value": "diffSelectPictureShow"
+            },
+            {
+              "name": "不显示",
+              "value": "diffSelectPictureHide"
+            }
+          ],
+          "relation": {
+            "$&&": [
+              "picture",
+              "diff",
+              "selected"
             ]
           }
         },
@@ -1089,7 +1166,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1112,7 +1190,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1126,7 +1205,8 @@
             "$&&": [
               "color",
               "selectBorderNormal",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1142,7 +1222,8 @@
             "$&&": [
               "selectBorderNormal",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           },
           "className": "w70"
@@ -1156,7 +1237,8 @@
             "$&&": [
               "selectBorderGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           },
           "type": "w-label"
@@ -1193,7 +1275,8 @@
             "$&&": [
               "selectBorderGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1250,7 +1333,8 @@
             "$&&": [
               "selectBorderGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1263,7 +1347,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1286,7 +1371,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1300,7 +1386,8 @@
             "$&&": [
               "color",
               "selectBgNormal",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1316,7 +1403,8 @@
             "$&&": [
               "selectBgNormal",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           },
           "className": "w70"
@@ -1330,7 +1418,8 @@
             "$&&": [
               "selectBgGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           },
           "type": "w-label"
@@ -1367,7 +1456,8 @@
             "$&&": [
               "selectBgGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1424,7 +1514,8 @@
             "$&&": [
               "selectBgGradient",
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1436,7 +1527,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1459,7 +1551,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1475,7 +1568,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1488,7 +1582,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1505,29 +1600,8 @@
           "relation": {
             "$&&": [
               "color",
-              "selectShow"
-            ]
-          }
-        },
-        {
-          "name": "Label",
-          "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "color"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "鼠标悬浮样式",
-          "className": "w100 note",
-          "type": "w-label",
-          "relation": {
-            "$&&": [
-              "color"
+              "selectShow",
+              "selected"
             ]
           }
         },
@@ -1538,7 +1612,8 @@
           "type": "w-label",
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "hover"
             ]
           }
         },
@@ -1560,7 +1635,86 @@
           ],
           "relation": {
             "$&&": [
-              "color"
+              "color",
+              "hover"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "hover"
+            ]
+          }
+        },
+        {
+          "name": "hoverPictureType",
+          "displayName": "样式",
+          "value": "hoverPictureShow",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "显示",
+              "value": "hoverPictureShow"
+            },
+            {
+              "name": "不显示",
+              "value": "hoverPictureHide"
+            }
+          ],
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "hover"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "displayName": "是否显示",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "picture",
+              "diff",
+              "hover"
+            ]
+          }
+        },
+        {
+          "name": "diffHoverPictureType",
+          "displayName": "样式",
+          "value": "diffHoverPictureShow",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "needRelation": true,
+          "options": [
+            {
+              "name": "显示",
+              "value": "diffHoverPictureShow"
+            },
+            {
+              "name": "不显示",
+              "value": "diffHoverPictureHide"
+            }
+          ],
+          "relation": {
+            "$&&": [
+              "picture",
+              "diff",
+              "hover"
             ]
           }
         },
@@ -1573,7 +1727,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1596,7 +1751,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1610,7 +1766,8 @@
             "$&&": [
               "color",
               "hoverBorderNormal",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1626,7 +1783,8 @@
             "$&&": [
               "hoverBorderNormal",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           },
           "className": "w70"
@@ -1640,7 +1798,8 @@
             "$&&": [
               "hoverBorderGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           },
           "type": "w-label"
@@ -1677,7 +1836,8 @@
             "$&&": [
               "hoverBorderGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1734,7 +1894,8 @@
             "$&&": [
               "hoverBorderGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1747,7 +1908,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1770,7 +1932,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1784,7 +1947,8 @@
             "$&&": [
               "color",
               "hoverBgNormal",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1800,7 +1964,8 @@
             "$&&": [
               "hoverBgNormal",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           },
           "className": "w70"
@@ -1814,7 +1979,8 @@
             "$&&": [
               "hoverBgGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           },
           "type": "w-label"
@@ -1851,7 +2017,8 @@
             "$&&": [
               "hoverBgGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1908,7 +2075,8 @@
             "$&&": [
               "hoverBgGradient",
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1920,7 +2088,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1943,7 +2112,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1959,7 +2129,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1972,7 +2143,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -1989,7 +2161,8 @@
           "relation": {
             "$&&": [
               "color",
-              "hoverShow"
+              "hoverShow",
+              "hover"
             ]
           }
         },
@@ -2030,101 +2203,65 @@
         },
         {
           "name": "label",
-          "displayName": "默认样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "图片地址",
-          "value": "",
+          "displayName": "",
           "type": "w-label",
           "className": "w30",
           "relation": {
             "$&&": [
-              "picture",
-              "same"
+              "picture"
             ]
           }
         },
         {
-          "name": "pictureSrc",
-          "displayName": "",
-          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/19803211-4909-4899-b677-970361e19c6a.png",
-          "type": "w-input",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "Label",
-          "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "选中样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "是否显示",
-          "value": "",
-          "type": "w-label",
-          "className": "w30",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "selectPictureType",
-          "displayName": "样式",
-          "value": "selectPictureShow",
+          "name": "picUploadType",
+          "value": "localUpload",
           "type": "w-slider-buttons",
           "className": "w70",
           "needRelation": true,
           "options": [
             {
-              "name": "显示",
-              "value": "selectPictureShow"
+              "name": "本地上传",
+              "value": "localUpload"
             },
             {
-              "name": "不显示",
-              "value": "selectPictureHide"
+              "name": "在线素材",
+              "value": "onlineMaterial"
             }
           ],
           "relation": {
             "$&&": [
+              "picture"
+            ]
+          }
+        },
+        {
+          "name": "localUploadImageLabel",
+          "displayName": "上传图片",
+          "value": "",
+          "type": "w-label",
+          "relation": {
+            "$&&": [
               "picture",
-              "same"
+              "same",
+              "localUpload"
+            ]
+          }
+        },
+        {
+          "name": "localUploadImage",
+          "displayName": "上传图片",
+          "value": "",
+          "className": "w70",
+          "type": "w-image-upload",
+          "config": {
+            "url": "/free/image/upload?@state=single&kind=style"
+          },
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "default",
+              "localUpload"
             ]
           }
         },
@@ -2138,7 +2275,57 @@
             "$&&": [
               "picture",
               "same",
-              "selectPictureShow"
+              "default",
+              "onlineMaterial"
+            ]
+          }
+        },
+        {
+          "name": "pictureSrc",
+          "displayName": "",
+          "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/19803211-4909-4899-b677-970361e19c6a.png",
+          "type": "w-input",
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "default",
+              "onlineMaterial"
+            ]
+          }
+        },
+        {
+          "name": "selectLocalUploadImage",
+          "displayName": "上传图片",
+          "value": "",
+          "className": "w70",
+          "type": "w-image-upload",
+          "config": {
+            "url": "/free/image/upload?@state=single&kind=style"
+          },
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "selectPictureShow",
+              "selected",
+              "localUpload"
+            ]
+          }
+        },
+        {
+          "name": "label",
+          "displayName": "图片地址",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "picture",
+              "same",
+              "selectPictureShow",
+              "selected",
+              "onlineMaterial"
             ]
           }
         },
@@ -2151,69 +2338,28 @@
             "$&&": [
               "picture",
               "same",
-              "selectPictureShow"
+              "selectPictureShow",
+              "selected",
+              "onlineMaterial"
             ]
           }
         },
         {
-          "name": "Label",
-          "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "鼠标悬浮样式",
+          "name": "hoverLocalUploadImage",
+          "displayName": "上传图片",
           "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "是否显示",
-          "value": "",
-          "type": "w-label",
-          "className": "w30",
-          "relation": {
-            "$&&": [
-              "picture",
-              "same"
-            ]
-          }
-        },
-        {
-          "name": "hoverPictureType",
-          "displayName": "样式",
-          "value": "hoverPictureShow",
-          "type": "w-slider-buttons",
           "className": "w70",
-          "needRelation": true,
-          "options": [
-            {
-              "name": "显示",
-              "value": "hoverPictureShow"
-            },
-            {
-              "name": "不显示",
-              "value": "hoverPictureHide"
-            }
-          ],
+          "type": "w-image-upload",
+          "config": {
+            "url": "/free/image/upload?@state=single&kind=style"
+          },
           "relation": {
             "$&&": [
               "picture",
-              "same"
+              "same",
+              "hoverPictureShow",
+              "hover",
+              "localUpload"
             ]
           }
         },
@@ -2227,7 +2373,9 @@
             "$&&": [
               "picture",
               "same",
-              "hoverPictureShow"
+              "hoverPictureShow",
+              "hover",
+              "onlineMaterial"
             ]
           }
         },
@@ -2240,20 +2388,9 @@
             "$&&": [
               "picture",
               "same",
-              "hoverPictureShow"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "默认样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
+              "hoverPictureShow",
+              "hover",
+              "onlineMaterial"
             ]
           }
         },
@@ -2300,69 +2437,67 @@
           "relation": {
             "$&&": [
               "diff",
-              "picture"
+              "picture",
+              "default",
+              "onlineMaterial"
             ]
           }
         },
         {
-          "name": "Label",
+          "name": "diffLocalUploadImage",
           "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "选中样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "是否显示",
-          "value": "",
-          "type": "w-label",
-          "className": "w30",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "diffSelectPictureType",
-          "displayName": "样式",
-          "value": "diffSelectPictureShow",
-          "type": "w-slider-buttons",
-          "className": "w70",
-          "needRelation": true,
-          "options": [
+          "value": [
             {
-              "name": "显示",
-              "value": "diffSelectPictureShow"
+              "name": 1,
+              "pictureSrc": {
+                "name": "1",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              }
             },
             {
-              "name": "不显示",
-              "value": "diffSelectPictureHide"
+              "name": 2,
+              "pictureSrc": {
+                "name": "2",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              }
+            },
+            {
+              "name": 3,
+              "pictureSrc": {
+                "name": "3",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              }
             }
           ],
+          "type": "w-custom-color",
+          "props": {
+            "column": [
+              {
+                "key": "name",
+                "title": "序号",
+                "width": 20
+              },
+              {
+                "key": "pictureSrc",
+                "title": "图片名称",
+                "slot": "picture",
+                "width": 40
+              },
+              {
+                "key": "upload",
+                "title": "操作",
+                "slot": "upload",
+                "slotIndex": [],
+                "width": 40
+              }
+            ]
+          },
           "relation": {
             "$&&": [
+              "diff",
               "picture",
-              "diff"
+              "default",
+              "localUpload"
             ]
           }
         },
@@ -2410,69 +2545,68 @@
             "$&&": [
               "diff",
               "picture",
-              "diffSelectPictureShow"
+              "diffSelectPictureShow",
+              "selected",
+              "onlineMaterial"
             ]
           }
         },
         {
-          "name": "Label",
+          "name": "diffSelectLocalUploadImage",
           "displayName": "",
-          "className": "w100 note",
-          "type": "w-line",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "鼠标悬浮样式",
-          "value": "",
-          "type": "w-label",
-          "className": "w100 note",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "label",
-          "displayName": "是否显示",
-          "value": "",
-          "type": "w-label",
-          "className": "w30",
-          "relation": {
-            "$&&": [
-              "picture",
-              "diff"
-            ]
-          }
-        },
-        {
-          "name": "diffHoverPictureType",
-          "displayName": "样式",
-          "value": "diffHoverPictureShow",
-          "type": "w-slider-buttons",
-          "className": "w70",
-          "needRelation": true,
-          "options": [
+          "value": [
             {
-              "name": "显示",
-              "value": "diffHoverPictureShow"
+              "name": 1,
+              "pictureSrc": {
+                "name": "1",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              }
             },
             {
-              "name": "不显示",
-              "value": "diffHoverPictureHide"
+              "name": 2,
+              "pictureSrc": {
+                "name": "2",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              }
+            },
+            {
+              "name": 3,
+              "pictureSrc": {
+                "name": "3",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              }
             }
           ],
+          "type": "w-custom-color",
+          "props": {
+            "column": [
+              {
+                "key": "name",
+                "title": "序号",
+                "width": 20
+              },
+              {
+                "key": "pictureSrc",
+                "title": "图片名称",
+                "slot": "picture",
+                "width": 40
+              },
+              {
+                "key": "upload",
+                "title": "操作",
+                "slot": "upload",
+                "slotIndex": [],
+                "width": 40
+              }
+            ]
+          },
           "relation": {
             "$&&": [
+              "diff",
               "picture",
-              "diff"
+              "diffSelectPictureShow",
+              "selected",
+              "localUpload"
             ]
           }
         },
@@ -2520,7 +2654,68 @@
             "$&&": [
               "diff",
               "picture",
-              "diffHoverPictureShow"
+              "diffHoverPictureShow",
+              "hover",
+              "onlineMaterial"
+            ]
+          }
+        },
+        {
+          "name": "diffHoverLocalUploadImage",
+          "displayName": "",
+          "value": [
+            {
+              "name": 1,
+              "pictureSrc": {
+                "name": "1",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/Zm9vdGVyNuiDjOaZr+Wbvg.png"
+              }
+            },
+            {
+              "name": 2,
+              "pictureSrc": {
+                "name": "2",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5bem.png"
+              }
+            },
+            {
+              "name": 3,
+              "pictureSrc": {
+                "name": "3",
+                "value": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/image/5paH5a2X5bqV6YOo6KOF6aWw5LiL.png"
+              }
+            }
+          ],
+          "type": "w-custom-color",
+          "props": {
+            "column": [
+              {
+                "key": "name",
+                "title": "序号",
+                "width": 20
+              },
+              {
+                "key": "pictureSrc",
+                "title": "图片名称",
+                "slot": "picture",
+                "width": 40
+              },
+              {
+                "key": "upload",
+                "title": "操作",
+                "slot": "upload",
+                "slotIndex": [],
+                "width": 40
+              }
+            ]
+          },
+          "relation": {
+            "$&&": [
+              "diff",
+              "picture",
+              "diffHoverPictureShow",
+              "hover",
+              "localUpload"
             ]
           }
         }
@@ -7395,6 +7590,29 @@
               "name": "cardData",
               "text": "数据",
               "value": "cardData"
+            }
+          ]
+        },
+        {
+          "name": "label",
+          "displayName": "选中和定位",
+          "className": "w30",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "selectedPosition",
+          "value": "close",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "options": [
+            {
+              "name": "开启",
+              "value": "open"
+            },
+            {
+              "name": "不开启",
+              "value": "close"
             }
           ]
         }

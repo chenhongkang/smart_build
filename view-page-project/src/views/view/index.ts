@@ -53,6 +53,10 @@ export default class Preview extends Vue {
         }));
     }
 
+    created() {
+        this.getIcons();
+    }
+
     async mounted() {
         const grid = this.$refs.grid as HTMLElement;
         this.gridWidth = grid.clientWidth;
@@ -100,5 +104,13 @@ export default class Preview extends Vue {
         } finally {
             this.loading = false;
         }
+    }
+
+    iconsData: any = {};
+    async getIcons() {
+        let baseIcon: any = await this.service.get("/files/iconfont/base/iconfont.json?t" + new Date().getTime());
+        let seniorIcon: any = await this.service.get("/files/iconfont/senior/iconfont.json?t" + new Date().getTime());
+        if (!baseIcon || !seniorIcon) return;
+        this.iconsData = { [baseIcon.font_family]: baseIcon.glyphs, [seniorIcon.font_family]: seniorIcon.glyphs };
     }
 }

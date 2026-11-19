@@ -1,0 +1,72 @@
+[
+  [
+    {
+      "name": "field1",
+      "text": "单位名称",
+      "value": "双墩镇",
+      "styleValue": 10
+    },
+    {
+      "name": "field2",
+      "text": "星级",
+      "value": 2,
+      "styleValue": 2
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "水湖镇",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "星级",
+      "value": "3",
+      "styleValue": 3
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "双凤经开区",
+      "styleValue": 50
+    },
+    {
+      "name": "field2",
+      "text": "星级",
+      "value": "1",
+      "styleValue": 1
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "杜集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "星级",
+      "value": "2",
+      "styleValue": 2
+    }
+  ],
+  [
+    {
+      "name": "field1",
+      "text": "区域",
+      "value": "岗集镇",
+      "styleValue": 100
+    },
+    {
+      "name": "field2",
+      "text": "星级",
+      "value": "3",
+      "styleValue": 3
+    }
+  ]
+]

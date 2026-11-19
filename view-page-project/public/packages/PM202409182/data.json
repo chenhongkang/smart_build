@@ -5,104 +5,80 @@
     "value": [
       {
         "name": "0",
-        "text": "1",
+        "text": "2025-1",
         "value": 26,
         "unit": "件"
       },
       {
         "name": "1",
-        "text": "4",
+        "text": "2025-2",
         "value": 28,
         "unit": "件"
       },
       {
         "name": "2",
-        "text": "7",
+        "text": "2025-3",
         "value": 52,
         "unit": "件"
       },
       {
         "name": "3",
-        "text": "10",
+        "text": "2025-4",
         "value": 52,
         "unit": "件"
       },
       {
         "name": "4",
-        "text": "13",
+        "text": "2025-5",
         "value": 60,
         "unit": "件"
       },
       {
         "name": "5",
-        "text": "16",
+        "text": "2025-6",
         "value": 60,
         "unit": "件"
       },
       {
         "name": "6",
-        "text": "19",
+        "text": "2025-7",
         "value": 75,
         "unit": "件"
       },
       {
         "name": "7",
-        "text": "22",
+        "text": "2025-8",
         "value": 52,
         "unit": "件"
-      }
-    ]
-  },
-  {
-    "name": "curMonth",
-    "text": "本月",
-    "value": [
+      },
       {
-        "name": "0",
-        "text": "1",
+        "name": "8",
+        "text": "2025-9",
+        "value": 52,
+        "unit": "件"
+      },
+      {
+        "name": "9",
+        "text": "2025-10",
+        "value": 55,
+        "unit": "件"
+      },
+      {
+        "name": "10",
+        "text": "2025-11",
+        "value": 55,
+        "unit": "件"
+      },
+      {
+        "name": "11",
+        "text": "2025-12",
         "value": 75,
         "unit": "件"
       },
       {
-        "name": "1",
-        "text": "4",
-        "value": 70,
-        "unit": "件"
-      },
-      {
-        "name": "2",
-        "text": "7",
-        "value": 48,
-        "unit": "件"
-      },
-      {
-        "name": "3",
-        "text": "10",
-        "value": 48,
-        "unit": "件"
-      },
-      {
-        "name": "4",
-        "text": "13",
-        "value": 40,
-        "unit": "件"
-      },
-      {
-        "name": "5",
-        "text": "16",
-        "value": 40,
-        "unit": "件"
-      },
-      {
-        "name": "6",
-        "text": "19",
-        "value": 25,
-        "unit": "件"
-      },
-      {
-        "name": "7",
-        "text": "22",
-        "value": 23,
+        "name": "12",
+        "text": "2026-1",
+        "value": 20,
         "unit": "件"
       }
     ]

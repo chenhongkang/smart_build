@@ -1,10 +1,15 @@
 {
   "base": {
     "moduleName": "Swiper5",
-    "version": "v0.1.39",
+    "version": "v0.1.46",
     "developer": "许强",
     "moduleText": "预警列表",
+    "updateContent": "添加支持组件脚本功能",
     "systemVersion": "v1.7.0",
+    "plugins": [
+      "swiper",
+      "vue-xss"
+    ],
     "x": 700,
     "y": 300,
     "width": 464,
@@ -95,22 +100,6 @@
           "config": {
             "suffix": "H"
           }
-        }
-      ]
-    },
-    {
-      "name": "customModuleName",
-      "displayName": "名称获取(用于hook中自定义获取组件)",
-      "warp": "w-item",
-      "config": {
-        "align": "vertical"
-      },
-      "value": [
-        {
-          "name": "name",
-          "displayName": "名称获取(用于hook中自定义获取组件)",
-          "value": "",
-          "type": "w-input"
         }
       ]
     },

@@ -3,7 +3,7 @@ const webpack = require("webpack");
 const devMode = process.env.NODE_ENV === "development";
 const resolve = dir => path.join(__dirname, dir);
 const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
-const { PackageManifestPlugin } = require("./scripts/package-manifest");
+const { ensurePackageManifest } = require("./scripts/package-manifest");
 
 const projectNameIndex = process.argv.indexOf("--projectName");
 const projectName = ~projectNameIndex ? process.argv[projectNameIndex + 1] : "";
@@ -79,9 +79,10 @@ module.exports = {
         });
     },
     configureWebpack: config => {
+        // 仅在清单缺失时扫描组件目录，清单由 Vue CLI 作为 public 静态资源发布。
+        ensurePackageManifest(resolve("public/packages"));
         config.plugins = [
             ...config.plugins,
-            new PackageManifestPlugin(resolve("public/packages")),
             // Keep only zh-cn locale in moment context to avoid bundling all locales.
             new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /zh-cn/)
         ];
@@ -102,8 +103,8 @@ module.exports = {
     },
     devServer: {
         host: "0.0.0.0",
-        port: 8001,
-        open: "http://127.0.0.1:8001",
+        port: 8000,
+        open: "http://127.0.0.1:8000",
         hot: true,
         historyApiFallback: true,
         proxy: {

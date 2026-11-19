@@ -124,17 +124,19 @@ test("不同目录的同版本 Bar3d1 等待同一次脚本执行，并保留各
     assert.deepEqual(loadedScripts, ["/packages/PM202409140/Bar3d1.umd.min.js"]);
 });
 
-test("组件清单稳定排序、去重，最后一页不会借用前页的包", () => {
-    const names = Array.from({ length: 25 }, (_, i) => `P${String(i).padStart(2, "0")}`).reverse();
-    const first = getPackagePage([...names, "P00"], 1);
+test("分页保留清单顺序，重复项以首次出现的位置为准", () => {
+    const names = ["A2025162", ...Array.from({ length: 24 }, (_, i) => `P${String(i).padStart(2, "0")}`), "A2025162"];
+    names[1] = "1111oiu";
+    const first = getPackagePage(names, 1);
     assert.equal(first.total, 25);
     assert.equal(first.totalPages, 2);
     assert.equal(first.names.length, 24);
-    assert.equal(first.names[0], "P00");
-    assert.equal(first.names[23], "P23");
+    assert.equal(first.names[0], "A2025162");
+    assert.equal(first.names[1], "1111oiu");
+    assert.equal(first.names[23], "P22");
     const last = getPackagePage(names, 3);
     assert.equal(last.page, 2);
-    assert.equal(last.names.join(","), "P24");
+    assert.equal(last.names.join(","), "P23");
     assert.equal(getPackagePage([], 1).names.length, 0);
 });
 

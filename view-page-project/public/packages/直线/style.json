@@ -1,0 +1,255 @@
+{
+  "base": {
+    "moduleName": "Liner",
+    "version": "v0.1.8",
+    "developer": "陈颖",
+    "moduleText": "直线",
+    "updateContent": "添加支持组件脚本功能",
+    "systemVersion": "v1.1.0",
+    "x": 300,
+    "y": 200,
+    "width": 250,
+    "height": 20
+  },
+  "configuration": [
+    {
+      "name": "code",
+      "displayName": "组件编码",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "编码",
+          "value": "Liner",
+          "type": "w-input",
+          "copyEnable": true,
+          "config": {
+            "readonly": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "title",
+      "displayName": "组件名称",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "name",
+          "displayName": "名称",
+          "value": "直线",
+          "type": "w-input"
+        }
+      ]
+    },
+    {
+      "name": "screen",
+      "displayName": "位置和尺寸",
+      "warp": "w-item",
+      "config": {
+        "align": "vertical"
+      },
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "x",
+          "displayName": "X",
+          "value": 7,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "X"
+          }
+        },
+        {
+          "name": "y",
+          "displayName": "Y",
+          "value": 35,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "Y"
+          }
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "value": 61,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "value": 51,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": "H"
+          }
+        }
+      ]
+    },
+    {
+      "name": "boxStyle",
+      "displayName": "样式",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "value": [
+        {
+          "name": "recrangle",
+          "displayName": "线条宽高",
+          "type": "w-label",
+          "className": "w40"
+        },
+        {
+          "name": "width",
+          "displayName": "宽度",
+          "value": 3,
+          "type": "w-input-number",
+          "className": "w24",
+          "config": {
+            "suffix": "W"
+          }
+        },
+        {
+          "name": "height",
+          "displayName": "高度",
+          "value": 42,
+          "type": "w-input-number",
+          "className": "w24",
+          "config": {
+            "suffix": "H"
+          }
+        },
+        {
+          "name": "borderShow",
+          "displayName": "边框",
+          "value": true,
+          "type": "w-checkbox",
+          "className": "w48"
+        },
+        {
+          "name": "shape",
+          "displayName": "样式",
+          "value": "solid",
+          "type": "w-select",
+          "className": "w30",
+          "options": [
+            {
+              "name": "实线",
+              "value": "solid"
+            },
+            {
+              "name": "虚线",
+              "value": "dashed"
+            },
+            {
+              "name": "点状",
+              "value": "dotted"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "displayName": "颜色",
+          "value": "rgba(255,255,255,0.89)",
+          "type": "w-color-picker",
+          "className": "w15",
+          "props": {
+            "placement": "top-end"
+          }
+        },
+        {
+          "name": "shadowShow",
+          "displayName": "显示阴影",
+          "value": true,
+          "type": "w-checkbox",
+          "className": "w48"
+        },
+        {
+          "name": "shadowinset",
+          "displayName": "内发光",
+          "value": false,
+          "type": "w-checkbox",
+          "className": "w30"
+        },
+        {
+          "name": "shadowColor",
+          "displayName": "颜色",
+          "value": "rgba(9,229,246,0.83)",
+          "type": "w-color-picker",
+          "className": "w15"
+        },
+        {
+          "name": "blur",
+          "displayName": "模糊",
+          "value": 2,
+          "type": "w-input-number",
+          "className": "w30",
+          "config": {
+            "min": 0,
+            "suffix": "blur"
+          }
+        },
+        {
+          "name": "x",
+          "displayName": "x",
+          "value": 0,
+          "type": "w-input-number",
+          "className": "w30",
+          "config": {
+            "suffix": "X"
+          }
+        },
+        {
+          "name": "y",
+          "displayName": "y",
+          "value": 0,
+          "type": "w-input-number",
+          "className": "w30",
+          "config": {
+            "suffix": "Y"
+          }
+        }
+      ]
+    },
+    {
+      "name": "transform",
+      "displayName": "翻转",
+      "warp": "w-collapse",
+      "className": "rowTwo",
+      "config": {
+        "align": "vertical"
+      },
+      "value": [
+        {
+          "name": "angleLabel",
+          "displayName": "旋转角度",
+          "className": "w48",
+          "value": "",
+          "type": "w-label"
+        },
+        {
+          "name": "angle",
+          "displayName": "旋转角度",
+          "value": 0,
+          "type": "w-input-number",
+          "className": "w48",
+          "config": {
+            "suffix": ""
+          }
+        }
+      ]
+    }
+  ]
+}

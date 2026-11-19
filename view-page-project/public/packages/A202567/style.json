@@ -1,10 +1,10 @@
 {
   "base": {
     "moduleName": "SeniorRing12",
-    "version": "v0.2.1",
+    "version": "v0.2.5",
     "developer": "陈松博",
     "moduleText": "基础环形图",
-    "updateContent": "公共逻辑提取",
+    "updateContent": "新增轮播配置",
     "systemVersion": "v1.7.0",
     "plugins": [
       "echarts"
@@ -529,30 +529,7 @@
           "className": "w70",
           "type": "w-select",
           "$interface": true,
-          "options": [],
-          "selected": [
-            {
-              "id": "7050c868-819c-426f-8dc5-024d245a427d",
-              "realName": "思源黑体 CN-Regular",
-              "storeName": "思源黑体 CN-Regular",
-              "description": null,
-              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5oCd5rqQ6buR5L2TIENOLVJlZ3VsYXI.otf",
-              "length": 8357611,
-              "type": "Image",
-              "kind": "font",
-              "owner": null,
-              "ownType": null,
-              "creator": "admin",
-              "createTime": "2021-07-06 17:07:39",
-              "disabled": false,
-              "suffix": ".otf",
-              "phonetic": null,
-              "checkValue": "80a7daf27b051dbda6a6f26a9c21945e",
-              "thumbnail": null,
-              "name": "思源黑体 CN-Regular",
-              "value": "思源黑体 CN-Regular"
-            }
-          ]
+          "options": []
         },
         {
           "name": "textsizeLabel",
@@ -712,12 +689,6 @@
             {
               "name": "72",
               "value": "72"
-            }
-          ],
-          "selected": [
-            {
-              "name": "20",
-              "value": "20"
             }
           ]
         },
@@ -1290,12 +1261,6 @@
             {
               "name": "72",
               "value": "72"
-            }
-          ],
-          "selected": [
-            {
-              "name": "38",
-              "value": "38"
             }
           ]
         },
@@ -3426,13 +3391,124 @@
               "value": "between"
             }
           ],
-          "needRelation": true,
-          "selected": [
+          "needRelation": true
+        },
+        {
+          "name": "",
+          "displayName": "开启轮播",
+          "type": "w-label",
+          "className": "w30"
+        },
+        {
+          "name": "legendLoop",
+          "displayName": "",
+          "value": "closeLoop",
+          "type": "w-slider-buttons",
+          "className": "w70",
+          "options": [
             {
-              "name": "饼图右侧",
-              "value": "right"
+              "name": "开启",
+              "value": "openLoop"
+            },
+            {
+              "name": "关闭",
+              "value": "closeLoop"
             }
-          ]
+          ],
+          "needRelation": true
+        },
+        {
+          "name": "legendDirectionLabel",
+          "displayName": "轮播方向",
+          "className": "w30",
+          "value": "",
+          "type": "w-label",
+          "relation": {
+            "$&&": [
+              "openLoop"
+            ]
+          }
+        },
+        {
+          "name": "legendDirection",
+          "displayName": "方向",
+          "value": "horizontal",
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "横向",
+              "value": "horizontal"
+            },
+            {
+              "name": "纵向",
+              "value": "vertical"
+            }
+          ],
+          "relation": {
+            "$&&": [
+              "openLoop"
+            ]
+          }
+        },
+        {
+          "name": "legendTimeLabel",
+          "displayName": "轮播时间",
+          "value": "",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$&&": [
+              "openLoop"
+            ]
+          }
+        },
+        {
+          "name": "legendTime",
+          "displayName": "轮播时间",
+          "value": 4,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": "S"
+          },
+          "relation": {
+            "$&&": [
+              "openLoop"
+            ]
+          }
+        },
+        {
+          "name": "",
+          "displayName": "图例行数",
+          "type": "w-label",
+          "className": "w30",
+          "relation": {
+            "$||": [
+              "left",
+              "right",
+              "bottom"
+            ]
+          }
+        },
+        {
+          "name": "legendRow",
+          "displayName": "",
+          "value": 1,
+          "type": "w-input-number",
+          "className": "w70",
+          "config": {
+            "min": 0,
+            "suffix": "行"
+          },
+          "relation": {
+            "$||": [
+              "left",
+              "right",
+              "bottom"
+            ]
+          }
         },
         {
           "name": "",
@@ -3465,6 +3541,44 @@
           }
         },
         {
+          "name": "legendOrderLabel",
+          "displayName": "填充方向",
+          "className": "w30",
+          "value": "",
+          "type": "w-label",
+          "relation": {
+            "$||": [
+              "left",
+              "right",
+              "bottom"
+            ]
+          }
+        },
+        {
+          "name": "legendOrder",
+          "displayName": "填充方向",
+          "value": "row",
+          "type": "w-select",
+          "className": "w70",
+          "options": [
+            {
+              "name": "横向填充",
+              "value": "row"
+            },
+            {
+              "name": "纵向填充",
+              "value": "column"
+            }
+          ],
+          "relation": {
+            "$||": [
+              "left",
+              "right",
+              "bottom"
+            ]
+          }
+        },
+        {
           "name": "",
           "displayName": "文字布局",
           "type": "w-label",
@@ -3488,12 +3602,6 @@
               "name": "数字左 文字右",
               "value": "row"
             },
-            {
-              "name": "文字左 数字右",
-              "value": "row-reverse"
-            }
-          ],
-          "selected": [
             {
               "name": "文字左 数字右",
               "value": "row-reverse"
@@ -3684,30 +3792,7 @@
           "className": "w70",
           "type": "w-select",
           "$interface": true,
-          "options": [],
-          "selected": [
-            {
-              "id": "7050c868-819c-426f-8dc5-024d245a427d",
-              "realName": "思源黑体 CN-Regular",
-              "storeName": "思源黑体 CN-Regular",
-              "description": null,
-              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5oCd5rqQ6buR5L2TIENOLVJlZ3VsYXI.otf",
-              "length": 8357611,
-              "type": "Image",
-              "kind": "font",
-              "owner": null,
-              "ownType": null,
-              "creator": "admin",
-              "createTime": "2021-07-06 17:07:39",
-              "disabled": false,
-              "suffix": ".otf",
-              "phonetic": null,
-              "checkValue": "80a7daf27b051dbda6a6f26a9c21945e",
-              "thumbnail": null,
-              "name": "思源黑体 CN-Regular",
-              "value": "思源黑体 CN-Regular"
-            }
-          ]
+          "options": []
         },
         {
           "name": "fontSizeUnitLabel",
@@ -3867,12 +3952,6 @@
             {
               "name": "72",
               "value": "72"
-            }
-          ],
-          "selected": [
-            {
-              "name": "18",
-              "value": "18"
             }
           ]
         },
@@ -4089,30 +4168,7 @@
           "className": "w70",
           "type": "w-select",
           "$interface": true,
-          "options": [],
-          "selected": [
-            {
-              "id": "0694827d-cf66-4924-bbfb-5fb4b1ff1878",
-              "realName": "DIN-Regular",
-              "storeName": "DIN-Regular",
-              "description": null,
-              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOLVJlZ3VsYXI.otf",
-              "length": 23423,
-              "type": "Image",
-              "kind": "font",
-              "owner": null,
-              "ownType": null,
-              "creator": "admin",
-              "createTime": "2021-07-06 17:07:38",
-              "disabled": false,
-              "suffix": ".otf",
-              "phonetic": null,
-              "checkValue": "28fc604e3a1409353860f69aa72a577e",
-              "thumbnail": null,
-              "name": "DIN-Regular",
-              "value": "DIN-Regular"
-            }
-          ]
+          "options": []
         },
         {
           "name": "fontSizeUnitLabel",
@@ -4139,12 +4195,6 @@
             {
               "name": "细体",
               "value": "300"
-            }
-          ],
-          "selected": [
-            {
-              "name": "粗体",
-              "value": "bold"
             }
           ]
         },
@@ -4278,12 +4328,6 @@
             {
               "name": "72",
               "value": "72"
-            }
-          ],
-          "selected": [
-            {
-              "name": "28",
-              "value": "28"
             }
           ]
         },
@@ -4893,30 +4937,7 @@
           "className": "w70",
           "type": "w-select",
           "$interface": true,
-          "options": [],
-          "selected": [
-            {
-              "id": "0694827d-cf66-4924-bbfb-5fb4b1ff1878",
-              "realName": "DIN-Regular",
-              "storeName": "DIN-Regular",
-              "description": null,
-              "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOLVJlZ3VsYXI.otf",
-              "length": 23423,
-              "type": "Image",
-              "kind": "font",
-              "owner": null,
-              "ownType": null,
-              "creator": "admin",
-              "createTime": "2021-07-06 17:07:38",
-              "disabled": false,
-              "suffix": ".otf",
-              "phonetic": null,
-              "checkValue": "28fc604e3a1409353860f69aa72a577e",
-              "thumbnail": null,
-              "name": "DIN-Regular",
-              "value": "DIN-Regular"
-            }
-          ]
+          "options": []
         },
         {
           "name": "fontSizeUnitLabel",
@@ -4943,12 +4964,6 @@
             {
               "name": "细体",
               "value": "300"
-            }
-          ],
-          "selected": [
-            {
-              "name": "粗体",
-              "value": "bold"
             }
           ]
         },
@@ -5082,12 +5097,6 @@
             {
               "name": "72",
               "value": "72"
-            }
-          ],
-          "selected": [
-            {
-              "name": "28",
-              "value": "28"
             }
           ]
         },
@@ -6297,152 +6306,7 @@
             }
           },
           "type": "w-loading-data-config",
-          "template": [
-            {
-              "name": "loadingDataConfig",
-              "displayName": "加载中配置",
-              "value": [
-                {
-                  "name": "imageSourceLabel",
-                  "displayName": "图片来源",
-                  "className": "w30",
-                  "value": "",
-                  "type": "w-label"
-                },
-                {
-                  "name": "imageSource",
-                  "displayName": "图片来源",
-                  "value": "upload",
-                  "type": "w-custom-radio",
-                  "needRelation": true,
-                  "className": "w70",
-                  "options": [
-                    {
-                      "name": "onlineUrl",
-                      "text": "在线地址",
-                      "value": "onlineUrl"
-                    },
-                    {
-                      "name": "upload",
-                      "text": "本地上传",
-                      "value": "upload"
-                    }
-                  ]
-                },
-                {
-                  "name": "onlineUrlLabel",
-                  "displayName": "图片地址",
-                  "className": "w30",
-                  "value": "",
-                  "type": "w-label",
-                  "relation": {
-                    "$&&": [
-                      "onlineUrl"
-                    ]
-                  }
-                },
-                {
-                  "name": "onlineUrl",
-                  "displayName": "图片地址",
-                  "value": "",
-                  "type": "w-input",
-                  "className": "w70",
-                  "relation": {
-                    "$&&": [
-                      "onlineUrl"
-                    ]
-                  }
-                },
-                {
-                  "name": "imageUrlLabel",
-                  "displayName": "本地上传",
-                  "value": "",
-                  "type": "w-label",
-                  "relation": {
-                    "$&&": [
-                      "upload"
-                    ]
-                  }
-                },
-                {
-                  "name": "imageUrl",
-                  "displayName": "本地上传",
-                  "value": "./assets/images/treasure-loading.gif",
-                  "className": "w70",
-                  "type": "w-image-upload",
-                  "config": {
-                    "url": "/free/image/upload?@state=single&kind=style"
-                  },
-                  "relation": {
-                    "$&&": [
-                      "upload"
-                    ]
-                  }
-                },
-                {
-                  "name": "objectFitLabel",
-                  "displayName": "填充类型",
-                  "value": "",
-                  "type": "w-label"
-                },
-                {
-                  "name": "objectFit",
-                  "displayName": "填充类型",
-                  "value": "contain",
-                  "type": "w-select",
-                  "needRelation": true,
-                  "className": "w70",
-                  "options": [
-                    {
-                      "name": "保持原有尺寸",
-                      "value": "none"
-                    },
-                    {
-                      "name": "拉伸并填充整个容器",
-                      "value": "fill"
-                    },
-                    {
-                      "name": "保持原有尺寸比例，内容被缩放",
-                      "value": "contain"
-                    },
-                    {
-                      "name": "保持原有尺寸比例，部分内容可能被剪切",
-                      "value": "cover"
-                    }
-                  ]
-                },
-                {
-                  "name": "imageSizeLabel",
-                  "displayName": "大小配置",
-                  "value": "",
-                  "type": "w-label",
-                  "className": "w30",
-                  "relation": {
-                    "$&&": [
-                      "contain"
-                    ]
-                  }
-                },
-                {
-                  "name": "imageSize",
-                  "displayName": "大小配置",
-                  "value": 50,
-                  "type": "w-input-number",
-                  "className": "w70",
-                  "config": {
-                    "min": 1,
-                    "max": 100,
-                    "suffix": "%"
-                  },
-                  "relation": {
-                    "$&&": [
-                      "contain"
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
+          "template": []
         }
       ]
     },
@@ -6615,49 +6479,28 @@
                       "value": "auto"
                     },
                     {
-                      "id": "1d833015-8a9c-4f0f-88c4-6a9540d385a8",
-                      "realName": "Source-KeynoteartHans-Regular演示斜黑体",
-                      "storeName": "Source-KeynoteartHans-Regular演示斜黑体",
+                      "id": "7b73bf14-b6c7-4a16-ad28-2a84bfa33fec",
+                      "realName": "D-DIN-Bold",
+                      "storeName": "D-DIN-Bold",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/KFNvdXJjZS1LZXlub3RlYXJ0SGFucy1SZWd1bGFyKea8lOekuuaWnOm7keS9kw.otf",
-                      "length": 10041147,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU4tQm9sZA.ttf",
+                      "length": 46949,
                       "type": "Image",
                       "kind": "font",
                       "owner": null,
                       "ownType": null,
                       "creator": "liaojunjie",
-                      "createTime": "2023-06-13 14:27:58",
-                      "disabled": false,
-                      "suffix": ".otf",
-                      "phonetic": null,
-                      "checkValue": "685d18fc4ff56133fa2775f96a2d372bb483b102df045a0fde1da889cbbb5fc3",
-                      "thumbnail": null,
-                      "name": "Source-KeynoteartHans-Regular演示斜黑体",
-                      "value": "Source-KeynoteartHans-Regular演示斜黑体"
-                    },
-                    {
-                      "id": "929e88a0-c91e-4f88-87af-0e098a6ad5d0",
-                      "realName": "D-DINExp-Italic",
-                      "storeName": "D-DINExp-Italic",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/KEQtRElORXhwLUl0YWxpYylELURJTkV4cC1JdGFsaWM.ttf",
-                      "length": 37302,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "liaojunjie",
-                      "createTime": "2023-06-13 14:27:57",
+                      "createTime": "2023-06-12 16:15:48",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "08e81b20fe7a966170dc598f4ef1f5af1823ba3fb065b0369e3de78679ec7270",
+                      "checkValue": "4c956bcc026988736fe3c496b05479aab60bff2065f505f78b8c02394fba4590",
                       "thumbnail": null,
-                      "name": "D-DINExp-Italic",
-                      "value": "D-DINExp-Italic"
+                      "name": "D-DIN-Bold",
+                      "value": "D-DIN-Bold"
                     },
                     {
-                      "id": "be8eb352-e359-4ac6-bb99-053850b1f0e9",
+                      "id": "ec761849-bb36-46c5-b2c1-680943bf0bc9",
                       "realName": "D-DIN",
                       "storeName": "D-DIN",
                       "description": null,
@@ -6668,7 +6511,7 @@
                       "owner": null,
                       "ownType": null,
                       "creator": "liaojunjie",
-                      "createTime": "2023-06-12 16:17:45",
+                      "createTime": "2023-06-12 16:15:48",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
@@ -6678,49 +6521,154 @@
                       "value": "D-DIN"
                     },
                     {
-                      "id": "4b924c26-f410-493a-b838-58d82883b032",
-                      "realName": "wk-lcd",
-                      "storeName": "wk-lcd",
+                      "id": "e71934d6-8998-46ae-bc23-10d183cfabd7",
+                      "realName": "D-DINExp-Italic",
+                      "storeName": "D-DINExp-Italic",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/d2stbGNk.ttf",
-                      "length": 15917,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU5FeHAtSXRhbGlj.ttf",
+                      "length": 37302,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "08e81b20fe7a966170dc598f4ef1f5af1823ba3fb065b0369e3de78679ec7270",
+                      "thumbnail": null,
+                      "name": "D-DINExp-Italic",
+                      "value": "D-DINExp-Italic"
+                    },
+                    {
+                      "id": "b43437ac-8a72-41bc-a831-2fb074b8c2b8",
+                      "realName": "D-DINCondensed-Bold",
+                      "storeName": "D-DINCondensed-Bold",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU5Db25kZW5zZWQtQm9sZA.ttf",
+                      "length": 47162,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "440956b33bf59896c6583fdc007dcba6a21b4bf19b0e9c3df8d6330dfce2c47a",
+                      "thumbnail": null,
+                      "name": "D-DINCondensed-Bold",
+                      "value": "D-DINCondensed-Bold"
+                    },
+                    {
+                      "id": "b31651b6-a403-49d1-a574-07d884f5bc37",
+                      "realName": "D-DINCondensed",
+                      "storeName": "D-DINCondensed",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU5Db25kZW5zZWQ.ttf",
+                      "length": 44760,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "d7f4d0c8d82997733de9b063997e8f4ab3df3203c1501ddfacb0c386ee158f45",
+                      "thumbnail": null,
+                      "name": "D-DINCondensed",
+                      "value": "D-DINCondensed"
+                    },
+                    {
+                      "id": "75906cf5-c113-4f14-8d64-5ec7dffb666e",
+                      "realName": "D-DINExp-Bold",
+                      "storeName": "D-DINExp-Bold",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU5FeHAtQm9sZA.ttf",
+                      "length": 38999,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "44344e01f5abbde0aede067c375f4a3417a4a46f09deb4f0c6598a014be408e8",
+                      "thumbnail": null,
+                      "name": "D-DINExp-Bold",
+                      "value": "D-DINExp-Bold"
+                    },
+                    {
+                      "id": "30007cd3-9183-4b1b-83b2-839d2a51f211",
+                      "realName": "D-DINExp",
+                      "storeName": "D-DINExp",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU5FeHA.ttf",
+                      "length": 38056,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "52f4de7706ebb02dd80897112e209162c1a14aab5f1dd0279cd66772f76e28ef",
+                      "thumbnail": null,
+                      "name": "D-DINExp",
+                      "value": "D-DINExp"
+                    },
+                    {
+                      "id": "172cb3b8-b8c6-4c02-880a-4f892868f53f",
+                      "realName": "D-DIN-Italic",
+                      "storeName": "D-DIN-Italic",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RC1ESU4tSXRhbGlj.ttf",
+                      "length": 44957,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "liaojunjie",
+                      "createTime": "2023-06-12 16:15:48",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "617486206ca198c7fc34524b38801c1951e1c3f4fc41d1b2c1c58f3cbf232f85",
+                      "thumbnail": null,
+                      "name": "D-DIN-Italic",
+                      "value": "D-DIN-Italic"
+                    },
+                    {
+                      "id": "2146548b-78e8-4b51-ad4b-89b9d50767e8",
+                      "realName": "庞门正道粗书体6",
+                      "storeName": "庞门正道粗书体6",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bqe6Zeo5q2j6YGT57KX5Lmm5L2TNi4w.ttf",
+                      "length": 11124339,
                       "type": "Image",
                       "kind": "font",
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2022-12-07 14:03:23",
+                      "createTime": "2022-06-30 15:47:41",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "7c5d073a201ae6a64cbdce66c6a232ef7db911ce7e112cba33c9635a5ab5cf27",
+                      "checkValue": "dec90dddd0ce3677fb6c98bd1cadf1ef",
                       "thumbnail": null,
-                      "name": "wk-lcd",
-                      "value": "wk-lcd"
+                      "name": "庞门正道粗书体6",
+                      "value": "庞门正道粗书体6"
                     },
                     {
-                      "id": "e6a62c49-51e7-4192-94af-691486ca1908",
-                      "realName": "小米字体",
-                      "storeName": "小米字体",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bCP57Gz5a2X5L2T.ttf",
-                      "length": 7922645,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2022-01-06 20:09:56",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "3438d95f3a4d874afb7b39a45572242b",
-                      "thumbnail": null,
-                      "name": "小米字体",
-                      "value": "小米字体"
-                    },
-                    {
-                      "id": "5b2787a3-a327-4dd7-a15e-e724e8693c3f",
+                      "id": "2994a644-115a-4e34-b65c-cb639ecc6e03",
                       "realName": "斗鱼追光体2",
                       "storeName": "斗鱼追光体2",
                       "description": null,
@@ -6731,7 +6679,7 @@
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2022-01-06 20:09:56",
+                      "createTime": "2022-01-06 20:10:41",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
@@ -6741,91 +6689,28 @@
                       "value": "斗鱼追光体2"
                     },
                     {
-                      "id": "31e90a7c-a227-4ac2-a456-9fe174574979",
-                      "realName": "阿里巴巴普惠体-Regular",
-                      "storeName": "阿里巴巴普惠体-Regular",
+                      "id": "2f3726be-b75c-4e00-8638-268bf6d516ab",
+                      "realName": "小米字体",
+                      "storeName": "小米字体",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/6Zi6YeM5be05be05pmu5oOg5L2TLVJlZ3VsYXI.ttf",
-                      "length": 9716898,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bCP57Gz5a2X5L2T.ttf",
+                      "length": 7922645,
                       "type": "Image",
                       "kind": "font",
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2021-12-27 16:32:27",
+                      "createTime": "2022-01-06 20:10:41",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "0b6ad0f700ec70ee9f0c6b5ef9e50077",
+                      "checkValue": "3438d95f3a4d874afb7b39a45572242b",
                       "thumbnail": null,
-                      "name": "阿里巴巴普惠体-Regular",
-                      "value": "阿里巴巴普惠体-Regular"
+                      "name": "小米字体",
+                      "value": "小米字体"
                     },
                     {
-                      "id": "72b9aed1-a7c6-4843-a4a1-dbad7544c0dd",
-                      "realName": "方正黑体简体",
-                      "storeName": "方正黑体简体",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5pa55q2j6buR5L2T566A5L2T.ttf",
-                      "length": 3184504,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "e1ff1c12e72c5b641dc39e3192704d84",
-                      "thumbnail": null,
-                      "name": "方正黑体简体",
-                      "value": "方正黑体简体"
-                    },
-                    {
-                      "id": "d745765d-37db-44ed-99aa-54319e432637",
-                      "realName": "DIN Alternate-Regular",
-                      "storeName": "DIN Alternate-Regular",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOIEFsdGVybmF0ZS1SZWd1bGFy.otf",
-                      "length": 22860,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
-                      "disabled": false,
-                      "suffix": ".otf",
-                      "phonetic": null,
-                      "checkValue": "318757116eee5ef2e68e46ec5cc2d9b2",
-                      "thumbnail": null,
-                      "name": "DIN Alternate-Regular",
-                      "value": "DIN Alternate-Regular"
-                    },
-                    {
-                      "id": "96f7970a-00e3-4d2c-89ad-c3e06633e7af",
-                      "realName": "联盟起艺卢帅正锐黑体",
-                      "storeName": "联盟起艺卢帅正锐黑体",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/6IGU55uf6LW36Im65Y2i5biF5q2j6ZSQ6buR5L2T.ttf",
-                      "length": 1384285,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "f31712bae7aeb492299a2e9add2d47b5",
-                      "thumbnail": null,
-                      "name": "联盟起艺卢帅正锐黑体",
-                      "value": "联盟起艺卢帅正锐黑体"
-                    },
-                    {
-                      "id": "61275c07-d0d7-4140-96ff-6c0be220e683",
+                      "id": "097563e2-5361-4737-a612-301896a62d42",
                       "realName": "阿里巴巴普惠体-Bold",
                       "storeName": "阿里巴巴普惠体-Bold",
                       "description": null,
@@ -6836,7 +6721,7 @@
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
+                      "createTime": "2021-12-27 16:28:24",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
@@ -6846,28 +6731,70 @@
                       "value": "阿里巴巴普惠体-Bold"
                     },
                     {
-                      "id": "49738e71-40d8-49a4-9551-484f11121063",
-                      "realName": "方正楷体简体",
-                      "storeName": "方正楷体简体",
+                      "id": "0af6229b-6be4-41db-b810-b85e341a04db",
+                      "realName": "阿里巴巴普惠体-Regular",
+                      "storeName": "阿里巴巴普惠体-Regular",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5pa55q2j5qW35L2T566A5L2T.ttf",
-                      "length": 3926435,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/6Zi6YeM5be05be05pmu5oOg5L2TLVJlZ3VsYXI.ttf",
+                      "length": 9716898,
                       "type": "Image",
                       "kind": "font",
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
+                      "createTime": "2021-12-27 16:28:24",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "1b2d098c2a8904d2eb9fde3ae37f87ea",
+                      "checkValue": "0b6ad0f700ec70ee9f0c6b5ef9e50077",
                       "thumbnail": null,
-                      "name": "方正楷体简体",
-                      "value": "方正楷体简体"
+                      "name": "阿里巴巴普惠体-Regular",
+                      "value": "阿里巴巴普惠体-Regular"
                     },
                     {
-                      "id": "2a50766e-9141-44c0-9fa5-12695598c519",
+                      "id": "df870b00-0b1f-481c-bdb3-61dfb7edcbe0",
+                      "realName": "方正黑体简体",
+                      "storeName": "方正黑体简体",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5pa55q2j6buR5L2T566A5L2T.ttf",
+                      "length": 3184504,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:28:24",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "e1ff1c12e72c5b641dc39e3192704d84",
+                      "thumbnail": null,
+                      "name": "方正黑体简体",
+                      "value": "方正黑体简体"
+                    },
+                    {
+                      "id": "4084aeb0-b55d-4867-bc0f-44dfd5b55425",
+                      "realName": "联盟起艺卢帅正锐黑体",
+                      "storeName": "联盟起艺卢帅正锐黑体",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/6IGU55uf6LW36Im65Y2i5biF5q2j6ZSQ6buR5L2T.ttf",
+                      "length": 1384285,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:28:24",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "f31712bae7aeb492299a2e9add2d47b5",
+                      "thumbnail": null,
+                      "name": "联盟起艺卢帅正锐黑体",
+                      "value": "联盟起艺卢帅正锐黑体"
+                    },
+                    {
+                      "id": "b2bf35c6-9946-4db2-b6e8-18f72166ddbd",
                       "realName": "思源黑体SourceHanSansCN-Medium",
                       "storeName": "思源黑体SourceHanSansCN-Medium",
                       "description": null,
@@ -6878,7 +6805,7 @@
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2021-12-27 16:32:26",
+                      "createTime": "2021-12-27 16:28:23",
                       "disabled": false,
                       "suffix": ".otf",
                       "phonetic": null,
@@ -6886,6 +6813,48 @@
                       "thumbnail": null,
                       "name": "思源黑体SourceHanSansCN-Medium",
                       "value": "思源黑体SourceHanSansCN-Medium"
+                    },
+                    {
+                      "id": "bb150168-fa73-43e4-b85e-6aee5dd69d98",
+                      "realName": "方正楷体简体",
+                      "storeName": "方正楷体简体",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5pa55q2j5qW35L2T566A5L2T.ttf",
+                      "length": 3926435,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:28:23",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "1b2d098c2a8904d2eb9fde3ae37f87ea",
+                      "thumbnail": null,
+                      "name": "方正楷体简体",
+                      "value": "方正楷体简体"
+                    },
+                    {
+                      "id": "72abf1e6-956f-4109-8215-5a97a34af05c",
+                      "realName": "DIN Alternate-Regular",
+                      "storeName": "DIN Alternate-Regular",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOIEFsdGVybmF0ZS1SZWd1bGFy.otf",
+                      "length": 22860,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-12-27 16:28:23",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "318757116eee5ef2e68e46ec5cc2d9b2",
+                      "thumbnail": null,
+                      "name": "DIN Alternate-Regular",
+                      "value": "DIN Alternate-Regular"
                     },
                     {
                       "id": "7050c868-819c-426f-8dc5-024d245a427d",
@@ -6909,27 +6878,6 @@
                       "value": "思源黑体 CN-Regular"
                     },
                     {
-                      "id": "4402e639-189b-4916-bc9a-9136a4581135",
-                      "realName": "站酷酷黑体",
-                      "storeName": "站酷酷黑体",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/56uZ6YW36YW36buR5L2T.ttf",
-                      "length": 2137335,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-07-06 17:07:39",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "32902363bac1eedf25c301cfed455229",
-                      "thumbnail": null,
-                      "name": "站酷酷黑体",
-                      "value": "站酷酷黑体"
-                    },
-                    {
                       "id": "c7378dcf-889a-4396-900f-72bcc13155b0",
                       "realName": "锐字真言体",
                       "storeName": "锐字真言体",
@@ -6951,12 +6899,12 @@
                       "value": "锐字真言体"
                     },
                     {
-                      "id": "2146548b-78e8-4b51-ad4b-89b9d50767e8",
-                      "realName": "庞门正道粗书体6",
-                      "storeName": "庞门正道粗书体6",
+                      "id": "4402e639-189b-4916-bc9a-9136a4581135",
+                      "realName": "站酷酷黑体",
+                      "storeName": "站酷酷黑体",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bqe6Zeo5q2j6YGT57KX5Lmm5L2TNi4w.ttf",
-                      "length": 11124339,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/56uZ6YW36YW36buR5L2T.ttf",
+                      "length": 2137335,
                       "type": "Image",
                       "kind": "font",
                       "owner": null,
@@ -6966,73 +6914,10 @@
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "dec90dddd0ce3677fb6c98bd1cadf1ef",
+                      "checkValue": "32902363bac1eedf25c301cfed455229",
                       "thumbnail": null,
-                      "name": "庞门正道粗书体6",
-                      "value": "庞门正道粗书体6"
-                    },
-                    {
-                      "id": "0694827d-cf66-4924-bbfb-5fb4b1ff1878",
-                      "realName": "DIN-Regular",
-                      "storeName": "DIN-Regular",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOLVJlZ3VsYXI.otf",
-                      "length": 23423,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-07-06 17:07:38",
-                      "disabled": false,
-                      "suffix": ".otf",
-                      "phonetic": null,
-                      "checkValue": "28fc604e3a1409353860f69aa72a577e",
-                      "thumbnail": null,
-                      "name": "DIN-Regular",
-                      "value": "DIN-Regular"
-                    },
-                    {
-                      "id": "7a2234af-168a-49f9-9f68-5cdc04bfb8f8",
-                      "realName": "Baloo2-Medium",
-                      "storeName": "Baloo2-Medium",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/QmFsb28yLU1lZGl1bQ.ttf",
-                      "length": 650407,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-07-06 17:07:38",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "15ce75ab8954cbae5778edcb524f5d80",
-                      "thumbnail": null,
-                      "name": "Baloo2-Medium",
-                      "value": "Baloo2-Medium"
-                    },
-                    {
-                      "id": "7f5a79e6-90d9-45ad-8981-c5b21ecd955c",
-                      "realName": "庞门正道标题体3",
-                      "storeName": "庞门正道标题体3",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bqe6Zeo5q2j6YGT5qCH6aKY5L2TMy4w.ttf",
-                      "length": 1172096,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-07-06 17:07:38",
-                      "disabled": false,
-                      "suffix": ".ttf",
-                      "phonetic": null,
-                      "checkValue": "1b05da64295487e37a92fe7d4ba214ef",
-                      "thumbnail": null,
-                      "name": "庞门正道标题体3",
-                      "value": "庞门正道标题体3"
+                      "name": "站酷酷黑体",
+                      "value": "站酷酷黑体"
                     },
                     {
                       "id": "8db42ad1-edb4-4f9e-8e23-0dede9e59b09",
@@ -7075,27 +6960,6 @@
                       "thumbnail": null,
                       "name": "免费商用-BaronNeue-Black",
                       "value": "免费商用-BaronNeue-Black"
-                    },
-                    {
-                      "id": "5eb0db0e-9301-4ea3-93b6-3da7f1861360",
-                      "realName": "免费商用-BaronNeue-Italic",
-                      "storeName": "免费商用-BaronNeue-Italic",
-                      "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5YWN6LS55ZWG55SoLUJhcm9uTmV1ZS1JdGFsaWM.otf",
-                      "length": 35182,
-                      "type": "Image",
-                      "kind": "font",
-                      "owner": null,
-                      "ownType": null,
-                      "creator": "admin",
-                      "createTime": "2021-07-06 17:07:38",
-                      "disabled": false,
-                      "suffix": ".otf",
-                      "phonetic": null,
-                      "checkValue": "8bb0fc9240403ecbfd2982404f11ff1c",
-                      "thumbnail": null,
-                      "name": "免费商用-BaronNeue-Italic",
-                      "value": "免费商用-BaronNeue-Italic"
                     },
                     {
                       "id": "98928a51-b2a7-419c-adb4-76f58a3907cd",
@@ -7182,6 +7046,48 @@
                       "value": "Baloo2-Regular"
                     },
                     {
+                      "id": "7f5a79e6-90d9-45ad-8981-c5b21ecd955c",
+                      "realName": "庞门正道标题体3",
+                      "storeName": "庞门正道标题体3",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bqe6Zeo5q2j6YGT5qCH6aKY5L2TMy4w.ttf",
+                      "length": 1172096,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "1b05da64295487e37a92fe7d4ba214ef",
+                      "thumbnail": null,
+                      "name": "庞门正道标题体3",
+                      "value": "庞门正道标题体3"
+                    },
+                    {
+                      "id": "0694827d-cf66-4924-bbfb-5fb4b1ff1878",
+                      "realName": "DIN-Regular",
+                      "storeName": "DIN-Regular",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/RElOLVJlZ3VsYXI.otf",
+                      "length": 23423,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "28fc604e3a1409353860f69aa72a577e",
+                      "thumbnail": null,
+                      "name": "DIN-Regular",
+                      "value": "DIN-Regular"
+                    },
+                    {
                       "id": "c29ac338-d8cb-4d63-b5a8-247227b1577f",
                       "realName": "Gilroy-Light-11",
                       "storeName": "Gilroy-Light-11",
@@ -7203,25 +7109,67 @@
                       "value": "Gilroy-Light-11"
                     },
                     {
-                      "id": "199999",
-                      "realName": "LCD",
-                      "storeName": "LCD-N",
+                      "id": "5eb0db0e-9301-4ea3-93b6-3da7f1861360",
+                      "realName": "免费商用-BaronNeue-Italic",
+                      "storeName": "免费商用-BaronNeue-Italic",
                       "description": null,
-                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/LCD-N.ttf",
-                      "length": 453,
-                      "type": "image",
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5YWN6LS55ZWG55SoLUJhcm9uTmV1ZS1JdGFsaWM.otf",
+                      "length": 35182,
+                      "type": "Image",
                       "kind": "font",
                       "owner": null,
                       "ownType": null,
                       "creator": "admin",
-                      "createTime": "2020-02-22 20:20:44",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".otf",
+                      "phonetic": null,
+                      "checkValue": "8bb0fc9240403ecbfd2982404f11ff1c",
+                      "thumbnail": null,
+                      "name": "免费商用-BaronNeue-Italic",
+                      "value": "免费商用-BaronNeue-Italic"
+                    },
+                    {
+                      "id": "dfe6ca77-f2ba-4cf6-a339-8ca83b2132ee",
+                      "realName": "庞门正道标题体-免费商用",
+                      "storeName": "庞门正道标题体-免费商用",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/5bqe6Zeo5q2j6YGT5qCH6aKY5L2TLeWFjei0ueWVhueUqA.ttf",
+                      "length": 1914484,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
                       "disabled": false,
                       "suffix": ".ttf",
                       "phonetic": null,
-                      "checkValue": "sss",
+                      "checkValue": "c94bf0e5b715484aa124c284f048f565",
                       "thumbnail": null,
-                      "name": "LCD",
-                      "value": "LCD-N"
+                      "name": "庞门正道标题体-免费商用",
+                      "value": "庞门正道标题体-免费商用"
+                    },
+                    {
+                      "id": "7a2234af-168a-49f9-9f68-5cdc04bfb8f8",
+                      "realName": "Baloo2-Medium",
+                      "storeName": "Baloo2-Medium",
+                      "description": null,
+                      "path": "http://wk.egova.com.cn:8042/wukong-backend/files/iconfont/font/QmFsb28yLU1lZGl1bQ.ttf",
+                      "length": 650407,
+                      "type": "Image",
+                      "kind": "font",
+                      "owner": null,
+                      "ownType": null,
+                      "creator": "admin",
+                      "createTime": "2021-07-06 17:07:38",
+                      "disabled": false,
+                      "suffix": ".ttf",
+                      "phonetic": null,
+                      "checkValue": "15ce75ab8954cbae5778edcb524f5d80",
+                      "thumbnail": null,
+                      "name": "Baloo2-Medium",
+                      "value": "Baloo2-Medium"
                     }
                   ],
                   "relation": {
@@ -7905,7 +7853,7 @@
                   "className": "w70",
                   "type": "w-image-upload",
                   "config": {
-                    "url": "/free/image/upload?@state=single&kind=style"
+                    "url": "/unity/image/upload?@state=single&kind=style"
                   },
                   "relation": {
                     "$&&": [
