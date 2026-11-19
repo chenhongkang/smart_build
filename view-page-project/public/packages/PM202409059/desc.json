@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409059",
+  "componentCode": "BasicBar24",
+  "componentVersion": "v0.1.37",
+  "componentName": "PM202409059",
+  "moduleText": "混合图表2",
+  "function": "趋势分析",
+  "functionDetail": "混合图表",
+  "mainColor": "蓝",
+  "templateType": "图表类-混合图表",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409059（混合图表2）：呈现数据随时间的变化趋势，形态为混合图表，原始尺寸464×272。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

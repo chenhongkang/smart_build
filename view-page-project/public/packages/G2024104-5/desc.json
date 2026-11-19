@@ -1,0 +1,16 @@
+{
+  "folder": "G2024104-5",
+  "componentCode": "SwiperBar3",
+  "componentVersion": "v0.1.1",
+  "componentName": "G2024104-5",
+  "moduleText": "单轴条形图",
+  "function": "对比分析",
+  "functionDetail": "条形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-条形图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "G2024104-5（单轴条形图）：对比各类目数值差异，形态为条形图，原始尺寸464×300。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

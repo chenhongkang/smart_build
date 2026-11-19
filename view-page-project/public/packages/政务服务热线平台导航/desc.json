@@ -1,0 +1,16 @@
+{
+  "folder": "政务服务热线平台导航",
+  "componentCode": "Footer6",
+  "componentVersion": "v0.1.44",
+  "componentName": "政务服务热线平台导航",
+  "moduleText": "导航栏",
+  "function": "装饰辅助",
+  "functionDetail": "导航栏",
+  "mainColor": "蓝",
+  "templateType": "主题布局-导航栏",
+  "visualWeight": "装饰",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "政务服务热线平台导航（导航栏）：提供标题/装饰等辅助视觉元素，形态为导航栏，原始尺寸700×35。主色调为蓝色系，适用深色底专用。作为装饰性元素，适合布置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

@@ -1,0 +1,16 @@
+{
+  "folder": "G202498-5",
+  "componentCode": "Tabs3",
+  "componentVersion": "v0.1.44",
+  "componentName": "G202498-5",
+  "moduleText": "按钮型tab",
+  "function": "交互筛选",
+  "functionDetail": "tab标签",
+  "mainColor": "蓝",
+  "templateType": "交互组件-tab标签",
+  "visualWeight": "辅助",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "G202498-5（按钮型tab）：提供交互式数据筛选控制，形态为tab标签，原始尺寸236×60。主色调为蓝色系，适用深色底专用。作为辅助信息组件，建议放置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

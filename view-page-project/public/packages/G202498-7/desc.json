@@ -1,0 +1,16 @@
+{
+  "folder": "G202498-7",
+  "componentCode": "BasicLine4",
+  "componentVersion": "v0.2.3",
+  "componentName": "G202498-7",
+  "moduleText": "基础折线图3",
+  "function": "趋势分析",
+  "functionDetail": "折线图/面积图",
+  "mainColor": "蓝",
+  "templateType": "图表类-折线图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "G202498-7（基础折线图3）：呈现数据随时间的变化趋势，形态为折线图/面积图，原始尺寸464×300。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

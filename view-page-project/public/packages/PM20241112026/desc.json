@@ -1,0 +1,16 @@
+{
+  "folder": "PM20241112026",
+  "componentCode": "Footer7",
+  "componentVersion": "v0.1.2",
+  "componentName": "PM20241112026",
+  "moduleText": "导航栏",
+  "function": "装饰辅助",
+  "functionDetail": "导航栏",
+  "mainColor": "蓝",
+  "templateType": "主题布局-导航栏",
+  "visualWeight": "装饰",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "PM20241112026（导航栏）：提供标题/装饰等辅助视觉元素，形态为导航栏，原始尺寸1100×51。主色调为蓝色系，适用深色底专用。作为装饰性元素，适合布置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

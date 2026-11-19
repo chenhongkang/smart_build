@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409115",
+  "componentCode": "MultiDataList1",
+  "componentVersion": "v0.1.42",
+  "componentName": "PM202409115",
+  "moduleText": "数据排名1",
+  "function": "明细列表",
+  "functionDetail": "排名",
+  "mainColor": "蓝",
+  "templateType": "列表卡片-排名",
+  "visualWeight": "辅助",
+  "suggestedPosition": "侧边栏",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409115（数据排名1）：滚动展示明细数据列表，形态为排名，原始尺寸464×260。主色调为蓝色系，适用深色底专用。作为辅助信息组件，建议放置于侧边栏。",
+  "classificationSource": "字典类型"
+}

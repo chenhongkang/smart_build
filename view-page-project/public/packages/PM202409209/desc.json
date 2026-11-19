@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409209",
+  "componentCode": "SeniorRing4",
+  "componentVersion": "v0.1.45",
+  "componentName": "PM202409209",
+  "moduleText": "图例左右分布环形图",
+  "function": "分布占比",
+  "functionDetail": "饼图/环形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-饼图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409209（图例左右分布环形图）：展示各部分的占比构成，形态为饼图/环形图，原始尺寸464×260。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409081",
+  "componentCode": "Swiper2",
+  "componentVersion": "v0.3.2",
+  "componentName": "PM202409081",
+  "moduleText": "告警信息轮播",
+  "function": "明细列表",
+  "functionDetail": "文本轮播",
+  "mainColor": "蓝",
+  "templateType": "列表卡片-文本轮播",
+  "visualWeight": "辅助",
+  "suggestedPosition": "侧边栏",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409081（告警信息轮播）：滚动展示明细数据列表，形态为文本轮播，原始尺寸420×332。主色调为蓝色系，适用深色底专用。作为辅助信息组件，建议放置于侧边栏。",
+  "classificationSource": "字典类型"
+}

@@ -1,0 +1,16 @@
+{
+  "folder": "G202485-3",
+  "componentCode": "BasicInfo3",
+  "componentVersion": "v0.4.10",
+  "componentName": "G202485-3",
+  "moduleText": "多布局信息展示",
+  "function": "指标展示",
+  "functionDetail": "4项轮播",
+  "mainColor": "蓝",
+  "templateType": "指标/轮播-4项",
+  "visualWeight": "核心",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "G202485-3（多布局信息展示）：展示核心指标数值，形态为4项轮播，原始尺寸464×256。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

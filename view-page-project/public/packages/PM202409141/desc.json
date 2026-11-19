@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409141",
+  "componentCode": "Bar3d1",
+  "componentVersion": "v0.2.7",
+  "componentName": "PM202409141",
+  "moduleText": "3D柱状图",
+  "function": "对比分析",
+  "functionDetail": "柱状图",
+  "mainColor": "蓝",
+  "templateType": "图表类-柱状图（推断）",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409141（3D柱状图）：对比各类目数值差异，形态为柱状图，原始尺寸900×300。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "组件编码推断"
+}

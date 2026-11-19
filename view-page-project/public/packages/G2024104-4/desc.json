@@ -1,0 +1,16 @@
+{
+  "folder": "G2024104-4",
+  "componentCode": "SeniorTabs",
+  "componentVersion": "v0.1.2",
+  "componentName": "G2024104-4",
+  "moduleText": "自定义背景tab",
+  "function": "交互筛选",
+  "functionDetail": "tab标签",
+  "mainColor": "白",
+  "templateType": "交互组件-tab标签",
+  "visualWeight": "辅助",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "G2024104-4（自定义背景tab）：提供交互式数据筛选控制，形态为tab标签，原始尺寸336×40。主色调为白色系，适用深色底专用。作为辅助信息组件，建议放置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

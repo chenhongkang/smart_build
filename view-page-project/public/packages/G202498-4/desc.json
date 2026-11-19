@@ -1,0 +1,16 @@
+{
+  "folder": "G202498-4",
+  "componentCode": "Title5",
+  "componentVersion": "v0.0.31",
+  "componentName": "G202498-4",
+  "moduleText": "标题5",
+  "function": "装饰辅助",
+  "functionDetail": "卡片标题",
+  "mainColor": "蓝",
+  "templateType": "主题布局-卡片标题",
+  "visualWeight": "装饰",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "G202498-4（标题5）：提供标题/装饰等辅助视觉元素，形态为卡片标题，原始尺寸400×40。主色调为蓝色系，适用深色底专用。作为装饰性元素，适合布置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

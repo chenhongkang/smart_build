@@ -1,0 +1,16 @@
+{
+  "folder": "江苏运管服-2",
+  "componentCode": "Swiper11",
+  "componentVersion": "v0.2.26",
+  "componentName": "江苏运管服-2",
+  "moduleText": "万能表格",
+  "function": "明细列表",
+  "functionDetail": "表格",
+  "mainColor": "白",
+  "templateType": "列表卡片-表格",
+  "visualWeight": "辅助",
+  "suggestedPosition": "侧边栏",
+  "colorConstraint": "浅色底专用",
+  "description": "江苏运管服-2（万能表格）：滚动展示明细数据列表，形态为表格，原始尺寸464×300。主色调为白色系，适用浅色底专用。作为辅助信息组件，建议放置于侧边栏。",
+  "classificationSource": "字典类型"
+}

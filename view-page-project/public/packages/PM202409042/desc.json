@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409042",
+  "componentCode": "BasicBar10",
+  "componentVersion": "v0.1.49",
+  "componentName": "PM202409042",
+  "moduleText": "双轴条形图",
+  "function": "对比分析",
+  "functionDetail": "条形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-条形图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409042（双轴条形图）：对比各类目数值差异，形态为条形图，原始尺寸464×300。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

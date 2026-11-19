@@ -1,0 +1,16 @@
+{
+  "folder": "PM20241112021",
+  "componentCode": "BasicImg",
+  "componentVersion": "v0.2.37",
+  "componentName": "PM20241112021",
+  "moduleText": "自定义图片",
+  "function": "装饰辅助",
+  "functionDetail": "形状",
+  "mainColor": "蓝",
+  "templateType": "装饰/动效-形状",
+  "visualWeight": "装饰",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM20241112021（自定义图片）：提供标题/装饰等辅助视觉元素，形态为形状，原始尺寸400×300。主色调为蓝色系，适用深色底专用。作为装饰性元素，适合布置于主视觉区。",
+  "classificationSource": "字典类型"
+}

@@ -1,0 +1,16 @@
+{
+  "folder": "江苏运管服-4",
+  "componentCode": "SeniorRing12",
+  "componentVersion": "v0.2.1",
+  "componentName": "江苏运管服-4",
+  "moduleText": "基础环形图",
+  "function": "分布占比",
+  "functionDetail": "饼图/环形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-饼图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "浅色底专用",
+  "description": "江苏运管服-4（基础环形图）：展示各部分的占比构成，形态为饼图/环形图，原始尺寸800×250。主色调为蓝色系，适用浅色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

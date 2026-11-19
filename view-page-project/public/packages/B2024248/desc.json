@@ -1,0 +1,16 @@
+{
+  "folder": "B2024248",
+  "componentCode": "BasicBar20",
+  "componentVersion": "v0.0.23",
+  "componentName": "B2024248",
+  "moduleText": "基础柱状图20",
+  "function": "对比分析",
+  "functionDetail": "柱状图",
+  "mainColor": "蓝",
+  "templateType": "图表类-柱状图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "B2024248（基础柱状图20）：对比各类目数值差异，形态为柱状图，原始尺寸460×170。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

@@ -1,0 +1,16 @@
+{
+  "folder": "B2024245",
+  "componentCode": "BasicBar17",
+  "componentVersion": "v0.1.53",
+  "componentName": "B2024245",
+  "moduleText": "条形图2",
+  "function": "对比分析",
+  "functionDetail": "条形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-条形图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "B2024245（条形图2）：对比各类目数值差异，形态为条形图，原始尺寸464×260。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

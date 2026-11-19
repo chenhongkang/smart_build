@@ -1,0 +1,16 @@
+{
+  "folder": "W202584",
+  "componentCode": "UniversalTractor2",
+  "componentVersion": "v0.2.19",
+  "componentName": "W202584",
+  "moduleText": "新版万能组件",
+  "function": "指标展示",
+  "functionDetail": "5项轮播",
+  "mainColor": "蓝",
+  "templateType": "指标/轮播-5项",
+  "visualWeight": "核心",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "浅色底专用",
+  "description": "W202584（新版万能组件）：展示核心指标数值，形态为5项轮播，原始尺寸800×300。主色调为蓝色系，适用浅色底专用。作为页面核心信息组件，建议放置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

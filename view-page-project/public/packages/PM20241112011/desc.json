@@ -1,0 +1,16 @@
+{
+  "folder": "PM20241112011",
+  "componentCode": "Theme1",
+  "componentVersion": "v0.1.12",
+  "componentName": "PM20241112011",
+  "moduleText": "主题1",
+  "function": "装饰辅助",
+  "functionDetail": "主标题",
+  "mainColor": "白",
+  "templateType": "主题布局-主标题",
+  "visualWeight": "装饰",
+  "suggestedPosition": "顶部KPI条",
+  "colorConstraint": "深色底专用",
+  "description": "PM20241112011（主题1）：提供标题/装饰等辅助视觉元素，形态为主标题，原始尺寸1920×1080。主色调为白色系，适用深色底专用。作为装饰性元素，适合布置于顶部 KPI 条。",
+  "classificationSource": "字典类型"
+}

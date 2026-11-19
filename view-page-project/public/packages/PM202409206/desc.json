@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409206",
+  "componentCode": "SeniorRing1",
+  "componentVersion": "v0.2.3",
+  "componentName": "PM202409206",
+  "moduleText": "圆角环形图3",
+  "function": "分布占比",
+  "functionDetail": "饼图/环形图",
+  "mainColor": "蓝",
+  "templateType": "图表类-饼图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409206（圆角环形图3）：展示各部分的占比构成，形态为饼图/环形图，原始尺寸464×240。主色调为蓝色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}

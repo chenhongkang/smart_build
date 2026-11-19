@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409119",
+  "componentCode": "SwiperBar1",
+  "componentVersion": "v0.1.25",
+  "componentName": "PM202409119",
+  "moduleText": "简单条形图",
+  "function": "明细列表",
+  "functionDetail": "排名",
+  "mainColor": "蓝",
+  "templateType": "列表卡片-排名",
+  "visualWeight": "辅助",
+  "suggestedPosition": "侧边栏",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409119（简单条形图）：滚动展示明细数据列表，形态为排名，原始尺寸464×300。主色调为蓝色系，适用深色底专用。作为辅助信息组件，建议放置于侧边栏。",
+  "classificationSource": "字典类型"
+}

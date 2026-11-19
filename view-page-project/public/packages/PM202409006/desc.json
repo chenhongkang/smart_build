@@ -1,0 +1,16 @@
+{
+  "folder": "PM202409006",
+  "componentCode": "BasicBar9",
+  "componentVersion": "v0.1.47",
+  "componentName": "PM202409006",
+  "moduleText": "条形图7",
+  "function": "对比分析",
+  "functionDetail": "条形图",
+  "mainColor": "白",
+  "templateType": "图表类-条形图",
+  "visualWeight": "核心",
+  "suggestedPosition": "主视觉区",
+  "colorConstraint": "深色底专用",
+  "description": "PM202409006（条形图7）：对比各类目数值差异，形态为条形图，原始尺寸464×300。主色调为白色系，适用深色底专用。作为页面核心信息组件，建议放置于主视觉区。",
+  "classificationSource": "字典类型"
+}
