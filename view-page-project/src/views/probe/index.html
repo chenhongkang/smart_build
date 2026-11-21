@@ -1,0 +1,26 @@
+<div class="probe-gallery">
+    <header class="probe-header">
+        <h1>组件候选实渲染</h1>
+        <span v-if="error" class="probe-error">{{ error }}</span>
+        <span v-else-if="!cards.length" class="probe-hint">加载中…</span>
+        <span v-else class="probe-hint">容器 {{ boxW }}×{{ boxH }}，共 {{ cards.length }} 个</span>
+    </header>
+    <div class="probe-grid" :style="{ gridTemplateColumns: 'repeat(' + cols + ', max-content)' }">
+        <article v-for="card in cards" :key="card.name" class="probe-card">
+            <h2 class="probe-title">
+                <b>{{ card.name }}</b>
+                <span v-if="card.frame">{{ card.frame.width }}×{{ card.frame.height }} · ×{{ card.frame.scale.toFixed(2) }}</span>
+                <span v-else class="probe-fail">失败</span>
+            </h2>
+            <p v-if="card.error" class="probe-error">{{ card.error }}</p>
+            <div v-else-if="card.frame" class="probe-frame"
+                :style="{ width: card.frame.displayWidth + 'px', height: card.frame.displayHeight + 'px' }">
+                <div class="probe-canvas" :style="{ width: card.frame.width + 'px', height: card.frame.height + 'px', transform: 'scale(' + card.frame.scale + ')' }">
+                    <component :is="card.componentName" :config="card.config" :data="card.data" :id="card.name"
+                        :packagesPath="card.packagePath"
+                        :style="{ ...card.moduleConfig.style, left: '0px', top: '0px', width: card.frame.width + 'px', height: card.frame.height + 'px' }" />
+                </div>
+            </div>
+        </article>
+    </div>
+</div>

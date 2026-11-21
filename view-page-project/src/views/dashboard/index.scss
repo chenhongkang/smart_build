@@ -1,0 +1,436 @@
+@charset 'UTF-8';
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #04101c;
+}
+
+*,
+*::before,
+*::after {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.big-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #0a2a4a 0%, #05192c 45%, #030f1b 100%);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #d7e9ff;
+}
+
+.canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex: none;
+    transform-origin: center center;
+}
+
+/* R0 标题栏 */
+.r0 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .r0-glow {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 1200px;
+        height: 140px;
+        transform: translateX(-50%);
+        background: radial-gradient(60% 100% at 50% 0%, rgba(38, 130, 220, .45) 0%, rgba(20, 80, 150, 0) 68%);
+        pointer-events: none;
+    }
+
+    h1 {
+        position: relative;
+        margin: 0;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: linear-gradient(180deg, #ffffff 0%, #9fe4ff 58%, #4ab6f0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 22px rgba(63, 190, 255, .35);
+        white-space: nowrap;
+    }
+
+    .r0-clock {
+        position: absolute;
+        right: 26px;
+        top: 30px;
+        font-size: 15px;
+        color: #86b6d8;
+        letter-spacing: 1px;
+    }
+}
+
+/* 量取模式：只显示组件本身，用于测内容外接框 */
+.big-screen.plain {
+    background: #ff00ff;
+
+    .region {
+        background: none !important;
+    }
+
+    .region-title,
+    .r0,
+    .map-wrap,
+    .video-grid,
+    .tabbar {
+        visibility: hidden;
+    }
+}
+
+/* 区域卡片通用：背景为按卡位尺寸生成的卡片图（见 tools/gen_card_bg.py）
+   图片自带顶栏、四角格纹、底部凸条，因此不再画边框/描边/四角括号；
+   上下内边距对齐图的顶栏与底部装饰带，内容只落在内胆里 */
+.region {
+    --pad-x: 14px;
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+    --title-size: 15px;
+    position: absolute;
+    box-sizing: border-box;
+    padding: var(--bar) var(--pad-x) var(--bh);
+    background: var(--card-bg) 0 0 / 100% 100% no-repeat;
+    /* 组件在内胆中水平+垂直居中 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.region-title {
+    position: absolute;
+    left: var(--title-left);
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: var(--bar);
+    margin: 0;
+    font-size: var(--title-size);
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #eaf7ff;
+    text-shadow: 0 0 12px rgba(90, 200, 255, .5);
+
+    &::before {
+        content: none;
+    }
+}
+
+.stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+}
+
+.stage-hold {
+    width: 100%;
+    height: 24px;
+    margin: 0;
+}
+
+/* 区域坐标：左 496 / 中 880 / 右 496，卡片高度 = 组件高度 + 50（标题 22 + 间距 6 + 内边距 22） */
+.r1 {
+    left: 12px;
+    top: 96px;
+    width: 496px;
+    height: 350px;
+    --card-bg: url("/images/card-bg/r1-496x350.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+}
+
+.r2 {
+    left: 12px;
+    top: 458px;
+    width: 496px;
+    height: 235px;
+    --card-bg: url("/images/card-bg/r2-496x235.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+}
+
+.r3 {
+    left: 12px;
+    top: 705px;
+    width: 496px;
+    height: 363px;
+    --card-bg: url("/images/card-bg/r3-496x363.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+}
+
+.r4 {
+    left: 520px;
+    top: 96px;
+    width: 880px;
+    height: 587px;
+    --card-bg: url("/images/card-bg/r4-880x587.png");
+    --bar: 77px;
+    --bh: 67px;
+    --title-left: 89px;
+    --title-size: 17px;
+}
+
+.r5 {
+    left: 520px;
+    top: 695px;
+    width: 880px;
+    height: 161px;
+    --card-bg: url("/images/card-bg/r5-880x161.png");
+    --bar: 32px;
+    --bh: 28px;
+    --title-left: 40px;
+    --title-size: 13px;
+}
+
+.r6 {
+    left: 1412px;
+    top: 96px;
+    width: 496px;
+    height: 300px;
+    --card-bg: url("/images/card-bg/r6-496x300.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+}
+
+.r7a {
+    left: 1412px;
+    top: 408px;
+    width: 496px;
+    height: 300px;
+    --card-bg: url("/images/card-bg/r7a-496x300.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+    --title-size: 14px;
+}
+
+.r7b {
+    left: 1412px;
+    top: 720px;
+    width: 496px;
+    height: 348px;
+    --card-bg: url("/images/card-bg/r7b-496x348.png");
+    --bar: 43px;
+    --bh: 38px;
+    --title-left: 52px;
+    --title-size: 14px;
+}
+
+.r8 {
+    left: 520px;
+    top: 868px;
+    width: 880px;
+    height: 200px;
+    --card-bg: url("/images/card-bg/r8-880x200.png");
+    --bar: 39px;
+    --bh: 35px;
+    --title-left: 49px;
+    --title-size: 14px;
+}
+
+/* R7 两个子块标题小一号 */
+.r7a .region-title,
+.r7b .region-title {
+    font-size: 14px;
+}
+
+/* R4 地图 */
+.map-wrap {
+    position: relative;
+    width: 100%;
+    height: 443px;
+
+    .map-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    text {
+        fill: #b6dcf6;
+        font-size: 16px;
+    }
+
+    .legend-box {
+        fill: rgba(6, 26, 46, .78);
+        stroke: rgba(58, 148, 214, .45);
+    }
+
+    .map-legend text {
+        font-size: 14px;
+        fill: #9fc6e2;
+    }
+
+    .map-note {
+        position: absolute;
+        right: 8px;
+        bottom: 2px;
+        margin: 0;
+        font-size: 12px;
+        color: #5f89a8;
+    }
+}
+
+/* 地图右上角数据条 */
+.map-stats {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    gap: 6px;
+
+    span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        padding: 6px 10px;
+        border: 1px solid rgba(58, 148, 214, .42);
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgba(12, 48, 82, .9), rgba(6, 26, 46, .9));
+        font-size: 12px;
+        color: #8fb6d4;
+    }
+
+    b {
+        font-size: 20px;
+        line-height: 24px;
+        color: #6fe6ff;
+        font-weight: 700;
+    }
+}
+
+/* R6 页签 */
+.tabbar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+
+    button {
+        flex: 1;
+        height: 28px;
+        border: 1px solid rgba(58, 148, 214, .5);
+        border-radius: 3px;
+        background: rgba(9, 38, 66, .8);
+        color: #9dc4e2;
+        font-size: 13px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all .2s;
+
+        &.active {
+            border-color: #4fd2ff;
+            background: linear-gradient(180deg, rgba(32, 120, 190, .85), rgba(14, 62, 108, .85));
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(79, 210, 255, .35) inset;
+        }
+    }
+}
+
+/* R6 页签移入顶栏右侧，把整块内胆让给图表 */
+.r6 .tabbar {
+    position: absolute;
+    right: 12px;
+    top: 7px;
+    height: 28px;
+    margin: 0;
+    gap: 5px;
+
+    button {
+        flex: none;
+        height: 26px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+}
+
+.stage-r6 {
+    width: 100%;
+    height: 219px;
+}
+
+/* R8 视频格 */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+
+    .video-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        height: 126px;
+        border: 1px solid rgba(58, 148, 214, .4);
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgba(8, 34, 58, .9), rgba(5, 22, 38, .9));
+    }
+
+    .video-icon {
+        width: 26px;
+        height: 18px;
+    }
+
+    .video-name {
+        font-size: 11px;
+        color: #cfe6f8;
+        text-align: center;
+        line-height: 14px;
+    }
+
+    .video-state {
+        font-size: 10px;
+        color: #6f9ab8;
+    }
+}
+
+.load-error {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid #a33;
+    border-radius: 4px;
+    background: rgba(60, 12, 12, .9);
+    color: #ffb3b3;
+    font-size: 13px;
+}
