@@ -140,6 +140,23 @@ test("分页保留清单顺序，重复项以首次出现的位置为准", () =>
     assert.equal(getPackagePage([], 1).names.length, 0);
 });
 
+test("模板搜索先匹配整个清单，再按原顺序分页和去重", () => {
+    const names = ["A2025162", ...Array.from({ length: 24 }, (_, i) => `B${i}`), "A202501", "A2025162", "数据轮播"];
+    const matches = getPackagePage(names, 1, "  a2025  ");
+    assert.equal(matches.total, 2);
+    assert.equal(matches.names.join(","), "A2025162,A202501");
+    assert.equal(getPackagePage(names, 1, "轮播").names.join(","), "数据轮播");
+});
+
+test("无匹配时结果为空，清空关键词后恢复完整清单", () => {
+    const names = ["A2025162", "数据轮播"];
+    const empty = getPackagePage(names, 2, "未录入");
+    assert.equal(empty.total, 0);
+    assert.equal(empty.page, 1);
+    assert.equal(empty.names.length, 0);
+    assert.equal(getPackagePage(names, 1, "  ").names.join(","), "A2025162,数据轮播");
+});
+
 test("网格随可用宽度换列，宽屏组件按比例缩小且窄屏不溢出", () => {
     const wide = getGridLayout(992);
     assert.equal(wide.columns, 3);

@@ -24,8 +24,9 @@ const gridGap = 16;
 const minCardWidth = 300;
 const maxPreviewHeight = 320;
 
-export function getPackagePage(names: string[], requestedPage: number) {
-    const uniqueNames = [...new Set(names)];
+export function getPackagePage(names: string[], requestedPage: number, keyword = "") {
+    const query = keyword.trim().toLowerCase();
+    const uniqueNames = [...new Set(names.filter(name => !query || name.toLowerCase().includes(query)))];
     const totalPages = Math.max(1, Math.ceil(uniqueNames.length / pageSize));
     const page = Math.min(totalPages, Math.max(1, Math.floor(requestedPage)));
     const start = (page - 1) * pageSize;

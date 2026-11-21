@@ -31,6 +31,8 @@ function loadPackageScript(url: string) {
 @Component
 export default class Preview extends Vue {
     packageNames: string[] = [];
+    searchInput = "";
+    keyword = "";
     loadedCards: LoadedCard[] = [];
     page = 1;
     gridWidth = 0;
@@ -39,7 +41,7 @@ export default class Preview extends Vue {
     private gridObserver: ResizeObserver | null = null;
 
     get pagination() {
-        return getPackagePage(this.packageNames, this.page);
+        return getPackagePage(this.packageNames, this.page, this.keyword);
     }
 
     get layout() {
@@ -88,8 +90,21 @@ export default class Preview extends Vue {
         await this.loadPage(page);
     }
 
+    async searchTemplates() {
+        const keyword = this.searchInput.trim();
+        if (this.loading || this.error || keyword === this.keyword) return;
+        this.keyword = keyword;
+        await this.loadPage(1);
+    }
+
+    async clearSearch() {
+        if (this.loading) return;
+        this.searchInput = "";
+        await this.searchTemplates();
+    }
+
     private async loadPage(requestedPage: number) {
-        const { names, page } = getPackagePage(this.packageNames, requestedPage);
+        const { names, page } = getPackagePage(this.packageNames, requestedPage, this.keyword);
         this.page = page;
         this.loading = true;
         this.loadedCards = [];

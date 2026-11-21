@@ -22,6 +22,19 @@
         }
     }
 
+    .package-gallery-search {
+        display: flex;
+        flex: 0 1 360px;
+        align-items: center;
+        min-width: 0;
+        gap: 8px;
+        margin-left: auto;
+
+        .ant-input {
+            min-width: 0;
+        }
+    }
+
     .package-gallery-grid {
         display: grid;
         align-items: start;

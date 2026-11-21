@@ -1,11 +1,16 @@
 <div id="view" class="view package-gallery">
     <header class="package-gallery-header">
         <h1>组件预览</h1>
-        <span v-if="!error">共 {{ pagination.total }} 个组件包</span>
+        <span v-if="!error" aria-live="polite">{{ keyword ? '匹配' : '共' }} {{ pagination.total }} 个组件包</span>
+        <form class="package-gallery-search" role="search" @submit.prevent="searchTemplates">
+            <a-input v-model="searchInput" placeholder="输入模板名称" aria-label="模板名称" :disabled="!!error" />
+            <a-button type="primary" html-type="submit" :disabled="loading || !!error">搜索</a-button>
+            <a-button :disabled="loading || (!searchInput && !keyword)" @click="clearSearch">清空</a-button>
+        </form>
     </header>
     <p v-if="error" class="preview-card-error" role="alert">{{ error }}</p>
     <p v-else-if="loading" role="status">正在加载预览…</p>
-    <p v-else-if="!pagination.total" role="status">没有可预览的组件包。</p>
+    <p v-else-if="!pagination.total" role="status">{{ keyword ? '没有找到匹配的模板。' : '没有可预览的组件包。' }}</p>
     <div ref="grid" class="package-gallery-grid"
         :style="{ gridTemplateColumns: 'repeat(' + layout.columns + ', minmax(0, 1fr))', gap: layout.gap + 'px' }"
         :aria-busy="loading">

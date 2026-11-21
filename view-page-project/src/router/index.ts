@@ -23,6 +23,22 @@ const routes: Array<RouteConfig> = [
         component: () => import("@/views/view")
     },
     {
+        name: "dashboard",
+        path: "/dashboard",
+        meta: {
+            title: "天河环卫运行大屏"
+        },
+        component: () => import("@/views/dashboard")
+    },
+    {
+        name: "probe",
+        path: "/probe",
+        meta: {
+            title: "组件实渲染候选"
+        },
+        component: () => import("@/views/probe")
+    },
+    {
         name: "login",
         path: "/login",
         meta: {
