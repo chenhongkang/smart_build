@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
+    "scene:build": "npx --yes pnpm@8.15.9 --dir scene-preview install --frozen-lockfile && npm --prefix scene-preview run build",
+    "serve": "npm run scene:build && vue-cli-service serve",
+    "build": "npm run scene:build && vue-cli-service build",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
@@ -26,8 +27,9 @@
     "echarts": "^6.0.0",
     "echarts-gl": "^2.0.4",
     "echarts-wordcloud": "^2.0.0",
-    "egovamap": "^0.35.70",
     "egovacoordconvert": "1.0.0",
+    "egovamap": "^0.35.70",
+    "egovamapv22": "1.1.7",
     "element-resize-detector": "^1.2.4",
     "en-decode-b64": "^0.1.0",
     "flv.js": "^1.6.2",
@@ -42,8 +44,8 @@
     "jsencrypt": "^3.3.2",
     "jsonpath-plus": "^10.2.0",
     "lodash-es": "^4.17.21",
-    "md5": "^2.3.0",
     "marked": "4.3.0",
+    "md5": "^2.3.0",
     "moment": "^2.30.1",
     "nanoid": "^5.0.9",
     "normalize.css": "^8.0.1",
@@ -118,12 +120,12 @@
   },
   "pnpm": {
     "overrides": {
-        "@types/lodash": "4.14.168",
-        "@types/three": "0.141.0",
-        "html-webpack-plugin": "3.2.0",
-        "marked": "4.3.0",
-        "terser-webpack-plugin": "1.4.6",
-        "webpack": "4.47.0"
+      "@types/lodash": "4.14.168",
+      "@types/three": "0.141.0",
+      "html-webpack-plugin": "3.2.0",
+      "marked": "4.3.0",
+      "terser-webpack-plugin": "1.4.6",
+      "webpack": "4.47.0"
     }
   }
 }

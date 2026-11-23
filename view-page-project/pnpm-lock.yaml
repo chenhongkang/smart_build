@@ -73,6 +73,9 @@ dependencies:
   egovamap:
     specifier: ^0.35.70
     version: 0.35.73
+  egovamapv22:
+    specifier: 1.1.7
+    version: 1.1.7(@vue/composition-api@1.7.2)(ant-design-vue@1.7.8)(lodash-es@4.18.1)(typescript@4.9.5)(vue-router@3.6.5)(vue@2.7.16)
   element-resize-detector:
     specifier: ^1.2.4
     version: 1.2.4
@@ -1819,6 +1822,27 @@ packages:
     resolution: {integrity: sha512-Jj/+aeKCgOPX2EYaDnEA3BpH8IkZsFVgaDwyY0uFRUC5o7gysOmccw/vQTRV9TpzFoSTxkQwcgrl0ht1dhTjdQ==}
     dev: false
 
+  /@egova/kit-security@0.0.22(axios@1.20.0)(crypto-js@4.2.0)(dompurify@3.4.18)(jsencrypt@3.5.4)(sm-crypto@0.3.14):
+    resolution: {integrity: sha512-qRlchKy6DKnHmiPSvyl/Im0Ia6anHIipdiAF0syndG6FwqKYJWs3thZgmFhKgNhj6JCGxZ7grIx52xLZQPYxhA==}
+    peerDependencies:
+      axios: '>=1.0.0'
+      crypto-js: '>=4.0.0'
+      dompurify: '>=3.0.0'
+      jsencrypt: '>=3.0.0'
+      sm-crypto: '>=0.3.0'
+    dependencies:
+      axios: 1.20.0
+      crypto-js: 4.2.0
+      dompurify: 3.4.18
+      jsencrypt: 3.5.4
+      localforage: 1.10.0
+      sm-crypto: 0.3.14
+    dev: false
+
+  /@esri/arcgis-to-geojson-utils@1.3.0:
+    resolution: {integrity: sha512-8yPorlHeU63U6aT7RJbgSfXGKTZtnQz7Os8Qw96PW2lXJ+g1CRe5L/G8h5qtYHqt5VM4yCUGIhzHHYxdGzanLQ==}
+    dev: false
+
   /@fingerprintjs/fingerprintjs@4.6.2:
     resolution: {integrity: sha512-g8mXuqcFKbgH2CZKwPfVtsUJDHyvcgIABQI7Y0tzWEFXpGxJaXuAuzlifT2oTakjDBLTK4Gaa9/5PERDhqUjtw==}
     dependencies:
@@ -1953,6 +1977,38 @@ packages:
       jsep: ^0.4.0||^1.0.0
     dependencies:
       jsep: 1.6.0
+    dev: false
+
+  /@kyjian/libs@0.1.37-beta.0(@vue/composition-api@1.7.2)(ant-design-vue@1.7.8)(typescript@4.9.5)(vue-router@3.6.5)(vue@2.7.16):
+    resolution: {integrity: sha512-tLt58g9Wcv0Y29bpVOylRsnsk+BmxIU6B1Nh9x9ac4pZWeH+BxtJxv3Y34NsK3IcImxw1rdKxNEeRZcmNuA/WQ==}
+    peerDependencies:
+      ant-design-vue: ^3.2.20
+      vue: ^3.3.13
+      vue-router: ^4.3.2
+    dependencies:
+      '@egova/kit-security': 0.0.22(axios@1.20.0)(crypto-js@4.2.0)(dompurify@3.4.18)(jsencrypt@3.5.4)(sm-crypto@0.3.14)
+      '@vueuse/core': 11.3.0(@vue/composition-api@1.7.2)(vue@2.7.16)
+      ant-design-vue: 1.7.8(vue-template-compiler@2.7.16)(vue@2.7.16)
+      axios: 1.20.0
+      crypto-js: 4.2.0
+      dayjs: 1.11.23
+      dompurify: 3.4.18
+      js-cookie: 3.0.8
+      jsencrypt: 3.5.4
+      localforage: 1.10.0
+      lodash-es: 4.18.1
+      pinia: 2.0.35(@vue/composition-api@1.7.2)(typescript@4.9.5)(vue@2.7.16)
+      pinia-plugin-persistedstate: 3.2.3(pinia@2.0.35)
+      qs: 6.16.0
+      sm-crypto: 0.3.14
+      validator: 13.15.35
+      vue: 2.7.16
+      vue-router: 3.6.5(vue@2.7.16)
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - debug
+      - supports-color
+      - typescript
     dev: false
 
   /@leichtgewicht/ip-codec@2.0.5:
@@ -2240,6 +2296,12 @@ packages:
       '@types/webxr': 0.5.24
     dev: true
 
+  /@types/trusted-types@2.0.7:
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+    requiresBuild: true
+    dev: false
+    optional: true
+
   /@types/uglify-js@3.17.5:
     resolution: {integrity: sha512-TU+fZFBTBcXj/GpDpDaBmgWk/gn96kMZ+uocaFUlV2f8a6WdMzzI44QBCmGcCiYR0Y6ZlNRiyUyKKt5nl/lbzQ==}
     dependencies:
@@ -2251,6 +2313,10 @@ packages:
     dependencies:
       vue: 2.7.16
     dev: true
+
+  /@types/web-bluetooth@0.0.20:
+    resolution: {integrity: sha512-g9gZnnXVq7gM7v3tJCWV/qw7w+KeOlSHAhgF9RytFyifW6AF61hdT2ucrYhPq9hLs5JIryeupHV3qGk95dH9ow==}
+    dev: false
 
   /@types/webpack-dev-server@3.11.6(debug@4.4.3):
     resolution: {integrity: sha512-XCph0RiiqFGetukCTC3KVnY1jwLcZ84illFRMbyFzCcWl90B/76ew0tSqF46oBhnLC4obNDG7dMO0JfTN0MgMQ==}
@@ -3019,6 +3085,10 @@ packages:
     dependencies:
       vue: 2.7.16
 
+  /@vue/devtools-api@6.6.4:
+    resolution: {integrity: sha512-sGhTPMuXqZ1rVOk32RylztWkfXTRhuS7vgAKv0zjqk8gbsHkJ7xfFf+jbySxt7tWObEJwyKaHMikV/WGDiQm8g==}
+    dev: false
+
   /@vue/eslint-config-prettier@6.0.0(eslint-plugin-prettier@3.4.1)(eslint@6.8.0)(prettier@1.19.1):
     resolution: {integrity: sha512-wFQmv45c3ige5EA+ngijq40YpVcIkAy0Lihupnsnd1Dao5CBbPyfCzqtejFLZX1EwH/kCJdpz3t6s+5wd3+KxQ==}
     peerDependencies:
@@ -3072,6 +3142,31 @@ packages:
   /@vue/web-component-wrapper@1.3.0:
     resolution: {integrity: sha512-Iu8Tbg3f+emIIMmI2ycSI8QcEuAUgPTgHwesDU1eKMLE4YC/c/sFbGc70QgMq31ijRftV0R7vCm9co6rldCeOA==}
     dev: true
+
+  /@vueuse/core@11.3.0(@vue/composition-api@1.7.2)(vue@2.7.16):
+    resolution: {integrity: sha512-7OC4Rl1f9G8IT6rUfi9JrKiXy4bfmHhZ5x2Ceojy0jnd3mHNEvV4JaRygH362ror6/NZ+Nl+n13LPzGiPN8cKA==}
+    dependencies:
+      '@types/web-bluetooth': 0.0.20
+      '@vueuse/metadata': 11.3.0
+      '@vueuse/shared': 11.3.0(@vue/composition-api@1.7.2)(vue@2.7.16)
+      vue-demi: 0.14.10(@vue/composition-api@1.7.2)(vue@2.7.16)
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - vue
+    dev: false
+
+  /@vueuse/metadata@11.3.0:
+    resolution: {integrity: sha512-pwDnDspTqtTo2HwfLw4Rp6yywuuBdYnPYDq+mO38ZYKGebCUQC/nVj/PXSiK9HX5otxLz8Fn7ECPbjiRz2CC3g==}
+    dev: false
+
+  /@vueuse/shared@11.3.0(@vue/composition-api@1.7.2)(vue@2.7.16):
+    resolution: {integrity: sha512-P8gSSWQeucH5821ek2mn/ciCk+MS/zoRKqdQIM3bHq6p7GXDAJLmnRRKmF5F65sAVJIfzQlwR3aDzwCn10s8hA==}
+    dependencies:
+      vue-demi: 0.14.10(@vue/composition-api@1.7.2)(vue@2.7.16)
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - vue
+    dev: false
 
   /@webassemblyjs/ast@1.9.0:
     resolution: {integrity: sha512-C6wW5L+b7ogSDVqymbkkvuW9kruN//YisMED04xzeBBqjHa2FYnmvOlS6Xj68xWQRgWvI9cIglsjFowH/RJyEA==}
@@ -5482,6 +5577,12 @@ packages:
       domelementtype: 2.3.0
     dev: true
 
+  /dompurify@3.4.18:
+    resolution: {integrity: sha512-ofe3wI/uNm68HInABYFJYqQxRw1EaKAjNdrFVKqjUY+UZurvNd2L/HuQe097s/4RivWiZyP6tT7aoT8atjfhwg==}
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
+    dev: false
+
   /domutils@1.7.0:
     resolution: {integrity: sha512-Lgd2XcJ/NjEw+7tFvfKxOzCYKZsdct5lczQ2ZaQY8Djz7pfAD3Gbp8ySJWtreII/vDlMVmxwa6pHmdxIYgttDg==}
     dependencies:
@@ -5606,6 +5707,28 @@ packages:
     engines: {node: '>=12.13'}
     dependencies:
       egovacoordconvert: 1.0.0
+    dev: false
+
+  /egovamapv22@1.1.7(@vue/composition-api@1.7.2)(ant-design-vue@1.7.8)(lodash-es@4.18.1)(typescript@4.9.5)(vue-router@3.6.5)(vue@2.7.16):
+    resolution: {integrity: sha512-CN+k+6g1KKVqy2ERKTUnp+Sq2kun6QXrHPgVSxOQ3w6sPBZBWvkTL+zXbh7m++OT6OnEJnvAJOFJMLrzsddoZA==}
+    peerDependencies:
+      ant-design-vue: ^3.2.12
+      lodash-es: ^4.17.21
+      vue: ^3.2.37
+    dependencies:
+      '@esri/arcgis-to-geojson-utils': 1.3.0
+      '@kyjian/libs': 0.1.37-beta.0(@vue/composition-api@1.7.2)(ant-design-vue@1.7.8)(typescript@4.9.5)(vue-router@3.6.5)(vue@2.7.16)
+      ant-design-vue: 1.7.8(vue-template-compiler@2.7.16)(vue@2.7.16)
+      lodash-es: 4.18.1
+      mitt: 3.0.1
+      vue: 2.7.16
+      xss: 1.0.15
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - debug
+      - supports-color
+      - typescript
+      - vue-router
     dev: false
 
   /ejs@2.7.4:
@@ -7270,6 +7393,10 @@ packages:
     engines: {node: '>= 4'}
     dev: true
 
+  /immediate@3.0.6:
+    resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
+    dev: false
+
   /immutable@4.3.9:
     resolution: {integrity: sha512-ObHy4YN7ycwZOUCLI1/6svfyAFu7vL8RhAvVu/bh/RZW9EPlOyDaQ9jDQWCtdqzaXUjgXZCW1migtHE7YI7UGQ==}
     dev: true
@@ -8053,6 +8180,12 @@ packages:
       type-check: 0.3.2
     dev: true
 
+  /lie@3.1.1:
+    resolution: {integrity: sha512-RiNhHysUjhrDQntfYSfY4MU24coXXdEOgw9WGcKHNeEwffDYbF//u87M1EWaMGzuFoSbqW0C9C6lEEhDOAswfw==}
+    dependencies:
+      immediate: 3.0.6
+    dev: false
+
   /lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
     requiresBuild: true
@@ -8096,6 +8229,12 @@ packages:
       emojis-list: 3.0.0
       json5: 2.2.3
     dev: true
+
+  /localforage@1.10.0:
+    resolution: {integrity: sha512-14/H1aX7hzBBmmh7sGPd+AOMkkIrHM3Z1PAyGgZigA1H1p5O5ANnMyWzvpAETtG68/dC4pC0ncy3+PPGzXZHPg==}
+    dependencies:
+      lie: 3.1.1
+    dev: false
 
   /locate-path@3.0.0:
     resolution: {integrity: sha512-7AO748wWnIhNqAuaty2ZWHkQHRSNfPVIsPIfwEOWO22AmaoVrWavlOcMR5nzTLNYvp36X220/maaRsrec1G65A==}
@@ -8452,6 +8591,10 @@ packages:
       stream-each: 1.2.3
       through2: 2.0.5
     dev: true
+
+  /mitt@3.0.1:
+    resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
+    dev: false
 
   /mixin-deep@1.3.2:
     resolution: {integrity: sha512-WRoDn//mXBiJ1H40rqa3vH0toePwSsGb45iInWlTySa+Uu4k3tYUSxa2v1KqAiLtvlrSzaExqS1gtk96A9zvEA==}
@@ -9221,6 +9364,33 @@ packages:
     resolution: {integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==}
     engines: {node: '>=6'}
     dev: true
+
+  /pinia-plugin-persistedstate@3.2.3(pinia@2.0.35):
+    resolution: {integrity: sha512-Cm819WBj/s5K5DGw55EwbXDtx+EZzM0YR5AZbq9XE3u0xvXwvX2JnWoFpWIcdzISBHqy9H1UiSIUmXyXqWsQRQ==}
+    peerDependencies:
+      pinia: ^2.0.0
+    dependencies:
+      pinia: 2.0.35(@vue/composition-api@1.7.2)(typescript@4.9.5)(vue@2.7.16)
+    dev: false
+
+  /pinia@2.0.35(@vue/composition-api@1.7.2)(typescript@4.9.5)(vue@2.7.16):
+    resolution: {integrity: sha512-P1IKKQWhxGXiiZ3atOaNI75bYlFUbRxtJdhPLX059Z7+b9Z04rnTZdSY8Aph1LA+/4QEMAYHsTQ638Wfe+6K5g==}
+    peerDependencies:
+      '@vue/composition-api': ^1.4.0
+      typescript: '>=4.4.4'
+      vue: ^2.6.14 || ^3.2.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+      typescript:
+        optional: true
+    dependencies:
+      '@vue/composition-api': 1.7.2(vue@2.7.16)
+      '@vue/devtools-api': 6.6.4
+      typescript: 4.9.5
+      vue: 2.7.16
+      vue-demi: 0.13.11(@vue/composition-api@1.7.2)(vue@2.7.16)
+    dev: false
 
   /pinkie-promise@2.0.1:
     resolution: {integrity: sha512-0Gni6D4UcLTbv9c57DfxDGdr41XfgUjqWZu492f0cIGr16zDU06BWP/RAEvOuo7CQ0CNjHaLlM59YJJFm3NWlw==}
@@ -11451,7 +11621,6 @@ packages:
     resolution: {integrity: sha512-1FXk9E2Hm+QzZQ7z+McJiHL4NW1F2EzMu9Nq9i3zAaGqibafqYwCVU6WyWAuyQRRzOlxou8xZSyXLEN8oKj24g==}
     engines: {node: '>=4.2.0'}
     hasBin: true
-    dev: true
 
   /uglify-js@3.4.10:
     resolution: {integrity: sha512-Y2VsbPVs0FIshJztycsO2SfPk7/KAF/T72qzv9u5EpQ4kB2hQoHlhNQTsNyy6ul7lQtqJN/AoWeS23OzEiEFxw==}
@@ -11718,6 +11887,11 @@ packages:
       spdx-expression-parse: 3.0.1
     dev: true
 
+  /validator@13.15.35:
+    resolution: {integrity: sha512-TQ5pAGhd5whStmqWvYF4OjQROlmv9SMFVt37qoCBdqRffuuklWYQlCNnEs2ZaIBD1kZRNnikiZOS1eqgkar0iw==}
+    engines: {node: '>= 0.10'}
+    dev: false
+
   /vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
     engines: {node: '>= 0.8'}
@@ -11771,6 +11945,22 @@ packages:
 
   /vue-demi@0.13.11(@vue/composition-api@1.7.2)(vue@2.7.16):
     resolution: {integrity: sha512-IR8HoEEGM65YY3ZJYAjMlKygDQn25D5ajNFNoKh9RSDMQtlzCxtfQjdQgv9jjK+m3377SsJXY8ysq8kLCZL25A==}
+    engines: {node: '>=12'}
+    hasBin: true
+    requiresBuild: true
+    peerDependencies:
+      '@vue/composition-api': ^1.0.0-rc.1
+      vue: ^3.0.0-0 || ^2.6.0
+    peerDependenciesMeta:
+      '@vue/composition-api':
+        optional: true
+    dependencies:
+      '@vue/composition-api': 1.7.2(vue@2.7.16)
+      vue: 2.7.16
+    dev: false
+
+  /vue-demi@0.14.10(@vue/composition-api@1.7.2)(vue@2.7.16):
+    resolution: {integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==}
     engines: {node: '>=12'}
     hasBin: true
     requiresBuild: true

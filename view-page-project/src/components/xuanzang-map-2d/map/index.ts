@@ -317,6 +317,7 @@ class XuanZangMap2d extends Vue {
 
     async mapLoaded() {
         this.mapLoad = true;
+        this.$emit("ready");
         setTimeout(() => {
             this.maskShow = false;
         }, this.delayTime);
@@ -411,6 +412,7 @@ class XuanZangMap2d extends Vue {
                 this.setRuntimeBaseInfo(serverURL, "mapv22");
             })
             .catch(err => {
+                if (initTaskId === this.initTaskId) this.$emit("load-error", err);
                 console.error("获取玄藏系统配置失败", err);
             });
     }
@@ -459,7 +461,9 @@ class XuanZangMap2d extends Vue {
                         this.xzSysConfig[item.name] = item.value;
                     });
                     let configFrontUrl = this.xzSysConfig?.[ENGINE_URL_NAME];
-                    if (!(configFrontUrl.startsWith("http") || configFrontUrl.startsWith("https"))) {
+                    if (/^https?:\/\//i.test(configFrontUrl)) {
+                        this.xzFrontUrl = configFrontUrl;
+                    } else {
                         const contextPath = this.xzSysConfig?.[CONTEXT_PATH] ?? "xuanzang-api";
                         this.xzFrontUrl = this.cleanUrl(serverURL.replace(contextPath, configFrontUrl));
                     }
@@ -474,10 +478,9 @@ class XuanZangMap2d extends Vue {
 
     // 获取系统配置
     getXZMapConfig(serverURL: string, sceneId: string) {
-        return new Promise(resolve => {
-            let packMapConfig;
-            this.service.get(`${serverURL}/unity/gis/resource-manager/getpackagesysconfigbysceneuid?sceneUid=${sceneId}`).then((res: any) => {
-                packMapConfig = res.result;
+        return this.service.get(`${serverURL}/unity/gis/resource-manager/getpackagesysconfigbysceneuid?sceneUid=${encodeURIComponent(sceneId)}`).then((res: any) => {
+                const packMapConfig = res?.result;
+                if (!packMapConfig?.resourcePack) throw new Error("未取得场景资源包，请检查场景 ID 和访问权限。");
                 if (packMapConfig?.resourcePack) {
                     packMapConfig.resourcePack.serverURL = serverURL;
                     window.resourcePackXZ = packMapConfig.resourcePack;
@@ -494,8 +497,7 @@ class XuanZangMap2d extends Vue {
                         }
                     });
                 }
-                resolve([{ ...packMapConfig }]);
-            });
+                return [{ ...packMapConfig }];
         });
     }
 

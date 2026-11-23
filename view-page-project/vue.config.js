@@ -121,6 +121,14 @@ module.exports = {
                 pathRewrite: {
                     "^/wukong": ""
                 }
+            },
+            "^/xuanzang/": {
+                target: "http://47.94.232.253:8080/",
+                changeOrigin: true
+            },
+            "/xuanzang-api": {
+                target: "http://47.94.232.253:8080/",
+                changeOrigin: true
             }
         }
     },

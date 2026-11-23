@@ -23,6 +23,12 @@ const routes: Array<RouteConfig> = [
         component: () => import("@/views/view")
     },
     {
+        name: "map",
+        path: "/map",
+        meta: { title: "玄奘底图预览" },
+        component: () => import("@/views/MapPreview.vue")
+    },
+    {
         name: "dashboard",
         path: "/dashboard",
         meta: {
