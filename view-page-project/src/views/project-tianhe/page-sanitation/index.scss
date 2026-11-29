@@ -1,0 +1,435 @@
+@charset 'UTF-8';
+
+/* 主题：微山-燃气监管（91d0787b-5a6d-45a8-a60a-c926f8c70f7d）
+   - 页面背景 = 整页铺满透明装饰边框图 + 深蓝底
+   - 卡片标题 = 通用组件背景装饰条
+   主题资源均来自 public/theme，遵循 BASE_URL 约定，不复制到视图目录 */
+
+$theme-root: "/theme/91d0787b-5a6d-45a8-a60a-c926f8c70f7d";
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #04101c;
+}
+
+*,
+*::before,
+*::after {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.ths-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #0a2a4a 0%, #05192c 45%, #030f1b 100%);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #d7e9ff;
+}
+
+.ths-canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex: none;
+    transform-origin: center center;
+    /* 主题装饰边框（透明 PNG）叠加深蓝渐变底；装饰图 3840x2160 按 1920x1080 铺满 */
+    background:
+        url("#{$theme-root}/bg/page-full-1.png") center center / 100% 100% no-repeat,
+        radial-gradient(120% 90% at 50% 0%, #0a2a4a 0%, #05192c 45%, #030f1b 100%);
+}
+
+/* 标题栏：宽度 100% 跟随画布（画布宽度随视口扩展，消除两侧留白） */
+.ths-head {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .ths-head-glow {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 1200px;
+        height: 140px;
+        transform: translateX(-50%);
+        background: radial-gradient(60% 100% at 50% 0%, rgba(38, 130, 220, .45) 0%, rgba(20, 80, 150, 0) 68%);
+        pointer-events: none;
+    }
+
+    h1 {
+        position: relative;
+        margin: 0;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        background: linear-gradient(180deg, #ffffff 0%, #9fe4ff 58%, #4ab6f0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 22px rgba(63, 190, 255, .35);
+        white-space: nowrap;
+    }
+
+    .ths-head-clock {
+        position: absolute;
+        right: 26px;
+        top: 30px;
+        font-size: 15px;
+        color: #86b6d8;
+        letter-spacing: 1px;
+    }
+}
+
+/* 卡片背景(card-bg)：纯视觉底框，位置尺寸由 cardBgStyle() 内联控制；
+   组件本体是它的兄弟节点，用固定 top/left 落在内胆中心（SKILL.md 第 59-63 行） */
+.ths-card-bg {
+    --pad-x: 14px;
+    --bar: 43px;
+    --bh: 38px;
+    box-sizing: border-box;
+    background:
+        linear-gradient(135deg, rgba(63, 190, 255, .08) 0%, transparent 22%) top left / 34px 34px no-repeat,
+        linear-gradient(315deg, rgba(63, 190, 255, .08) 0%, transparent 22%) bottom right / 34px 34px no-repeat,
+        linear-gradient(180deg, rgba(11, 44, 78, .92) 0%, rgba(6, 28, 51, .94) 42%, rgba(5, 22, 40, .96) 100%);
+    border: 1px solid rgba(58, 148, 214, .42);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(5, 20, 38, .9), inset 0 0 26px rgba(28, 110, 180, .12), 0 6px 22px rgba(0, 0, 0, .35);
+
+    /* 顶栏：主题通用组件装饰条（两端菱形 + 中部发光）+ 深色压底保证标题可读 */
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: var(--bar);
+        background:
+            url("#{$theme-root}/card/2024022954475.png") center top / 100% 100% no-repeat,
+            linear-gradient(180deg, rgba(30, 100, 168, .45), rgba(20, 70, 120, .1));
+        border-bottom: 1px solid rgba(58, 148, 214, .28);
+        box-sizing: border-box;
+        pointer-events: none;
+    }
+
+}
+
+/* 卡片标题：绝对定位在画布坐标中（由 titleStyle() 给出 left/top/height） */
+.ths-card-title {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-left: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #eaf7ff;
+    text-shadow: 0 0 12px rgba(90, 200, 255, .5);
+    pointer-events: none;
+    z-index: 1;
+
+    /* 标题左侧装饰块（相对标题自身，放在文字左前方） */
+    &::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        width: 14px;
+        height: 2px;
+        background: linear-gradient(90deg, #4fd2ff, rgba(79, 210, 255, 0));
+    }
+}
+
+/* R4/R8 区域特有顶栏高度（与 .ths-card-bg 的 --bar 默认值不同） */
+.ths-bg-r4 { --bar: 77px; --bh: 67px; }
+.ths-bg-r5 { --bar: 32px; --bh: 28px; }
+.ths-bg-r8 { --bar: 39px; --bh: 35px; }
+
+/* R4 地图：不要卡片背景（无底色/无边框/无顶栏装饰条），地图铺满区域；
+   保留 ths-region 语义节点供渲染核验，标题浮在地图之上并加强描边保证可读 */
+.ths-card-bg.ths-map-bg {
+    background: none;
+    border: 0;
+    box-shadow: none;
+
+    &::before {
+        display: none;
+    }
+
+    .ths-card-title {
+        color: #ffffff;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, .95), 0 0 14px rgba(63, 190, 255, .85);
+
+        &::before {
+            background: linear-gradient(90deg, #4fd2ff, rgba(79, 210, 255, 0));
+        }
+    }
+}
+
+/* 纯 DOM 内容节点（R4 地图 / R8 视频墙），位置由 contentStyle() 定位到内胆 */
+.ths-content-r4,
+.ths-content-r8 {
+    box-sizing: border-box;
+}
+
+.ths-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+}
+
+.ths-stage-hold {
+    width: 100%;
+    height: 24px;
+    margin: 0;
+}
+
+/* 区域坐标：左右贴边（左列 left:0、右列抵 1920 边缘），三列间距统一 12px */
+.ths-r1 {
+    left: 0;
+    top: 96px;
+    width: 508px;
+    height: 350px;
+}
+
+.ths-r2 {
+    left: 0;
+    top: 458px;
+    width: 508px;
+    height: 235px;
+}
+
+.ths-r3 {
+    left: 0;
+    top: 705px;
+    width: 508px;
+    height: 363px;
+}
+
+.ths-r4 {
+    left: 520px;
+    top: 96px;
+    width: 880px;
+    height: 587px;
+    --bar: 77px;
+    --bh: 67px;
+    --title-left: 89px;
+    --title-size: 17px;
+}
+
+.ths-r5 {
+    left: 520px;
+    top: 695px;
+    width: 880px;
+    height: 161px;
+    --bar: 32px;
+    --bh: 28px;
+    --title-left: 40px;
+    --title-size: 13px;
+}
+
+.ths-r6 {
+    left: 1412px;
+    top: 96px;
+    width: 508px;
+    height: 300px;
+}
+
+.ths-r7a {
+    left: 1412px;
+    top: 408px;
+    width: 508px;
+    height: 300px;
+    --title-size: 14px;
+}
+
+.ths-r7b {
+    left: 1412px;
+    top: 720px;
+    width: 508px;
+    height: 348px;
+    --title-size: 14px;
+}
+
+.ths-r8 {
+    left: 520px;
+    top: 868px;
+    width: 880px;
+    height: 200px;
+    --bar: 39px;
+    --bh: 35px;
+    --title-left: 49px;
+    --title-size: 14px;
+}
+
+/* 地图：铺满 R4 整个区域（无卡片背景） */
+.ths-map-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    /* 玄奘地图场景 iframe（参照 /map 的 scene-preview 接入）；无场景 UID 时降级为 SVG 占位 */
+    .ths-map-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+    }
+
+    .ths-map-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    text {
+        fill: #b6dcf6;
+        font-size: 16px;
+    }
+
+    .ths-legend-box {
+        fill: rgba(6, 26, 46, .78);
+        stroke: rgba(58, 148, 214, .45);
+    }
+
+    .ths-map-legend text {
+        font-size: 14px;
+        fill: #9fc6e2;
+    }
+}
+
+.ths-map-stats {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    gap: 6px;
+
+    span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 78px;
+        padding: 6px 10px;
+        border: 1px solid rgba(58, 148, 214, .42);
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgba(12, 48, 82, .9), rgba(6, 26, 46, .9));
+        font-size: 12px;
+        color: #8fb6d4;
+    }
+
+    b {
+        font-size: 20px;
+        line-height: 24px;
+        color: #6fe6ff;
+        font-weight: 700;
+    }
+}
+
+/* 页签 */
+.ths-tabbar {
+    position: absolute;
+    right: 12px;
+    top: 7px;
+    height: 28px;
+    margin: 0;
+    gap: 5px;
+    display: flex;
+    z-index: 2;
+
+    button {
+        flex: none;
+        height: 26px;
+        padding: 0 12px;
+        border: 1px solid rgba(58, 148, 214, .5);
+        border-radius: 3px;
+        background: rgba(9, 38, 66, .8);
+        color: #9dc4e2;
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: all .2s;
+
+        &.active {
+            border-color: #4fd2ff;
+            background: linear-gradient(180deg, rgba(32, 120, 190, .85), rgba(14, 62, 108, .85));
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(79, 210, 255, .35) inset;
+        }
+    }
+}
+
+.ths-stage-r6 {
+    width: 100%;
+    height: 219px;
+}
+
+/* 视频墙 */
+.ths-video-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+
+    .ths-video-tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 126px;
+        border: 1px solid rgba(58, 148, 214, .4);
+        border-radius: 3px;
+        background: linear-gradient(180deg, rgba(8, 34, 58, .9), rgba(5, 22, 38, .9));
+    }
+
+    .ths-video-icon {
+        width: 26px;
+        height: 18px;
+    }
+
+    .ths-video-name {
+        font-size: 11px;
+        color: #cfe6f8;
+        text-align: center;
+        line-height: 14px;
+    }
+}
+
+.ths-load-error {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid #a33;
+    border-radius: 4px;
+    background: rgba(60, 12, 12, .9);
+    color: #ffb3b3;
+    font-size: 13px;
+}

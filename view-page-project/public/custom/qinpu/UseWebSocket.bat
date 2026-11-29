@@ -1,1 +1,0 @@
-copy /Y esstd_usbkey_websocket.js esstd_usbkey_modern.js

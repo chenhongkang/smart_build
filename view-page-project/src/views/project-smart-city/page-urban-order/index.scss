@@ -1,0 +1,57 @@
+// 矩形表：选择器 => (left, top, width, height)，单位 px；坐标相对最近的定位宿主。
+$rects: (
+  '.uo': (0,0,1920,1080),
+  '.uo header': (12,0,1896,80),
+  '.uo header > small': (0,28,300,26),
+  '.uo h1': (588,8,720,64),
+  '.uo .stage-kpi': (600,80,720,160),
+  '.uo .stage-kpi > :first-child': (0,0,720,160),
+  '.uo main > section:first-child > article:nth-child(1)': (12,80,554,296),
+  '.uo main > section:first-child > article:nth-child(2)': (12,388,554,340),
+  '.uo main > section:first-child > article:nth-child(3)': (12,740,554,340),
+  '.uo main > section:last-child > article:nth-child(1)': (1354,80,554,296),
+  '.uo main > section:last-child > article:nth-child(2)': (1354,388,554,340),
+  '.uo main > section:last-child > article:nth-child(3)': (1354,740,554,340),
+  '.uo .card-title': (24,14,506,42),
+  '.uo .uo-line,.uo .empty': (24,104,506,100),
+  '#uo-types': (24,104,506,184),
+  '.uo .rank': (24,104,506,226),
+  '.uo .rank > :first-child': (0,0,506,226),
+  '#uo-alerts': (24,104,506,130),
+  '#uo-detail': (24,104,506,146),
+  '#uo-areas': (24,104,506,135),
+  '#uo-diagnosis': (24,68,506,152),
+  '.uo main > section > article > p': (24,250,506,38),
+  '.uo aside': (590,240,740,780),
+  '.uo .scene-status': (120,274,500,110),
+  '.uo footer': (590,1032,740,48)
+);
+@each $selector, $r in $rects {
+  #{$selector} {
+    position:absolute !important; box-sizing:border-box; margin:0;
+    left:nth($r,1)*1px !important; top:nth($r,2)*1px !important;
+    width:nth($r,3)*1px !important; height:nth($r,4)*1px !important;
+  }
+}
+.uo .index-readiness{position:absolute;left:24px;top:207px;width:506px;height:35px;display:flex;align-items:center;gap:18px;border-top:1px solid #24506a;font-size:15px;color:#b4cfdf}.uo .index-readiness b{font-weight:500;color:#d3e9f2}
+.uo nav{position:absolute;left:1680px;top:24px;width:188px;height:34px;display:flex;gap:8px;pointer-events:auto}.uo nav a{padding:3px 13px;border:1px solid #38708b;color:#bedaeb}.uo nav a[aria-current]{color:white;background:#145574}
+.uo #type-chart,.uo #area-chart{position:absolute;left:24px!important;top:102px!important}.uo #uo-types.compact-types{left:247px!important;top:112px!important;width:283px!important}
+.uo #uo-areas.compact-area{top:228px!important;height:100px!important}.uo article:has(.compact-area)>p{display:none}
+.uo .review-list{position:absolute;left:24px;top:72px;width:506px;height:166px;padding:0;margin:0;list-style:none}.uo .review-list li{display:flex;align-items:center;gap:18px;height:48px;margin-bottom:7px;background:linear-gradient(90deg,#133a54,#102c43);border-left:3px solid #40b5c9;padding-left:14px}.uo .review-list span{color:#c0d6e4}
+// 仅本路由解除基座对 #app 的自动缩放，不反向缩放子节点。
+#app:has(.uo-host){transform:none !important}
+.uo-host,.uo-map,.uo-frame,.uo-map iframe{position:fixed;left:0;top:0;width:var(--uo-vw);height:var(--uo-vh)}
+.uo-host{overflow:auto;background:#041324;color:#e6f5ff;font:18px/1.45 'Microsoft YaHei',sans-serif}
+.uo-map{z-index:0}.uo-map iframe{border:0;display:block}
+.uo-frame{z-index:1;pointer-events:none;background:center / var(--uo-vw) var(--uo-vh) no-repeat}
+.uo{z-index:2;pointer-events:none}.uo main>section>article,.uo .stage-kpi > article{pointer-events:auto}
+.uo main>section>article{padding:104px 24px 0;overflow:hidden;background:linear-gradient(105deg,#0c2c4bde,#09213bde)}
+.uo h1{text-align:center;color:white;font-size:40px;letter-spacing:6px}
+.uo .card-title,.uo .tools,.uo footer,.uo .type-row,.uo .diag{display:flex;align-items:center;justify-content:space-between}
+.uo .card-title{padding:3px 12px;background:var(--uo-title) left center / 506px 42px no-repeat}.uo .card-title h2{margin:0;color:white;font-size:24px}
+.uo p,.uo footer,.uo .tools,.uo header small{color:#accbdd}
+.uo .tools{justify-content:flex-end;gap:8px;font-size:16px}.uo footer{justify-content:center;gap:16px;font-size:15px}
+.uo button,.uo select{color:#def5ff;background:#11364e;border:1px solid #357291;padding:2px 9px;cursor:pointer}.uo button[aria-pressed=true]{background:#17658a}.uo button:disabled{opacity:.5}
+.uo .scene-status{text-align:center;background:#0b233bc9;padding:14px}.uo .scene-status h3{color:white;margin:0}.uo .scene-status p{margin:8px}
+.uo .uo-grid .card-content{box-sizing:border-box}.uo .uo-grid .alert-row{cursor:pointer}.uo .alert-row:focus-visible{outline:2px solid #54dcff;outline-offset:-2px}
+.uo .type-row i{height:6px;background:#49ceef}.uo .rank,.uo .stage-kpi{overflow:hidden}

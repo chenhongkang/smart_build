@@ -12,7 +12,7 @@ import zipfile
 import httpx
 
 
-BASE_URL = "http://10.250.1.250:8042/wukong-backend/"
+BASE_URL = "http://127.0.0.1:8782/wukong-backend/"
 MAX_COMPONENT_JS_BYTES = 32 * 1024 * 1024
 MAX_COMPONENT_IMAGES = 256
 MAX_COMPONENT_IMAGE_BYTES = 64 * 1024 * 1024  # 单次组件下载的图片总量。

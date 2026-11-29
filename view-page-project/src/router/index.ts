@@ -23,6 +23,44 @@ const routes: Array<RouteConfig> = [
         component: () => import("@/views/view")
     },
     {
+        name: "view-smart-city-urban-order",
+        path: "/view/smart-city/urban-order",
+        meta: { title: "智慧城市运行中心 · 城管秩序" },
+        component: () => import("@/views/project-smart-city/page-urban-order")
+    },
+    {
+        name: "view-urban-operation-city-order",
+        path: "/view/urban-operation/city-order",
+        meta: { title: "智慧城市运行中心 · 城管秩序" },
+        component: () => import("@/views/project-urban-operation/page-city-order")
+    },
+    {
+        name: "view-urban-operation-city-order-3x3",
+        path: "/view/urban-operation/city-order-3x3",
+        meta: { title: "城管秩序监测大屏" },
+        component: () => import("@/views/project-urban-operation/page-city-order-3x3/index.vue")
+    },
+    {
+        name: "view-urban-operation-city-order-hifi",
+        path: "/view/urban-operation/city-order-hifi",
+        meta: { title: "智慧城市运行中心 · 城管秩序（高保真）" },
+        component: () => import("@/views/project-urban-operation/page-city-order-hifi")
+    },
+    {
+        name: "view-tianhe-sanitation",
+        path: "/view/tianhe/sanitation",
+        meta: {
+            title: "天河区城市管理（环卫）运行大屏"
+        },
+        component: () => import("@/views/project-tianhe/page-sanitation")
+    },
+    {
+        name: "view-wuzhong-lifeline",
+        path: "/view/wuzhong/lifeline",
+        meta: { title: "吴忠市城市生命线安全监管平台" },
+        component: () => import("@/views/project-wuzhong/page-lifeline/index.vue")
+    },
+    {
         name: "map",
         path: "/map",
         meta: { title: "玄奘底图预览" },

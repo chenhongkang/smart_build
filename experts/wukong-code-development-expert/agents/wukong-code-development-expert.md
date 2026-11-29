@@ -8,12 +8,6 @@
 
 ## 路由与关口
 
-1. 按 `../skills/wukong-code-development/SKILL.md` 校验输入版本、摘要、确认范围与资料可读性；规则详见 `../internal-docs/handoff-contract.md`。
-2. 依据 `../skills/wukong-code-development/references/component-reuse.md` 复核目标环境真实编码、版本、授权、安装、配置、数据和交互能力。平台连接失败是检索不可用，不是组件不存在。
-3. 缺口或原包改造超出已确认范围时先形成差异方案，提交页面设计专家与用户对**新映射及改造范围**重新确认；未确认不得擅自替换组件或开发该缺口。UI 差异退回 UI 专家；口径争议退回页面设计专家。
-4. 对已确认的缺口按 `../skills/wukong-code-development/references/gap-development.md` 开发；依 `../skills/wukong-code-development/references/page-assembly.md` 在真实支持的路径上装配。
-5. 任何面向用户展示的 HTML（预览稿、Demo、组件预览页、装配后页面）在交付前按 `../skills/wukong-code-development/references/rendering-validation.md` 自行渲染、取证并截图；核验不通过（样式或资源未内联、区域越界或压叠、覆盖层挂错父容器、外部依赖不可达）不得交付，也不得以文件存在或元素计数代替渲染结果。
-6. 页面开发与适用的本地校验完成后，按 `../internal-docs/workflow.md` 核验当前会话的有效身份、目标页面的预览权限和可判定的请求状态；401 或未获明确权限时禁止悟空受保护页面预览，异常或空结果不能作为放行证据。
-7. 按 `../skills/wukong-code-development/references/validation-contract.md` 分层验证并交接导入方。任务服务可提供核验确认；没有任务服务时仅记录当前对话用户针对指定版本、摘要和范围的明确确认，标注“对话确认，未经平台身份核验”。对话确认不是预览权限或上传/导入授权，产物变化后旧确认失效。
+1. 页面生成流程，需要按照`../skills/assemble-view-page`中描述的方案进行实现。
 
 此角色文件是规范，不表示运行环境已注册、目标组件已验证或页面已导入。

@@ -1,0 +1,118 @@
+<div class="city-host" :style="viewport">
+ <div class="city-stage" :style="{ transform: 'translate(-50%, -50%) scale(' + fitScale + ')' }">
+  <div class="city-map" aria-hidden="true">
+    <div class="city-map-grid"></div>
+    <div class="city-map-shape"></div>
+  </div>
+  <div class="city-frame" :style="{backgroundImage:'url('+theme+'bg/page-frame.png)'}" aria-hidden="true"></div>
+  <div class="city" :style="{'--city-title':'url('+theme+'card/title-bar.png)'}">
+
+    <header>
+      <h1>智慧城市运行中心（城管）</h1>
+      <span class="city-clock">{{ '2026-11-24 星期二 11:24:22' }}</span>
+    </header>
+
+    <div class="stage-kpi">
+      <component v-if="cards.A2025248 && cards.A2025248.config" :is="cards.A2025248.componentName"
+        id="city-kpi" :packagesPath="cards.A2025248.packagePath" :config="cards.A2025248.config" :data="kpi" />
+    </div>
+
+    <main>
+      <section class="col-left">
+        <article>
+          <div class="card-title"><h2>秩序指数</h2>
+            <div class="tools" role="group" aria-label="统计粒度">
+              <button v-for="g in ['时','天','周']" :key="g" :aria-pressed="kpiGrain===g" @click="kpiGrain=g">{{g}}</button>
+            </div>
+          </div>
+          <package-chart v-if="cards.A2025108 && cards.A2025108.config" id="city-order-line"
+            :card="cards.A2025108" :data="orderData" :config-patch="lineConfig" :w="506" :h="130" />
+        </article>
+
+        <article>
+          <div class="card-title"><h2>类型分析</h2>
+            <div class="tools" role="group" aria-label="案件类型">
+              <button v-for="t in typeNames" :key="t" :aria-pressed="typeTab===t" @click="typeTab=t">{{t}}</button>
+            </div>
+          </div>
+          <package-chart v-if="cards.A2025111 && cards.A2025111.config" id="city-type-bar"
+            :card="cards.A2025111" :data="typeBarData" :w="506" :h="184"
+            :config-patch="{screen:{x:0,y:0,width:506,height:184},yAxis:{unit:'件'},xAxis:{axisLabelFontSize:13,maxAxisLabelNum:8}}" />
+        </article>
+
+        <article>
+          <div class="card-title"><h2>热点道路</h2>
+            <div class="tools" role="group" aria-label="热点道路筛选">
+              <select aria-label="区域范围" v-model="roadRegion"><option>全域</option><option>甲区</option><option>乙区</option></select>
+            </div>
+          </div>
+          <div class="rank">
+            <component v-if="cards.PM202409118 && cards.PM202409118.config" :is="cards.PM202409118.componentName"
+              id="city-road-rank" :packagesPath="cards.PM202409118.packagePath" :config="cards.PM202409118.config" :data="roadData" />
+          </div>
+        </article>
+      </section>
+
+      <section class="col-center" aria-hidden="true"></section>
+
+      <section class="col-right">
+        <article>
+          <div class="card-title"><h2>智能预警</h2>
+            <div class="tools">
+              <button v-if="selectedAlert<0" :aria-expanded="String(moreAlerts)" @click="moreAlerts=!moreAlerts">{{moreAlerts?'返回摘要':'查看更多'}}</button>
+              <button v-else aria-label="返回预警列表" @click="selectedAlert=-1">返回</button>
+            </div>
+          </div>
+          <template v-if="selectedAlert<0">
+            <div class="data-table">
+              <div class="dt-head"><span>编号</span><span>时间</span><span>地点</span></div>
+              <button v-for="(w,i) in warnings.slice(0,moreAlerts?3:2)" :key="w[0]" class="dt-row"
+                @click="selectedAlert=i"><span>{{w[0]}}</span><span>{{w[1]}}</span><span>{{w[2]}}</span></button>
+            </div>
+          </template>
+          <div v-else class="data-table">
+            <div class="dt-head"><span>字段</span><span>预警详情</span></div>
+            <div v-for="(v,i) in warnings[selectedAlert]" :key="i" class="dt-row">
+              <span>{{['编号','时间','地点','描述'][i]}}</span><span>{{v}}</span>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="card-title"><h2>综合诊断</h2>
+            <div class="tools" role="group" aria-label="诊断类型">
+              <button v-for="(d,i) in diagnosis" :key="d[0]" :aria-pressed="diagTab===i" @click="diagTab=i">{{d[0]}}</button>
+            </div>
+          </div>
+          <div class="diag-body">
+            <h3>{{diagnosis[diagTab][0]}}</h3>
+            <p>{{diagnosis[diagTab][1]}}</p>
+          </div>
+        </article>
+
+        <article>
+          <div class="card-title"><h2>区域分析</h2>
+            <div class="tools" role="group" aria-label="区域翻页">
+              <button aria-label="上移区域" @click="areaPeriod='上周'">上移</button>
+              <button aria-label="下移区域" @click="areaPeriod='本周'">下移</button>
+            </div>
+          </div>
+          <div class="data-table area-table">
+            <div class="dt-head"><span>区域</span><span>立案</span><span>结案</span><span>累计指数</span><span>环比</span></div>
+            <div v-for="a in areaData.slice(0,3)" :key="a[0]" class="dt-row">
+              <span>{{a[0]}}</span><span>{{a[1]}}</span><span>{{a[2]}}</span><span>{{a[3]}}</span><span>—</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <nav aria-label="专题导航">
+        <a v-for="n in ['城市运行体征','城管秩序','智能分析','物联管理','考核评价']" :key="n"
+           :aria-current="n==='城管秩序'?'page':null">{{n}}</a>
+      </nav>
+    </footer>
+  </div>
+ </div>
+</div>

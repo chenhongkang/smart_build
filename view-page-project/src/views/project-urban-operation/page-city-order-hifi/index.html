@@ -1,0 +1,164 @@
+<div class="hifi-host">
+  <div class="screen" :style="screenStyle">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+    <!-- 标题 -->
+    <div class="hd">
+      <h1>智慧城市运行中心</h1>
+      <div class="wing l"></div><div class="wing r"></div>
+      <div class="date">星期一 <b>2026-11-24</b> &nbsp; 10:47:30</div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi">
+      <div class="item" v-for="(k, ki) in kpis" :key="'k'+ki">
+        <div class="ic" :class="k.color">{{ k.icon }}</div>
+        <div class="kv"><div class="num" :class="k.color">{{ k.value }}</div><div class="lbl">{{ k.label }}</div></div>
+      </div>
+    </div>
+
+    <!-- 左列 -->
+    <div class="card" id="c-disposal">
+      <div class="ct"><span class="bar"></span><h2>案件处置分析</h2><span class="stripes">▨▨▨</span><div class="ops"><select aria-label="时间范围"><option>2026-10-25 ~ 11-24</option></select></div></div>
+      <div class="body"><div class="disposal-grid">
+        <div class="dcell" v-for="(d, di) in disposals" :key="'d'+di">
+          <div class="ring" :class="d.color">{{ d.icon }}</div>
+          <div class="txt"><b>{{ d.value }}</b><span>{{ d.label }}</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card" id="c-indicator">
+      <div class="ct"><span class="bar"></span><h2>案件指标分析</h2><span class="stripes">▨▨▨</span><div class="ops">
+        <button v-for="(g, gi) in indicatorTabs" :key="'it'+gi" :aria-pressed="indicatorTab===g" @click="switchTab('indicatorTab', g)">{{ g }}</button>
+      </div></div>
+      <div class="body"><div class="kpi-inline" :title="indicatorTab + '受理总量 · 日均环比上一周期'"><b>{{ indicatorValue }}</b><span :class="indicatorUp ? 'up' : 'dn'">{{ indicatorDelta }}</span></div><div class="chart" ref="lineChart"></div></div>
+    </div>
+
+    <div class="card" id="c-high">
+      <div class="ct"><span class="bar"></span><h2>案件高发分析</h2><span class="stripes">▨▨▨</span><div class="ops">
+        <button v-for="(g, gi) in highTabs" :key="'ht'+gi" :aria-pressed="highTab===g" @click="switchTab('highTab', g)">{{ g }}</button>
+      </div></div>
+      <div class="body">
+        <div class="rank" v-show="highTab==='高发来源'">
+          <div class="r" v-for="(r, ri) in rankData" :key="'r'+ri">
+            <span class="nm">{{ r[0] }}</span>
+            <div class="track"><div class="fill" :style="{ width: (r[1] / rankMax * 100) + '%' }"></div></div>
+            <span class="val">{{ r[1] }}</span>
+          </div>
+        </div>
+        <div class="type-view" v-show="highTab==='高发类型'">
+          <div class="type-ring" ref="typeChart"></div>
+          <div class="type-list">
+            <div class="tr" v-for="(t, ti) in typeData" :key="'t'+ti">
+              <i :style="{ background: t.color, boxShadow: '0 0 8px ' + t.color }"></i>
+              <span class="tn">{{ t.name }}</span>
+              <span class="tv" :style="{ color: t.color }">{{ t.value }}</span>
+              <span class="tp">{{ t.pct }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="area-view" v-show="highTab==='高发区域'">
+          <div class="area-thead"><span>区县</span><span>立案数</span><span>结案数</span><span>结案率</span></div>
+          <div class="area-row" v-for="(a, ai) in areaData" :key="'a'+ai">
+            <span>{{ a[0] }}</span><span>{{ a[1] }}</span><span>{{ a[2] }}</span><span class="rate">{{ a[3] }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央地图 -->
+    <div class="map">
+      <div class="map-title">全局态势 · <b>城管秩序分布</b></div>
+      <iframe class="map-frame" ref="mapFrame" :src="sceneFrameUrl" title="玄奘地图" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+      <div class="radar-sweep"></div>
+      <div class="legend">
+        <div><i style="background:#ff5b5b;color:#ff5b5b"></i>高发预警点</div>
+        <div><i style="background:#2ee8ff;color:#2ee8ff"></i>一般案件点</div>
+        <div><i style="background:#43f0a8;color:#43f0a8"></i>已处置</div>
+      </div>
+    </div>
+
+    <!-- 右列 -->
+    <div class="card" id="c-alert">
+      <div class="ct"><span class="bar"></span><h2>智能预警</h2><span class="stripes">▨▨▨</span><div class="ops"><button @click="moreAlert">查看更多</button></div></div>
+      <div class="body"><div class="alerts">
+        <div class="alert" v-for="(a, ai) in visibleAlerts" :key="'a'+ai" @click="showAlert(alertStart + ai)">
+          <div class="thumb">▣</div>
+          <div class="info">
+            <div class="row1"><span class="tag">{{ a.tag }}</span><span class="t">{{ a.title }}</span><span class="time">{{ a.time }}</span></div>
+            <div class="line">{{ a.content }}</div><div class="line">{{ a.loc }}</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="card" id="c-hot">
+      <div class="ct"><span class="bar"></span><h2>热词分析</h2><span class="stripes">▨▨▨</span></div>
+      <div class="body"><div class="hot-chart" ref="hotChart"></div></div>
+    </div>
+
+    <div class="card" id="c-diag">
+      <div class="ct"><span class="bar"></span><h2>综合诊断</h2><span class="stripes">▨▨▨</span><div class="ops">
+        <button v-for="(g, gi) in diagTabs" :key="'gt'+gi" :aria-pressed="diagTab===g" @click="switchTab('diagTab', g)">{{ g }}</button>
+      </div></div>
+      <div class="body"><div class="diag">
+        <div class="d"><div class="dt">趋势诊断 <span class="pill">近一周</span></div><p>近一周平均秩序指数为 <strong>92.2</strong>，整体上方运行。由于周末案件量下降，指数略有抬升，建议保持常态化巡查。</p></div>
+        <div class="d"><div class="dt">类型诊断 <span class="pill">高发类型</span></div><p>近一周 <em>道路交通类</em> 与 <em>市容环境类</em> 问题较为突出，需重点关注占道经营与机动车乱停放。</p></div>
+        <div class="d"><div class="dt">区域诊断 <span class="pill">多发区域</span></div><p>近一周 <em>滨海大道</em>、<em>解放东路</em> 案件高频多发，且有持续增长趋势，需相关属地部门加强管控。</p></div>
+      </div></div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="nav">
+      <span class="arrow">◀</span>
+      <div class="n" v-for="(n, ni) in navs" :key="'n'+ni" :class="{ on: n === '城管秩序' }">{{ n }}</div>
+      <span class="arrow">▶</span>
+    </div>
+
+    <!-- 详情弹层 -->
+    <div class="modal" :class="{ show: modalShow }">
+      <div class="box">
+        <h3>{{ modalTitle }} <span class="x" @click="modalShow = false">×</span></h3>
+        <div>
+          <div class="kv" v-for="(kv, ki) in modalKV" :key="'kv'+ki"><span class="k">{{ kv[0] }}</span><span class="v">{{ kv[1] }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 案件列表弹层（智能预警 · 查看更多） -->
+    <div class="case-modal" :class="{ show: caseModalShow }">
+      <div class="case-box">
+        <div class="case-hd"><span class="cb-bar"></span><h3>案件列表</h3><span class="tip">点击案件在地图定位</span><span class="x" @click="closeCaseModal">×</span></div>
+        <div class="case-tools">
+          <div class="case-search"><input v-model="caseSearch" @input="onCaseFilter" aria-label="案件搜索" placeholder="请输入案件编号 / 案件描述 / 地址" /><span class="sg">⌕</span></div>
+          <div class="case-filters">
+            <label>时间<select v-model="caseTime" @change="onCaseFilter" aria-label="时间筛选"><option v-for="(o, oi) in caseTimeOptions" :key="'t'+oi">{{ o }}</option></select></label>
+            <label>区域<select v-model="caseArea" @change="onCaseFilter" aria-label="区域筛选"><option v-for="(o, oi) in caseAreaOptions" :key="'a'+oi">{{ o }}</option></select></label>
+            <label>类型<select v-model="caseType" @change="onCaseFilter" aria-label="类型筛选"><option v-for="(o, oi) in caseTypeOptions" :key="'y'+oi">{{ o }}</option></select></label>
+          </div>
+        </div>
+        <div class="case-list">
+          <div class="case-item" :class="{ active: selectedCaseId === c.id }" v-for="(c, ci) in pagedCases" :key="'c'+ci" @click="locateCase(c)">
+            <div class="ci-thumb"><span>{{ c.thumb }}</span></div>
+            <div class="ci-main">
+              <div class="ci-id">{{ c.id }}<span class="ci-status" :class="statusClass(c.status)">{{ c.status }}</span></div>
+              <div class="ci-row"><span class="ci-k">案件小类</span><span class="ci-v">{{ c.type }}</span></div>
+              <div class="ci-row"><span class="ci-k">案件来源</span><span class="ci-v">{{ c.source }}</span></div>
+              <div class="ci-time">{{ c.time }} <span class="ci-area">{{ c.area }} · {{ c.cat }}</span></div>
+            </div>
+          </div>
+          <div class="case-empty" v-if="pagedCases.length===0">暂无符合条件的案件</div>
+        </div>
+        <div class="case-foot">
+          <span>共 {{ caseTotalDisplay }} 条案件</span>
+          <span class="case-pager">
+            <button @click="casePageTo(casePage-1)" :disabled="casePage<=1">‹</button>
+            <b>{{ casePage }} / {{ caseTotalPages }}</b>
+            <button @click="casePageTo(casePage+1)" :disabled="casePage>=caseTotalPages">›</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

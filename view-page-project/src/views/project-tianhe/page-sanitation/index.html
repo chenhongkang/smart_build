@@ -1,0 +1,133 @@
+<div class="ths-screen">
+    <div class="ths-canvas" :style="{ width: canvasWidth + 'px', transform: 'scale(' + fitScale + ')' }">
+        <header class="ths-head" aria-label="天河区城市管理运行大屏 标题栏">
+            <div class="ths-head-glow"></div>
+            <h1>天河区城市管理运行大屏</h1>
+            <span class="ths-head-clock">{{ clock }}</span>
+        </header>
+
+        <!--
+          组件背景(card-bg) 与 组件本体 分离为兄弟节点（SKILL.md 第 59-63 行）：
+          - card-bg 只负责卡片底图/边框/标题，由 cardBgStyle() 按几何表定位；
+          - 组件本体用 cardStyle() 计算出的固定 top/left，让可见内容精确落在 card-bg 内胆正中；
+          - 组件 DOM 不含在 card-bg 内部，二者是兄弟，共用同一画布坐标系。
+        -->
+        <template v-for="r in regions">
+            <div :key="r.id + '-bg'" class="ths-card-bg ths-region" :class="'ths-bg-' + r.id.toLowerCase()"
+                :style="cardBgStyle(r.id)" :data-component="r.id">
+                <h3 class="ths-card-title" :style="titleStyle(r.id)">{{ r.title }}</h3>
+            </div>
+            <component v-if="card(r.pkg)" :key="r.id" class="ths-widget" :is="card(r.pkg).componentName" :config="card(r.pkg).config"
+                :data="r.data" :id="r.id" :packagesPath="card(r.pkg).packagePath"
+                :style="cardStyle(r.id, r.pkg, r.boxW, r.boxH, r.designW, r.designH, card(r.pkg).moduleConfig.style, r.crop, r.trim)" />
+            <p v-else :key="r.id + '-hold'" class="ths-stage-hold"></p>
+        </template>
+
+        <!-- R4 地图：无卡片背景，地图铺满区域；保留定位节点供几何核验，标题浮于地图之上 -->
+        <div class="ths-card-bg ths-map-bg ths-region ths-bg-r4" :style="cardBgStyle('R4')" data-component="R4">
+            <h3 class="ths-card-title" :style="titleStyle('R4')">天河区 GIS 地图</h3>
+        </div>
+        <section class="ths-content-r4" :style="contentStyle('R4')" aria-label="天河区 GIS 地图区域">
+            <div class="ths-map-wrap">
+                <!-- 玄奘地图场景：有 sceneUid 时接入真实底图（参照 /map 的 scene-preview 机制），否则保留 SVG 占位 -->
+                <iframe v-if="sceneFrameUrl" class="ths-map-frame" :src="sceneFrameUrl"
+                    title="天河区玄奘 GIS 底图" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+                <svg v-else class="ths-map-svg" viewBox="0 0 920 600" fill="none" role="img" aria-label="天河区范围与环卫设施、案件、告警点位空间分布示意图">
+                    <defs>
+                        <linearGradient id="ths-map-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop stop-color="#0d3a63" stop-opacity=".85" />
+                            <stop offset="1" stop-color="#062544" stop-opacity=".9" />
+                        </linearGradient>
+                        <linearGradient id="ths-map-edge" x1="0" y1="1" x2="1" y2="0">
+                            <stop stop-color="#3fd8ff" />
+                            <stop offset="1" stop-color="#1f7fd6" />
+                        </linearGradient>
+                        <radialGradient id="ths-map-halo">
+                            <stop stop-color="#2fc8ff" stop-opacity=".55" />
+                            <stop offset="1" stop-color="#2fc8ff" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <g class="ths-map-grid">
+                        <path d="M0 120H920M0 240H920M0 360H920M0 480H920" stroke="#12405f" stroke-width="1" stroke-dasharray="4 8" />
+                        <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600M840 0V600" stroke="#12405f" stroke-width="1" stroke-dasharray="4 8" />
+                    </g>
+                    <path class="ths-map-shape"
+                        d="M236 96 372 74 470 118 596 100 700 150 768 232 742 314 786 384 726 452 640 470 586 540 470 520 396 466 312 452 258 386 196 322 210 216Z"
+                        fill="url(#ths-map-fill)" stroke="url(#ths-map-edge)" stroke-width="2.5" />
+                    <path d="M300 180 430 240 560 214 664 268" stroke="#1c6fa8" stroke-width="1.4" stroke-dasharray="6 6" />
+                    <path d="M330 330 480 300 620 356" stroke="#1c6fa8" stroke-width="1.4" stroke-dasharray="6 6" />
+                    <path d="M276 404 396 430 512 402 640 430" stroke="#1c6fa8" stroke-width="1.4" stroke-dasharray="6 6" />
+                    <g class="ths-poi">
+                        <circle cx="392" cy="228" r="26" fill="url(#ths-map-halo)" />
+                        <circle cx="392" cy="228" r="5" fill="#4fe0ff" stroke="#bff4ff" stroke-width="1.4" />
+                        <text x="410" y="224">区环卫服务中心</text>
+                        <circle cx="646" cy="196" r="26" fill="url(#ths-map-halo)" />
+                        <circle cx="646" cy="196" r="5" fill="#4fe0ff" stroke="#bff4ff" stroke-width="1.4" />
+                        <text x="664" y="192">垃圾分类投放点</text>
+                        <circle cx="636" cy="352" r="26" fill="url(#ths-map-halo)" />
+                        <circle cx="636" cy="352" r="5" fill="#ffd166" stroke="#fff2cc" stroke-width="1.4" />
+                        <text x="654" y="348">建筑废弃物处置</text>
+                        <circle cx="356" cy="418" r="26" fill="url(#ths-map-halo)" />
+                        <circle cx="356" cy="418" r="5" fill="#4fe0ff" stroke="#bff4ff" stroke-width="1.4" />
+                        <text x="374" y="414">厨余运输线路</text>
+                        <circle cx="470" cy="470" r="26" fill="url(#ths-map-halo)" />
+                        <circle cx="470" cy="470" r="5" fill="#ff8f8f" stroke="#ffd9d9" stroke-width="1.4" />
+                        <text x="488" y="466">燃气便民服务站</text>
+                        <circle cx="286" cy="266" r="22" fill="url(#ths-map-halo)" />
+                        <circle cx="286" cy="266" r="4.5" fill="#4fe0ff" stroke="#bff4ff" stroke-width="1.4" />
+                        <text x="232" y="248">公共厕所</text>
+                        <circle cx="676" cy="300" r="22" fill="url(#ths-map-halo)" />
+                        <circle cx="676" cy="300" r="4.5" fill="#ffd166" stroke="#fff2cc" stroke-width="1.4" />
+                        <text x="686" y="336">作业车辆集结点</text>
+                        <circle cx="548" cy="336" r="22" fill="url(#ths-map-halo)" />
+                        <circle cx="548" cy="336" r="4.5" fill="#4fe0ff" stroke="#bff4ff" stroke-width="1.4" />
+                        <text x="500" y="322">果皮箱网格</text>
+                    </g>
+                    <g class="ths-map-legend">
+                        <rect x="24" y="510" width="238" height="68" rx="4" class="ths-legend-box" />
+                        <circle cx="44" cy="532" r="4.5" fill="#4fe0ff" /><text x="58" y="537">设施点位</text>
+                        <circle cx="146" cy="532" r="4.5" fill="#ffd166" /><text x="160" y="537">作业车辆</text>
+                        <circle cx="44" cy="560" r="4.5" fill="#ff8f8f" /><text x="58" y="565">告警事件</text>
+                        <text x="146" y="565">事件分布</text>
+                    </g>
+                </svg>
+                <div class="ths-map-stats" aria-hidden="true">
+                    <span><b>4,225</b>设施总数</span>
+                    <span><b>78</b>在线车辆</span>
+                    <span><b>216</b>在岗人员</span>
+                    <span><b>23</b>今日告警</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- R6 案件分析：背景 + 标题栏 + 组件本体（组件用固定 top/left 居中） -->
+        <div class="ths-card-bg ths-region ths-bg-r6" :style="cardBgStyle('R6')" data-component="R6">
+            <h3 class="ths-card-title" :style="titleStyle('R6')">案件分析</h3>
+            <div class="ths-tabbar">
+                <button v-for="(t, i) in tabs" :key="t.id" :class="{ active: i === tabIndex }" @click="tabIndex = i">{{ t.label }}</button>
+            </div>
+        </div>
+        <component v-if="card(currentTab.pkg)" :key="currentTab.id" class="ths-widget" :is="card(currentTab.pkg).componentName"
+            :config="card(currentTab.pkg).config" :data="currentTab.data" :id="currentTab.id"
+            :packagesPath="card(currentTab.pkg).packagePath"             :style="cardStyle('R6', currentTab.pkg, 468, 219, currentTab.designW, currentTab.designH, card(currentTab.pkg).moduleConfig.style, false, currentTab.trim)" />
+        <p v-else class="ths-stage-hold"></p>
+
+        <!-- R8 视频资源：背景 + 视频墙 DOM -->
+        <div class="ths-card-bg ths-region ths-bg-r8" :style="cardBgStyle('R8')" data-component="R8">
+            <h3 class="ths-card-title" :style="titleStyle('R8')">视频资源</h3>
+        </div>
+        <section class="ths-content-r8" :style="contentStyle('R8')" aria-label="视频资源区域">
+            <div class="ths-video-grid">
+                <div v-for="name in videoTiles" :key="name" class="ths-video-tile">
+                    <svg viewBox="0 0 60 40" class="ths-video-icon" aria-hidden="true">
+                        <rect x="2" y="6" width="44" height="28" rx="4" stroke="#3fb6e8" stroke-width="2" fill="rgba(20,70,110,.5)" />
+                        <path d="M46 16 56 10v20l-10-6z" fill="#3fb6e8" opacity=".8" />
+                    </svg>
+                    <span class="ths-video-name">{{ name }}</span>
+                </div>
+            </div>
+        </section>
+
+        <p v-if="error" class="ths-load-error">{{ error }}</p>
+    </div>
+</div>
