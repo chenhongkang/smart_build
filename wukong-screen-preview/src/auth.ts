@@ -1,4 +1,12 @@
+declare global {
+  interface Window {
+    WUKONG_SETTINGS?: { serviceUrl?: string; wunengUrl?: string; xingkuiUrl?: string }
+  }
+}
+
 export interface WebSetting {
+  wunengUrl?: string
+  xingkuiUrl?: string
   [key: string]: unknown
   serviceUrl: string
   thirdSsoTokenParamName?: string
@@ -22,8 +30,8 @@ const TOKEN_KEY = 'wukong-preview-token'
 
 export function toApiPath(path: string, settings: WebSetting): string {
   const base = settings.serviceUrl || '/dev'
-  if (/^https?:\/\//i.test(base)) throw new Error('API 必须通过同源代理访问')
-  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
+  const url = `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
+  return url
 }
 
 export function takeUrlParameter(key: string, locationHref: string, replace: (url: string) => void): string {
@@ -75,12 +83,18 @@ function unwrap<T>(response: { hasError?: boolean; message?: string; result?: T 
 }
 
 export async function loadSettings(): Promise<WebSetting> {
+  const config = window.WUKONG_SETTINGS
+  const addresses = {
+    serviceUrl: config?.serviceUrl || LOCAL_SETTINGS.serviceUrl,
+    wunengUrl: config?.wunengUrl || '',
+    xingkuiUrl: config?.xingkuiUrl || '',
+  }
   const result = await jsonRequest<{ hasError?: boolean; message?: string; result?: Record<string, unknown> }>(
-    toApiPath('/free/option/group/web-setting', LOCAL_SETTINGS),
+    toApiPath('/free/option/group/web-setting', addresses),
   )
   const remote = unwrap(result)
   if (!remote || typeof remote !== 'object' || Array.isArray(remote)) throw new Error('远程配置无效')
-  return { ...LOCAL_SETTINGS, ...remote, serviceUrl: LOCAL_SETTINGS.serviceUrl }
+  return { ...LOCAL_SETTINGS, ...remote, ...addresses }
 }
 
 export function readToken(): string {

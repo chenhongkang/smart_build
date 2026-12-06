@@ -1,0 +1,5673 @@
+{
+  "schemaVersion": 2,
+  "sourceRoot": "packages/libs/src/pc",
+  "componentCount": 24,
+  "switchImpactCount": 87,
+  "components": {
+    "AiBot": {
+      "moduleText": "ai智能体",
+      "version": "v1.0.1",
+      "category": "CONTROL",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/ai-bot/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "聊天框尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          }
+        },
+        "otherConfig": {
+          "customScheme": {
+            "type": "z-poi-config-table",
+            "label": "其他配置",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "aiUrl",
+              "apiKey"
+            ]
+          }
+        }
+      }
+    },
+    "DrawGeometry": {
+      "moduleText": "几何绘制",
+      "version": "v1.0.7",
+      "category": "OPERATE",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/draw-geometry/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "commonConfig": {
+          "drawType": {
+            "type": "z-select",
+            "label": "drawType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "point",
+              "polyline",
+              "polygon",
+              "rectangle",
+              "circle"
+            ]
+          },
+          "clear": {
+            "type": "z-checkbox",
+            "label": "是否清除已绘制元素",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "新一轮绘制开始时不会自动清除既有绘制元素，旧图形会继续保留。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "showMeasure": {
+            "type": "z-checkbox",
+            "label": "实时展示长度或面积",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "绘制过程中不实时显示线长或面积。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "completeClearMeasureText": {
+            "type": "z-checkbox",
+            "label": "绘制完成后是否清除长度或面积结果",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "绘制完成后测量文字不会自动清除，会继续保留在地图上。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "returnMeasureResult": {
+            "type": "z-checkbox",
+            "label": "绘制结果是否返回长度或面积",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "绘制完成回调不返回长度或面积测量结果。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "appendEnable": {
+            "type": "z-checkbox",
+            "label": "追加模式",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用非追加模式；开始新绘制时会清理或替换上一批绘制结果。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "showOptionButton": {
+            "type": "z-checkbox",
+            "label": "是否显示操作按钮",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "绘制后的操作按钮不显示，用户无法从组件界面执行对应编辑、确认或删除操作。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts"
+            ]
+          },
+          "showTooltip": {
+            "type": "z-checkbox",
+            "label": "绘制提示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "绘制过程中不显示鼠标跟随操作提示。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ]
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ],
+            "conditional": true
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            },
+            "conditional": true
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "通用配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            },
+            "conditional": true
+          },
+          "showArrow": {
+            "type": "z-checkbox",
+            "label": "显示箭头",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线绘制结果不显示方向箭头。",
+            "impactSources": [
+              "packages/libs/src/pc/draw-geometry/config/settings.json",
+              "packages/libs/src/pc/draw-geometry/index.ts",
+              "packages/libs/src/pc/draw-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/draw-geometry/utils/interface.ts"
+            ],
+            "conditional": true
+          },
+          "arrowColor": {
+            "type": "z-color-picker",
+            "label": "arrowColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "arrowSize": {
+            "type": "z-input-number",
+            "label": "箭头大小",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            },
+            "conditional": true
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true
+          }
+        }
+      }
+    },
+    "EditGeometry": {
+      "moduleText": "图层要素编辑",
+      "version": "v0.0.30",
+      "category": "OPERATE",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/edit-geometry/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "mode": {
+            "type": "z-switch",
+            "label": "专业版",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用普通配置模式，专业版配置能力不启用。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json"
+            ]
+          }
+        },
+        "config": {
+          "drawType": {
+            "type": "z-select",
+            "label": "drawType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "polyline",
+              "polygon"
+            ]
+          },
+          "drawButtonEnable": {
+            "type": "z-checkbox",
+            "label": "开启新增绘制按钮",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "新增绘制按钮不显示，用户无法从组件界面发起新增要素绘制。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "新增绘制配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "buttonText": {
+            "type": "z-input",
+            "label": "buttonText",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "borderWidth": {
+            "type": "z-input-number",
+            "label": "边框宽度",
+            "defaultKind": "number",
+            "defaultConfigured": true
+          },
+          "radius": {
+            "type": "z-input-number",
+            "label": "边框圆角",
+            "defaultKind": "number",
+            "defaultConfigured": true
+          },
+          "shape": {
+            "type": "z-select",
+            "label": "样式",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dashed",
+              "dotted"
+            ]
+          },
+          "borderColor": {
+            "type": "z-color-picker",
+            "label": "颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "color",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textSize": {
+            "type": "z-input-number",
+            "label": "textSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            }
+          }
+        },
+        "addDrawLineStyle": {
+          "style": {
+            "type": "z-select",
+            "label": "lineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "long-dash",
+              "dash-dot",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "dot",
+              "short-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot"
+            ]
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "宽度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "addDrawPlaneStyle": {
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "新增面要素不绘制内部填充，仅能看到其他已开启的边线效果。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "color",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "outlineWidth": {
+            "type": "z-input-number",
+            "label": "outlineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            }
+          },
+          "stroke": {
+            "type": "z-color-picker",
+            "label": "stroke",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "planeStyle": {
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面要素不绘制内部填充，仅能看到其他已开启的边线效果。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "gridFillStyle": {
+            "type": "z-select",
+            "label": "gridFillStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "cross",
+              "diagonal-cross",
+              "backward-diagonal",
+              "forward-diagonal",
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "color",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "showOutline": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面要素边框不显示，边框颜色和宽度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ]
+          },
+          "outlineWidth": {
+            "type": "z-input-number",
+            "label": "outlineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            }
+          },
+          "stroke": {
+            "type": "z-color-picker",
+            "label": "stroke",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "lineStyle": {
+          "style": {
+            "type": "z-select",
+            "label": "lineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "long-dash",
+              "dash-dot",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "dot",
+              "short-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot"
+            ]
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "宽度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "showArrow": {
+            "type": "z-checkbox",
+            "label": "显示箭头",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素不显示方向箭头。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/index.ts",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "arrowColor": {
+            "type": "z-color-picker",
+            "label": "arrowColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "arrowSize": {
+            "type": "z-input-number",
+            "label": "箭头大小",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "showStartEndPoint": {
+            "type": "z-checkbox",
+            "label": "显示起始终止点位",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素不显示起点和终点图标。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/index.ts",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          },
+          "startSymbolUrl": {
+            "type": "z-image-compositing",
+            "label": "startSymbolUrl",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "startSymbolScale": {
+            "type": "z-input-number",
+            "label": "startSymbolScale",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            }
+          },
+          "endSymbolUrl": {
+            "type": "z-image-compositing",
+            "label": "endSymbolUrl",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "endSymbolScale": {
+            "type": "z-input-number",
+            "label": "endSymbolScale",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            }
+          }
+        },
+        "other": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "加载或编辑要素时地图不会自动缩放到目标图层范围。",
+            "impactSources": [
+              "packages/libs/src/pc/edit-geometry/config/settings.json",
+              "packages/libs/src/pc/edit-geometry/index.ts",
+              "packages/libs/src/pc/edit-geometry/utils/get-configs.ts",
+              "packages/libs/src/pc/edit-geometry/utils/interface.ts"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "GeometryQuery": {
+      "moduleText": "几何查询",
+      "version": "v1.0.0",
+      "category": "OPERATE",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/geometry-query/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "GlowingPoint": {
+      "moduleText": "荧光点图层",
+      "version": "v1.0.0",
+      "category": "LAYER",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/glowing-point/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "styleTemplateSet": {
+            "type": "z-style-template-select",
+            "label": "样式来源",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "styleSource",
+              "styleID"
+            ]
+          }
+        },
+        "style": {
+          "colorScheme": {
+            "type": "z-custom-table",
+            "label": "荧光点颜色",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "itemKeys": [
+              "color",
+              "percent",
+              "tip"
+            ]
+          },
+          "scale": {
+            "type": "z-input-number",
+            "label": "比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 100
+            }
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "HeatMap": {
+      "moduleText": "热力图层",
+      "version": "v1.0.0",
+      "category": "LAYER",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/heat-map/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "styleTemplateSet": {
+            "type": "z-style-template-select",
+            "label": "样式来源",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "styleSource",
+              "styleID"
+            ]
+          },
+          "mode": {
+            "type": "z-switch",
+            "label": "专业版",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用普通配置模式，专业版配置能力不启用。",
+            "impactSources": [
+              "packages/libs/src/pc/heat-map/config/settings.json"
+            ],
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          }
+        },
+        "style": {
+          "type": {
+            "type": "z-select",
+            "label": "type",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "Surface",
+              "Stick",
+              "Grid"
+            ],
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "reach": {
+            "type": "z-input-number",
+            "label": "热力样式",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 8000,
+              "step": 1
+            },
+            "mapTypes": [
+              "unity"
+            ]
+          },
+          "weightHeight": {
+            "type": "z-input-number",
+            "label": "高度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 8000,
+              "step": 1
+            },
+            "mapTypes": [
+              "unity"
+            ]
+          },
+          "density": {
+            "type": "z-input-number",
+            "label": "网格密度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 2000,
+              "step": 1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "areaSize": {
+            "type": "z-input-number",
+            "label": "覆盖范围",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 10000,
+              "step": 1
+            },
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "adaptiveOpacityEnabled": {
+            "type": "z-switch",
+            "label": "自动透明",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "热力图不根据运行状态自适应透明度，使用固定透明度参数。",
+            "impactSources": [
+              "packages/libs/src/pc/heat-map/config/settings.json",
+              "packages/libs/src/pc/heat-map/utils/get-configs.ts",
+              "packages/libs/src/pc/heat-map/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "opacity": {
+            "type": "z-input-number",
+            "label": "opacity",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1,
+              "step": 0.1
+            },
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "adaptiveMinOpacity": {
+            "type": "z-input-number",
+            "label": "透明范围",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 1.0,
+              "step": 0.02
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "adaptiveMaxOpacity": {
+            "type": "z-input-number",
+            "label": "热力样式",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 1.0,
+              "step": 0.02
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "color": {
+            "type": "z-custom-table",
+            "label": "颜色配置",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ],
+            "itemKeys": [
+              "color",
+              "percentage",
+              "tip"
+            ]
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "离地高度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 6000,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "autoStretchEnabled": {
+            "type": "z-switch",
+            "label": "自动拉伸",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "热力高度不自动拉伸，依赖手动配置的拉伸高度。",
+            "impactSources": [
+              "packages/libs/src/pc/heat-map/config/settings.json",
+              "packages/libs/src/pc/heat-map/utils/get-configs.ts",
+              "packages/libs/src/pc/heat-map/utils/interface.ts"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "stretchHeight": {
+            "type": "z-input-number",
+            "label": "拉伸高度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 10000,
+              "step": 1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "flattenedPercentage": {
+            "type": "z-input-number",
+            "label": "压平比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "热力数据加载后地图不会自动缩放到热力图范围。",
+            "impactSources": [
+              "packages/libs/src/pc/heat-map/config/settings.json",
+              "packages/libs/src/pc/heat-map/index.ts",
+              "packages/libs/src/pc/heat-map/utils/get-configs.ts",
+              "packages/libs/src/pc/heat-map/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          }
+        },
+        "matchField": {
+          "xField": {
+            "type": "z-input",
+            "label": "xField",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "yField": {
+            "type": "z-input",
+            "label": "yField",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "vField": {
+            "type": "z-input",
+            "label": "vField",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "getMinMaxType": {
+            "type": "z-select",
+            "label": "getMinMaxType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "auto",
+              "custom"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "minValue": {
+            "type": "z-input-number",
+            "label": "minValue",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "maxValue": {
+            "type": "z-input-number",
+            "label": "maxValue",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          }
+        },
+        "legendStyle": {
+          "legendEnabled": {
+            "type": "z-switch",
+            "label": "图例",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "热力图图例不显示，用户无法从图例识别颜色与数值关系。",
+            "impactSources": [
+              "packages/libs/src/pc/heat-map/config/settings.json",
+              "packages/libs/src/pc/heat-map/index.ts",
+              "packages/libs/src/pc/heat-map/utils/get-configs.ts",
+              "packages/libs/src/pc/heat-map/utils/interface.ts"
+            ]
+          },
+          "xOffset": {
+            "type": "z-input-number",
+            "label": "图例位置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 3000
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "yOffset": {
+            "type": "z-input-number",
+            "label": "图例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 3000
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "LayerTree": {
+      "moduleText": "图层目录树",
+      "version": "v1.0.24",
+      "category": "CONTROL",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/layer-tree/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "linkTool": {
+            "type": "z-switch",
+            "label": "关联工具条",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "目录树以独立按钮运行，不接入工具栏联动入口。",
+            "impactSources": [
+              "packages/libs/src/pc/layer-tree/config/settings.json",
+              "packages/libs/src/pc/layer-tree/index.ts",
+              "packages/libs/src/pc/layer-tree/index.vue",
+              "packages/libs/src/pc/layer-tree/utils/get-configs.ts"
+            ]
+          },
+          "draggable": {
+            "type": "z-switch",
+            "label": "可拖拽",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "目录树面板不能由用户拖动调整位置。",
+            "impactSources": [
+              "packages/libs/src/pc/layer-tree/config/settings.json",
+              "packages/libs/src/pc/layer-tree/index.ts",
+              "packages/libs/src/pc/layer-tree/utils/get-configs.ts"
+            ]
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "expandMethod": {
+            "type": "z-select",
+            "label": "expandMethod",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "toLeft",
+              "toRight"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "位置及尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "panelWidth": {
+            "type": "z-input-number",
+            "label": "面板尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 200,
+              "max": 10000
+            }
+          },
+          "panelHeight": {
+            "type": "z-input-number",
+            "label": "位置及尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 200,
+              "max": 10000
+            }
+          },
+          "fontSize": {
+            "type": "z-select",
+            "label": "fontSize",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "12px",
+              "14px",
+              "16px"
+            ]
+          }
+        },
+        "layerPanelDefaultShowWrap": {
+          "layerPanelDefaultShow": {
+            "type": "z-switch",
+            "label": "图层面板默认显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "场景打开时目录树面板默认收起，需用户手动展开。",
+            "impactSources": [
+              "packages/libs/src/pc/layer-tree/config/settings.json",
+              "packages/libs/src/pc/layer-tree/index.ts",
+              "packages/libs/src/pc/layer-tree/utils/get-configs.ts"
+            ]
+          }
+        },
+        "showNumberWrap": {
+          "showNumber": {
+            "type": "z-switch",
+            "label": "画板上是否显示要素数量",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "矢量图层节点不显示要素数量。",
+            "impactSources": [
+              "packages/libs/src/pc/layer-tree/config/settings.json",
+              "packages/libs/src/pc/layer-tree/index.ts",
+              "packages/libs/src/pc/layer-tree/index.vue",
+              "packages/libs/src/pc/layer-tree/utils/get-configs.ts"
+            ]
+          }
+        },
+        "iconConfig": {
+          "pointLayerIconModel": {
+            "type": "z-select",
+            "label": "pointLayerIconConfigs",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "customIcon",
+              "unifyIcon"
+            ]
+          },
+          "pointUnifyIcon": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "pointIcon": {
+            "type": "z-layer-icon-config",
+            "label": "pointIcon",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          },
+          "lineLayerIconModel": {
+            "type": "z-select",
+            "label": "lineLayerIconModel",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "customIcon",
+              "unifyIcon"
+            ]
+          },
+          "lineUnifyIcon": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "lineIcon": {
+            "type": "z-layer-icon-config",
+            "label": "lineIcon",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          },
+          "planeLayerIconModel": {
+            "type": "z-select",
+            "label": "planeLayerIconConfigs",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "customIcon",
+              "unifyIcon"
+            ]
+          },
+          "planeUnifyIcon": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "planeIcon": {
+            "type": "z-layer-icon-config",
+            "label": "planeIcon",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          }
+        },
+        "infoQueryStyle": {
+          "infoStyleType": {
+            "type": "z-select",
+            "label": "infoStyleType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "infoBox",
+              "infoPanel"
+            ]
+          },
+          "infoStyleWidth": {
+            "type": "z-input-number",
+            "label": "infoStyleWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 200,
+              "max": 10000
+            }
+          },
+          "infoStyleHeight": {
+            "type": "z-input-number",
+            "label": "infoStyleHeight",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 200,
+              "max": 10000
+            }
+          },
+          "contentColor": {
+            "type": "z-color-picker",
+            "label": "contentColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "borderHColor": {
+            "type": "z-color-picker",
+            "label": "borderHColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "styleRelativePos": {
+            "type": "z-select",
+            "label": "styleRelativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "styleRelativeCoordX": {
+            "type": "z-input-number",
+            "label": "相对坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "styleRelativeCoordY": {
+            "type": "z-input-number",
+            "label": "I查询信息框样式",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "partKeyField",
+              "getDataByPermission"
+            ]
+          }
+        }
+      }
+    },
+    "Line": {
+      "moduleText": "线图层",
+      "version": "v1.0.4",
+      "category": "LAYER",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/line/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "styleTemplateSet": {
+            "type": "z-style-template-select",
+            "label": "样式来源",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "styleSource",
+              "styleID"
+            ]
+          },
+          "mode": {
+            "type": "z-switch",
+            "label": "专业版",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用普通配置模式，专业版配置能力不启用。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json"
+            ]
+          }
+        },
+        "style": {
+          "style": {
+            "type": "z-select",
+            "label": "lineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "long-dash",
+              "dash-dot",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "dot",
+              "short-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "宽度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "fillType": {
+            "type": "z-select",
+            "label": "填充类型",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "colorLine",
+              "textureLine"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textureStyle": {
+            "type": "z-select",
+            "label": "纹理样式",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "slash",
+              "dot",
+              "verticalLine",
+              "custom"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "classField": {
+            "type": "z-input",
+            "label": "分类字段",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "enableClassify": {
+            "type": "z-switch",
+            "label": "是否开启",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不按分类字段和分类方案渲染，所有线要素使用基础样式。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/index.ts",
+              "packages/libs/src/pc/line/utils/get-configs.ts",
+              "packages/libs/src/pc/line/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "customScheme": {
+            "type": "z-custom-table",
+            "label": "线样式",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ],
+            "itemKeys": [
+              "lineStyle",
+              "name",
+              "type"
+            ]
+          },
+          "symbolUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textureDensity": {
+            "type": "z-input-number",
+            "label": "纹理密度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 500,
+              "step": 10
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "texturePeriod": {
+            "type": "z-input-number",
+            "label": "纹理流动",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 2,
+              "step": 0.1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderEnable": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素不显示外描边，描边颜色和宽度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/utils/get-configs.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderWidth": {
+            "type": "z-input-number",
+            "label": "边框粗细",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 200,
+              "step": 1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderColor": {
+            "type": "z-color-picker",
+            "label": "边框颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "showArrow": {
+            "type": "z-checkbox",
+            "label": "显示箭头",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素不显示方向箭头。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/index.ts",
+              "packages/libs/src/pc/line/utils/get-configs.ts",
+              "packages/libs/src/pc/line/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "arrowColor": {
+            "type": "z-color-picker",
+            "label": "arrowColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "arrowSize": {
+            "type": "z-input-number",
+            "label": "箭头大小",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 200,
+              "step": 1
+            },
+            "mapTypes": [
+              "2d"
+            ]
+          }
+        },
+        "text": {
+          "enable": {
+            "type": "z-switch",
+            "label": "标注样式",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素标注不显示，文字字段和文字样式配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/utils/get-configs.ts"
+            ]
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textSize": {
+            "type": "z-input-number",
+            "label": "textSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            }
+          },
+          "textHaloColor": {
+            "type": "z-color-picker",
+            "label": "textHaloColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "textHaloWidth": {
+            "type": "z-input-number",
+            "label": "textHaloWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            },
+            "conditional": true
+          },
+          "textLevelShowEnabled": {
+            "type": "z-switch",
+            "label": "层级控制",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "标注不按地图层级控制显示范围。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json"
+            ],
+            "conditional": true
+          },
+          "textBeginLevel": {
+            "type": "z-input-number",
+            "label": "层级范围",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "conditional": true
+          },
+          "textEndLevel": {
+            "type": "z-input-number",
+            "label": "至",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "conditional": true
+          },
+          "matchField": {
+            "type": "z-input",
+            "label": "matchField",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "conditional": true
+          }
+        },
+        "selectedStyle": {
+          "selectedEnable": {
+            "type": "z-switch",
+            "label": "是否开启",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线要素被选中时不应用独立高亮样式。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/utils/get-configs.ts"
+            ],
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "selectedColor": {
+            "type": "z-color-picker",
+            "label": "选中颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "selectedborderColor": {
+            "type": "z-color-picker",
+            "label": "边框颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          }
+        },
+        "commonStyle": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "线数据加载或定位时地图不会自动缩放到图层范围。",
+            "impactSources": [
+              "packages/libs/src/pc/line/config/settings.json",
+              "packages/libs/src/pc/line/index.ts",
+              "packages/libs/src/pc/line/utils/get-configs.ts",
+              "packages/libs/src/pc/line/utils/interface.ts"
+            ]
+          },
+          "zoomLevel": {
+            "type": "z-input-number",
+            "label": "缩放层级",
+            "defaultKind": "number",
+            "defaultConfigured": true
+          },
+          "beginLevel": {
+            "type": "z-input-number",
+            "label": "可见级别",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            }
+          },
+          "endLevel": {
+            "type": "z-input-number",
+            "label": "至",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            }
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "Map": {
+      "moduleText": "PC端地图",
+      "version": "v1.0.38",
+      "category": "MAP",
+      "mapType": null,
+      "source": "packages/libs/src/pc/map/config/settings.json",
+      "groups": {
+        "mapConfig": {
+          "terminalType": {
+            "type": "z-select",
+            "label": "terminalType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "PC",
+              "Mobile"
+            ]
+          },
+          "mapType": {
+            "type": "z-select",
+            "label": "mapType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "2d",
+              "3d",
+              "unity",
+              "amap"
+            ]
+          },
+          "mapEngine": {
+            "type": "z-select",
+            "label": "mapEngine",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "mapv22",
+              "mapv26"
+            ],
+            "conditional": true
+          },
+          "mapv26EngineUrl": {
+            "type": "z-input",
+            "label": "mapv26EngineUrl",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "packId": {
+            "type": "z-select",
+            "label": "packId",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "baseMap": {
+            "type": "z-select",
+            "label": "baseMap",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "baseMap3d": {
+            "type": "z-select",
+            "label": "baseMap",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "unityServer": {
+            "type": "z-input",
+            "label": "晶石服务",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "unity"
+            ]
+          },
+          "getCenter": {
+            "type": "z-switch",
+            "label": "获取姿态",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不从当前地图姿态获取中心点，初始视角依赖已配置的中心点和层级。",
+            "impactSources": [
+              "packages/libs/src/pc/map/config/settings.json",
+              "packages/libs/src/pc/map/utils/get-configs.ts"
+            ]
+          },
+          "X": {
+            "type": "z-input-number",
+            "label": "X",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "limits": {
+              "step": 0.1
+            }
+          },
+          "Y": {
+            "type": "z-input-number",
+            "label": "Y",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "limits": {
+              "step": 0.1
+            }
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "height",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100000,
+              "max": 100000000,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "heading": {
+            "type": "z-input-number",
+            "label": "heading",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -360,
+              "max": 360,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "pitch": {
+            "type": "z-input-number",
+            "label": "pitch",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -360,
+              "max": 360,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "roll": {
+            "type": "z-input-number",
+            "label": "roll",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -360,
+              "max": 360,
+              "step": 1
+            },
+            "mapTypes": [
+              "unity"
+            ]
+          },
+          "level": {
+            "type": "z-input-number",
+            "label": "level",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 24
+            },
+            "mapTypes": [
+              "2d",
+              "unity"
+            ]
+          }
+        },
+        "developer": {
+          "opt": {
+            "type": "z-editor",
+            "label": "opt",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "2d"
+            ],
+            "objectPaths": [
+              "multiMapEnable",
+              "standardWmsAppendWorkspace"
+            ]
+          },
+          "opt3d": {
+            "type": "z-editor",
+            "label": "opt3d",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ],
+            "objectPaths": [
+              "multiMapEnable",
+              "standardWmsAppendWorkspace",
+              "sceneID",
+              "containerID",
+              "desc",
+              "enabled",
+              "baseUrl",
+              "engineConfig.shadowMapConfig.enabled",
+              "engineConfig.shadowMapConfig.maximumDistance",
+              "engineConfig.shadowMapConfig.size",
+              "engineConfig.shadowMapConfig.darkness",
+              "engineConfig.shadowMapConfig.fadingEnabled",
+              "engineConfig.globeConfig.enabled",
+              "engineConfig.globeConfig.enableLighting",
+              "engineConfig.globeConfig.atmosphereLightIntensity",
+              "engineConfig.globeConfig.depthTestAgainstTerrain",
+              "engineConfig.globeConfig.dynamicAtmosphereLighting",
+              "engineConfig.globeConfig.dynamicAtmosphereLightingFromSun",
+              "engineConfig.globeConfig.lambertDiffuseMultiplier",
+              "engineConfig.globeConfig.maximumScreenSpaceError",
+              "engineConfig.globeConfig.tileCacheSize",
+              "engineConfig.globeConfig.undergroundColor",
+              "engineConfig.globeConfig.baseColor",
+              "engineConfig.skyBoxConfig.enabled",
+              "engineConfig.skyBoxConfig.type",
+              "engineConfig.skyBoxConfig.ext",
+              "engineConfig.skyBoxConfig.dir",
+              "engineConfig.openingAnimConfig.enabled",
+              "engineConfig.openingAnimConfig.mainContainerID",
+              "engineConfig.viewerConfig.animation",
+              "engineConfig.viewerConfig.selectionIndicator",
+              "engineConfig.viewerConfig.timeline",
+              "engineConfig.viewerConfig.requestRenderMode",
+              "engineConfig.viewerConfig.maximumRenderTimeChange",
+              "engineConfig.viewerConfig.msaaSamples",
+              "engineConfig.viewerConfig.enabledSkyAtmosphere",
+              "engineConfig.viewerConfig.enabledHighDynamicRange",
+              "engineConfig.viewerConfig.enabledFxaa",
+              "engineConfig.viewerConfig.enabledAO",
+              "engineConfig.viewerConfig.currentTime",
+              "engineConfig.viewerConfig.scene3DOnly",
+              "engineConfig.viewerConfig.debugShowFramesPerSecond",
+              "bloomConfig.enabled",
+              "bloomConfig.debugMode",
+              "bloomConfig.uniforms.luminosityThreshold",
+              "bloomConfig.uniforms.smoothWidth",
+              "advConfig.guiEnabled",
+              "advConfig.spinnerEnabled",
+              "advConfig.initialPosition.enabled",
+              "advConfig.initialPosition.longitude",
+              "advConfig.initialPosition.latitude",
+              "advConfig.initialPosition.height",
+              "advConfig.initialPosition.heading",
+              "advConfig.initialPosition.pitch",
+              "advConfig.toolBarOptions.enabled",
+              "advConfig.toolBarOptions.list",
+              "layers",
+              "subScenes[].multiMapEnable",
+              "subScenes[].sceneID",
+              "subScenes[].containerID",
+              "subScenes[].desc",
+              "subScenes[].enabled",
+              "subScenes[].baseUrl",
+              "subScenes[].engineConfig.globeConfig.enabled",
+              "subScenes[].engineConfig.globeConfig.enableLighting",
+              "subScenes[].engineConfig.globeConfig.depthTestAgainstTerrain",
+              "subScenes[].engineConfig.globeConfig.dynamicAtmosphereLighting",
+              "subScenes[].engineConfig.globeConfig.dynamicAtmosphereLightingFromSun",
+              "subScenes[].engineConfig.globeConfig.showGroundAtmosphere",
+              "subScenes[].engineConfig.globeConfig.showSkirts",
+              "subScenes[].engineConfig.globeConfig.enableAutoTranslucency",
+              "subScenes[].engineConfig.globeConfig.undergroundColor",
+              "subScenes[].engineConfig.globeConfig.baseColor",
+              "subScenes[].engineConfig.skyBoxConfig.enabled",
+              "subScenes[].engineConfig.skyBoxConfig.backgroundColor",
+              "subScenes[].engineConfig.viewerConfig.animation",
+              "subScenes[].engineConfig.viewerConfig.selectionIndicator",
+              "subScenes[].engineConfig.viewerConfig.timeline",
+              "subScenes[].engineConfig.viewerConfig.requestRenderMode",
+              "subScenes[].engineConfig.viewerConfig.maximumRenderTimeChange",
+              "subScenes[].engineConfig.viewerConfig.msaaSamples",
+              "subScenes[].engineConfig.viewerConfig.enabledSkyAtmosphere",
+              "subScenes[].engineConfig.viewerConfig.enabledHighDynamicRange",
+              "subScenes[].engineConfig.viewerConfig.enabledFxaa",
+              "subScenes[].engineConfig.viewerConfig.enabledAO",
+              "subScenes[].engineConfig.viewerConfig.currentTime",
+              "subScenes[].engineConfig.viewerConfig.scene3DOnly",
+              "subScenes[].engineConfig.viewerConfig.debugShowFramesPerSecond",
+              "subScenes[].engineConfig.videoVectorProjectionConfig.enabled",
+              "subScenes[].engineConfig.overviewMapConfig.enabled",
+              "subScenes[].engineConfig.overviewMapConfig.enabledPointer",
+              "subScenes[].engineConfig.overviewMapConfig.pointerScale",
+              "subScenes[].engineConfig.overviewMapConfig.enabledRectangle",
+              "subScenes[].engineConfig.overviewMapConfig.rectangleColor",
+              "subScenes[].engineConfig.sunAndMoonConfig.enabledSun",
+              "subScenes[].engineConfig.sunAndMoonConfig.sunBloom",
+              "subScenes[].engineConfig.sunAndMoonConfig.sunGlowFactor",
+              "subScenes[].engineConfig.sunAndMoonConfig.enabledMoon",
+              "subScenes[].engineConfig.fogConfig.enabled",
+              "subScenes[].engineConfig.containerConfig.width",
+              "subScenes[].engineConfig.containerConfig.height",
+              "subScenes[].engineConfig.containerConfig.right",
+              "subScenes[].engineConfig.containerConfig.bottom",
+              "subScenes[].engineConfig.containerConfig.top",
+              "subScenes[].engineConfig.containerConfig.left",
+              "subScenes[].engineConfig.containerConfig.position",
+              "subScenes[].engineConfig.skyAtmosphereConfig.show",
+              "subScenes[].bloomConfig.enabled",
+              "subScenes[].advConfig.guiEnabled",
+              "subScenes[].advConfig.spinnerEnabled",
+              "subScenes[].advConfig.initialPosition.enabled",
+              "subScenes[].advConfig.initialPosition.longitude",
+              "subScenes[].advConfig.initialPosition.latitude",
+              "subScenes[].advConfig.initialPosition.height",
+              "subScenes[].advConfig.initialPosition.heading",
+              "subScenes[].advConfig.initialPosition.pitch",
+              "subScenes[].advConfig.toolBarOptions.enabled",
+              "subScenes[].advConfig.toolBarOptions.list",
+              "subScenes[].layers"
+            ]
+          },
+          "optUnity": {
+            "type": "z-editor",
+            "label": "optUnity",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "unity"
+            ],
+            "objectPaths": [
+              "multiMapEnable",
+              "standardWmsAppendWorkspace",
+              "gisServerUrl",
+              "u3dServerURL_bak",
+              "u3dServerURL"
+            ]
+          }
+        }
+      }
+    },
+    "MarkMap": {
+      "moduleText": "标识定位",
+      "version": "v1.0.5",
+      "category": "OPERATE",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/mark-map/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "commonConfig": {
+          "poiConfigId": {
+            "type": "z-select",
+            "label": "poiConfigId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "标注时视角自动聚焦到该位置",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "完成标注后地图不会自动聚焦到标注位置。",
+            "impactSources": [
+              "packages/libs/src/pc/mark-map/config/settings.json",
+              "packages/libs/src/pc/mark-map/index.ts",
+              "packages/libs/src/pc/mark-map/utils/get-configs.ts",
+              "packages/libs/src/pc/mark-map/utils/interface.ts"
+            ]
+          },
+          "zoomLevel": {
+            "type": "z-input-number",
+            "label": "缩放层级",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "cellCode": {
+            "type": "z-checkbox",
+            "label": "返回单元网格编码",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "标注结果不查询和返回单元网格编码。",
+            "impactSources": [
+              "packages/libs/src/pc/mark-map/config/settings.json",
+              "packages/libs/src/pc/mark-map/index.ts",
+              "packages/libs/src/pc/mark-map/utils/get-configs.ts",
+              "packages/libs/src/pc/mark-map/utils/interface.ts"
+            ]
+          },
+          "nextClick": {
+            "type": "z-checkbox",
+            "label": "是否支持连续标注",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "完成一次标注后不继续监听下一次点击，需要重新触发标注。",
+            "impactSources": [
+              "packages/libs/src/pc/mark-map/config/settings.json",
+              "packages/libs/src/pc/mark-map/index.ts",
+              "packages/libs/src/pc/mark-map/utils/get-configs.ts",
+              "packages/libs/src/pc/mark-map/utils/interface.ts"
+            ]
+          },
+          "radius": {
+            "type": "z-input-number",
+            "label": "查询半径",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 10000
+            }
+          },
+          "callbackWithAddressAndCell": {
+            "type": "z-checkbox",
+            "label": "异步回调",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "地址和网格信息按普通异步流程处理，回调不保证等待地址与网格信息同时完成。",
+            "impactSources": [
+              "packages/libs/src/pc/mark-map/config/settings.json",
+              "packages/libs/src/pc/mark-map/index.ts",
+              "packages/libs/src/pc/mark-map/utils/get-configs.ts",
+              "packages/libs/src/pc/mark-map/utils/interface.ts"
+            ]
+          }
+        },
+        "markStyle": {
+          "symbolUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "dataSourceType"
+            ]
+          }
+        }
+      }
+    },
+    "Mask": {
+      "moduleText": "遮罩图层",
+      "version": "v1.0.2",
+      "category": "LAYER",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/mask/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "defaultShow": {
+            "type": "z-switch",
+            "label": "默认显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "场景初始化时遮罩默认隐藏，需通过后续交互或业务调用显示。",
+            "impactSources": [
+              "packages/libs/src/pc/mask/config/settings.json",
+              "packages/libs/src/pc/mask/index.ts",
+              "packages/libs/src/pc/mask/utils/get-configs.ts"
+            ]
+          }
+        },
+        "style": {
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "遮罩区域不绘制填充，填充颜色和透明度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/mask/config/settings.json",
+              "packages/libs/src/pc/mask/utils/get-configs.ts"
+            ]
+          },
+          "gridFillStyle": {
+            "type": "z-select",
+            "label": "gridFillStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "cross",
+              "diagonal-cross",
+              "backward-diagonal",
+              "forward-diagonal",
+              "vertical",
+              "horizontal"
+            ],
+            "conditional": true
+          },
+          "fillColor": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "showOutline": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "遮罩边框不显示，边框颜色和宽度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/mask/config/settings.json",
+              "packages/libs/src/pc/mask/utils/get-configs.ts"
+            ]
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ],
+            "conditional": true
+          },
+          "outlineWidth": {
+            "type": "z-input-number",
+            "label": "outlineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            },
+            "conditional": true
+          },
+          "stroke": {
+            "type": "z-color-picker",
+            "label": "stroke",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          }
+        },
+        "commonConfig": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "遮罩加载后地图不会自动缩放到遮罩范围。",
+            "impactSources": [
+              "packages/libs/src/pc/mask/config/settings.json",
+              "packages/libs/src/pc/mask/index.ts",
+              "packages/libs/src/pc/mask/utils/get-configs.ts"
+            ]
+          },
+          "expand": {
+            "type": "z-input-number",
+            "label": "expand",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 1
+            }
+          }
+        }
+      }
+    },
+    "Model": {
+      "moduleText": "模型组件",
+      "version": "v1.0.0",
+      "category": "LAYER",
+      "mapType": "3d",
+      "source": "packages/libs/src/pc/model/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "style": {
+          "symbolUrl": {
+            "type": "z-model-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "modelColor": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "modelHeight": {
+            "type": "z-input-number",
+            "label": "modelHeight",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "scale": {
+            "type": "z-input-number",
+            "label": "比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            }
+          },
+          "heading": {
+            "type": "z-slider",
+            "label": "heading",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 360
+            }
+          },
+          "pitch": {
+            "type": "z-slider",
+            "label": "pitch",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -90,
+              "max": 90
+            }
+          },
+          "roll": {
+            "type": "z-slider",
+            "label": "roll",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -180,
+              "max": 180
+            }
+          }
+        },
+        "textLabel": {
+          "enableText": {
+            "type": "z-switch",
+            "label": "模型注记",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "模型标签不显示，匹配字段和文字样式配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/model/config/settings.json",
+              "packages/libs/src/pc/model/index.ts",
+              "packages/libs/src/pc/model/utils/get-configs.ts",
+              "packages/libs/src/pc/model/utils/interface.ts"
+            ]
+          },
+          "fillColor": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "fontSize": {
+            "type": "z-input-number",
+            "label": "字号",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "相对位置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "matchField": {
+            "type": "z-input",
+            "label": "匹配字段",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "other": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "模型数据加载后地图不会自动缩放到模型范围。",
+            "impactSources": [
+              "packages/libs/src/pc/model/config/settings.json",
+              "packages/libs/src/pc/model/index.ts",
+              "packages/libs/src/pc/model/utils/get-configs.ts",
+              "packages/libs/src/pc/model/utils/interface.ts"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "OverviewMap": {
+      "moduleText": "鹰眼地图",
+      "version": "v1.0.0",
+      "category": "CONTROL",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/overview-map/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          }
+        }
+      }
+    },
+    "PathPlanning": {
+      "moduleText": "路径规划组件",
+      "version": "v1.0.0",
+      "category": "OPERATE",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/path-planning/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "common": {
+          "apiType": {
+            "type": "z-select",
+            "label": "pathType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "amap"
+            ],
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "key": {
+            "type": "z-input",
+            "label": "key",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "pathType": {
+            "type": "z-select",
+            "label": "pathType",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "driving",
+              "walking",
+              "bicycling",
+              "electrobike",
+              "integrated"
+            ],
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "basemapType": {
+            "type": "z-select",
+            "label": "地图坐标系",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "none",
+              "gcjll",
+              "gcjmc",
+              "84mc",
+              "bdll",
+              "bdmc",
+              "84ll"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "Plane": {
+      "moduleText": "面图层",
+      "version": "v1.0.9",
+      "category": "LAYER",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/plane/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "styleTemplateSet": {
+            "type": "z-style-template-select",
+            "label": "样式来源",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "styleSource",
+              "styleID"
+            ]
+          },
+          "mode": {
+            "type": "z-switch",
+            "label": "专业版",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用普通配置模式，专业版配置能力不启用。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json"
+            ]
+          }
+        },
+        "style": {
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面要素内部不填充，填充颜色、纹理和透明度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "gridFillStyle": {
+            "type": "z-select",
+            "label": "gridFillStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "cross",
+              "diagonal-cross",
+              "backward-diagonal",
+              "forward-diagonal",
+              "vertical",
+              "horizontal"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "gridFillStyleUnity": {
+            "type": "z-select",
+            "label": "gridFillStyleUnity",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "options": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "unity"
+            ]
+          },
+          "beginColorStr": {
+            "type": "z-color-picker",
+            "label": "beginColorStr",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "endColorStr": {
+            "type": "z-color-picker",
+            "label": "endColorStr",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "extrudedHeight": {
+            "type": "z-input-number",
+            "label": "extrudedHeight",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            },
+            "mapTypes": [
+              "3d",
+              "unity"
+            ]
+          },
+          "showOutline": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面要素边框不显示，边框颜色、线型和宽度配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "outlineWidth": {
+            "type": "z-input-number",
+            "label": "outlineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            },
+            "conditional": true
+          },
+          "stroke": {
+            "type": "z-color-picker",
+            "label": "stroke",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          }
+        },
+        "text": {
+          "enable": {
+            "type": "z-switch",
+            "label": "网格名称",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "网格或面名称不显示，文字字段和文字样式配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "textBackgroundEnable": {
+            "type": "z-checkbox",
+            "label": "背景",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面名称不显示文字背景板。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "unity",
+              "3d"
+            ]
+          },
+          "backgroundColor": {
+            "type": "z-color-picker",
+            "label": "网格名称",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "unity",
+              "3d"
+            ]
+          },
+          "textSize": {
+            "type": "z-input-number",
+            "label": "textSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            },
+            "conditional": true
+          },
+          "textScale": {
+            "type": "z-input-number",
+            "label": "textScale",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 10,
+              "step": 0.1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "unity",
+              "3d"
+            ]
+          },
+          "showTextHalo": {
+            "type": "z-switch",
+            "label": "文字边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面名称不显示文字描边或光晕。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "unity",
+              "3d"
+            ]
+          },
+          "textHaloColor": {
+            "type": "z-color-picker",
+            "label": "textHaloColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "textHaloWidth": {
+            "type": "z-input-number",
+            "label": "textHaloWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "textLevelShowEnabled": {
+            "type": "z-switch",
+            "label": "层级控制",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面名称不按地图层级控制显示范围。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "textBeginLevel": {
+            "type": "z-input-number",
+            "label": "层级范围",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "textEndLevel": {
+            "type": "z-input-number",
+            "label": "至",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "conditional": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "matchField": {
+            "type": "z-input",
+            "label": "matchField",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "conditional": true
+          }
+        },
+        "selected": {
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "选中面要素时不显示选中填充效果。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "gridFillStyle": {
+            "type": "z-select",
+            "label": "gridFillStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "cross",
+              "diagonal-cross",
+              "backward-diagonal",
+              "forward-diagonal",
+              "vertical",
+              "horizontal"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "color",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "borderColor": {
+            "type": "z-color-picker",
+            "label": "borderColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "showText": {
+            "type": "z-switch",
+            "label": "是否显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "选中面要素时不显示选中名称。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textSize": {
+            "type": "z-input-number",
+            "label": "textSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textScale": {
+            "type": "z-input-number",
+            "label": "textScale",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.1,
+              "max": 10,
+              "step": 0.1
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "strokeColorString": {
+            "type": "z-color-picker",
+            "label": "文字描边",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "strokeWidth": {
+            "type": "z-input-number",
+            "label": "选中效果",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 80
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textBackgroundEnable": {
+            "type": "z-checkbox",
+            "label": "背景",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "选中名称不显示文字背景板。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textBackgroundColorString": {
+            "type": "z-color-picker",
+            "label": "选中效果",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "heightDynamicEffect": {
+            "type": "z-switch",
+            "label": "上浮动效",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "选中面要素时不执行上浮动态效果。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "floatHeight": {
+            "type": "z-input-number",
+            "label": "浮动高度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -1000000,
+              "max": 1000000
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "floatDuration": {
+            "type": "z-input-number",
+            "label": "浮动速度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "conditional": true,
+            "mapTypes": [
+              "3d"
+            ]
+          }
+        },
+        "special": {
+          "enable": {
+            "type": "z-switch",
+            "label": "特殊区域高亮",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "特殊区域高亮逻辑不启用，特殊区域规则及样式不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "isFill": {
+            "type": "z-switch",
+            "label": "是否填充",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "特殊区域不显示独立填充效果。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "gridFillStyle": {
+            "type": "z-select",
+            "label": "gridFillStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "cross",
+              "diagonal-cross",
+              "backward-diagonal",
+              "forward-diagonal",
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "color": {
+            "type": "z-color-picker",
+            "label": "color",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "outlineStyle": {
+            "type": "z-select",
+            "label": "outlineStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "solid",
+              "dash",
+              "dash-dot",
+              "dot",
+              "long-dash",
+              "long-dash-dot",
+              "long-dash-dot-dot",
+              "short-dash",
+              "short-dash-dot",
+              "short-dash-dot-dot",
+              "short-dot"
+            ]
+          },
+          "outlineWidth": {
+            "type": "z-input-number",
+            "label": "outlineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            }
+          },
+          "borderColor": {
+            "type": "z-color-picker",
+            "label": "borderColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textEnable": {
+            "type": "z-switch",
+            "label": "名称显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "特殊区域名称不显示。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textSize": {
+            "type": "z-input-number",
+            "label": "textSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            }
+          },
+          "textHaloColor": {
+            "type": "z-color-picker",
+            "label": "textHaloColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "textHaloWidth": {
+            "type": "z-input-number",
+            "label": "textHaloWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100,
+              "step": 0.1
+            }
+          },
+          "match": {
+            "type": "z-editor",
+            "label": "match",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "other": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "缩放到图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "面数据加载后地图不会自动缩放到图层范围。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/index.ts",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ]
+          },
+          "zoomLevel": {
+            "type": "z-input-number",
+            "label": "缩放层级",
+            "defaultKind": "number",
+            "defaultConfigured": true
+          },
+          "beginLevel": {
+            "type": "z-input-number",
+            "label": "可见级别",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            }
+          },
+          "endLevel": {
+            "type": "z-input-number",
+            "label": "至",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            }
+          },
+          "disabledClick": {
+            "type": "z-checkbox",
+            "label": "禁用点击",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不会禁用点击，面图层仍响应点击与选中交互。",
+            "impactSources": [
+              "packages/libs/src/pc/plane/config/settings.json",
+              "packages/libs/src/pc/plane/utils/get-configs.ts",
+              "packages/libs/src/pc/plane/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "2d"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "PoiSearch": {
+      "moduleText": "兴趣点搜索",
+      "version": "v1.0.10",
+      "category": "CONTROL",
+      "mapType": "2d,3d",
+      "source": "packages/libs/src/pc/poi-search/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "showPanel": {
+            "type": "z-switch",
+            "label": "默认展示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "场景初始化时兴趣点搜索面板默认隐藏。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "panelsize": {
+            "type": "z-select",
+            "label": "panelsize",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "normal",
+              "mini"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "maxHeight": {
+            "type": "z-input-number",
+            "label": "最大高度",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 200,
+              "max": 1000
+            }
+          },
+          "limitCount": {
+            "type": "z-input-number",
+            "label": "每页数量",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 2,
+              "max": 20
+            }
+          },
+          "regionEnable": {
+            "type": "z-switch",
+            "label": "区划信息",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "搜索结果不补充区划、街道、社区和单元网格等区域信息。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          }
+        },
+        "poiResultConfig": {
+          "resultTagEnable": {
+            "type": "z-switch",
+            "label": "标签配置",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "搜索结果列表不显示结果标签。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.vue",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "resultTagField": {
+            "type": "z-input",
+            "label": "匹配字段",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "resultTagTextSize": {
+            "type": "z-input-number",
+            "label": "字体大小",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 10,
+              "max": 40
+            }
+          },
+          "resultTagTextColor": {
+            "type": "z-color-picker",
+            "label": "字体颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "resultTagBgColor": {
+            "type": "z-color-picker",
+            "label": "背景颜色",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "customResultText": {
+            "type": "z-poi-result-config-table",
+            "label": "字段配置",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "itemKeys": [
+              "color",
+              "field",
+              "fontSize"
+            ]
+          }
+        },
+        "layerSearchConfig": {
+          "searchLayers": {
+            "type": "z-poi-layer-search-config",
+            "label": "图层搜索配置",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          }
+        },
+        "poiTypeConfig": {
+          "poiTypeEnable": {
+            "type": "z-switch",
+            "label": "开启分类",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不显示兴趣点分类选择入口，查询使用当前默认数据源。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/index.vue",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "regionSearchEnable": {
+            "type": "z-checkbox",
+            "label": "多边形范围搜索",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "查询请求不携带多边形范围，搜索结果不受绘制区域约束。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "mapExtentFilter": {
+            "type": "z-checkbox",
+            "label": "当前地图范围过滤",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "查询不按当前地图可视范围过滤，可能返回视野外结果。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "clickResultsClosePanelEnable": {
+            "type": "z-checkbox",
+            "label": "点击查询结果关闭面板",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "点击搜索结果后结果面板保持打开。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "autoFoldEnable": {
+            "type": "z-checkbox",
+            "label": "搜索栏自动收起",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "搜索栏不会在空闲时自动折叠。",
+            "impactSources": [
+              "packages/libs/src/pc/poi-search/config/settings.json",
+              "packages/libs/src/pc/poi-search/index.ts",
+              "packages/libs/src/pc/poi-search/index.vue",
+              "packages/libs/src/pc/poi-search/utils/get-configs.ts",
+              "packages/libs/src/pc/poi-search/utils/interface.ts"
+            ]
+          },
+          "customScheme": {
+            "type": "z-poi-config-table",
+            "label": "兴趣点配置",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "dataSourceType",
+              "concateAddressName"
+            ]
+          }
+        }
+      }
+    },
+    "Point": {
+      "moduleText": "点图层",
+      "version": "v1.0.3",
+      "category": "LAYER",
+      "mapType": "2d,3d,unity,amap",
+      "source": "packages/libs/src/pc/point/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "styleTemplateSet": {
+            "type": "z-style-template-select",
+            "label": "样式来源",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "styleSource",
+              "styleID"
+            ]
+          },
+          "mode": {
+            "type": "z-switch",
+            "label": "专业版",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "使用普通配置模式，专业版配置能力不启用。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json"
+            ]
+          }
+        },
+        "style": {
+          "symbolUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "scale": {
+            "type": "z-input-number",
+            "label": "比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            }
+          },
+          "effect": {
+            "type": "z-select",
+            "label": "effect",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "close",
+              "flashEnabled",
+              "waveEnabled"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "classField": {
+            "type": "z-input",
+            "label": "分类字段",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "enableClassify": {
+            "type": "z-switch",
+            "label": "开启分类",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不按分类字段和分类方案渲染，所有点位使用基础样式。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/index.ts",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "2d",
+              "3d"
+            ]
+          },
+          "customScheme": {
+            "type": "z-custom-table",
+            "label": "点位样式",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "conditional": true,
+            "mapTypes": [
+              "2d",
+              "3d"
+            ],
+            "itemKeys": [
+              "imageUrl",
+              "name",
+              "type"
+            ]
+          }
+        },
+        "cluster": {
+          "clusterEnabled": {
+            "type": "z-switch",
+            "label": "聚类",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "点位不聚合，密集区域会逐个绘制全部点位。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/index.ts",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ]
+          },
+          "useCustomStyle": {
+            "type": "z-select",
+            "label": "useCustomStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "true",
+              "false"
+            ]
+          },
+          "symbolUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false,
+            "conditional": true
+          },
+          "scale": {
+            "type": "z-input-number",
+            "label": "比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            },
+            "conditional": true
+          },
+          "fillColor": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "fontSize": {
+            "type": "z-input-number",
+            "label": "字体大小",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            },
+            "conditional": true
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "相对位置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 100
+            },
+            "conditional": true
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "聚类",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 100
+            },
+            "conditional": true
+          }
+        },
+        "textLabel": {
+          "enableText": {
+            "type": "z-switch",
+            "label": "点位数据",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "点位标注不显示，文字字段和文字样式配置不生效。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/index.ts",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ]
+          },
+          "fillColor": {
+            "type": "z-color-picker",
+            "label": "fillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "fontSize": {
+            "type": "z-input-number",
+            "label": "字号",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 80,
+              "step": 1
+            }
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "相对位置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 100
+            },
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "点位数据",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -100,
+              "max": 100
+            },
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "matchField": {
+            "type": "z-input",
+            "label": "匹配字段",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "other": {
+          "zoom": {
+            "type": "z-checkbox",
+            "label": "开启时视角自动聚焦到该图层",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "点数据加载或定位时地图不会自动聚焦到点图层。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/index.ts",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ]
+          },
+          "zoomLevel": {
+            "type": "z-input-number",
+            "label": "缩放层级",
+            "defaultKind": "number",
+            "defaultConfigured": true
+          },
+          "clusterClickFunction": {
+            "type": "z-select",
+            "label": "clusterClickFunction",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "spreadAndZoom",
+              "spread"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "beginLevel": {
+            "type": "z-input-number",
+            "label": "可见级别",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "endLevel": {
+            "type": "z-input-number",
+            "label": "至",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 30
+            },
+            "mapTypes": [
+              "2d",
+              "3d",
+              "unity"
+            ]
+          },
+          "clusterDistance": {
+            "type": "z-input-number",
+            "label": "聚类距离",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "2d"
+            ]
+          },
+          "clusterLimit": {
+            "type": "z-input-number",
+            "label": "最小聚类数",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "threshold": {
+            "type": "z-input-number",
+            "label": "散开阈值",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "neardis": {
+            "type": "z-input-number",
+            "label": "近处比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000000000
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "nearscale": {
+            "type": "z-input-number",
+            "label": "时",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.001
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "fardis": {
+            "type": "z-input-number",
+            "label": "远处比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000000000
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "farscale": {
+            "type": "z-input-number",
+            "label": "时",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.001
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "textBackground": {
+            "type": "z-switch",
+            "label": "是否显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "普通点位文字不显示背景板。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/index.ts",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "padding": {
+            "type": "z-input-number",
+            "label": "padding",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "backgroundFillColor": {
+            "type": "z-color-picker",
+            "label": "backgroundFillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderShow": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "普通点位符号不显示边框。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/utils/get-configs.ts",
+              "packages/libs/src/pc/point/utils/interface.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderLineColor": {
+            "type": "z-color-picker",
+            "label": "borderLineColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderLineWidth": {
+            "type": "z-input-number",
+            "label": "borderLineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "borderRadius": {
+            "type": "z-input-number",
+            "label": "borderRadius",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterTextBackground": {
+            "type": "z-switch",
+            "label": "是否显示",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "聚合点文字不显示背景板。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/utils/get-configs.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterPadding": {
+            "type": "z-input-number",
+            "label": "padding",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterBackgroundFillColor": {
+            "type": "z-color-picker",
+            "label": "backgroundFillColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterBorderShow": {
+            "type": "z-switch",
+            "label": "显示边框",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "聚合点符号不显示边框。",
+            "impactSources": [
+              "packages/libs/src/pc/point/config/settings.json",
+              "packages/libs/src/pc/point/utils/get-configs.ts"
+            ],
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterBorderLineColor": {
+            "type": "z-color-picker",
+            "label": "borderLineColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterBorderLineWidth": {
+            "type": "z-input-number",
+            "label": "borderLineWidth",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          },
+          "clusterBorderRadius": {
+            "type": "z-input-number",
+            "label": "borderRadius",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 100
+            },
+            "mapTypes": [
+              "3d"
+            ]
+          }
+        },
+        "selected": {
+          "hSymbolUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "QuickLayer": {
+      "moduleText": "快捷图层",
+      "version": "v1.0.3",
+      "category": "CONTROL",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/quick-layer/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "expandDirection": {
+            "type": "z-select",
+            "label": "expandDirection",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "column",
+              "row"
+            ]
+          },
+          "linkTool": {
+            "type": "z-switch",
+            "label": "关联工具条",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "快捷图层以独立入口运行，不与工具栏联动。",
+            "impactSources": [
+              "packages/libs/src/pc/quick-layer/config/settings.json",
+              "packages/libs/src/pc/quick-layer/index.ts",
+              "packages/libs/src/pc/quick-layer/utils/get-configs.ts",
+              "packages/libs/src/pc/quick-layer/utils/interface.ts"
+            ]
+          }
+        },
+        "quickLayerConfig": {
+          "customScheme": {
+            "type": "z-quick-layer-config-table",
+            "label": "快捷图层配置",
+            "defaultKind": "array",
+            "defaultConfigured": false
+          }
+        }
+      }
+    },
+    "ScaleBar": {
+      "moduleText": "缩放控件",
+      "version": "v1.0.5",
+      "category": "CONTROL",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/scale-bar/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "缩放区尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "scaleWidth": {
+            "type": "z-input-number",
+            "label": "比例尺尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "scaleHeight": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "backgroundColor": {
+            "type": "z-color-picker",
+            "label": "backgroundColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "fontSize": {
+            "type": "z-input-number",
+            "label": "fontSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "iconColor": {
+            "type": "z-color-picker",
+            "label": "iconColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "showZoomButton": {
+            "type": "z-checkbox",
+            "label": "显示放大缩小按钮",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不显示地图放大和缩小按钮。",
+            "impactSources": [
+              "packages/libs/src/pc/scale-bar/config/settings.json",
+              "packages/libs/src/pc/scale-bar/index.ts",
+              "packages/libs/src/pc/scale-bar/index.vue",
+              "packages/libs/src/pc/scale-bar/utils/get-configs.ts"
+            ]
+          },
+          "showZoomSlider": {
+            "type": "z-checkbox",
+            "label": "显示缩放滑动条",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不显示地图缩放滑动条。",
+            "impactSources": [
+              "packages/libs/src/pc/scale-bar/config/settings.json",
+              "packages/libs/src/pc/scale-bar/index.ts",
+              "packages/libs/src/pc/scale-bar/index.vue",
+              "packages/libs/src/pc/scale-bar/utils/get-configs.ts"
+            ]
+          },
+          "showScaleText": {
+            "type": "z-checkbox",
+            "label": "显示比例尺",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不显示比例尺文本和比例尺面板。",
+            "impactSources": [
+              "packages/libs/src/pc/scale-bar/config/settings.json",
+              "packages/libs/src/pc/scale-bar/index.ts",
+              "packages/libs/src/pc/scale-bar/index.vue",
+              "packages/libs/src/pc/scale-bar/utils/get-configs.ts"
+            ]
+          },
+          "showZoomLevel": {
+            "type": "z-checkbox",
+            "label": "显示地图级别标注",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "不显示当前地图层级。",
+            "impactSources": [
+              "packages/libs/src/pc/scale-bar/config/settings.json",
+              "packages/libs/src/pc/scale-bar/index.ts",
+              "packages/libs/src/pc/scale-bar/index.vue",
+              "packages/libs/src/pc/scale-bar/utils/get-configs.ts"
+            ]
+          }
+        }
+      }
+    },
+    "ServicePublish": {
+      "moduleText": "服务发布",
+      "version": "v1.0.2",
+      "category": "OPERATE",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/service-publish/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "serviceId",
+              "gisServiceId",
+              "gisServiceUrl",
+              "registerEnable",
+              "workSpaceName",
+              "dataStoreName",
+              "geoServerFeatureType.featureTypeName",
+              "geoServerFeatureType.featureType",
+              "geoServerFeatureType.title",
+              "geoServerFeatureType.epsg",
+              "geoServerFeatureType.minX",
+              "geoServerFeatureType.maxX",
+              "geoServerFeatureType.minY",
+              "geoServerFeatureType.maxY"
+            ]
+          }
+        }
+      }
+    },
+    "SwitchBar": {
+      "moduleText": "地图切换",
+      "version": "v1.0.4",
+      "category": "CONTROL",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/switch-bar/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        },
+        "config": {
+          "componentStyle": {
+            "type": "z-select",
+            "label": "componentStyle",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "text",
+              "imageAndText"
+            ]
+          },
+          "openDirection": {
+            "type": "z-select",
+            "label": "openDirection",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "textColor": {
+            "type": "z-color-picker",
+            "label": "textColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "imgTextColor": {
+            "type": "z-color-picker",
+            "label": "imgTextColor",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "selectedColor": {
+            "type": "z-color-picker",
+            "label": "selectedColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "backgroundColor": {
+            "type": "z-color-picker",
+            "label": "backgroundColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "map3DEnable": {
+            "type": "z-switch",
+            "label": "三维地图",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "地图切换组件不提供三维地图入口。",
+            "impactSources": [
+              "packages/libs/src/pc/switch-bar/config/settings.json",
+              "packages/libs/src/pc/switch-bar/index.ts",
+              "packages/libs/src/pc/switch-bar/utils/get-configs.ts"
+            ]
+          },
+          "mapUnityEnable": {
+            "type": "z-switch",
+            "label": "晶石地图",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "地图切换组件不提供晶石（Unity）地图入口。",
+            "impactSources": [
+              "packages/libs/src/pc/switch-bar/config/settings.json",
+              "packages/libs/src/pc/switch-bar/index.ts",
+              "packages/libs/src/pc/switch-bar/utils/get-configs.ts"
+            ]
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "mapTypeText.map2d",
+              "mapTypeText.map3d",
+              "mapTypeText.mapUnity"
+            ]
+          }
+        }
+      }
+    },
+    "ToolBar": {
+      "moduleText": "工具栏控件",
+      "version": "v1.1.50",
+      "category": "CONTROL",
+      "mapType": "2d,3d,unity",
+      "source": "packages/libs/src/pc/tool-bar/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "baseConfig": {
+          "open": {
+            "type": "z-switch",
+            "label": "默认展开",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "工具栏初始化时保持收起，用户需手动展开。",
+            "impactSources": [
+              "packages/libs/src/pc/tool-bar/config/settings.json",
+              "packages/libs/src/pc/tool-bar/index.ts",
+              "packages/libs/src/pc/tool-bar/index.vue",
+              "packages/libs/src/pc/tool-bar/utils/get-configs.ts"
+            ]
+          },
+          "toolsEnabled": {
+            "type": "z-config-item-list",
+            "label": "相对位置",
+            "defaultKind": "array",
+            "defaultConfigured": true,
+            "itemKeys": [
+              "mapType",
+              "name",
+              "value"
+            ]
+          }
+        },
+        "config": {
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "位置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "expandMethod": {
+            "type": "z-select",
+            "label": "expandMethod",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "toRight",
+              "toLeft",
+              "toDown",
+              "toUp"
+            ]
+          },
+          "subMenuPosHorizontal": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "top",
+              "bottom"
+            ],
+            "conditional": true
+          },
+          "subMenuPosVertical": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "left",
+              "right"
+            ],
+            "conditional": true
+          },
+          "panelsize": {
+            "type": "z-select",
+            "label": "panelsize",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "normal",
+              "mini"
+            ]
+          }
+        },
+        "settingPanelSize": {
+          "transparentSurfacePanelWidth": {
+            "type": "z-input-number",
+            "label": "图层透明",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 495,
+              "max": 1000
+            }
+          },
+          "transparentSurfacePanelHeight": {
+            "type": "z-input-number",
+            "label": "二级菜单面板尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 245,
+              "max": 1000
+            }
+          }
+        },
+        "markStyle": {
+          "markerUrl": {
+            "type": "z-image-compositing",
+            "label": "图标",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "scale": {
+            "type": "z-input-number",
+            "label": "比例",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0.01,
+              "max": 1000
+            }
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "transparentTool.relateLayerEnable",
+              "transparentTool.relateLayers"
+            ]
+          }
+        }
+      }
+    },
+    "Trace": {
+      "moduleText": "轨迹控件",
+      "version": "v0.0.7",
+      "category": "LAYER",
+      "mapType": "2d",
+      "source": "packages/libs/src/pc/trace/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "轨迹分析配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "playTime": {
+            "type": "z-select",
+            "label": "playTime",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "options": [
+              5,
+              10,
+              15
+            ]
+          }
+        },
+        "keyPointconfig": {
+          "enable": {
+            "type": "z-switch",
+            "label": "关键点列表配置",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "轨迹关键点列表不显示，无法从列表查看或定位关键点。",
+            "impactSources": [
+              "packages/libs/src/pc/trace/config/settings.json",
+              "packages/libs/src/pc/trace/index.ts",
+              "packages/libs/src/pc/trace/utils/get-configs.ts"
+            ]
+          },
+          "keyrelativePos": {
+            "type": "z-select",
+            "label": "keyrelativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ],
+            "conditional": true
+          },
+          "keyxoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            },
+            "conditional": true
+          },
+          "keyyoffset": {
+            "type": "z-input-number",
+            "label": "关键点列表配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            },
+            "conditional": true
+          },
+          "width": {
+            "type": "z-input",
+            "label": "尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "conditional": true
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "关键点列表配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            },
+            "conditional": true
+          }
+        },
+        "developer": {
+          "code": {
+            "type": "z-editor",
+            "label": "code",
+            "defaultKind": "object",
+            "defaultConfigured": true,
+            "objectPaths": [
+              "objectId",
+              "objectType"
+            ]
+          },
+          "arrow": {
+            "type": "z-switch",
+            "label": "轨迹箭头",
+            "defaultKind": "boolean",
+            "defaultConfigured": true,
+            "disabledImpact": "轨迹线不显示行进方向箭头。",
+            "impactSources": [
+              "packages/libs/src/pc/trace/config/settings.json",
+              "packages/libs/src/pc/trace/index.ts",
+              "packages/libs/src/pc/trace/utils/get-configs.ts"
+            ]
+          }
+        }
+      }
+    },
+    "ViewSwitch": {
+      "moduleText": "2、3维视角切换",
+      "version": "v0.0.1",
+      "category": "CONTROL",
+      "mapType": "3d",
+      "source": "packages/libs/src/pc/view-switch/config/settings.json",
+      "groups": {
+        "base": {
+          "name": {
+            "type": "z-input",
+            "label": "name",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "uuid": {
+            "type": "z-input",
+            "label": "uuid",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "usageGroup": {
+            "type": "z-select",
+            "label": "usageGroup",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          },
+          "usageId": {
+            "type": "z-select",
+            "label": "usageId",
+            "defaultKind": "string",
+            "defaultConfigured": false
+          }
+        },
+        "config": {
+          "relativePos": {
+            "type": "z-select",
+            "label": "relativePos",
+            "defaultKind": "string",
+            "defaultConfigured": true,
+            "options": [
+              "leftTop",
+              "rightTop",
+              "leftBottom",
+              "rightBottom"
+            ]
+          },
+          "xoffset": {
+            "type": "z-input-number",
+            "label": "坐标",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "yoffset": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": -10000,
+              "max": 10000
+            }
+          },
+          "width": {
+            "type": "z-input-number",
+            "label": "尺寸",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "height": {
+            "type": "z-input-number",
+            "label": "基本配置",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 0,
+              "max": 1000
+            }
+          },
+          "backgroundColor": {
+            "type": "z-color-picker",
+            "label": "backgroundColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          },
+          "fontSize": {
+            "type": "z-input-number",
+            "label": "fontSize",
+            "defaultKind": "number",
+            "defaultConfigured": true,
+            "limits": {
+              "min": 12,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "iconColor": {
+            "type": "z-color-picker",
+            "label": "iconColor",
+            "defaultKind": "string",
+            "defaultConfigured": true
+          }
+        }
+      }
+    }
+  }
+}

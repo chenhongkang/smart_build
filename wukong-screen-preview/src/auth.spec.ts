@@ -17,6 +17,15 @@ describe('preview authentication', () => {
     expect(fetchMock).toHaveBeenCalledWith('/dev/free/option/group/web-setting', expect.objectContaining({ credentials: 'same-origin' }))
   })
 
+  it('首次请求使用部署地址，远程配置不能覆盖三项服务地址', async () => {
+    const addresses = { serviceUrl: '/project/', wunengUrl: '/wn', xingkuiUrl: '' }
+    vi.stubGlobal('WUKONG_SETTINGS', addresses)
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ result: { serviceUrl: '/other', wunengUrl: '', xingkuiUrl: '/other' } }) })
+    vi.stubGlobal('fetch', fetchMock)
+    expect(await loadSettings()).toMatchObject(addresses)
+    expect(fetchMock.mock.calls[0][0]).toBe('/project/free/option/group/web-setting')
+  })
+
   it('blocks access when remote settings cannot be loaded', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
     await expect(loadSettings()).rejects.toThrow('offline')

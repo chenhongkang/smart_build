@@ -1,0 +1,16 @@
+{
+  "hostRuntimes": {
+    "python": ">=3.10",
+    "node": ">=18"
+  },
+  "dependencies": [
+    {
+      "name": "sm-crypto",
+      "version": "0.3.14",
+      "license": "MIT",
+      "source": "https://github.com/JuneAndGreen/sm-crypto",
+      "file": "sm-crypto/sm2.js",
+      "sha256": "058887209A243B44A31CCE575D7FF12C71DC02610E20B9BD4E361BAEF67ECC21"
+    }
+  ]
+}

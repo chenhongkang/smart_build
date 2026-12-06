@@ -1,0 +1,194 @@
+[
+    {
+        "name": "uuidLabel",
+        "displayName": "场景ID",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "uuid",
+        "displayName": "编码",
+        "value": "${UUID}$",
+        "type": "z-input",
+        "copyEnable": true,
+        "className": "ca-text-4",
+        "props": {
+            "disabled": true
+        }
+    },
+    {
+        "name": "nameLabel",
+        "displayName": "场景名称",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "name",
+        "displayName": "场景名称",
+        "value": "新建场景",
+        "type": "z-input",
+        "className": "ca-text-4",
+        "props": {
+            "placeholder": "请输入场景名称",
+            "defaultValue": "新建场景"
+        }
+    },
+    {
+        "name": "positionLabel",
+        "displayName": "坐标",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "xoffset",
+        "displayName": "",
+        "value": 0,
+        "type": "z-input-number",
+        "className": "wp101 mr-8",
+        "props": {
+            "min": -10000,
+            "max": 10000,
+            "suffix": "X"
+        }
+    },
+    {
+        "name": "yoffset",
+        "displayName": "",
+        "value": 0,
+        "type": "z-input-number",
+        "className": "wp101",
+        "props": {
+            "min": -10000,
+            "max": 10000,
+            "suffix": "Y"
+        }
+    },
+    {
+        "name": "sizeLabel",
+        "displayName": "尺寸",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "width",
+        "displayName": "",
+        "value": 1920,
+        "type": "z-input-number",
+        "className": "wp101 mr-8",
+        "props": {
+            "min": 0,
+            "max": 7680,
+            "suffix": "W"
+        }
+    },
+    {
+        "name": "height",
+        "displayName": "",
+        "value": 1080,
+        "type": "z-input-number",
+        "className": "wp101",
+        "props": {
+            "min": 0,
+            "max": 4320,
+            "suffix": "H"
+        }
+    },
+    {
+        "name": "backgroundColorLabel",
+        "displayName": "背景颜色",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "backgroundColor",
+        "displayName": "背景色",
+        "value": "#00000000",
+        "type": "z-color-picker",
+        "className": "ca-text-4",
+        "props": {
+            "isShowInput": true
+        }
+    },
+    {
+        "name": "coverLabel",
+        "displayName": "场景封面",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "cover",
+        "displayName": "背景图",
+        "value": "",
+        "type": "z-image-upload",
+        "className": "ca-text-4",
+        "config": {
+            "quality": 0.8
+        }
+    },
+    {
+        "name": "pageMetaLabel",
+        "displayName": "场景页签",
+        "value": "",
+        "type": "z-label",
+        "className": "w100",
+        "config": {
+            "title": true
+        }
+    },
+    {
+        "name": "pageMetaEnableLabel",
+        "displayName": "定义标识",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4"
+    },
+    {
+        "name": "pageMetaEnable",
+        "displayName": "",
+        "value": false,
+        "type": "z-switch",
+        "className": "ca-text-4",
+        "needRelation": true
+    },
+    {
+        "name": "pageIconLabel",
+        "displayName": "场景图标",
+        "value": "",
+        "type": "z-label",
+        "className": "text-4",
+        "relation": {
+            "$&&": [true]
+        }
+    },
+    {
+        "name": "pageIcon",
+        "displayName": "场景图标",
+        "value": "",
+        "type": "z-image-compositing",
+        "className": "ca-text-4",
+        "config": {
+            "url": "/unity/image/upload?relativePath=common/layer",
+            "imageSelect": true,
+            "iconSelect": false,
+            "iconConfig": {
+                "baseImgUrl": "",
+                "width": 0,
+                "height": 0,
+                "icon": "",
+                "iconColor": "#fff",
+                "iconFontSize": "16",
+                "x": 0,
+                "y": 0
+            }
+        },
+        "relation": {
+            "$&&": [true]
+        }
+    }
+]
