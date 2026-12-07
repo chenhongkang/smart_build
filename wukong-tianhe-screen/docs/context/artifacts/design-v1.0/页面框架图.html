@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>天河区城市管理运行大屏 · 页面框架图 V1.0</title>
+<style>
+  :root{
+    --gold:#f5c04a; --gold-soft:rgba(245,192,74,.18);
+    --blue:#4aa8ff; --blue-soft:rgba(74,168,255,.16);
+    --map:#123a5e; --map-soft:rgba(18,58,94,.35);
+    --pink:#ff7ab8; --pink-soft:rgba(255,122,184,.16);
+    --ink:#e9f8ff; --muted:#9fc4e0; --line:rgba(120,180,230,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;background:#061522;color:var(--ink);font:14px/1.5 "Microsoft YaHei",sans-serif}
+  .wrap{max-width:1440px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px;color:#fff}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:#0a1e31;margin-bottom:18px;font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .frame{display:grid;grid-template-columns:minmax(180px,24%) minmax(360px,1fr) minmax(180px,24%);grid-template-rows:auto minmax(520px,62vh) auto;gap:12px;padding:14px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,#0a2338,#061522)}
+  .mast{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:1px solid var(--gold);background:var(--gold-soft);border-radius:6px;min-height:64px}
+  .mast h2{margin:0;font-size:20px;letter-spacing:2px;color:#fff}
+  .mast small{display:block;font-size:12px;color:var(--gold);margin-top:3px}
+  .kpi{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .kpi b{color:var(--gold);font-size:15px}
+  .column{display:grid;grid-template-rows:repeat(3,1fr);gap:12px}
+  .card{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 14px;border:1px solid var(--blue);background:var(--blue-soft);border-radius:6px;min-height:0}
+  .card h3{margin:0;font-size:17px;color:#fff}
+  .card p{margin:0;font-size:13px;color:var(--muted)}
+  .metric{font-size:15px;color:var(--gold)}
+  .map{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;border:1px solid #2f6f9e;background:linear-gradient(rgba(18,58,94,.55),rgba(18,58,94,.85)),repeating-linear-gradient(0deg,transparent 0 28px,rgba(90,170,230,.12) 28px 29px),repeating-linear-gradient(90deg,transparent 0 28px,rgba(90,170,230,.12) 28px 29px);border-radius:6px;overflow:hidden}
+  .map h3{margin:0;font-size:20px;color:#fff}
+  .map p{margin:0;font-size:13px;color:var(--muted);text-align:center;max-width:70%}
+  .map .ring{width:110px;height:110px;border:2px dashed #5ec8ff;border-radius:50%;display:grid;place-items:center;color:#7fdcff;font-size:13px}
+  .interact{position:absolute;bottom:10px;left:10px;right:10px;padding:8px 10px;border:1px solid var(--pink);background:var(--pink-soft);border-radius:4px;font-size:12px;color:#ffd0e5;text-align:center}
+  .card .interact{position:static;margin-top:auto;font-size:12px}
+  .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px;border:1px solid var(--pink);background:var(--pink-soft);border-radius:6px;font-size:13px}
+  .foot b{font-size:14px;color:var(--pink)}
+  .note{margin-top:16px;padding:12px 16px;border-left:3px solid var(--gold);background:#0a1e31;font-size:13px;color:var(--muted)}
+  .note strong{color:var(--gold)}
+  @media (max-width:900px){
+    .frame{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto}
+    .mast,.foot{grid-column:1}
+    .map{min-height:360px}
+    .column{grid-template-rows:repeat(3,minmax(120px,auto))}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>天河区城市管理运行大屏 · 页面框架图 <small style="font-size:13px;color:#9fc4e0">V1.0</small></h1>
+  <div class="sub">1920×1080 单屏 · 左 3 右 3 · 中央全屏地图 · 响应式结构占位（非视觉稿）</div>
+
+  <div class="legend" aria-label="四色分区图例">
+    <strong style="font-size:12px">图例：</strong>
+    <span><i class="dot" style="background:var(--gold)"></i>金黄 = 核心指标 / 顶部信息</span>
+    <span><i class="dot" style="background:var(--blue)"></i>蓝 = 业务卡片</span>
+    <span><i class="dot" style="background:var(--map)"></i>深蓝 = 地图主视觉</span>
+    <span><i class="dot" style="background:var(--pink)"></i>粉 = 交互链路</span>
+  </div>
+
+  <div class="frame">
+    <header class="mast">
+      <div>
+        <h2>天河区城市管理运行大屏</h2>
+        <small>天气 / 日期时间（参考页顶部信息栏，不设顶部 KPI 条）</small>
+      </div>
+      <div class="kpi"><span>核心指标区（待资料）：</span><span>设施 <b>—</b></span><span>案件 <b>—</b></span><span>告警 <b>—</b></span><span>办结 <b>—</b></span></div>
+    </header>
+
+    <div class="column" aria-label="左侧三张业务卡片">
+      <article class="card">
+        <h3>左1 · 基础数据</h3>
+        <p class="metric">设施总数 — 个｜分类数量 —</p>
+        <p>口径：在册设施去重计数（待确认）</p>
+        <p class="interact">交互：设施分类 Tab → 数量/占比切换</p>
+      </article>
+      <article class="card">
+        <h3>左2 · 设施数据分析</h3>
+        <p class="metric">分类占比 — %｜在线率 — %</p>
+        <p>图表：环形占比 / 分类柱图（组件占位）</p>
+        <p class="interact">交互：点击图例 → 高亮对应分类</p>
+      </article>
+      <article class="card">
+        <h3>左3 · 实时监测</h3>
+        <p class="metric">在岗 — 人｜上报 — 条｜问题 — 个</p>
+        <p>表格：人员/事件明细（空态）</p>
+        <p class="interact">交互：行点击 → 详情弹窗（字段待确认）</p>
+      </article>
+    </div>
+
+    <section class="map" aria-label="中央全屏地图主视觉区">
+      <h3>全屏地图层</h3>
+      <div class="ring">地图 SDK<br>容器占位</div>
+      <p>中央可视区保留地图交互；主题装饰与卡片覆盖其上。底图合规实现待开发阶段裁决；点位坐标、下钻层级待资料确认。</p>
+      <div class="interact pink">交互：点位点击 → 设施/案件/告警详情弹窗 ｜ 双击 → 街道下钻（待确认）</div>
+    </section>
+
+    <div class="column" aria-label="右侧三张业务卡片">
+      <article class="card">
+        <h3>右1 · 监测预警</h3>
+        <p class="metric">今日告警 — 条｜办结率 — %</p>
+        <p>状态：待受理 / 待派遣 / 待处置 / 结案</p>
+        <p class="interact">交互：告警项点击 → 处置详情弹窗</p>
+      </article>
+      <article class="card">
+        <h3>右2 · 案件分析（Tab 卡）</h3>
+        <p class="metric">今日案件 — 件</p>
+        <p>Tab：案件来源 ｜ 案件大小类 ｜ 处置单位</p>
+        <p class="interact">交互：切换 Tab → 替换图表数据（空态）</p>
+      </article>
+      <article class="card">
+        <h3>右3 · 风险管理</h3>
+        <p class="metric">风险点位 — 个｜车辆在线率 — %</p>
+        <p>异常：超速 / 偏离 / 离岗 / 超时 / 离线</p>
+        <p class="interact">交互：风险卡点击 → 地图定位对应点位</p>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <b>底部专题导航（建议字段，待确认）</b>
+      <span>综合态势</span><span>环卫设施</span><span>巡查监管</span><span>案件处置</span><span>应急指挥</span>
+      <span style="color:var(--muted)">交互：点击 → 独立路由切换，当前项高亮；首项可展开二级菜单</span>
+    </footer>
+  </div>
+
+  <div class="note">
+    <strong>布局确认要点：</strong>① 顶部信息栏不含 KPI 条，按用户指定参考页执行；② 左 3 右 3 卡片数与参考页一致，未超量，无需 Tab 分组裁决（案件卡 Tab 为卡片内分析切换）；③ 中央全屏地图为设计结论，真实底图与图层交互在开发阶段按平台能力实现；④ 数据空态用 <strong>—</strong>，页面不出现"演示/待确认"文案；⑤ 字号：卡片标题 ≥17px、指标 ≥13px、图例 ≥12px。
+  </div>
+</div>
+</body>
+</html>

@@ -24,6 +24,14 @@ export default defineConfig({
     proxy: {
       '/dev/': apiProxy('/dev'),
       '/wukong/': apiProxy('/wukong'),
+      '^/xuanzang/': {
+        target: 'http://10.255.18.56:8080/',
+        changeOrigin: true
+      },
+      '/xuanzang-api': {
+        target: 'http://10.255.18.56:8080/',
+        changeOrigin: true
+      }
     },
   },
   test: {

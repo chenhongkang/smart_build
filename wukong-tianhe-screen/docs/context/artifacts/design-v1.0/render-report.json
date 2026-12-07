@@ -1,0 +1,25 @@
+{
+  "page": "D:\\workspace\\mcp-demo\\wukong-tianhe-screen\\dist\\preview.html",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "viewport": {
+    "w": 1896,
+    "h": 988
+  },
+  "doc": {
+    "title": "天河区城市管理运行大屏 · 本地预览",
+    "scrollHeight": 988
+  },
+  "counts": {
+    "blocks": 0,
+    "components": 0,
+    "cards": 0
+  },
+  "static": {
+    "external": 0,
+    "relative": 3,
+    "missing": 0
+  },
+  "screenshot": "D:\\workspace\\mcp-demo\\wukong-tianhe-screen\\docs\\context\\artifacts\\design-v1.0\\render-check.png",
+  "problems": [],
+  "result": "pass"
+}

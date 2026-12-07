@@ -1,0 +1,1 @@
+import{a as e,t}from"./Overview-Co_TlEwi.js";var n=new URLSearchParams(window.location.search).get(`wunengUrl`);n&&(window.WUKONG_SETTINGS={...window.WUKONG_SETTINGS,wunengUrl:n}),e(t).mount(`#app`);
