@@ -4,6 +4,9 @@ import { RangePicker, InputSearch, Cascader, Select, InputNumber, Button, Config
 import { loadCases,loadCategories,loadSources,states,type Option,type CaseRow } from './caseApi'
 import zhCN from 'ant-design-vue/es/date-picker/locale/zh_CN'
 const dateLocale = { ...zhCN, lang: { ...zhCN.lang, shortWeekDays: ['日','一','二','三','四','五','六'], shortMonths: Array.from({length: 12}, (_, i) => `${i + 1}月`), monthFormat: 'M月' } }
+import CaseDetailPopup from '../caseDetail/CaseDetailPopup.vue'
+const detailId = ref(''), detailOpen = ref(false)
+function openDetail(id: string) { detailId.value = id; detailOpen.value = true }
 const reportedRange=ref<[string,string]>()
 const word=ref(''),keyword=ref(''),category=ref<string[]>([]),state=ref<number>(),source=ref<string>(),categories=ref<Option[]>([]),sources=ref<Option[]>([])
 const rows=ref<CaseRow[]>([]),total=ref(0),page=ref(1),jump=ref<number>(),loading=ref(false),error=ref(''),dictError=ref(''); const size=6; let revision=0
@@ -18,7 +21,7 @@ function go(){if(jump.value!=null && Number.isInteger(jump.value)) query(Math.ma
 async function dictionaries(){dictError.value='';const [c,s]=await Promise.allSettled([loadCategories(),loadSources()]); if(c.status==='fulfilled')categories.value=c.value;if(s.status==='fulfilled')sources.value=s.value;if(c.status==='rejected'||s.status==='rejected')dictError.value='筛选选项加载失败'}
 onMounted(()=>{query();dictionaries()})
 </script>
-<template><ConfigProvider :theme="{algorithm:theme.darkAlgorithm,token:{colorBgContainer:'#07315b',colorText:'#e5f6ff',colorBorder:'#205779',colorBgElevated:'#093158',colorTextPlaceholder:'#b3d6e8'}}"><aside class="case-panel" aria-label="案件列表">
+<template><ConfigProvider :theme="{algorithm:theme.darkAlgorithm,token:{colorBgContainer:'#07315b',colorText:'#e5f6ff',colorBorder:'#205779',colorBgElevated:'#093158',colorTextPlaceholder:'#b3d6e8'}}"><div class="case-host"><aside v-show="!detailOpen" class="case-panel" aria-label="案件列表">
 <h2><i>▰▰</i> 案件列表</h2>
 <InputSearch v-model:value="word" allow-clear placeholder="请输入案件编号/案件描述/地址" @search="search" />
 <RangePicker :locale="dateLocale" v-model:value="reportedRange" class="reported-range" allow-clear format="YYYY-MM-DD" value-format="YYYY-MM-DD" :placeholder="['上报开始日期', '上报结束日期']" @change="query(1)" />
@@ -26,11 +29,11 @@ onMounted(()=>{query();dictionaries()})
 <div class="filters"><Select v-model:value="state" aria-label="案件流程" placeholder="全部流程案件" allow-clear :options="states" @change="query()"/><Select v-model:value="source" aria-label="案件来源" placeholder="全部案件来源" allow-clear :options="sources" @change="query()"/></div>
 <button v-if="dictError" class="notice" @click="dictionaries">{{dictError}}，点击重试</button>
 <section :aria-busy="loading"><p v-if="loading">正在加载…</p><button v-else-if="error" class="notice" @click="query(page)">{{ error }}，点击重试</button><div v-else-if="!rows.length" class="empty-cases" role="img" aria-label="暂无案件"></div>
-<article v-else v-for="r in rows" :key="r.id"><div class="photo"><img v-if="r.attachments?.[0]?.mediaPath" :src="r.attachments[0].mediaPath" alt="案件图片"/><span v-else>暂无图片</span></div><div class="info"><strong>{{r.taskNum}}</strong><span class="badge" :data-state="r.eventStateName">{{r.eventStateName}}</span><div>案件小类　<b>{{r.subTypeName}}</b></div><div>案件来源　<b>{{r.eventSrcName}}</b></div><time>{{r.createTime}}</time></div></article></section>
+<article v-else v-for="r in rows" :key="r.id" role="button" tabindex="0" :aria-label="`查看案件 ${r.taskNum}`" @click="openDetail(r.id)" @keydown.enter.prevent="openDetail(r.id)" @keydown.space.prevent="openDetail(r.id)"><div class="photo"><img v-if="r.attachments?.[0]?.mediaPath" :src="r.attachments[0].mediaPath" alt="案件图片"/><span v-else>暂无图片</span></div><div class="info"><strong>{{r.taskNum}}</strong><span class="badge" :data-state="r.eventStateName">{{r.eventStateName}}</span><div>案件小类　<b>{{r.subTypeName}}</b></div><div>案件来源　<b>{{r.eventSrcName}}</b></div><time>{{r.createTime}}</time></div></article></section>
 <footer>共{{total}}条 <Button type="text" aria-label="上一页" :disabled="page<=1||loading" @click="query(page-1)">&lt;</Button><span aria-current="page">{{ page }}</span><Button type="text" aria-label="下一页" :disabled="page*size>=total||loading" @click="query(page+1)">&gt;</Button> 跳至 <InputNumber v-model:value="jump" size="small" aria-label="跳转页码" :controls="false" :min="1" @pressEnter="go"/> 页</footer>
-</aside></ConfigProvider></template>
+</aside><CaseDetailPopup v-model:open="detailOpen" :case-id="detailId" /></div></ConfigProvider></template>
 <style scoped>
-.reported-range { width: 100%; }
+.case-host{width:470px;max-width:100%;height:100%;max-height:100dvh}.reported-range { width: 100%; }
 .reported-range :deep(.ant-picker-input > input) { text-align: center; }
 .empty-cases {
   width: 210px;

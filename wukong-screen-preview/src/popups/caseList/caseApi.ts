@@ -26,8 +26,9 @@ async function post<T>(path:string, body:object) {
 export async function loadCases(q:Query){return post<CaseRow>('/api/cgdbstat/records/page',bodyFor(q))}
 export async function loadSources(){return (await post<{id:string;eventSrcName:string}>('/api/cgdb/recordsSource/list',{})).result.map(x=>({value:x.id,label:x.eventSrcName}))}
 export async function loadCategories(){
- const {result}=await post<{id:string;typeName:string;parentId:string;grade:string}>('/api/cgdb/eventType/list',{})
- const nodes=new Map(result.map(x=>[x.id,{value:x.id,label:x.typeName} as Option])), roots:Option[]=[]
- for(const item of result){const node=nodes.get(item.id)!, parent=nodes.get(item.parentId); if(Number(item.grade)===1) roots.push(node); else if(parent && parent!==node) (parent.children??=[]).push(node)}
+ const {result}=await post<{id:string;typeName:string;parentId:string;grade?:string;typeLevel?:string}>('/api/cgdb/eventType/list',{})
+ const selectable=result.filter(x=>x.typeLevel ? ['FIRST_GRADE','SECOND_GRADE','THIRD_GRADE'].includes(x.typeLevel) : Number(x.grade)>=1 && Number(x.grade)<=3)
+ const nodes=new Map(selectable.map(x=>[x.id,{value:x.id,label:x.typeName} as Option])), roots:Option[]=[]
+ for(const item of selectable){const node=nodes.get(item.id)!, parent=nodes.get(item.parentId); if(item.parentId==='0' || Number(item.grade)===1) roots.push(node); else if(parent && parent!==node) (parent.children??=[]).push(node)}
  return roots
 }

@@ -74,21 +74,6 @@
 | --- | --- |
 | [案件类型列表接口](案件类型接口/1.案件类型列表接口.接口卡.md) | `POST /api/cgdb/eventType/list` |
 
-## 车辆接口
-
-| 用途／接口卡 | 方法与路径 |
-| --- | --- |
-| [车辆列表查询](车辆接口/1.车辆列表查询.接口卡.md) | `POST /api/cgdb/vehicle/list` |
-| [车辆简要列表查询](车辆接口/2.车辆简要列表查询.接口卡.md) | `POST /api/cgdb/vehicle/simple/list` |
-| [条件查询车辆总数](车辆接口/3.条件查询车辆总数.接口卡.md) | `POST /api/cgdb/vehicle/count` |
-| [车辆分页查询](车辆接口/4.车辆分页查询.接口卡.md) | `POST /api/cgdb/vehicle/page` |
-| [车辆详情查询](车辆接口/5.车辆详情查询.接口卡.md) | `GET /api/cgdb/vehicle/info` |
-| [车辆类型分组](车辆接口/6.车辆类型分组.接口卡.md) | `POST /api/cgdb/vehicle/group` |
-| [车辆区划分组](车辆接口/7.车辆区划分组.接口卡.md) | `POST /api/cgdb/vehicle/group?@state=region` |
-| [车辆部门分组](车辆接口/8.车辆部门分组.接口卡.md) | `POST /api/cgdb/vehicle/group?@state=unit` |
-| [车辆类型列表查询](车辆接口/9.车辆类型列表查询.接口卡.md) | `POST /api/cgdb/vehicle-type/list` |
-| [车辆区划分组树形](车辆接口/10.车辆区划分组树形.接口卡.md) | `POST /api/cgdb/vehicle/tree?@state=region` |
-
 ## 部门接口
 
 | 用途／接口卡 | 方法与路径 |
